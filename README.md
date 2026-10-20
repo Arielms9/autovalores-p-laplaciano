@@ -1,0 +1,23 @@
+# Autovalores del p-Laplaciano con condición de Dirichlet
+
+Notas (en castellano) sobre el espectro del problema
+
+  −div(|∇u|^{p−2}∇u) = λ|u|^{p−2}u en Ω ⊂ ℝⁿ,  u = 0 en ∂Ω,
+
+y la pregunta de si los autovalores de Ljusternik–Schnirelmann agotan el espectro.
+
+Contenido:
+
+- herramientas explicadas desde cero (formulación débil, cociente de Rayleigh, género, minimax);
+- estado del arte;
+- pruebas completas de los casos positivos (p = 2, dimensión uno, parte baja del espectro);
+- qué falla en dimensión ≥ 2 con p ≠ 2;
+- un análisis de primer orden en p = 2 que da autovalores no LS en cajas de toda dimensión para p cerca de 2
+  (admitiendo estimaciones de gradiente uniformes en p y doce integrales evaluadas numéricamente);
+- apéndices con las pruebas de los resultados auxiliares (incluido el lema de deformación).
+
+Archivos:
+
+- `autovalores_p_laplaciano.tex` — fuente LaTeX (compila con `pdflatex`, dos pasadas).
+- `autovalores_p_laplaciano.pdf` — versión compilada.
+- `calculo_G.py` — script (NumPy/SciPy) que reproduce los valores numéricos del funcional G.

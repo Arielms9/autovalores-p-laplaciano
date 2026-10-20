@@ -1,0 +1,2883 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\emergencystretch=1.5em
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=ForestGreen,urlcolor=MidnightBlue]{hyperref}
+
+% ---------- nombres en castellano ----------
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\proofname}{Demostración}
+
+% ---------- entornos ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{proposition}[theorem]{Proposición}
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{corollary}[theorem]{Corolario}
+\newtheorem{conjecture}[theorem]{Conjetura}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definición}
+\newtheorem{problem}[theorem]{Problema}
+\newtheorem{example}[theorem]{Ejemplo}
+\newtheorem{question}[theorem]{Pregunta}
+\newtheorem{exercise}[theorem]{Ejercicio}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Observación}
+
+% caja de "idea"
+\newtcolorbox{idea}[1][Idea]{colback=ForestGreen!6,colframe=ForestGreen!60!black,
+  fonttitle=\bfseries\small,title=#1,boxrule=0.5pt,arc=2pt,left=5pt,right=5pt,top=3pt,bottom=3pt,
+  before skip=6pt,after skip=6pt}
+\newtcolorbox{aviso}[1][Atención]{colback=Goldenrod!8,colframe=Goldenrod!70!black,
+  fonttitle=\bfseries\small,title=#1,boxrule=0.5pt,arc=2pt,left=5pt,right=5pt,top=3pt,bottom=3pt,
+  before skip=6pt,after skip=6pt}
+
+\newcommand{\paso}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+
+% ---------- notación ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\W}{W^{1,p}_0(\Omega)}
+\newcommand{\Sp}{\mathcal{S}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\sig}{\sigma}
+\newcommand{\sigLS}{\sigma_{\mathrm{LS}}}
+\newcommand{\gen}{\gamma}
+\newcommand{\lv}{\lambda_{\mathrm{v}}}
+\newcommand{\lh}{\lambda_{\mathrm{h}}}
+\newcommand{\ld}{\lambda_{\mathrm{d}}}
+\DeclareMathOperator{\supp}{supp}
+
+\title[Espectro del $p$-Laplaciano de Dirichlet]{Autovalores del $p$-Laplaciano con condición de Dirichlet:\\ autovalores de Ljusternik--Schnirelmann y autovalores\\ que no lo son}
+\date{Octubre de 2026 (versión didáctica)}
+
+\begin{document}
+
+\begin{abstract}\sloppy
+Para $1<p<\infty$ estudiamos los números $\lambda$ para los que el problema
+$-\operatorname{div}(|\nabla u|^{p-2}\nabla u)=\lambda|u|^{p-2}u$ en
+$\Omega\subset\R^n$, $u=0$ en $\partial\Omega$, tiene soluciones no nulas. Hay
+una manera clásica de fabricar infinitos de estos números, los autovalores de
+Ljusternik--Schnirelmann (LS), y una pregunta abierta desde los años setenta:
+¿son esos todos? Las notas explican desde cero las herramientas necesarias
+(formulación débil, cociente de Rayleigh, género de Krasnoselskii, principio
+minimax), recogen el estado del arte, demuestran con detalle los casos en los
+que la respuesta es afirmativa ($p=2$; dimensión uno; la parte baja del
+espectro en cualquier dimensión), explican qué falla en general, y presentan
+tres principios que ordenan todos los resultados conocidos. Finalmente,
+mediante un análisis de primer orden en $p=2$, se muestra (admitiendo que las
+estimaciones interiores del gradiente son uniformes en $p$ y doce integrales
+evaluadas numéricamente) que en
+toda dimensión $n\ge2$ y para todo $p\ne2$ próximo a $2$ existen dominios
+---cajas--- con autovalores que no son LS.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+%=====================================================================
+\section*{Cómo leer estas notas}
+%=====================================================================
+
+\paragraph{A quién van dirigidas.} Se supone que el lector conoce cálculo en
+varias variables, álgebra lineal, la integral de Lebesgue y los espacios
+$L^p$, y algo de análisis funcional (espacios de Banach y Hilbert,
+convergencia débil). No se supone familiaridad con espacios de Sobolev,
+ecuaciones elípticas no lineales ni teoría de puntos críticos: lo necesario
+se explica en las Secciones~\ref{sec:problema} y~\ref{sec:herramientas},
+con ejemplos. Todos los resultados propios del texto se demuestran,
+incluidos el lema de deformación, la condición de Palais--Smale y los lemas
+técnicos sobre espacios de Sobolev (Apéndice~\ref{app:pruebas}). Solo se usan
+sin prueba teoremas de libro (Borsuk--Ulam, el teorema espectral, Rellich,
+regularidad elíptica, etc.), listados con referencias en el
+Apéndice~\ref{app:clasicos}, y los resultados de la literatura que se citan como
+estado del arte (Sección~\ref{sec:estado}).
+
+\paragraph{Cómo están escritas las pruebas.} Cada prueba importante empieza
+con un recuadro \emph{Idea} que cuenta el argumento en pocas palabras, y
+después se divide en pasos numerados. Los recuadros \emph{Atención} señalan
+sutilezas. Quien solo quiera el panorama puede leer los enunciados, las
+ideas y las Secciones~\ref{sec:estado} y~\ref{sec:sintesis}.
+
+\paragraph{Mapa.}
+\begin{itemize}[leftmargin=*]
+\item Secciones~\ref{sec:problema}--\ref{sec:LS}: el problema, las
+herramientas y la sucesión LS.
+\item Sección~\ref{sec:estado}: qué se sabe (estado del arte).
+\item Sección~\ref{sec:principios}: tres principios generales que explican lo
+que ocurre.
+\item Secciones~\ref{sec:p2}--\ref{sec:bajo}: pruebas completas de los casos
+en que todos los autovalores son LS.
+\item Sección~\ref{sec:falla}: qué falla en dimensión $\ge2$ con $p\ne2$.
+\item Sección~\ref{sec:primerorden}: resultados nuevos (existencia de
+autovalores no LS cerca de $p=2$ en toda dimensión).
+\item Sección~\ref{sec:sintesis}: síntesis, conjeturas y problemas abiertos.
+\end{itemize}
+
+\paragraph{Notación.}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+$\Omega$ & abierto acotado de $\R^n$ (``dominio'' si además es conexo)\\
+$\W$ & espacio de Sobolev con condición de Dirichlet (Sección~\ref{sec:problema})\\
+$\E(u)=\int_\Omega|\nabla u|^p$ & energía\\
+$\Sp=\{u\in\W:\int_\Omega|u|^p=1\}$ & ``esfera'' de las funciones normalizadas\\
+$R_p(u)=\E(u)/\int|u|^p$ & cociente de Rayleigh\\
+$\sig=\sig_p(\Omega)$ & espectro: conjunto de autovalores\\
+$\lambda_k=\lambda_k(p;\Omega)$ & $k$-ésimo autovalor LS (Sección~\ref{sec:LS})\\
+$\sigLS$ & $\{\lambda_k:k\in\N\}$\\
+$K_\lambda$ & autofunciones de $\lambda$ normalizadas ($K_\lambda\subset\Sp$)\\
+$\gen(A)$ & género de Krasnoselskii de $A$ (Sección~\ref{sec:herramientas})\\
+$\E^c=\{u\in\Sp:\E(u)\le c\}$ & subnivel\\
+$a(\mu)=\#\{k:\lambda_k<\mu\}$ & número de valores LS por debajo de $\mu$\\
+$\nu(u)$ & número de dominios nodales de $u$\\
+$\phi_q(s)=|s|^{q-2}s$, $p'=\frac{p}{p-1}$ & potencia con signo, exponente conjugado\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+%=====================================================================
+\section{El problema}\label{sec:problema}
+%=====================================================================
+
+\subsection{De la membrana vibrante al \texorpdfstring{$p$}{p}-Laplaciano}
+Para $p=2$, el problema
+\begin{equation}\label{eq:lap}
+-\Delta u=\lambda u\ \text{ en }\Omega,\qquad u=0\ \text{ en }\partial\Omega,
+\end{equation}
+describe los modos de vibración de una membrana fija en el borde: cada
+solución no nula $u$ es una forma de vibración y $\lambda$ es el cuadrado de
+su frecuencia. Los $\lambda$ posibles forman una sucesión
+$0<\mu_1\le\mu_2\le\mu_3\le\cdots\to\infty$ (con $\mu_1<\mu_2$ si $\Omega$ es conexo), y se obtienen minimizando la energía
+$\int|\nabla u|^2$ entre funciones normalizadas con $\int u^2=1$ (Rayleigh).
+
+El \emph{$p$-Laplaciano} aparece al cambiar la energía cuadrática por
+$\int|\nabla u|^p$ con $1<p<\infty$:
+\[
+\Delta_pu:=\operatorname{div}\big(|\nabla u|^{p-2}\nabla u\big),
+\]
+que para $p=2$ es el Laplaciano. Es un operador \emph{no lineal}: en general
+$\Delta_p(u+v)\ne\Delta_pu+\Delta_pv$. Pero es \emph{homogéneo}:
+$\Delta_p(tu)=|t|^{p-2}t\,\Delta_pu$. Por eso el análogo de \eqref{eq:lap} es
+\begin{equation}\label{eq:P}
+-\Delta_pu=\lambda|u|^{p-2}u\ \text{ en }\Omega,\qquad u=0\ \text{ en }\partial\Omega,
+\end{equation}
+donde ambos lados escalan igual: si $u$ es solución, también lo es $tu$ para
+todo $t\ne0$. Llamamos \emph{autovalor} a todo $\lambda$ para el que
+\eqref{eq:P} tiene una solución $u\not\equiv0$ (una \emph{autofunción}), y
+\emph{espectro} $\sig=\sig_p(\Omega)$ al conjunto de autovalores.
+
+\subsection{Espacios de Sobolev en una página}
+Para dar sentido a \eqref{eq:P} sin exigir que $u$ tenga dos derivadas se
+usa el espacio $\W$. Basta pensar en él así:
+
+\begin{itemize}[leftmargin=*]
+\item Se parte de las funciones $C^\infty$ con soporte compacto en $\Omega$
+(nulas cerca del borde) y se completan con la norma $\|u\|=\big(\int|\nabla
+u|^p\big)^{1/p}$. Los elementos de $\W$ son funciones de $L^p(\Omega)$ con
+gradiente débil en $L^p$ que ``se anulan en el borde''.
+\item \textbf{Poincaré:} $\int|u|^p\le C_\Omega\int|\nabla u|^p$; en
+particular $\|\cdot\|$ es una norma.
+\item \textbf{Rellich--Kondrachov:} si $(u_k)$ está acotada en $\W$, una
+subsucesión converge en $L^p(\Omega)$ (y débilmente en $\W$).
+\item \textbf{Partes positiva y negativa:} si $u\in\W$, entonces
+$u^\pm=\max\{\pm u,0\}\in\W$, con $\nabla u^+=\nabla u$ donde $u>0$ y $0$ en el
+resto; además $\nabla u=0$ casi en todo punto de $\{u=0\}$.
+\item En dimensión $n=1$ toda $u\in W^{1,p}_0(a,b)$ es continua en $[a,b]$ y
+$u(a)=u(b)=0$.
+\end{itemize}
+Las referencias para estos hechos están en el Apéndice~\ref{app:herramientas}.
+
+\subsection{Formulación débil}
+Si $u$ es regular y cumple \eqref{eq:P}, multiplicando por $v\in
+C^\infty_c(\Omega)$ e integrando por partes (el término de borde desaparece)
+se obtiene
+\begin{equation}\label{eq:debil}
+\int_\Omega|\nabla u|^{p-2}\nabla u\cdot\nabla v=\lambda\int_\Omega|u|^{p-2}u\,v .
+\end{equation}
+\begin{definition}
+$\lambda\in\R$ es un \emph{autovalor} si existe $u\in\W$, $u\ne0$, que cumple
+\eqref{eq:debil} para toda $v\in\W$.
+\end{definition}
+
+Tomando $v=u$ en \eqref{eq:debil}:
+\begin{equation}\label{eq:lambdaE}
+\lambda=\frac{\int|\nabla u|^p}{\int|u|^p}=:R_p(u)\qquad\text{(cociente de Rayleigh).}
+\end{equation}
+En particular todo autovalor es positivo.
+
+\subsection{Autovalores como puntos críticos}
+Sea $\E(u)=\int_\Omega|\nabla u|^p$ y $\Sp=\{u\in\W:\int|u|^p=1\}$. Como $\E$ y
+la restricción son homogéneas, normalizar no pierde nada: toda autofunción
+es múltiplo de una de $\Sp$. Derivando,
+\[
+\frac{d}{dt}\E(u+tv)\Big|_{t=0}=p\int|\nabla u|^{p-2}\nabla u\cdot\nabla v,\qquad
+\frac{d}{dt}\int|u+tv|^p\Big|_{t=0}=p\int|u|^{p-2}uv .
+\]
+La regla de los multiplicadores de Lagrange dice que $u\in\Sp$ es un
+\emph{punto crítico} de $\E$ restringida a $\Sp$ si y solo si existe $\lambda$
+con $\E'(u)=\lambda\cdot(\text{derivada de la restricción})$, es decir, si y
+solo si se cumple \eqref{eq:debil}; y entonces $\lambda=\E(u)$ por
+\eqref{eq:lambdaE}. Por tanto:
+\begin{center}
+\emph{los autovalores son exactamente los valores críticos de $\E$ sobre $\Sp$.}
+\end{center}
+El más pequeño es el mínimo, $\lambda_1=\min_\Sp\E$. El problema es cómo
+encontrar \emph{los demás}: no son mínimos, sino ``puntos de silla''.
+
+\subsection{Dos ejemplos que conviene tener en la cabeza}
+
+\begin{example}[El intervalo]\label{ex:intervalo}
+Para $\Omega=(0,L)$ y $p=2$, los autovalores son $(k\pi/L)^2$ con
+autofunciones $\sin(k\pi x/L)$, que tienen $k$ ``jorobas'' (dominios
+nodales). Para $p$ general ocurre lo mismo (Teorema~\ref{thm:1Dcompleto}): los
+autovalores son
+\[
+\mu_k=(p-1)\Big(\frac{k\pi_p}{L}\Big)^p,\qquad \pi_p=\frac{2\pi}{p\sin(\pi/p)},
+\]
+con autofunciones $\sin_p(k\pi_px/L)$, donde $\sin_p$ es una ``función seno
+deformada'' (Figura~\ref{fig:sinp}): para $p$ grande se parece a una onda
+triangular y para $p$ cerca de $1$ a una onda cuadrada. Para $p=2$,
+$\pi_2=\pi$ y $\sin_2=\sin$.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=4.3cm,axis lines=middle,xmin=0,xmax=2.05,ymin=-1.15,ymax=1.15,
+  xtick={0,1,2},xticklabels={$0$,$\pi_p$,$2\pi_p$},ytick={-1,1},
+  legend style={at={(1.02,0.5)},anchor=west,font=\small,draw=none},every axis plot/.append style={thick}]
+\addplot[Orange] coordinates {(0.0000,0.0000) (0.0125,0.0898) (0.0250,0.1757) (0.0375,0.2570) (0.0500,0.3334) (0.0625,0.4046) (0.0750,0.4706) (0.0875,0.5315) (0.1000,0.5873) (0.1125,0.6383) (0.1250,0.6846) (0.1375,0.7265) (0.1500,0.7642) (0.1625,0.7979) (0.1750,0.8278) (0.1875,0.8544) (0.2000,0.8777) (0.2125,0.8981) (0.2250,0.9158) (0.2375,0.9311) (0.2500,0.9441) (0.2625,0.9552) (0.2750,0.9645) (0.2875,0.9723) (0.3000,0.9787) (0.3125,0.9839) (0.3250,0.9880) (0.3375,0.9913) (0.3500,0.9939) (0.3625,0.9958) (0.3750,0.9972) (0.3875,0.9982) (0.4000,0.9989) (0.4125,0.9994) (0.4250,0.9997) (0.4375,0.9999) (0.4500,1.0000) (0.4625,1.0000) (0.4750,1.0000) (0.4875,1.0000) (0.5000,1.0000) (0.5125,1.0000) (0.5250,1.0000) (0.5375,1.0000) (0.5500,1.0000) (0.5625,0.9999) (0.5750,0.9997) (0.5875,0.9994) (0.6000,0.9989) (0.6125,0.9982) (0.6250,0.9972) (0.6375,0.9958) (0.6500,0.9939) (0.6625,0.9913) (0.6750,0.9880) (0.6875,0.9839) (0.7000,0.9787) (0.7125,0.9723) (0.7250,0.9645) (0.7375,0.9552) (0.7500,0.9441) (0.7625,0.9311) (0.7750,0.9158) (0.7875,0.8981) (0.8000,0.8777) (0.8125,0.8544) (0.8250,0.8278) (0.8375,0.7979) (0.8500,0.7642) (0.8625,0.7265) (0.8750,0.6846) (0.8875,0.6383) (0.9000,0.5873) (0.9125,0.5315) (0.9250,0.4706) (0.9375,0.4046) (0.9500,0.3334) (0.9625,0.2570) (0.9750,0.1757) (0.9875,0.0898) (1.0000,0.0000) (1.0125,-0.0898) (1.0250,-0.1757) (1.0375,-0.2570) (1.0500,-0.3334) (1.0625,-0.4046) (1.0750,-0.4706) (1.0875,-0.5315) (1.1000,-0.5873) (1.1125,-0.6383) (1.1250,-0.6846) (1.1375,-0.7265) (1.1500,-0.7642) (1.1625,-0.7979) (1.1750,-0.8278) (1.1875,-0.8544) (1.2000,-0.8777) (1.2125,-0.8981) (1.2250,-0.9158) (1.2375,-0.9311) (1.2500,-0.9441) (1.2625,-0.9552) (1.2750,-0.9645) (1.2875,-0.9723) (1.3000,-0.9787) (1.3125,-0.9839) (1.3250,-0.9880) (1.3375,-0.9913) (1.3500,-0.9939) (1.3625,-0.9958) (1.3750,-0.9972) (1.3875,-0.9982) (1.4000,-0.9989) (1.4125,-0.9994) (1.4250,-0.9997) (1.4375,-0.9999) (1.4500,-1.0000) (1.4625,-1.0000) (1.4750,-1.0000) (1.4875,-1.0000) (1.5000,-1.0000) (1.5125,-1.0000) (1.5250,-1.0000) (1.5375,-1.0000) (1.5500,-1.0000) (1.5625,-0.9999) (1.5750,-0.9997) (1.5875,-0.9994) (1.6000,-0.9989) (1.6125,-0.9982) (1.6250,-0.9972) (1.6375,-0.9958) (1.6500,-0.9939) (1.6625,-0.9913) (1.6750,-0.9880) (1.6875,-0.9839) (1.7000,-0.9787) (1.7125,-0.9723) (1.7250,-0.9645) (1.7375,-0.9552) (1.7500,-0.9441) (1.7625,-0.9311) (1.7750,-0.9158) (1.7875,-0.8981) (1.8000,-0.8777) (1.8125,-0.8544) (1.8250,-0.8278) (1.8375,-0.7979) (1.8500,-0.7642) (1.8625,-0.7265) (1.8750,-0.6846) (1.8875,-0.6383) (1.9000,-0.5873) (1.9125,-0.5315) (1.9250,-0.4706) (1.9375,-0.4046) (1.9500,-0.3334) (1.9625,-0.2570) (1.9750,-0.1757) (1.9875,-0.0898) (2.0000,0.0000)};
+\addplot[black] coordinates {(0.0000,0.0000) (0.0125,0.0393) (0.0250,0.0785) (0.0375,0.1175) (0.0500,0.1564) (0.0625,0.1951) (0.0750,0.2334) (0.0875,0.2714) (0.1000,0.3090) (0.1125,0.3461) (0.1250,0.3827) (0.1375,0.4187) (0.1500,0.4540) (0.1625,0.4886) (0.1750,0.5225) (0.1875,0.5556) (0.2000,0.5878) (0.2125,0.6191) (0.2250,0.6494) (0.2375,0.6788) (0.2500,0.7071) (0.2625,0.7343) (0.2750,0.7604) (0.2875,0.7853) (0.3000,0.8090) (0.3125,0.8315) (0.3250,0.8526) (0.3375,0.8725) (0.3500,0.8910) (0.3625,0.9081) (0.3750,0.9239) (0.3875,0.9382) (0.4000,0.9511) (0.4125,0.9625) (0.4250,0.9724) (0.4375,0.9808) (0.4500,0.9877) (0.4625,0.9931) (0.4750,0.9969) (0.4875,0.9992) (0.5000,1.0000) (0.5125,0.9992) (0.5250,0.9969) (0.5375,0.9931) (0.5500,0.9877) (0.5625,0.9808) (0.5750,0.9724) (0.5875,0.9625) (0.6000,0.9511) (0.6125,0.9382) (0.6250,0.9239) (0.6375,0.9081) (0.6500,0.8910) (0.6625,0.8725) (0.6750,0.8526) (0.6875,0.8315) (0.7000,0.8090) (0.7125,0.7853) (0.7250,0.7604) (0.7375,0.7343) (0.7500,0.7071) (0.7625,0.6788) (0.7750,0.6494) (0.7875,0.6191) (0.8000,0.5878) (0.8125,0.5556) (0.8250,0.5225) (0.8375,0.4886) (0.8500,0.4540) (0.8625,0.4187) (0.8750,0.3827) (0.8875,0.3461) (0.9000,0.3090) (0.9125,0.2714) (0.9250,0.2334) (0.9375,0.1951) (0.9500,0.1564) (0.9625,0.1175) (0.9750,0.0785) (0.9875,0.0393) (1.0000,0.0000) (1.0125,-0.0393) (1.0250,-0.0785) (1.0375,-0.1175) (1.0500,-0.1564) (1.0625,-0.1951) (1.0750,-0.2334) (1.0875,-0.2714) (1.1000,-0.3090) (1.1125,-0.3461) (1.1250,-0.3827) (1.1375,-0.4187) (1.1500,-0.4540) (1.1625,-0.4886) (1.1750,-0.5225) (1.1875,-0.5556) (1.2000,-0.5878) (1.2125,-0.6191) (1.2250,-0.6494) (1.2375,-0.6788) (1.2500,-0.7071) (1.2625,-0.7343) (1.2750,-0.7604) (1.2875,-0.7853) (1.3000,-0.8090) (1.3125,-0.8315) (1.3250,-0.8526) (1.3375,-0.8725) (1.3500,-0.8910) (1.3625,-0.9081) (1.3750,-0.9239) (1.3875,-0.9382) (1.4000,-0.9511) (1.4125,-0.9625) (1.4250,-0.9724) (1.4375,-0.9808) (1.4500,-0.9877) (1.4625,-0.9931) (1.4750,-0.9969) (1.4875,-0.9992) (1.5000,-1.0000) (1.5125,-0.9992) (1.5250,-0.9969) (1.5375,-0.9931) (1.5500,-0.9877) (1.5625,-0.9808) (1.5750,-0.9724) (1.5875,-0.9625) (1.6000,-0.9511) (1.6125,-0.9382) (1.6250,-0.9239) (1.6375,-0.9081) (1.6500,-0.8910) (1.6625,-0.8725) (1.6750,-0.8526) (1.6875,-0.8315) (1.7000,-0.8090) (1.7125,-0.7853) (1.7250,-0.7604) (1.7375,-0.7343) (1.7500,-0.7071) (1.7625,-0.6788) (1.7750,-0.6494) (1.7875,-0.6191) (1.8000,-0.5878) (1.8125,-0.5556) (1.8250,-0.5225) (1.8375,-0.4886) (1.8500,-0.4540) (1.8625,-0.4187) (1.8750,-0.3827) (1.8875,-0.3461) (1.9000,-0.3090) (1.9125,-0.2714) (1.9250,-0.2334) (1.9375,-0.1951) (1.9500,-0.1564) (1.9625,-0.1175) (1.9750,-0.0785) (1.9875,-0.0393) (2.0000,0.0000)};
+\addplot[MidnightBlue] coordinates {(0.0000,0.0000) (0.0125,0.0278) (0.0250,0.0555) (0.0375,0.0833) (0.0500,0.1111) (0.0625,0.1388) (0.0750,0.1666) (0.0875,0.1944) (0.1000,0.2221) (0.1125,0.2499) (0.1250,0.2776) (0.1375,0.3053) (0.1500,0.3330) (0.1625,0.3607) (0.1750,0.3883) (0.1875,0.4159) (0.2000,0.4434) (0.2125,0.4709) (0.2250,0.4983) (0.2375,0.5255) (0.2500,0.5527) (0.2625,0.5797) (0.2750,0.6066) (0.2875,0.6333) (0.3000,0.6597) (0.3125,0.6859) (0.3250,0.7119) (0.3375,0.7375) (0.3500,0.7627) (0.3625,0.7876) (0.3750,0.8119) (0.3875,0.8357) (0.4000,0.8589) (0.4125,0.8813) (0.4250,0.9029) (0.4375,0.9235) (0.4500,0.9429) (0.4625,0.9610) (0.4750,0.9772) (0.4875,0.9909) (0.5000,1.0000) (0.5125,0.9909) (0.5250,0.9772) (0.5375,0.9610) (0.5500,0.9429) (0.5625,0.9235) (0.5750,0.9029) (0.5875,0.8813) (0.6000,0.8589) (0.6125,0.8357) (0.6250,0.8119) (0.6375,0.7876) (0.6500,0.7627) (0.6625,0.7375) (0.6750,0.7119) (0.6875,0.6859) (0.7000,0.6597) (0.7125,0.6333) (0.7250,0.6066) (0.7375,0.5797) (0.7500,0.5527) (0.7625,0.5255) (0.7750,0.4983) (0.7875,0.4709) (0.8000,0.4434) (0.8125,0.4159) (0.8250,0.3883) (0.8375,0.3607) (0.8500,0.3330) (0.8625,0.3053) (0.8750,0.2776) (0.8875,0.2499) (0.9000,0.2221) (0.9125,0.1944) (0.9250,0.1666) (0.9375,0.1388) (0.9500,0.1111) (0.9625,0.0833) (0.9750,0.0555) (0.9875,0.0278) (1.0000,0.0000) (1.0125,-0.0278) (1.0250,-0.0555) (1.0375,-0.0833) (1.0500,-0.1111) (1.0625,-0.1388) (1.0750,-0.1666) (1.0875,-0.1944) (1.1000,-0.2221) (1.1125,-0.2499) (1.1250,-0.2776) (1.1375,-0.3053) (1.1500,-0.3330) (1.1625,-0.3607) (1.1750,-0.3883) (1.1875,-0.4159) (1.2000,-0.4434) (1.2125,-0.4709) (1.2250,-0.4983) (1.2375,-0.5255) (1.2500,-0.5527) (1.2625,-0.5797) (1.2750,-0.6066) (1.2875,-0.6333) (1.3000,-0.6597) (1.3125,-0.6859) (1.3250,-0.7119) (1.3375,-0.7375) (1.3500,-0.7627) (1.3625,-0.7876) (1.3750,-0.8119) (1.3875,-0.8357) (1.4000,-0.8589) (1.4125,-0.8813) (1.4250,-0.9029) (1.4375,-0.9235) (1.4500,-0.9429) (1.4625,-0.9610) (1.4750,-0.9772) (1.4875,-0.9909) (1.5000,-1.0000) (1.5125,-0.9909) (1.5250,-0.9772) (1.5375,-0.9610) (1.5500,-0.9429) (1.5625,-0.9235) (1.5750,-0.9029) (1.5875,-0.8813) (1.6000,-0.8589) (1.6125,-0.8357) (1.6250,-0.8119) (1.6375,-0.7876) (1.6500,-0.7627) (1.6625,-0.7375) (1.6750,-0.7119) (1.6875,-0.6859) (1.7000,-0.6597) (1.7125,-0.6333) (1.7250,-0.6066) (1.7375,-0.5797) (1.7500,-0.5527) (1.7625,-0.5255) (1.7750,-0.4983) (1.7875,-0.4709) (1.8000,-0.4434) (1.8125,-0.4159) (1.8250,-0.3883) (1.8375,-0.3607) (1.8500,-0.3330) (1.8625,-0.3053) (1.8750,-0.2776) (1.8875,-0.2499) (1.9000,-0.2221) (1.9125,-0.1944) (1.9250,-0.1666) (1.9375,-0.1388) (1.9500,-0.1111) (1.9625,-0.0833) (1.9750,-0.0555) (1.9875,-0.0278) (2.0000,0.0000)};
+\legend{$p=1.3$,$p=2$,$p=4$}
+\end{axis}
+\end{tikzpicture}
+\caption{La función $\sin_p$ (con el eje horizontal reescalado por $\pi_p$)
+para tres valores de $p$.}\label{fig:sinp}
+\end{figure}
+
+\begin{example}[El rectángulo]\label{ex:rect}
+Para $R_a=(0,a)\times(0,1)$ y $p=2$, las autofunciones son
+$\sin(j\pi x/a)\sin(k\pi y)$ con autovalores $\pi^2(j^2/a^2+k^2)$, $j,k\ge1$.
+Sus líneas nodales forman una cuadrícula de $j\times k$ celdas, y en cada
+celda la función es la \emph{primera} autofunción de esa celda, con signos
+alternados como en un tablero de ajedrez (Figura~\ref{fig:malla}). Esta
+construcción por \emph{reflexión} funciona para todo $p$
+(Lema~\ref{lem:reflexion}): el primer autovalor de una celda
+$(0,a/j)\times(0,1/k)$ es siempre un autovalor de $R_a$. Para $p\ne2$, sin
+embargo, $\sin(j\pi x/a)\sin(k\pi y)$ ya no es autofunción, y el
+$p$-Laplaciano no se puede ``separar en variables''.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.25]
+\foreach \i in {0,1,2} \foreach \k in {0,1} {
+  \pgfmathsetmacro{\s}{mod(\i+\k,2)}
+  \ifdim\s pt=0pt \fill[ForestGreen!15] (\i,\k*0.8) rectangle (\i+1,\k*0.8+0.8); \node at (\i+0.5,\k*0.8+0.4) {$+$};
+  \else \fill[red!12] (\i,\k*0.8) rectangle (\i+1,\k*0.8+0.8); \node at (\i+0.5,\k*0.8+0.4) {$-$}; \fi }
+\draw[thick] (0,0) rectangle (3,1.6);
+\draw[red,thick] (1,0)--(1,1.6) (2,0)--(2,1.6) (0,0.8)--(3,0.8);
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (0,-0.1)--(1,-0.1) node[midway,below=4pt]{\small $a/j$};
+\draw[decorate,decoration={brace,amplitude=4pt}] (-0.1,0)--(-0.1,0.8) node[midway,left=4pt]{\small $1/k$};
+\node at (1.5,1.95) {\small $R_a$ con $(j,k)=(3,2)$};
+\end{tikzpicture}
+\caption{Autofunción por reflexión: la primera autofunción de una celda,
+repetida con signos alternados.}\label{fig:malla}
+\end{figure}
+
+\subsection{La pregunta}
+Existe un procedimiento clásico, debido a Ljusternik y Schnirelmann, que
+produce una sucesión infinita de autovalores $\lambda_1\le\lambda_2\le\cdots\to\infty$
+de \eqref{eq:P} (Sección~\ref{sec:LS}). Para $p=2$ son todos los autovalores.
+
+\begin{problem}[Fučík, Nečas, Souček y Souček \cite{FNSS73}]\label{prob:P}
+¿Son los autovalores de Ljusternik--Schnirelmann \emph{todos} los
+autovalores de \eqref{eq:P}? Es decir, ¿es $\sig=\sigLS$?
+\end{problem}
+
+La respuesta es \emph{sí} si $p=2$ o $n=1$ (Secciones~\ref{sec:p2}
+y~\ref{sec:1D}), y desde 2026 se sabe que en general es \emph{no}
+(Sección~\ref{sec:bobkov} y Sección~\ref{sec:primerorden}).
+
+%=====================================================================
+\section{Herramientas: simetría, género y minimax}\label{sec:herramientas}
+%=====================================================================
+
+\subsection{Por qué hace falta topología}
+Para $p=2$ los autovalores siguientes al primero se obtienen con el
+principio de Courant--Fischer:
+\[
+\mu_k=\min_{\dim V=k}\ \max_{u\in V,\ u\ne0}R_2(u),
+\]
+minimizando sobre \emph{subespacios} $V$ de dimensión $k$. Para $p\ne2$ los
+subespacios no sirven (Sección~\ref{sec:falla}), porque $\E$ no se comporta
+bien con las combinaciones lineales. La idea de Ljusternik y Schnirelmann es
+sustituir ``subespacio de dimensión $k$'' por ``conjunto simétrico de
+\emph{tamaño topológico} $k$''. Ese tamaño es el género.
+
+\subsection{El género}
+Un conjunto $A$ de un espacio de Banach es \emph{simétrico} si $A=-A$. Una
+función $h$ es \emph{impar} si $h(-x)=-h(x)$.
+
+\begin{definition}[Género de Krasnoselskii]
+Sea $A\subset X\setminus\{0\}$ cerrado y simétrico. Su \emph{género}
+$\gen(A)$ es el menor $k\ge1$ tal que existe una función continua e impar
+$h:A\to\R^k\setminus\{0\}$; si no existe ninguna, $\gen(A)=\infty$; y
+$\gen(\emptyset)=0$.
+\end{definition}
+
+El género mide ``cuántas dimensiones'' hacen falta para separar $A$ de su
+antípoda sin pasar por $0$ (Figura~\ref{fig:genero}).
+
+\begin{example}\label{ex:genero}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Un par de puntos} $A=\{u,-u\}$: $h(u)=1$, $h(-u)=-1$ es impar y no
+se anula, luego $\gen(A)=1$. Lo mismo para cualquier conjunto finito
+simétrico (se elige $h=\pm1$ en cada par).
+\item \emph{Una circunferencia} $A=\{\cos t\,e_1+\sin t\,e_2:t\in[0,2\pi]\}$
+($e_1,e_2$ linealmente independientes): $\gen(A)=2$. En efecto,
+$h(\cos t\,e_1+\sin t\,e_2)=(\cos t,\sin t)$ muestra $\gen(A)\le2$. Si
+hubiera $h:A\to\R\setminus\{0\}$ continua e impar, la función
+$g(t)=h(\cos t\,e_1+\sin t\,e_2)$ cumpliría $g(t+\pi)=-g(t)$; entonces
+$g(0)$ y $g(\pi)$ tienen signos opuestos y, por el teorema de Bolzano, $g$ se
+anula en $[0,\pi]$: absurdo.
+\item \emph{La esfera} de un espacio normado de dimensión $k$ tiene género
+$k$. La desigualdad $\le k$ es como en (b); la otra es el teorema de
+Borsuk--Ulam (``toda función continua e impar $\mathbb S^{k-1}\to\R^{k-1}$ se
+anula'').
+\end{enumerate}
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1]
+\fill[black] (0.6,0.4) circle (1.5pt) node[right]{$u$};
+\fill[black] (-0.6,-0.4) circle (1.5pt) node[left]{$-u$};
+\node at (0,-1.3) {$\gen=1$};
+\begin{scope}[xshift=3.3cm]
+\draw[thick,MidnightBlue] (0,0) circle (0.8);
+\fill (0,0) circle (1pt) node[below right]{\scriptsize $0$};
+\node at (0,-1.3) {$\gen=2$};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+\shade[ball color=MidnightBlue!25] (0,0) circle (0.8);
+\draw[thick,MidnightBlue] (0,0) circle (0.8);
+\draw[MidnightBlue,dashed] (-0.8,0) arc (180:360:0.8 and 0.25);
+\node at (0,-1.3) {$\gen=3$};
+\end{scope}
+\end{tikzpicture}
+\caption{Conjuntos simétricos de género $1$, $2$ y $3$.}\label{fig:genero}
+\end{figure}
+
+\begin{proposition}[Propiedades del género]\label{prop:genero}
+Sean $A,B\subset X\setminus\{0\}$ cerrados y simétricos.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Si existe $f:A\to B$ continua e impar, $\gen(A)\le\gen(B)$. En
+particular, si $A\subset B$, $\gen(A)\le\gen(B)$, y si $f$ es un homeomorfismo
+impar y $f(A)$ es cerrado (por ejemplo, si $A$ es compacto), $\gen(f(A))=\gen(A)$.
+\item $\gen(A\cup B)\le\gen(A)+\gen(B)$. Por tanto, si $A\subset B\cup C$ con $C$
+cerrado simétrico, $\gen(B)\ge\gen(A)-\gen(C)$.
+\item Si $A$ es compacto, $\gen(A)<\infty$ y existe $\delta>0$ tal que el
+entorno cerrado $\{x:\operatorname{dist}(x,A)\le\delta\}$ tiene el mismo
+género que $A$.
+\item Si $\gen(A)\ge k$ e $Y\subset X$ es un subespacio cerrado de
+codimensión $d\le k-1$, entonces $A\cap Y\ne\emptyset$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Si $h:B\to\R^m\setminus\{0\}$ es continua e impar, $h\circ f:A\to\R^m\setminus\{0\}$
+también lo es. El resto es caso particular (inclusión; $f$ y $f^{-1}$).
+
+(ii) Sean $h_1:A\to\R^a\setminus\{0\}$ y $h_2:B\to\R^b\setminus\{0\}$ continuas e
+impares. Por el teorema de extensión de Tietze (C1), $h_1$ se extiende a una función
+continua $H_1:X\to\R^a$; la función $\tilde h_1(x)=\frac12(H_1(x)-H_1(-x))$ es
+impar, continua, y coincide con $h_1$ en $A$ (porque $h_1$ ya era impar).
+Igual con $h_2$. Entonces $x\mapsto(\tilde h_1(x),\tilde h_2(x))\in\R^{a+b}$ es
+continua, impar, y no se anula en $A\cup B$ (en $A$ la primera componente es
+$h_1\ne0$; en $B$, la segunda). Para la segunda afirmación,
+$\gen(A)\le\gen(B\cup C)\le\gen(B)+\gen(C)$.
+
+(iii) \emph{$\gen(A)<\infty$.} Para $x\in A$ sea $r_x=\|x\|/2$; las bolas cerradas
+$\overline B(x,r_x)$ y $\overline B(-x,r_x)$ son disjuntas y no contienen a $0$. Por
+compacidad (usando las bolas abiertas correspondientes), $A$ está cubierto por finitas uniones
+$\overline B(x_i,r_{x_i})\cup\overline B(-x_i,r_{x_i})$, $i=1,\dots,N$. El conjunto
+$A_i=A\cap\big(\overline B(x_i,r_{x_i})\cup\overline B(-x_i,r_{x_i})\big)$ es cerrado,
+simétrico, y la función que vale $1$ en la primera bola y $-1$ en la segunda es
+continua e impar: $\gen(A_i)\le1$. Por (ii), $\gen(A)\le N$.
+\emph{Entorno.} Sea $m=\gen(A)$ y $h:A\to\R^m\setminus\{0\}$ continua e impar.
+Como en (ii), $h$ se extiende a $H:X\to\R^m$ continua e impar. El conjunto
+$U=\{H\ne0\}$ es abierto, contiene a $A$ y no contiene a $0$ (pues $H(0)=0$).
+Como $A$ es compacto, $d=\operatorname{dist}(A,X\setminus U)>0$, y el entorno cerrado
+de radio $\delta=d/2$ está en $U$: $H$ no se anula en él, así que su género es
+$\le m$, y $\ge m$ porque contiene a $A$. (Si $A=\emptyset$ no hay nada que
+probar.)
+
+(iv) Un subespacio cerrado $Y$ de codimensión $d$ tiene un complemento $F$
+de dimensión $d$, y la proyección $P:X\to F\cong\R^{d}$ con núcleo $Y$ es
+lineal y continua (porque $X/Y\cong F$ y en dimensión finita toda aplicación
+lineal es continua). Es impar. Si $A\cap Y=\emptyset$,
+$P$ no se anula en $A$ y $\gen(A)\le d\le k-1$.
+\end{proof}
+
+\subsection{La idea minimax}
+Los autovalores LS se definen como ``mínimos de máximos''. El siguiente
+argumento explica por qué un número así es un autovalor.
+\begin{idea}[Por qué un minimax da un valor crítico]
+Supongamos que $c$ \emph{no} es un valor crítico de $\E$ en $\Sp$. Entonces,
+cerca del nivel $c$, el gradiente no se anula y se puede ``empujar cuesta
+abajo'' (con un flujo que conserve la simetría) todo lo que esté por debajo
+de $c+\varepsilon$ hasta dejarlo por debajo de $c-\varepsilon$. Si $c$ era
+el ínfimo de $\max_A\E$ sobre una familia de conjuntos que el flujo
+conserva (por ejemplo, los de género $\ge k$), empujar un conjunto casi
+óptimo da otro de la familia con máximo $\le c-\varepsilon$: contradicción.
+Luego $c$ es crítico.
+\end{idea}
+La Figura~\ref{fig:minimax} muestra la situación en un caso
+unidimensional. El enunciado preciso de ``empujar cuesta abajo'' es el \emph{lema de
+deformación} (Teorema~\ref{thm:deformacion}, probado en el Apéndice~\ref{app:pruebas}). Para que funcione hace
+falta cierta compacidad, la condición de \emph{Palais--Smale}: toda sucesión
+$(u_k)\subset\Sp$ con $\E(u_k)$ acotada y ``gradiente tangente'' tendiendo a
+$0$ (es decir, la norma dual de $\E'(u_k)-\E(u_k)\cdot p\,|u_k|^{p-2}u_k$ tiende a
+$0$) tiene una subsucesión convergente. Para nuestro $\E$ se cumple gracias a
+Rellich--Kondrachov (Proposición~\ref{prop:PS}). Una consecuencia útil: el conjunto
+$K_c$ de puntos críticos en un nivel $c$ es compacto.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\draw[->] (-0.2,0)--(8.2,0) node[right]{\small $\Sp$};
+\draw[->] (0,-0.2)--(0,3.3) node[above]{\small $\E$};
+\draw[thick,MidnightBlue] plot[smooth] coordinates {(0.3,2.6)(1.3,0.6)(2.6,1.9)(4,1.0)(5.4,1.5)(6.7,0.5)(7.8,2.8)};
+\draw[dashed] (0,1.9)--(8,1.9) node[right]{\small $c$};
+\fill[red] (2.6,1.9) circle (2pt);
+\node[above,red] at (2.6,1.95) {\small punto de silla};
+\fill (1.3,0.6) circle (1.5pt) node[below]{\small mín.};
+\fill (6.7,0.5) circle (1.5pt) node[below]{\small mín.};
+\end{tikzpicture}
+\caption{Esquema unidimensional de un valor minimax: para ir de un mínimo al
+otro hay que subir al menos hasta $c$, y en ese nivel hay un punto
+crítico que no es un mínimo.}\label{fig:minimax}
+\end{figure}
+
+%=====================================================================
+\section{La sucesión de Ljusternik--Schnirelmann}\label{sec:LS}
+%=====================================================================
+
+\begin{definition}\label{def:LS}
+Para $k\in\N$ sea $\Sigma_k$ la familia de los subconjuntos cerrados y
+simétricos $A\subset\Sp$ con $\gen(A)\ge k$, y
+\begin{equation}\label{eq:LS}
+\lambda_k=\lambda_k(p;\Omega)=\inf_{A\in\Sigma_k}\ \sup_{u\in A}\E(u).
+\end{equation}
+Los $\lambda_k$ son los \emph{autovalores de Ljusternik--Schnirelmann}, y
+$\sigLS=\{\lambda_k:k\in\N\}$. Un autovalor es \emph{de tipo LS} si está en
+$\sigLS$ y \emph{no LS} si no lo está.
+\end{definition}
+
+En palabras: $\lambda_k$ es el menor nivel $c$ tal que el subnivel
+$\{\E\le c\}$ contiene un conjunto simétrico de género $k$. (Se obtiene lo
+mismo usando compactos en vez de cerrados \cite{Rab86,PAO10}.)
+
+\begin{proposition}[La sucesión LS]\label{prop:LS}
+Sea $\Omega\subset\R^n$ un abierto acotado.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $0<\lambda_1\le\lambda_2\le\cdots<\infty$ y $\lambda_1=\min_\Sp\E$.
+\item Cada $\lambda_k$ es un autovalor.
+\item \emph{(Multiplicidad.)} Si $\lambda_k=\lambda_{k+1}=\dots=\lambda_{k+m-1}=c$,
+entonces $\gen(K_c)\ge m$. En particular, para todo $\lambda\in\sig$,
+\begin{equation}\label{eq:mult}
+\#\{j:\lambda_j=\lambda\}\ \le\ \gen(K_\lambda).
+\end{equation}
+\item $\lambda_k\to\infty$.
+\end{enumerate}
+\end{proposition}
+
+\begin{idea}
+(ii)--(iv) son variaciones del argumento del recuadro anterior: si algo
+fallara, el lema de deformación permitiría bajar un conjunto casi óptimo por
+debajo del nivel. En (iii) y (iv) primero se ``recorta'' un entorno pequeño
+de los puntos críticos, que tiene género pequeño, y se deforma el resto.
+\end{idea}
+
+\begin{proof}
+\paso{(i)} Si $A\in\Sigma_{k+1}$, también $A\in\Sigma_k$; luego el ínfimo en
+\eqref{eq:LS} crece con $k$. Para ver que $\lambda_k<\infty$, tomamos $k$
+bolas disjuntas $B_1,\dots,B_k\subset\Omega$ y funciones $0\ne u_i\in
+C^\infty_c(B_i)$; por el Lema~\ref{lem:certif} (cuya prueba solo usa el
+Ejemplo~\ref{ex:genero}(c)), $\lambda_k\le\max_iR_p(u_i)<\infty$. Todo cerrado
+simétrico no vacío tiene género $\ge1$, y $\{\pm u\}$ tiene género $1$; luego
+$\lambda_1=\inf_\Sp\E$. Este ínfimo se alcanza: si $\E(u_j)\to\inf$, la sucesión
+está acotada, y por Rellich--Kondrachov una subsucesión converge en $L^p$ a
+$u\in\Sp$ y débilmente en $\W$; como la norma es débilmente semicontinua
+inferiormente, $\E(u)\le\liminf\E(u_j)$. Por Poincaré, $\lambda_1>0$.
+
+\paso{(ii)} Sea $c=\lambda_k$ y supongamos que $K_c=\emptyset$. El lema de
+deformación (Teorema~\ref{thm:deformacion}, con $N=\emptyset$) da $\varepsilon>0$ y
+una aplicación continua e impar $\eta:\Sp\to\Sp$ con
+$\eta(\E^{c+\varepsilon})\subset\E^{c-\varepsilon}$. Por definición de ínfimo existe
+$A\in\Sigma_k$ con $\sup_A\E\le c+\varepsilon$. Entonces $\overline{\eta(A)}$ es
+cerrado, simétrico, de género $\ge\gen(A)\ge k$ (Proposición~\ref{prop:genero}(i)
+aplicada a $\eta:A\to\overline{\eta(A)}$) y está contenido en el cerrado
+$\E^{c-\varepsilon}$; así $\lambda_k\le c-\varepsilon$: contradicción.
+
+\paso{(iii)} Supongamos $\gen(K_c)\le m-1$. Como $K_c$ es compacto, por la
+Proposición~\ref{prop:genero}(iii) hay un entorno abierto simétrico $N$ de $K_c$
+con $\gen(\overline N)\le m-1$. El lema de deformación da $\varepsilon,\eta$
+con $\eta(\E^{c+\varepsilon}\setminus N)\subset\E^{c-\varepsilon}$. Tomemos
+$A\in\Sigma_{k+m-1}$ con $\sup_A\E\le c+\varepsilon$ y $B=A\setminus N$ (cerrado
+porque $N$ es abierto). Como $A\subset B\cup\overline N$,
+$\gen(B)\ge(k+m-1)-(m-1)=k$. Y $\overline{\eta(B)}\subset\E^{c-\varepsilon}$ tiene
+género $\ge k$, luego $\lambda_k\le c-\varepsilon$: contradicción. Para \eqref{eq:mult}: si $\lambda$
+aparece $m$ veces, lo hace en posiciones consecutivas (la sucesión es
+monótona), y se aplica lo anterior.
+
+\paso{(iv)} Si no, $\lambda_k\uparrow c<\infty$. Tomando $u_k\in K_{\lambda_k}$,
+la condición de Palais--Smale da una subsucesión convergente a un punto
+crítico de nivel $c$; así $K_c\ne\emptyset$, compacto, de género $m<\infty$.
+Elegimos $N$ como en (iii) con $\gen(\overline N)=m$, y $\varepsilon,\eta$. Sea
+$k$ con $\lambda_k>c-\varepsilon$, y $A\in\Sigma_{k+m}$ con
+$\sup_A\E\le c+\varepsilon$ (existe porque $\lambda_{k+m}\le c$). Como antes,
+$B=A\setminus N$ tiene género $\ge k$ y $\overline{\eta(B)}\subset\E^{c-\varepsilon}$, luego
+$\lambda_k\le c-\varepsilon$: contradicción. (El Teorema~\ref{thm:weyl} da otra
+prueba de (iv), sin deformación.)
+\end{proof}
+
+\begin{remark}[Otros índices topológicos]\label{rem:indices}
+Cambiando el género por el índice cohomológico de Fadell--Rabinowitz
+\cite{FR77} se obtiene otra sucesión $\lambda_k^P$ \cite{Per03,PAO10}; usando
+solo imágenes impares de esferas, la sucesión $\lambda_k^{DR}$ de
+Drábek--Robinson \cite{DR99}. Se sabe que
+$\lambda_k\le\lambda_k^P\le\lambda_k^{DR}$ \cite{Bob26b}, que las tres son
+autovalores, que coinciden para $k=1,2$ y, si $p=2$, para todo $k$. Para
+$p\ne2$ y $k\ge3$ no se sabe si coinciden \cite{BD18}. Aquí ``LS'' siempre se
+refiere al género; casi todo lo que sigue vale igual para el índice
+cohomológico.
+\end{remark}
+
+\begin{remark}[Terminología]
+A veces se habla de autovalores ``no variacionales''. El término es ambiguo:
+todo autovalor es un valor crítico de $\E$ en $\Sp$, y hay autovalores no LS
+con caracterizaciones minimax \emph{locales} \cite{DT10,Dra12}. Por eso,
+como Bobkov \cite{Bob26a}, decimos \emph{no LS}.
+\end{remark}
+
+
+%=====================================================================
+\section{Estado del arte}\label{sec:estado}
+%=====================================================================
+
+\subsection{Lo que se sabe en general}
+
+\begin{theorem}[Hechos conocidos]\label{thm:basic}
+Sea $\Omega\subset\R^n$ abierto acotado y $1<p<\infty$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{(Sucesión LS)} Proposición~\ref{prop:LS}; ver también \cite{GAP87,Rab86}.
+\item \emph{(Clausura)} $\sig$ es cerrado (Lema~\ref{lem:cerrado}) y
+$\sig\subset[\lambda_1,\infty)$ (por \eqref{eq:lambdaE}).
+\item \emph{(Primer autovalor)} Si $\Omega$ es conexo, $\lambda_1$ es simple y
+aislado, su autofunción no cambia de signo, y es el único autovalor con una
+autofunción de signo constante \cite{Ana87,Lin90} (prueba completa en la
+Proposición~\ref{prop:primero}).
+\item \emph{(Segundo autovalor)} Si $\Omega$ es conexo,
+$\lambda_2=\min(\sig\setminus\{\lambda_1\})$ \cite{AT96} (prueba completa en el
+Teorema~\ref{thm:bajo}); $\lambda_2$ es un valor de paso de montaña
+\cite{CdFG99} y sus autofunciones tienen exactamente dos dominios nodales.
+\item \emph{(Courant)} Toda autofunción de $\mu$ tiene a lo sumo
+$\#\{j:\lambda_j\le\mu\}$ dominios nodales; en particular $\nu(\varphi_k)\le k$ si
+$\lambda_k<\lambda_{k+1}$ (Proposición~\ref{prop:courant}, con prueba). Para la
+sucesión de Drábek--Robinson hay además una cota $2k-2$ \cite{DR02,Bob26b}.
+\item \emph{(Crecimiento)} $c\,k^{p/n}\le\lambda_k\le C\,k^{p/n}$ para $k\ge2$, con
+constantes explícitas (Teorema~\ref{thm:weyl}, con prueba; ver también
+\cite{Fri89,GAP87}). La ley de Weyl
+$\lambda_k\sim C_W(n,p)(k/|\Omega|)^{p/n}$ está probada para el índice
+cohomológico \cite{Maz25} y para el cogénero \cite{Bob26b}; para el género
+sigue abierta. $C_W(n,p)$ no se conoce si $p\ne2$.
+\item \emph{(Continuidad en $p$)} Cada $p\mapsto\lambda_k(p;\Omega)$ es continua
+en $(1,\infty)$ \cite{Lin93,Par11,DM15}; en $p=2$, para cajas, lo probamos en la
+Proposición~\ref{prop:cont2}.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Lo que no se sabe]\label{rem:nosabe}
+Para $n\ge2$ y $p\ne2$ no se sabe si $\sig$ es discreto (ni siquiera en la
+bola o el cubo \cite{LinN,Lin17}); hasta donde sabemos, tampoco si
+$\sig\cap(\lambda_2,\lambda_3)=\emptyset$, ni si $\lambda_2$ es aislado; ni si las
+sucesiones de la Observación~\ref{rem:indices} coinciden para $k\ge3$.
+\end{remark}
+
+\subsection{Casos en los que todos los autovalores son LS}
+\begin{itemize}[leftmargin=*]
+\item \textbf{$p=2$}, cualquier $n$, cualquier $\Omega$: la teoría espectral
+lineal (Teorema~\ref{thm:p2}).
+\item \textbf{$n=1$}, cualquier $p$: en un intervalo los autovalores son
+$\mu_k=(p-1)(k\pi_p/L)^p$ y coinciden con los $\lambda_k$
+\cite{Ota84,dPEM89,Cue00,Dra12}; también en uniones de intervalos
+(Teoremas~\ref{thm:1Dcompleto} y~\ref{thm:1Dunion}).
+\item \textbf{La parte baja del espectro}, cualquier $n$ y $p$:
+$\sig\cap(-\infty,\lambda_2]=\{\lambda_1,\lambda_2\}$ (Teorema~\ref{thm:bajo}).
+\item \textbf{Grafos sin ciclos} (análogo discreto del intervalo): en
+bosques el espectro variacional es el espectro completo \cite{DPT23}; ver
+también \cite{TH18}. No reproducimos esta prueba.
+\end{itemize}
+
+\subsection{Autovalores no LS en problemas vecinos}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Problema periódico en una dimensión.} Para
+$-(|u'|^{p-2}u')'+\varepsilon q|u|^{p-2}u=\lambda|u|^{p-2}u$ con condiciones
+periódicas y $\varepsilon=0$, cada autovalor no nulo tiene multiplicidad LS
+$2$: sus autofunciones son las traslaciones de $\sin_p$, que forman una
+circunferencia (género $2$). Binding y Rynne \cite{BR08,Bin13} prueban que, si
+$p\ne2$, al perturbar con un potencial adecuado cada autovalor doble se
+desdobla en un ``racimo'' con tantos autovalores no LS como se quiera; los
+dos LS son el mínimo y el máximo del racimo. Drábek y Takáč \cite{DT10,Dra12}
+caracterizan algunos de ellos con un minimax local.
+\item \textbf{Problemas subhomogéneos.} Para $-\Delta_pu=\lambda\|u\|_q^{p-q}|u|^{q-2}u$
+con $q<p$, en dos bolas disjuntas el espectro no coincide con el LS y ni
+siquiera es discreto \cite{BF17}.
+\item \textbf{Grafos con ciclos.} Hay grafos de $4$ y $6$ vértices con
+autovalores del $p$-Laplaciano que no son min-max \cite{DPT23,Zha}.
+\item \textbf{La bola.} Los autovalores radiales $\mu_k^{\mathrm{rad}}$ (de
+una EDO \cite{dPM91,Wal98}) son autovalores; las segundas autofunciones no son radiales
+\cite{ADS16,BK19}; en el disco $\lambda_k<\mu_k^{\mathrm{rad}}$ para $k\ge2$, y
+ciertos autovalores radiales y ``de sector'' coinciden para algún $p>2$ con
+multiplicidad $\ge3$, cosa imposible si $p=2$ \cite{BD18}. No se sabe si los
+$\mu_k^{\mathrm{rad}}$, $k\ge2$, son LS.
+\end{itemize}
+
+\subsection{El caso puro: el teorema de Bobkov (2026)}\label{sec:bobkov}
+En $R_a=(0,a)\times(0,1)$ consideramos los autovalores por reflexión
+(Figura~\ref{fig:rect})
+\[
+\lv(p;R_a)=\lambda_1\big(p;(0,\tfrac a2)\times(0,1)\big),\qquad
+\lh(p;R_a)=\lambda_1\big(p;(0,a)\times(0,\tfrac12)\big),
+\]
+y, en el cuadrado, $\ld(p)=\lambda_1(p;T)$ con $T$ el triángulo mitad. Para
+$p=2$: $\lv=\pi^2(4a^{-2}+1)$, $\lh=\pi^2(a^{-2}+4)$, y en el cuadrado
+$\lambda_2=\lambda_3=\lv=\lh=\ld=5\pi^2$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.6]
+ \draw[thick] (0,0) rectangle (1.25,1); \draw[thick,red] (0.625,0)--(0.625,1);
+ \node at (0.31,0.5) {$+$}; \node at (0.94,0.5) {$-$};
+ \node[below] at (0.625,-0.05) {$\lv(p;R_a)$};
+ \begin{scope}[xshift=1.9cm]
+ \draw[thick] (0,0) rectangle (1.25,1); \draw[thick,blue] (0,0.5)--(1.25,0.5);
+ \node at (0.625,0.75) {$+$}; \node at (0.625,0.25) {$-$};
+ \node[below] at (0.625,-0.05) {$\lh(p;R_a)$};
+ \end{scope}
+ \begin{scope}[xshift=3.8cm]
+ \draw[thick] (0,0) rectangle (1,1); \draw[thick,ForestGreen] (0,0)--(1,1);
+ \node at (0.7,0.3) {$+$}; \node at (0.3,0.7) {$-$};
+ \node[below] at (0.5,-0.05) {$\ld(p)$ (cuadrado)};
+ \end{scope}
+\end{tikzpicture}
+\caption{Las tres familias de autovalores por reflexión del teorema de
+Bobkov.}\label{fig:rect}
+\end{figure}
+
+\begin{theorem}[Bobkov \cite{Bob26a}]\label{thm:bobkov}
+Para todo $a>1$ suficientemente próximo a $1$ existe $p>2$ suficientemente
+próximo a $2$ tal que $\lv(p;R_a)$ o $\lh(p;R_a)$ es un autovalor no LS de
+$R_a$. Además, ser no LS es estable bajo pequeñas perturbaciones de $(p,a)$.
+\end{theorem}
+
+\begin{remark}[Sobre la prueba]
+El paso clave es que, en el cuadrado y para $p>2$ próximo a $2$,
+$\lambda_2(p)\le\ld(p)<\lv(p)=\lh(p)$: el triángulo ``gana'' al
+semicuadrado. Bobkov lo obtiene comparando derivadas en $p=2$ evaluadas por
+cuadratura numérica, sin cotas de error validadas. Para $p<2$ el orden se
+invierte y el argumento no sirve. Es coherente con la conjetura de Kawohl
+\cite{Kaw11} y los cálculos de Horák \cite{Hor11}: la segunda autofunción del
+cuadrado tiene línea nodal recta paralela a un lado si $p<2$ y diagonal si
+$p>2$. En la Sección~\ref{sec:principios} se explica el mecanismo
+(Ejemplo~\ref{ex:bobkov}), y en la Sección~\ref{sec:primerorden} se
+generaliza.
+\end{remark}
+
+
+%=====================================================================
+\section{Tres principios generales}\label{sec:principios}
+%=====================================================================
+
+Esta sección contiene las tres ideas que organizan todo lo demás. La primera
+sirve para \emph{probar} que un autovalor es LS; la segunda dice
+\emph{exactamente} qué significa ser LS; la tercera es la herramienta para
+probar que un autovalor \emph{no} es LS.
+
+\subsection{Certificados: cómo probar que un autovalor es LS}
+
+\begin{lemma}[Certificado de soporte disjunto]\label{lem:certif}
+Sean $u_1,\dots,u_N\in\W\setminus\{0\}$ tales que los conjuntos $\{u_i\ne0\}$
+son disjuntos dos a dos (salvo conjuntos de medida nula), y $R_p(u_i)\le\mu$ para todo $i$. Entonces
+$\lambda_N\le\mu$.
+\end{lemma}
+
+\begin{idea}
+(Figura~\ref{fig:certif}.) Si las funciones no se solapan, la energía de una combinación es la suma de
+las energías: $\E(\sum t_iu_i)=\sum|t_i|^p\E(u_i)$. Así, todas las
+combinaciones normalizadas tienen cociente $\le\mu$, y forman una esfera de
+dimensión $N-1$, de género $N$.
+\end{idea}
+
+\begin{proof}
+\paso{1} Sea $v_i=u_i/\|u_i\|_p$. Para $t\in\R^N$, en casi todo punto a lo
+sumo una $v_i$ es no nula, y $\nabla v_i=0$ casi en todo punto donde $v_i=0$. Por
+eso, casi en todo punto,
+$|\sum t_iv_i|^p=\sum|t_i|^p|v_i|^p$ y $|\nabla\sum t_iv_i|^p=\sum|t_i|^p|\nabla v_i|^p$.
+\paso{2} Integrando: si $\sum|t_i|^p=1$, entonces $\int|\sum t_iv_i|^p=1$ y
+$\E(\sum t_iv_i)=\sum|t_i|^p\E(v_i)\le\mu\sum|t_i|^p=\mu$.
+\paso{3} El conjunto $A=\{\sum t_iv_i:\sum|t_i|^p=1\}\subset\Sp$ es la imagen de
+la esfera unidad de $(\R^N,\|\cdot\|_p)$ por la aplicación lineal inyectiva
+$t\mapsto\sum t_iv_i$, que es un homeomorfismo impar sobre su imagen. Por el
+Ejemplo~\ref{ex:genero}(c) y la Proposición~\ref{prop:genero}(i),
+$\gen(A)=N$. Como $A$ es compacto y $\sup_A\E\le\mu$, $\lambda_N\le\mu$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[thick] plot[smooth cycle] coordinates {(0,0)(2,-0.4)(4,0)(4.4,1.4)(3,2.2)(1,2)(-0.3,1.2)};
+\draw[red,thick] plot[smooth] coordinates {(1.5,-0.25)(1.6,0.9)(1.2,2.05)};
+\draw[red,thick] plot[smooth] coordinates {(1.6,0.9)(3,1.1)(4.35,1.0)};
+\node at (0.6,0.9) {$u_1$}; \node at (2.8,0.4) {$u_2$}; \node at (2.8,1.7) {$u_3$};
+\node at (5.5,1.0) {$\Longrightarrow\ \lambda_3\le\mu$};
+\end{tikzpicture}
+\caption{Tres funciones con soportes disjuntos y cociente $\le\mu$ (por
+ejemplo, las piezas de una autofunción en sus dominios nodales) bastan para
+probar $\lambda_3\le\mu$.}\label{fig:certif}
+\end{figure}
+
+El certificado más natural son los \emph{dominios nodales} de una
+autofunción: las componentes conexas de $\{u\ne0\}$.
+
+\begin{lemma}[Restricción a dominios nodales]\label{lem:nodal}
+Sea $u\in\W$ continua en $\Omega$ y $U$ una unión de componentes conexas de
+$\{u>0\}$ (o de $\{u<0\}$). Entonces $u\chi_U\in\W$ y
+$\nabla(u\chi_U)=\nabla u\,\chi_U$. Si además $u$ es autofunción de $\mu$,
+entonces $R_p(u\chi_U)=\mu$.
+\end{lemma}
+
+\begin{idea}
+Cortar $u$ por un nivel $\delta>0$ separa limpiamente las componentes;
+luego se hace $\delta\to0$. La última afirmación sale de tomar $v=u\chi_U$ en la
+ecuación.
+\end{idea}
+
+\begin{proof}
+\paso{1 (corte)} Para $\delta>0$ sea $w_\delta=(u-\delta)^+\chi_U$. Cerca de
+cada punto $x_0\in\Omega$, $w_\delta$ es igual a $0$ o a $(u-\delta)^+$: si
+$u(x_0)<\delta$, $w_\delta=0$ cerca de $x_0$ por continuidad; si
+$u(x_0)\ge\delta$, $x_0$ está en una componente abierta $C$ de $\{u>0\}$ y
+en una bola dentro de $C$ el factor $\chi_U$ es constante. Así $w_\delta$ tiene
+gradiente débil $\nabla u\,\chi_{U\cap\{u>\delta\}}$, y $0\le w_\delta\le u^+$.
+\paso{2 (condición de borde)} Una función de $W^{1,p}$ comprendida entre $0$
+y una función de $\W$ está en $\W$ (Lema~\ref{lem:reticulo}(a)); luego $w_\delta\in\W$.
+\paso{3 (límite)} Cuando $\delta\downarrow0$, $w_\delta\to u\chi_U$ y
+$\nabla w_\delta\to\nabla u\,\chi_U$ en $L^p$ (convergencia dominada; recuérdese
+que $\nabla u=0$ casi en todo punto de $\{u=0\}$). Como $\W$ es cerrado,
+$u\chi_U\in\W$.
+\paso{4} Con $v=u\chi_U$ en \eqref{eq:debil}: $\int_U|\nabla u|^p=\mu\int_U|u|^p$.
+\end{proof}
+
+Las autofunciones son acotadas y continuas (Apéndice~\ref{app:clasicos}, (C8) y (C9)); combinando los dos lemas:
+
+\begin{corollary}[Courant al revés]\label{cor:courantinv}
+Si una autofunción de $\mu$ tiene $\nu$ dominios nodales, entonces
+$\lambda_\nu\le\mu$.
+\end{corollary}
+
+\subsection{Un criterio para ser LS}
+Recordemos $a(\mu)=\#\{k:\lambda_k<\mu\}$, finito porque $\lambda_k\to\infty$.
+
+\begin{theorem}[Criterio de certificado]\label{thm:criterio}
+Sea $\mu\in\sig$. Si existen $N>a(\mu)$ funciones como en el
+Lema~\ref{lem:certif}, entonces $\mu=\lambda_{a(\mu)+1}$; en particular
+$\mu\in\sigLS$. Basta, por ejemplo, que:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item alguna autofunción de $\mu$ tenga más de $a(\mu)$ dominios nodales; o
+\item $\sig\cap[\lambda_1,\mu)$ sea finito y alguna autofunción de $\mu$ cumpla
+\begin{equation}\label{eq:nodal}
+\nu(u)\ \ge\ 1+\sum_{\lambda\in\sig,\ \lambda<\mu}\gen(K_\lambda).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Sea $a=a(\mu)$. Por el Lema~\ref{lem:certif}, $\lambda_{a+1}\le\lambda_N\le\mu$.
+Por otra parte $\lambda_{a+1}\ge\mu$, porque solo hay $a$ valores LS
+estrictamente menores que $\mu$. Luego $\lambda_{a+1}=\mu$. (a) es el caso de
+los dominios nodales (Corolario~\ref{cor:courantinv}). Para (b): por
+\eqref{eq:mult}, cada $\lambda<\mu$ aparece a lo sumo $\gen(K_\lambda)$ veces
+en la sucesión, así que $a(\mu)\le\sum_{\lambda<\mu}\gen(K_\lambda)$.
+\end{proof}
+
+Leído al revés, el criterio dice algo sobre los autovalores no LS:
+\begin{equation}\label{eq:pobres}
+\mu\notin\sigLS\ \Longrightarrow\ \nu(u)\le a(\mu)\ \text{ para toda autofunción $u$ de $\mu$:}
+\end{equation}
+\emph{las autofunciones de los autovalores no LS tienen pocos dominios
+nodales.}
+
+\subsection{Consecuencias: cotas de tipo Courant y de tipo Weyl}\label{ss:cotas}
+Los certificados y la propiedad de intersección del género bastan para
+probar dos resultados clásicos con pruebas muy cortas.
+
+\begin{proposition}[Cota de tipo Courant]\label{prop:courant}
+Si $u$ es una autofunción de $\mu$, entonces
+\[
+\nu(u)\ \le\ \#\{j:\ \lambda_j\le\mu\}.
+\]
+En particular, si $\lambda_k<\lambda_{k+1}$, toda autofunción de $\lambda_k$ tiene a
+lo sumo $k$ dominios nodales; y si $\Omega$ es conexo y $\lambda_2<\lambda_3$, toda
+autofunción de $\lambda_2$ tiene exactamente dos.
+\end{proposition}
+
+\begin{proof}
+Si $u$ tiene al menos $N$ dominios nodales, las restricciones a $N$ de
+ellos son un certificado (Lemas~\ref{lem:certif} y~\ref{lem:nodal}), luego
+$\lambda_N\le\mu$. Como $\lambda_N\to\infty$, $\nu(u)$ es finito, y
+$j=1,\dots,\nu(u)$ son índices con $\lambda_j\le\mu$. Si $\mu=\lambda_k<\lambda_{k+1}$,
+los índices con $\lambda_j\le\lambda_k$ son $1,\dots,k$. Para $\lambda_2$: por el
+Teorema~\ref{thm:bajo} y la Proposición~\ref{prop:primero}(ii), sus
+autofunciones cambian de signo ($\nu\ge2$), y por lo anterior $\nu\le2$.
+\end{proof}
+
+\begin{aviso}
+Drábek y Robinson \cite{DR02} prueban una cota $\nu(\varphi_k)\le2k-2$
+($k\ge2$) que no depende de la multiplicidad, para autofunciones de los valores
+minimax de su propia sucesión (la del cogénero, $\lambda_k^{DR}$, ver
+\cite{Bob26b}); no la usamos. La de la
+Proposición~\ref{prop:courant} sí depende de cuántos $\lambda_j$ coinciden con
+$\mu$, pero su prueba es inmediata.
+\end{aviso}
+
+\begin{theorem}[Cotas de tipo Weyl]\label{thm:weyl}
+Sea $\Omega$ un abierto acotado que contiene un cubo de lado $s$ y está
+contenido en un cubo $Q$ de lado $L$. Sea $C_{PW}$ la constante de
+Poincaré--Wirtinger del cubo unidad, $\int_{(0,1)^n}|u-\bar u|^p\le
+C_{PW}\int_{(0,1)^n}|\nabla u|^p$ (con $\bar u$ la media). Entonces, para todo
+$k\ge2$,
+\[
+\frac{(k-1)^{p/n}}{2^pC_{PW}L^p}\ \le\ \lambda_k\ \le\ \frac{2^p\lambda_1(p;(0,1)^n)}{s^p}\,k^{p/n}.
+\]
+En particular $\lambda_k\to\infty$ (otra prueba de la
+Proposición~\ref{prop:LS}(iv), sin lema de deformación).
+\end{theorem}
+
+\begin{idea}
+Cota superior: se meten $k$ cubitos disjuntos en $\Omega$ y se usa un
+certificado. Cota inferior: se parte un cubo que contiene a $\Omega$ en
+$k-1$ (o menos) cubitos; todo conjunto de género $k$ contiene una función
+de media nula en cada cubito, y para ella la desigualdad de
+Poincaré--Wirtinger en cada cubito obliga a que la energía sea grande.
+\end{idea}
+
+\begin{proof}
+\paso{Escala} Si $Q_r$ es un cubo de lado $r$, por el cambio $x=ry$:
+$\lambda_1(p;Q_r)=r^{-p}\lambda_1(p;(0,1)^n)$ y
+$\int_{Q_r}|u-\bar u|^p\le C_{PW}r^p\int_{Q_r}|\nabla u|^p$.
+\paso{Cota superior} Sea $m=\lceil k^{1/n}\rceil$, de modo que $m^n\ge k$ y
+$m\le2k^{1/n}$. Dividimos el cubo de lado $s$ contenido en $\Omega$ en $m^n$
+cubitos de lado $s/m$, y tomamos la primera autofunción de cada uno
+(extendida por cero). Son $m^n$ funciones de soportes disjuntos con cociente
+$(m/s)^p\lambda_1(p;(0,1)^n)$. Por el Lema~\ref{lem:certif},
+$\lambda_k\le\lambda_{m^n}\le(m/s)^p\lambda_1(p;(0,1)^n)\le(2k^{1/n}/s)^p\lambda_1(p;(0,1)^n)$.
+\paso{Cota inferior} Sea $m=\lfloor(k-1)^{1/n}\rfloor\ge1$, de modo que $m^n\le
+k-1$ y $m\ge(k-1)^{1/n}/2$. Dividimos $Q$ en $m^n$ cubitos $Q_i$ de lado $L/m$.
+Extendemos las funciones de $\W$ por cero a $Q$. La aplicación
+$P(u)=(\int_{Q_i}u)_{i}\in\R^{m^n}$ es lineal y continua en $\W$, así que
+$Y=\ker P$ es cerrado de codimensión $\le m^n\le k-1$. Sea $A\in\Sigma_k$; por la
+Proposición~\ref{prop:genero}(iv), hay $u\in A\cap Y$. Como $u$ tiene media nula
+en cada $Q_i$,
+\[
+1=\int_Q|u|^p=\sum_i\int_{Q_i}|u|^p\le C_{PW}\Big(\frac Lm\Big)^p\sum_i\int_{Q_i}|\nabla u|^p=C_{PW}\Big(\frac Lm\Big)^p\E(u).
+\]
+Así $\sup_A\E\ge(m/L)^p/C_{PW}$ para todo $A\in\Sigma_k$, y
+$\lambda_k\ge(m/L)^p/C_{PW}\ge(k-1)^{p/n}/(2^pC_{PW}L^p)$.
+\end{proof}
+
+\subsection{Qué significa exactamente ser LS}
+Sea $g(c)=\gen(\E^c)$ el género del subnivel $\E^c=\{u\in\Sp:\E(u)\le c\}$
+(que es cerrado y simétrico porque $\E$ es continua y par).
+
+\begin{lemma}\label{lem:g}
+$g$ es no decreciente, finita, y $\lambda_k=\inf\{c:\ g(c)\ge k\}$.
+\end{lemma}
+
+\begin{proof}
+Si $c\le c'$, $\E^c\subset\E^{c'}$; luego $g$ no decrece. Si $g(c)\ge k$, el
+propio $\E^c$ está en $\Sigma_k$ y da $\lambda_k\le c$. Recíprocamente, si
+$A\in\Sigma_k$ y $\sup_A\E\le c$, entonces $A\subset\E^c$ y $g(c)\ge k$. Esto da
+la fórmula. Si fuera $g(c)=\infty$, sería $\lambda_k\le c$ para todo $k$, contra
+$\lambda_k\to\infty$.
+\end{proof}
+
+\begin{proposition}[Ser LS es hacer saltar el género]\label{prop:topo}
+Sea $\mu\in\sig$. Son equivalentes:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\mu$ no es LS;
+\item $\lambda_{a(\mu)}<\mu<\lambda_{a(\mu)+1}$ (con $\lambda_0:=-\infty$);
+\item $g$ es constante en un entorno de $\mu$.
+\end{enumerate}
+Por tanto, todos los autovalores son LS si y solo si en cada valor crítico de
+$\E$ en $\Sp$ el género de los subniveles da un salto (Figura~\ref{fig:escalera}).
+\end{proposition}
+
+\begin{proof}
+(i)$\Leftrightarrow$(ii): $\mu$ es LS si y solo si $\lambda_{a(\mu)+1}=\mu$, y
+siempre $\lambda_{a(\mu)}<\mu\le\lambda_{a(\mu)+1}$.
+
+(ii)$\Rightarrow$(iii): elijamos $\varepsilon>0$ con
+$\lambda_a<\mu-\varepsilon$ y $\mu+\varepsilon<\lambda_{a+1}$ ($a=a(\mu)$). Para
+$c\in[\mu-\varepsilon,\mu+\varepsilon]$: si $g(c)\ge a+1$, sería
+$\lambda_{a+1}\le c$, falso; y como $\lambda_a<c$, por el Lema~\ref{lem:g} hay
+$c'<c$ con $g(c')\ge a$, luego $g(c)\ge a$. Así $g\equiv a$ en ese intervalo.
+
+(iii)$\Rightarrow$(i): si $\mu$ es LS, sea $k$ el menor índice con
+$\lambda_k=\mu$. Para todo $\varepsilon>0$: $g(\mu+\varepsilon)\ge k$ (pues
+$\lambda_k<\mu+\varepsilon$), y $g(\mu-\varepsilon)\le k-1$ (si no,
+$\lambda_k\le\mu-\varepsilon$). Luego $g$ salta en $\mu$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[xscale=1.0,yscale=0.55]
+\draw[->] (0,0)--(10.5,0) node[right]{\small $c$};
+\draw[->] (0,0)--(0,5.5) node[above]{\small $g(c)=\gen(\E^c)$};
+\draw[very thick,MidnightBlue] (0,0)--(1.5,0) (1.5,1)--(3.5,1) (3.5,3)--(7.5,3) (7.5,4)--(10,4);
+\foreach \x/\l in {1.5/\lambda_1,3.5/{\lambda_2=\lambda_3},7.5/\lambda_4} {\draw[dashed] (\x,0)--(\x,4.3); \node[below] at (\x,0) {\small $\l$};}
+\fill[red] (5.5,3) circle (3pt);
+\node[above,red] at (5.5,3.15) {\small $\mu$ no LS};
+\foreach \y in {1,3,4} \node[left] at (0,\y) {\small $\y$};
+\end{tikzpicture}
+\caption{El género de los subniveles como función escalonada. Salta en los
+autovalores LS (en $\lambda_2=\lambda_3$ salta $2$) y es constante alrededor de
+un autovalor no LS $\mu$.}\label{fig:escalera}
+\end{figure}
+
+\begin{remark}
+En un nivel no crítico la topología de $\E^c$ no cambia (lema de
+deformación). Un autovalor no LS es un nivel crítico donde la topología
+\emph{puede} cambiar, pero de una forma que el género no detecta (por
+ejemplo, puntos críticos que aparecen ``en parejas'' que se compensan).
+\end{remark}
+
+\subsection{Cómo probar que un autovalor no es LS: el principio de conteo}
+La clave es que, si los datos del problema cambian poco, el \emph{número}
+de valores LS cerca de un nivel dado no puede aumentar. Formalmente, sea
+$\Theta$ un espacio de parámetros (por ejemplo $\theta=p$, o $\theta=(p,a)$
+para los rectángulos $R_a$) y $\lambda_j(\theta)$ los valores LS del problema
+con parámetro $\theta$.
+
+\begin{theorem}[Principio de conteo]\label{thm:conteo}
+Sea $\theta_0\in\Theta$ y $\lambda^*=\lambda_k(\theta_0)$ un valor LS de
+multiplicidad $m$:
+\[
+\lambda_{k-1}(\theta_0)<\lambda_k(\theta_0)=\dots=\lambda_{k+m-1}(\theta_0)<\lambda_{k+m}(\theta_0)\qquad(\lambda_0:=-\infty).
+\]
+Supongamos que $\lambda_{k-1}(\theta)$ y $\lambda_{k+m}(\theta)$ dependen
+continuamente de $\theta$ en $\theta_0$ (basta semicontinuidad superior de la
+primera e inferior de la segunda). Entonces existen $\varepsilon>0$ y un
+entorno $U$ de $\theta_0$ tales que, para todo $\theta\in U$, en la ventana
+$(\lambda^*-\varepsilon,\lambda^*+\varepsilon)$ hay a lo sumo $m$ valores LS
+distintos. En consecuencia, si para algún $\theta\in U$ hay $m+1$ autovalores
+distintos en la ventana, alguno de ellos no es LS (Figura~\ref{fig:conteo}).
+\end{theorem}
+
+\begin{proof}
+Elegimos $\varepsilon$ con $\lambda_{k-1}(\theta_0)<\lambda^*-2\varepsilon$ y
+$\lambda_{k+m}(\theta_0)>\lambda^*+2\varepsilon$. Por continuidad hay un entorno
+$U$ en el que $\lambda_{k-1}(\theta)<\lambda^*-\varepsilon$ y
+$\lambda_{k+m}(\theta)>\lambda^*+\varepsilon$. Como $j\mapsto\lambda_j(\theta)$ es
+creciente, todos los $\lambda_j(\theta)$ con $j\le k-1$ quedan a la izquierda de
+la ventana y todos los de $j\ge k+m$ a la derecha. Solo
+$\lambda_k(\theta),\dots,\lambda_{k+m-1}(\theta)$ pueden caer dentro: a lo sumo
+$m$ valores.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[xscale=1.6,yscale=1.2]
+\fill[gray!12] (-2,-0.9) rectangle (2,0.9);
+\draw[->] (-2.1,0)--(2.2,0) node[below right]{\small $\theta$};
+\draw (0,-1.1)--(0,1.2); \node[below] at (0,-1.1) {\small $\theta_0$};
+\draw[dashed] (-2,0.9)--(2,0.9) node[right]{\small $\lambda^*+\varepsilon$};
+\draw[dashed] (-2,-0.9)--(2,-0.9) node[right]{\small $\lambda^*-\varepsilon$};
+\draw[very thick,MidnightBlue] (-2,0.25)--(0,0)--(2,-0.55);
+\draw[very thick,MidnightBlue] (-2,-0.2)--(0,0)--(2,0.5);
+\draw[thick,red,dashed] (-2,0.05)--(0,0)--(2,0.2);
+\node[MidnightBlue,left] at (-2,0.25) {\small LS};
+\node[MidnightBlue,left] at (-2,-0.2) {\small LS};
+\node[red,above] at (1.3,0.18) {\small no LS};
+\fill (0,0) circle (1.5pt);
+\end{tikzpicture}
+\caption{Principio de conteo con $m=2$: en $\theta_0$ el autovalor $\lambda^*$
+es doble; cerca de $\theta_0$ caben solo dos valores LS en la ventana, así
+que si tres ramas de autovalores se separan, al menos una no es LS.}\label{fig:conteo}
+\end{figure}
+
+\begin{remark}[Por qué no ocurre para $p=2$ ni para $n=1$]
+Si en $\theta_0$ es $p=2$, la multiplicidad LS de $\lambda^*$ es la dimensión
+del autoespacio, y mientras el problema siga siendo lineal la teoría de
+perturbaciones da exactamente $m$ autovalores cerca (contados con
+multiplicidad): no puede haber $m+1$ ramas distintas. En dimensión uno todos
+los autovalores son simples y el conteo de ceros impide que aparezcan ramas
+nuevas. Para $p\ne2$ en dimensión $\ge2$, o en $n=1$ con condiciones
+periódicas, nada impide que un autovalor se desdoble en más ramas que su
+multiplicidad LS.
+\end{remark}
+
+\begin{example}[Lectura del teorema de Bobkov]\label{ex:bobkov}
+Tomemos $\theta=(p,a)$, $\theta_0=(2,1)$ y $\lambda^*=5\pi^2$, doble en el
+cuadrado ($\lambda_1=2\pi^2<\lambda_2=\lambda_3=5\pi^2<\lambda_4=8\pi^2$). Para
+$p>2$ cerca de $2$ y $a>1$ muy cerca de $1$ (elegido según $p$), hay tres
+autovalores distintos cerca de $5\pi^2$: $\lambda_2(p;R_a)$, que es menor que
+los otros dos gracias a la desigualdad $\ld<\lv$ del cuadrado, y
+$\lv(p;R_a)\ne\lh(p;R_a)$. Solo caben dos valores LS, así que uno de $\lv$,
+$\lh$ no es LS. (Hacen falta además la continuidad de $\lambda_1,\lambda_2,\lambda_4,\lv,\lh$
+en $(p,a)$, que Bobkov establece; su organización de los cuantificadores es
+algo distinta.)
+\end{example}
+
+\begin{example}[Lectura de Binding--Rynne]
+En el problema periódico, cada autovalor doble $\lambda^*$ (multiplicidad
+LS $2$) se desdobla al añadir un potencial pequeño $\varepsilon q$ en un racimo
+de más de dos autovalores \cite{BR08,Bin13}. Por el
+Teorema~\ref{thm:conteo} (con $\theta=\varepsilon$), todos salvo a lo sumo dos
+son no LS.
+\end{example}
+
+
+%=====================================================================
+\section{Prueba completa: el caso lineal \texorpdfstring{$p=2$}{p=2}}\label{sec:p2}
+%=====================================================================
+
+\begin{theorem}\label{thm:p2}
+Sea $\Omega\subset\R^n$ un abierto acotado y $p=2$. Existen
+$0<\mu_1\le\mu_2\le\cdots\to\infty$ y una base ortonormal $\{e_j\}$ de
+$L^2(\Omega)$ formada por autofunciones ($-\Delta e_j=\mu_je_j$, $e_j\in
+H^1_0(\Omega)$) tales que $\sig_2(\Omega)=\{\mu_j\}$ y $\lambda_k=\mu_k$ para todo
+$k$. En particular todos los autovalores son LS.
+\end{theorem}
+
+\begin{idea}
+Primero se encuentran \emph{todos} los autovalores por álgebra lineal (el
+teorema espectral). Después se comparan con los $\lambda_k$: la esfera del
+subespacio generado por $e_1,\dots,e_k$ da $\lambda_k\le\mu_k$, y el hecho de
+que todo conjunto de género $k$ corta al ``complemento'' de
+$e_1,\dots,e_{k-1}$ da $\lambda_k\ge\mu_k$.
+\end{idea}
+
+\begin{proof}
+Escribimos $H=H^1_0(\Omega)=W^{1,2}_0(\Omega)$, con el producto escalar
+$\langle u,v\rangle=\int\nabla u\cdot\nabla v$ (es un producto escalar gracias
+a Poincaré).
+
+\paso{1 (el operador solución)} Para $f\in L^2$, la aplicación
+$v\mapsto\int fv$ es lineal y continua en $H$; por el teorema de
+representación de Riesz hay un único $Tf\in H$ con $\langle Tf,v\rangle=\int fv$
+para toda $v\in H$. Es decir, $Tf$ es la solución débil de $-\Delta u=f$. La
+aplicación $T:L^2\to L^2$ es:
+\begin{itemize}
+\item \emph{compacta}: $T$ es continua de $L^2$ en $H$, y $H\hookrightarrow L^2$
+es compacta (Rellich);
+\item \emph{autoadjunta}: $\int(Tf)g=\langle Tg,Tf\rangle=\int f(Tg)$;
+\item \emph{positiva e inyectiva}: $\int(Tf)f=\|Tf\|_H^2\ge0$, y si $Tf=0$
+entonces $\int fv=0$ para toda $v\in H$, que es denso en $L^2$, luego $f=0$.
+\end{itemize}
+
+\paso{2 (todos los autovalores)} El teorema espectral para operadores
+compactos autoadjuntos da una base ortonormal $\{e_j\}$ de $L^2$ con
+$Te_j=t_je_j$, $t_j>0$ (por inyectividad), $t_j\to0$. Ordenamos
+$t_1\ge t_2\ge\cdots$ y ponemos $\mu_j=1/t_j$. Entonces $e_j=\mu_jTe_j\in H$ y
+$\langle e_j,v\rangle=\mu_j\int e_jv$: $e_j$ es autofunción de $\mu_j$.
+Recíprocamente, si $u\ne0$ es autofunción de $\lambda$, entonces $Tu=u/\lambda$;
+escribiendo $u=\sum c_je_j$, esto da $c_j(t_j-1/\lambda)=0$ para todo $j$, y
+como algún $c_j\ne0$, $1/\lambda$ es uno de los $t_j$. Luego $\sig_2(\Omega)=\{\mu_j\}$.
+
+\paso{3 (una fórmula para la energía)} Como
+$\langle e_i,e_j\rangle=\mu_j\int e_ie_j=\mu_j\delta_{ij}$, las funciones
+$e_j/\sqrt{\mu_j}$ son ortonormales en $H$, y forman una base: si $v\in H$ es
+ortogonal a todas, $\mu_j\int ve_j=0$ para todo $j$, luego $v=0$. Si
+$c_j=\int ue_j$, entonces $\langle u,e_j/\sqrt{\mu_j}\rangle=\sqrt{\mu_j}\,c_j$, y por
+Parseval en $L^2$ y en $H$,
+\begin{equation}\label{eq:parseval}
+\int u^2=\sum_jc_j^2,\qquad \E(u)=\int|\nabla u|^2=\sum_j\mu_jc_j^2\qquad(u\in H).
+\end{equation}
+
+\paso{4 ($\lambda_k\le\mu_k$)} Sea $A$ la esfera unidad (en $L^2$) de
+$\mathrm{span}\{e_1,\dots,e_k\}$. Tiene género $k$
+(Ejemplo~\ref{ex:genero}(c)) y, por \eqref{eq:parseval}, en ella
+$\E=\sum_{j\le k}\mu_jc_j^2\le\mu_k\sum c_j^2=\mu_k$. Luego $\lambda_k\le\mu_k$.
+
+\paso{5 ($\lambda_k\ge\mu_k$)} Sea $A\in\Sigma_k$. El subespacio
+$Y=\{u\in H:c_1=\dots=c_{k-1}=0\}$ es cerrado y de codimensión $k-1$, así que
+$A\cap Y\ne\emptyset$ (Proposición~\ref{prop:genero}(iv)). Si $u\in A\cap Y$,
+por \eqref{eq:parseval} $\E(u)=\sum_{j\ge k}\mu_jc_j^2\ge\mu_k$. Así
+$\sup_A\E\ge\mu_k$ para todo $A\in\Sigma_k$: $\lambda_k\ge\mu_k$.
+
+\paso{6} Por los Pasos 2, 4 y 5, $\sig_2=\{\mu_k\}=\{\lambda_k\}$.
+\end{proof}
+
+\begin{aviso}[Dónde se usó la linealidad]
+En tres sitios: (1) el teorema espectral da la lista \emph{completa} de
+autovalores antes de hablar de LS; (2) la fórmula \eqref{eq:parseval} calcula
+la energía de \emph{cualquier} combinación lineal de autofunciones; (3) el
+Paso~5 usa que $\E\ge\mu_k$ en el ``complemento'' $Y$. Ninguna de las tres
+cosas sobrevive para $p\ne2$ (Sección~\ref{sec:falla}).
+\end{aviso}
+
+%=====================================================================
+\section{Prueba completa: dimensión uno}\label{sec:1D}
+%=====================================================================
+
+\subsection{La función \texorpdfstring{$\sin_p$}{sinp}}
+Sea $F(s)=\int_0^s(1-t^p)^{-1/p}dt$ para $s\in[0,1]$. Con el cambio $t^p=\tau$ y
+la función Beta,
+\[
+F(1)=\frac1pB\Big(\frac1p,1-\frac1p\Big)=\frac1p\Gamma\Big(\frac1p\Big)\Gamma\Big(1-\frac1p\Big)=\frac{\pi}{p\sin(\pi/p)}=\frac{\pi_p}2 .
+\]
+$F$ es creciente de $[0,1]$ sobre $[0,\pi_p/2]$. Se define $\sin_p=F^{-1}$ en
+$[0,\pi_p/2]$ y se extiende por simetría como el seno: $\sin_p(\pi_p-x)=\sin_p(x)$,
+$\sin_p(-x)=-\sin_p(x)$, y periódica de período $2\pi_p$ (Figura~\ref{fig:sinp}).
+Para $p=2$, $F=\arcsin$ y $\sin_2=\sin$.
+
+\begin{lemma}\label{lem:sinp}
+$S=\sin_p$ es de clase $C^1$, cumple $|S'|^p+|S|^p=1$, se anula exactamente en
+los múltiplos de $\pi_p$, y la función $\Psi=|S'|^{p-2}S'$ es $C^1$ con
+\[
+\Psi'=-(p-1)|S|^{p-2}S,\qquad\text{es decir}\qquad -(|S'|^{p-2}S')'=(p-1)|S|^{p-2}S .
+\]
+\end{lemma}
+
+\begin{proof}
+En $(0,\pi_p/2)$, derivando $F(S(x))=x$: $S'=(1-S^p)^{1/p}>0$, luego
+$|S'|^p+S^p=1$ y $\Psi=(S')^{p-1}=(1-S^p)^{(p-1)/p}$. Derivando,
+$\Psi'=\frac{p-1}p(1-S^p)^{-1/p}\cdot(-pS^{p-1}S')=-(p-1)S^{p-1}$, porque
+$(1-S^p)^{-1/p}S'=1$. En $x=\pi_p/2$: $S\to1$, $S'\to0$, $\Psi\to0$,
+$\Psi'\to-(p-1)$, y por la simetría $S(\pi_p-x)=S(x)$ las fórmulas valen a ambos
+lados, de modo que $S$ y $\Psi$ son $C^1$ también allí. En $x=0$: $S$ es impar,
+$S'(0)=1$ a ambos lados, $\Psi$ es par y $\Psi'=-(p-1)|S|^{p-2}S$ es impar y
+continua. Por periodicidad, todo vale en $\R$.
+\end{proof}
+
+\subsection{El teorema}
+\begin{theorem}[Espectro en un intervalo]\label{thm:1Dcompleto}
+Sea $\Omega=(0,L)$, $1<p<\infty$, $\mu_k=(p-1)(k\pi_p/L)^p$ y
+$u_k(x)=\sin_p(k\pi_px/L)$. Entonces:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $u_k$ es autofunción de $\mu_k$ y tiene exactamente $k$ dominios nodales;
+\item si $u$ es autofunción de un autovalor $\lambda$ y tiene $\nu$ dominios
+nodales, entonces $\lambda=\mu_\nu$ y $u$ es múltiplo de $u_\nu$;
+\item $\sig_p(0,L)=\{\mu_k\}$, cada $\mu_k$ es simple y $K_{\mu_k}=\{\pm u_k/\|u_k\|_p\}$;
+\item $\lambda_k=\mu_k$ para todo $k$. Por tanto $\sig_p(0,L)=\sigLS$.
+\end{enumerate}
+\end{theorem}
+
+\begin{idea}
+La ecuación tiene una ``ley de conservación de la energía'':
+$(p-1)|u'|^p+\lambda|u|^p$ es constante. En el plano $(u,u')$ la solución
+recorre una curva cerrada (Figura~\ref{fig:fase}), y cada media vuelta es una
+joroba de $u$. Integrando se ve que \emph{cada joroba mide lo mismo},
+$\ell=\pi_p((p-1)/\lambda)^{1/p}$, que depende solo de $\lambda$. Como las jorobas
+llenan $(0,L)$, $L=\nu\ell$: esto da la fórmula de los autovalores, y la forma
+de $u$. Finalmente los certificados nodales identifican $\mu_k$ con
+$\lambda_k$.
+\end{idea}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=5.8cm,height=5.8cm,axis lines=middle,xmin=-1.3,xmax=1.3,ymin=-1.3,ymax=1.3,
+  xtick=\empty,ytick=\empty,xlabel={$u$},ylabel={$u'$},every axis plot/.append style={thick}]
+\addplot[domain=0:360,samples=200,MidnightBlue,variable=\t]
+  ({sign(cos(t))*abs(cos(t))^(2/4)},{sign(sin(t))*abs(sin(t))^(2/4)});
+\addplot[domain=0:360,samples=200,Orange,variable=\t]
+  ({sign(cos(t))*abs(cos(t))^(2/1.3)},{sign(sin(t))*abs(sin(t))^(2/1.3)});
+\addplot[domain=0:360,samples=100,black,dashed,variable=\t] ({cos(t)},{sin(t)});
+\end{axis}
+\end{tikzpicture}
+\caption{Curvas de energía $(p-1)|u'|^p+\lambda|u|^p=C$, normalizadas
+($\lambda=C=p-1$, es decir $|u'|^p+|u|^p=1$), en el plano $(u,u')$ para $p=4$
+(azul), $p=2$ (circunferencia) y $p=1.3$ (naranja). La solución las
+recorre en sentido horario; cada media vuelta es un dominio nodal.}\label{fig:fase}
+\end{figure}
+
+\begin{proof}
+\paso{(i)} Sea $c=k\pi_p/L$. Por el Lema~\ref{lem:sinp}, $u_k=S(c\,\cdot)$ es
+$C^1$, $|u_k'|^{p-2}u_k'=c^{p-1}\Psi(cx)$ es $C^1$, y
+$(|u_k'|^{p-2}u_k')'=c^p\Psi'(cx)=-(p-1)c^p|u_k|^{p-2}u_k=-\mu_k|u_k|^{p-2}u_k$.
+Además $u_k(0)=u_k(L)=0$. Multiplicando por $v\in W^{1,p}_0(0,L)$ e integrando
+por partes se obtiene \eqref{eq:debil}. Los ceros de $u_k$ en $[0,L]$ son
+$jL/k$, $j=0,\dots,k$: hay $k$ dominios nodales.
+
+\paso{(ii-a) Regularidad} Sea $u$ autofunción de $\lambda$. Es continua en
+$[0,L]$ con $u(0)=u(L)=0$. Tomando $v\in C^\infty_c(0,L)$ en \eqref{eq:debil}
+se ve que $w:=|u'|^{p-2}u'$ tiene derivada (débil) $w'=-\lambda|u|^{p-2}u$, que
+es continua en $[0,L]$; luego $w$ es $C^1$ en $[0,L]$ (incluidos los
+extremos). Como $u'=|w|^{p'-2}w$ es continua, también $u$
+es $C^1$.
+
+\paso{(ii-b) Conservación de la energía} Usando $|u'|^p=|w|^{p'}$ y que
+$s\mapsto|s|^q/q$ tiene derivada $|s|^{q-2}s$,
+\[
+\frac{d}{dx}\Big(\frac{|w|^{p'}}{p'}+\frac{\lambda|u|^p}{p}\Big)=u'\,w'+\lambda|u|^{p-2}u\,u'=0 .
+\]
+Multiplicando por $p$: $(p-1)|u'|^p+\lambda|u|^p\equiv C$, y $C>0$ (si no,
+$u\equiv0$). Sea $M=(C/\lambda)^{1/p}$. Entonces $|u|\le M$ y
+\begin{equation}\label{eq:ceros}
+u'(x)=0\iff|u(x)|=M,\qquad u(x)=0\implies|u'(x)|=(C/(p-1))^{1/p}>0 .
+\end{equation}
+
+\paso{(ii-c) Los ceros} Por \eqref{eq:ceros} los ceros de $u$ son
+\emph{simples} ($u'\ne0$ en ellos), luego aislados; y no pueden acumularse:
+si $z_j\to z^*$ fueran ceros, entre dos consecutivos habría un cero de $u'$
+(Rolle), y en el límite $u(z^*)=u'(z^*)=0$, contra \eqref{eq:ceros}. Hay pues
+finitos ceros $0=z_0<z_1<\dots<z_\nu=L$; en cada $(z_{i-1},z_i)$ el signo de $u$
+es constante, y cambia en cada cero interior porque $u'\ne0$ allí. Así $\nu$ es
+el número de dominios nodales.
+
+\paso{(ii-d) Cada joroba mide lo mismo} Sea $(a,b)=(z_{i-1},z_i)$ y
+supongamos $u>0$ en él (si no, se cambia $u$ por $-u$). El máximo de $u$ en
+$[a,b]$ es interior, allí $u'=0$, y por \eqref{eq:ceros} vale $M$. Sea $x_M$
+el primer punto con $u(x_M)=M$. En $[a,x_M)$ se tiene $0\le u<M$, luego
+$u'\ne0$; como $u$ empieza en $0$ y es positiva, $u'>0$. De la conservación
+de la energía,
+\[
+u'=\kappa\,(M^p-u^p)^{1/p},\qquad \kappa:=\Big(\frac\lambda{p-1}\Big)^{1/p}\qquad\text{en }[a,x_M).
+\]
+Esta ecuación se integra separando variables: la función
+$\Phi(t)=\frac1\kappa\int_0^t(M^p-s^p)^{-1/p}ds=\frac1\kappa F(t/M)$ cumple
+$\frac{d}{dx}\Phi(u(x))=1$, luego
+\begin{equation}\label{eq:perfil}
+F\big(u(x)/M\big)=\kappa(x-a)\quad\text{en }[a,x_M],\qquad\text{y}\qquad x_M-a=\frac{F(1)}{\kappa}=\frac{\pi_p}{2\kappa}.
+\end{equation}
+En $x_M$, $w=0$ y $w'=-\lambda M^{p-1}<0$, así que $u'<0$ justo después. Si
+$u'$ volviera a anularse en $(x_M,b)$, en el primer punto $x_1$ sería
+$u(x_1)<M$ y, por \eqref{eq:ceros}, $u(x_1)=-M<0$: imposible. Luego $u'<0$ en
+$(x_M,b]$ y el mismo cálculo da $b-x_M=\pi_p/(2\kappa)$. En total, \emph{cada
+intervalo nodal tiene longitud $\ell=\pi_p/\kappa$}.
+
+\paso{(ii-e) Conclusión} Los $\nu$ intervalos nodales cubren $(0,L)$, luego
+$L=\nu\pi_p/\kappa$, es decir $\lambda=(p-1)\kappa^p=(p-1)(\nu\pi_p/L)^p=\mu_\nu$.
+Además, \eqref{eq:perfil} dice que $u(x)=M\sin_p(\kappa(x-a))$ en cada intervalo
+nodal positivo (y $-M\sin_p(\kappa(x-a))$ en los negativos); como
+$\sin_p(y-\pi_p)=-\sin_p(y)$ y los signos alternan, $u=\pm M\,u_\nu$ en todo
+$[0,L]$.
+
+\paso{(iii)} Por (i) y (ii), $\sig=\{\mu_k\}$, y como los $\mu_k$ son distintos,
+$\lambda$ determina $\nu$ y las autofunciones de $\mu_k$ son los múltiplos de
+$u_k$. Así $K_{\mu_k}=\{\pm u_k/\|u_k\|_p\}$, de género $1$.
+
+\paso{(iv)} Por \eqref{eq:mult} y (iii), cada $\mu_j$ aparece a lo sumo una vez
+en $(\lambda_k)$, que es entonces estrictamente creciente y está contenida en
+$\{\mu_j\}$ (Proposición~\ref{prop:LS}(ii)). Las $k$ piezas nodales de $u_k$
+son un certificado (Lemas~\ref{lem:certif} y~\ref{lem:nodal}), luego
+$\lambda_k\le\mu_k$. Por inducción: $\lambda_1=\min\sig=\mu_1$; si
+$\lambda_{k-1}=\mu_{k-1}$, entonces $\lambda_k>\mu_{k-1}$ y $\lambda_k$ es algún
+$\mu_j$, así que $\lambda_k\ge\mu_k$; luego $\lambda_k=\mu_k$.
+\end{proof}
+
+\begin{remark}
+La prueba no necesita la unicidad del problema de valores iniciales (que
+para $p\ne2$ no es inmediata). Lo decisivo es que \emph{la longitud de cada
+dominio nodal está fijada por $\lambda$}.
+\end{remark}
+
+\begin{theorem}[Abiertos de $\R$]\label{thm:1Dunion}
+Sea $\Omega=\bigsqcup_jI_j\subset\R$ un abierto acotado, unión (finita o
+numerable) de intervalos disjuntos de longitudes $L_j$. Entonces
+$\sig_p(\Omega)=\bigcup_j\sig_p(I_j)=\sigLS$, y la sucesión $(\lambda_k)$ es la
+lista ordenada de todos los $\mu_k(I_j)$, repetidos tantas veces como
+intervalos en los que aparecen.
+\end{theorem}
+
+\begin{idea}
+Una autofunción de $\Omega$ es, en cada intervalo, cero o una autofunción de
+ese intervalo. Juntando las jorobas de todos los intervalos se fabrican
+certificados suficientemente grandes.
+\end{idea}
+
+\begin{proof}
+\paso{1 (espectro)} Toda $u\in\W$ es continua y se anula fuera de $\Omega$,
+en particular en los extremos de cada $I_j$. Probando \eqref{eq:debil} con
+$v\in C^\infty_c(I_j)$, se ve que $u|_{I_j}$ es nula o autofunción de $I_j$;
+recíprocamente, una autofunción de $I_j$ extendida por cero es autofunción de
+$\Omega$. Luego $\sig(\Omega)=\bigcup_j\sig(I_j)$. Para $\lambda\in\sig$ sea
+$J(\lambda)=\{j:\lambda\in\sig(I_j)\}$, que es finito porque
+$\lambda\ge\mu_1(I_j)=(p-1)(\pi_p/L_j)^p$ obliga a $L_j\ge\pi_p((p-1)/\lambda)^{1/p}$ y
+$\sum L_j<\infty$. Si $\varphi_j$ es la autofunción normalizada de $I_j$
+(extendida por cero),
+$K_\lambda=\{\sum_{j\in J(\lambda)}t_j\varphi_j:\sum|t_j|^p=1\}$, una esfera de
+dimensión $|J(\lambda)|-1$; luego $\gen(K_\lambda)=|J(\lambda)|$.
+
+\paso{2 (certificado)} Sea $\mu\in\sig$ y $m_j=\#\{k:\mu_k(I_j)\le\mu\}$ (no nulo
+solo para finitos $j$). Las $m_j$ jorobas de la autofunción de
+$\mu_{m_j}(I_j)$, para todos los $j$, son $N=\sum_jm_j$ funciones de soportes
+disjuntos con cociente $\le\mu$. Por el Lema~\ref{lem:certif}, $\lambda_N\le\mu$.
+
+\paso{3 (conteo)} Por \eqref{eq:mult},
+$a(\mu)\le\sum_{\lambda<\mu}|J(\lambda)|=\sum_j\#\{k:\mu_k(I_j)<\mu\}\le N-1$
+(la última porque $\mu$ es autovalor de algún $I_j$). El
+Teorema~\ref{thm:criterio} da $\mu\in\sigLS$.
+
+\paso{4 (multiplicidades)} $\sig\cap(-\infty,c]$ es finito para todo $c$, y
+podemos razonar por inducción sobre los puntos de $\sig$ en orden creciente.
+Supongamos que cada $\lambda\in\sig$ menor que $\mu$ aparece exactamente
+$|J(\lambda)|$ veces en $(\lambda_k)$. Entonces
+$a(\mu)=\sum_{\lambda<\mu}|J(\lambda)|=:a'$, y el certificado del Paso~2 tiene
+tamaño $N=a'+|J(\mu)|$; así $\lambda_{a'+|J(\mu)|}\le\mu\le\lambda_{a'+1}$, y
+$\mu$ aparece al menos $|J(\mu)|$ veces; por \eqref{eq:mult}, exactamente
+$|J(\mu)|$.
+\end{proof}
+
+%=====================================================================
+\section{Prueba completa: la parte baja del espectro}\label{sec:bajo}
+%=====================================================================
+
+El objetivo es probar que, en cualquier dimensión, entre $\lambda_1$ y
+$\lambda_2$ no hay más autovalores. Necesitamos entender bien el primero.
+
+\subsection{La identidad de Picone}
+\begin{lemma}[Allegretto--Huang \cite{AH98}]\label{lem:picone}
+Sean $u\ge0$, $v>0$ diferenciables en un punto. Entonces
+\[
+\mathcal L(u,v):=|\nabla u|^p-|\nabla v|^{p-2}\nabla v\cdot\nabla\Big(\frac{u^p}{v^{p-1}}\Big)\ \ge\ 0,
+\]
+y $\mathcal L(u,v)=0$ si y solo si $\nabla u=\frac uv\nabla v$.
+\end{lemma}
+
+\begin{idea}
+Es la desigualdad de Young $\alpha\beta\le\frac{\alpha^p}p+\frac{\beta^{p'}}{p'}$
+junto con Cauchy--Schwarz, escritas de forma conveniente.
+\end{idea}
+
+\begin{proof}
+Como $\nabla(u^p/v^{p-1})=p\frac{u^{p-1}}{v^{p-1}}\nabla u-(p-1)\frac{u^p}{v^p}\nabla v$,
+llamando $r=u/v$,
+\[
+\mathcal L=\underbrace{|\nabla u|^p+(p-1)\big(r|\nabla v|\big)^p-p\big(r|\nabla v|\big)^{p-1}|\nabla u|}_{L_1}
++\underbrace{p\,r^{p-1}|\nabla v|^{p-2}\big(|\nabla v||\nabla u|-\nabla v\cdot\nabla u\big)}_{L_2}.
+\]
+$L_2\ge0$ por Cauchy--Schwarz. Por Young con $\alpha=|\nabla u|$ y
+$\beta=(r|\nabla v|)^{p-1}$, $p\alpha\beta\le\alpha^p+(p-1)\beta^{p'}$, que es
+$L_1\ge0$; hay igualdad si y solo si $\alpha^p=\beta^{p'}$, es decir
+$|\nabla u|=r|\nabla v|$. Si $\mathcal L=0$, entonces $L_1=L_2=0$: $|\nabla u|=r|\nabla v|$
+y (si $\nabla v\ne0$) $\nabla u$ apunta como $\nabla v$; en todo caso $\nabla
+u=r\nabla v$.
+\end{proof}
+
+\subsection{El primer autovalor}
+\begin{proposition}\label{prop:primero}
+Sea $\Omega$ un dominio (abierto, acotado y conexo).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Hay una autofunción $\varphi_1>0$ de $\lambda_1=\min_\Sp\E$.
+\item Si un autovalor $\mu$ tiene una autofunción que no cambia de signo,
+entonces $\mu=\lambda_1$.
+\item $\lambda_1$ es simple: sus autofunciones son los múltiplos de $\varphi_1$.
+\item $\lambda_1$ es aislado en $\sig$.
+\end{enumerate}
+\end{proposition}
+
+\begin{idea}
+(i) Si $u$ minimiza, $|u|$ también, y el principio del máximo la hace
+positiva. (ii) y (iii) Si dos autofunciones positivas $\varphi_1$ y $v$
+tienen autovalores $\lambda_1$ y $\mu$, la identidad de Picone integrada da
+$0\le(\lambda_1-\mu)\int\varphi_1^p$, luego $\mu\le\lambda_1$; en el caso de
+igualdad, $\mathcal L=0$ fuerza $\nabla(u/v)=0$. (iv) Una autofunción de $\mu\ne\lambda_1$
+cambia de signo, y su parte negativa no puede ser ``demasiado pequeña''; pero
+si $\mu\to\lambda_1$ las autofunciones se parecen a $\varphi_1>0$.
+\end{idea}
+
+\begin{proof}
+\paso{(i)} Sea $u\in\Sp$ un minimizante (Proposición~\ref{prop:LS}(i)). Como
+$|\nabla|u||=|\nabla u|$ casi en todo punto, $|u|$ también minimiza; todo
+minimizante es punto crítico, luego autofunción. Por regularidad ((C8) y (C9)),
+$|u|\in C^1$, y como $-\Delta_p|u|=\lambda_1|u|^{p-1}\ge0$, el principio del
+máximo fuerte de Vázquez (C8) da $\varphi_1:=|u|>0$.
+
+\paso{(ii)} Sea $v\ge0$ autofunción de $\mu$ (si $v\le0$, usar $-v$); por (C8),
+$v>0$. Para $\varepsilon>0$ sea $\psi_\varepsilon=\varphi_1^p/(v+\varepsilon)^{p-1}$.
+Como $\varphi_1$ es acotada (C8) y $v+\varepsilon\ge\varepsilon$, la regla de la
+cadena (C5) da $\psi_\varepsilon\in W^{1,p}(\Omega)$; y como
+$0\le\psi_\varepsilon\le\varepsilon^{1-p}\|\varphi_1\|_\infty^{p-1}\varphi_1$, la otra
+el Lema~\ref{lem:reticulo}(a) da $\psi_\varepsilon\in\W$. Integrando la identidad de Picone con $u=\varphi_1$ y $v+\varepsilon$ (cuyo
+gradiente es $\nabla v$), y usando la ecuación de $\varphi_1$ y la de $v$ (esta
+última con función test $\psi_\varepsilon$):
+\[
+0\le\int\mathcal L(\varphi_1,v+\varepsilon)=\int|\nabla\varphi_1|^p-\int|\nabla v|^{p-2}\nabla v\cdot\nabla\psi_\varepsilon
+=\lambda_1\int\varphi_1^p-\mu\int\Big(\frac{v}{v+\varepsilon}\Big)^{p-1}\varphi_1^p .
+\]
+Cuando $\varepsilon\downarrow0$, por convergencia monótona,
+$0\le(\lambda_1-\mu)\int\varphi_1^p$, es decir $\mu\le\lambda_1$; como $\lambda_1$ es
+el mínimo, $\mu=\lambda_1$.
+
+\paso{(iii)} Sea $u$ autofunción de $\lambda_1$. Como en (i), $|u|$ es
+autofunción y $|u|>0$; así $u$ no se anula y, siendo continua en el conexo
+$\Omega$, tiene signo constante; supongamos $u>0$. Repitiendo (ii) con los
+papeles de $u$ y $\varphi_1$: $\int\mathcal L(u,\varphi_1+\varepsilon)=\lambda_1\int
+u^p-\lambda_1\int(\frac{\varphi_1}{\varphi_1+\varepsilon})^{p-1}u^p\to0$. Como
+$\mathcal L\ge0$ y $\mathcal L(u,\varphi_1+\varepsilon)\to\mathcal L(u,\varphi_1)$, el lema de Fatou da
+$\int\mathcal L(u,\varphi_1)=0$, luego $\nabla u=\frac u{\varphi_1}\nabla\varphi_1$, es
+decir $\nabla(u/\varphi_1)=0$. Como $u/\varphi_1$ es $C^1$ en el conexo $\Omega$,
+es constante.
+
+\paso{(iv-a) Una desigualdad} Existe $C=C(n,p)$ tal que, si $w\in\W$ y
+$D=\{w\ne0\}$,
+\begin{equation}\label{eq:FKdebil}
+\|w\|_p\le C|D|^{1/n}\|\nabla w\|_p .
+\end{equation}
+Si $n=1$: $|w(x)|\le\int_D|w'|\le|D|^{1-1/p}\|w'\|_p$ y $\|w\|_p\le|D|^{1/p}\sup|w|$,
+con $C=1$. Si $n\ge2$, se elige $q\in[1,n)$ con $q\le p\le q^*=\frac{nq}{n-q}$
+($q=p$ si $p<n$) y se combinan Hölder en $D$ y la desigualdad de Sobolev
+$\|w\|_{q^*}\le S\|\nabla w\|_q$ (C4):
+$\|w\|_p\le|D|^{\frac1p-\frac1{q^*}}\|w\|_{q^*}\le S|D|^{\frac1p-\frac1{q^*}}\|\nabla w\|_q\le S|D|^{\frac1n}\|\nabla w\|_p$
+(los exponentes suman $\frac1q-\frac1{q^*}=\frac1n$).
+
+\paso{(iv-b) La parte negativa no es pequeña} Si $u$ es autofunción de
+$\mu\ne\lambda_1$, por (ii) cambia de signo. Probando la ecuación con $u^-$,
+$\int|\nabla u^-|^p=\mu\int|u^-|^p$, y \eqref{eq:FKdebil} con $w=u^-$ da
+\begin{equation}\label{eq:medida}
+|\{u<0\}|\ \ge\ (C^p\mu)^{-n/p}.
+\end{equation}
+
+\paso{(iv-c) Conclusión} Supongamos que hay autovalores $\lambda^{(j)}\ne\lambda_1$ con
+$\lambda^{(j)}\to\lambda_1$, y sean $u_j\in\Sp$ autofunciones; sea $\bar\mu=\sup_j\lambda^{(j)}$.
+Como $\E(u_j)=\lambda^{(j)}$ está acotado, una subsucesión converge débilmente en $\W$
+y fuertemente en $L^p$ a $u\in\Sp$ con $\E(u)\le\lambda_1$: $u$ minimiza, y por
+(iii) $u=\pm\varphi_1/\|\varphi_1\|_p$; digamos $u>0$. Para todo $\delta>0$,
+$|\{u_j<0\}|\le|\{u<\delta\}|+\delta^{-p}\|u_j-u\|_p^p$ (donde $u_j<0\le\delta\le u$
+se tiene $|u_j-u|>\delta$), luego
+$\limsup_j|\{u_j<0\}|\le|\{u<\delta\}|\to0$ cuando $\delta\to0$. Pero por
+\eqref{eq:medida}, $|\{u_j<0\}|\ge(C^p\bar\mu)^{-n/p}>0$: contradicción.
+\end{proof}
+
+\subsection{Nada entre \texorpdfstring{$\lambda_1$}{λ1} y \texorpdfstring{$\lambda_2$}{λ2}}
+\begin{theorem}\label{thm:bajo}
+Sea $\Omega\subset\R^n$ un abierto acotado cualquiera ($n\ge1$, $1<p<\infty$).
+Entonces
+\[
+\sig\cap(-\infty,\lambda_2]=\{\lambda_1,\lambda_2\}.
+\]
+Si $\Omega$ es conexo, además $\lambda_1<\lambda_2$, de modo que
+$\lambda_2=\min(\sig\setminus\{\lambda_1\})$.
+\end{theorem}
+
+\begin{idea}
+Si $\mu<\lambda_2$ fuera un autovalor y su autofunción cambiara de signo,
+$u^+$ y $u^-$ formarían un certificado de tamaño $2$ y darían
+$\lambda_2\le\mu$. Si no cambia de signo, Picone dice que $\mu$ es un primer
+autovalor.
+\end{idea}
+
+\begin{proof}
+$\lambda_1$ y $\lambda_2$ son autovalores (Proposición~\ref{prop:LS}(ii)). Sea
+$\mu\in\sig$, $\mu<\lambda_2$, con autofunción $u$; probemos que $\mu=\lambda_1$.
+
+\paso{Caso 1: $u$ cambia de signo} Entonces $u^+$ y $u^-$ son no nulas, tienen
+soportes disjuntos y, probando la ecuación con $u^\pm$,
+$\E(u^\pm)=\mu\int|u^\pm|^p$. El Lema~\ref{lem:certif} con $N=2$ da
+$\lambda_2\le\mu$: imposible.
+
+\paso{Caso 2: $u\ge0$ (o $u\le0$)} Sea $\Omega'$ una componente conexa de
+$\Omega$ donde $u\not\equiv0$. Allí $u>0$ (C8) y $u|_{\Omega'}$ es autofunción de
+$\Omega'$\footnote{Hay que ver que $u|_{\Omega'}\in W^{1,p}_0(\Omega')$. Si $v_k\in C_c^\infty(\Omega)$ aproximan a $v\in\W$, las
+funciones $v_k\chi_{\Omega'}$ están en $C_c^\infty(\Omega')$, porque el soporte
+de $v_k$ es compacto y solo corta a finitas componentes.}. Por la
+Proposición~\ref{prop:primero}(ii) en $\Omega'$, $\mu=\lambda_1(\Omega')$. Por
+otra parte, como la energía y la norma se suman sobre componentes,
+$\lambda_1(\Omega)=\min_j\lambda_1(\Omega_j)$ (el mínimo se alcanza: por
+\eqref{eq:FKdebil}, $\lambda_1(\Omega_j)\ge C^{-p}|\Omega_j|^{-p/n}\to\infty$). Sea
+$\Omega_i$ una componente que lo realiza. Si fuera $\mu>\lambda_1(\Omega)$,
+entonces $\Omega'\ne\Omega_i$ y la primera autofunción de $\Omega_i$ junto con
+$u\chi_{\Omega'}$ formarían un certificado de tamaño $2$ con cocientes $\le\mu$:
+$\lambda_2\le\mu$, imposible. Luego $\mu=\lambda_1$.
+
+\paso{Conclusión} $\sig\cap(-\infty,\lambda_2)=\{\lambda_1\}$. Si $\Omega$ es
+conexo, $\gen(K_{\lambda_1})=1$ (Proposición~\ref{prop:primero}(iii)), y por
+\eqref{eq:mult} $\lambda_1$ aparece una sola vez: $\lambda_1<\lambda_2$.
+\end{proof}
+
+
+%=====================================================================
+\section{Qué falla cuando \texorpdfstring{$n\ge2$}{n>=2} y \texorpdfstring{$p\ne2$}{p≠2}}\label{sec:falla}
+%=====================================================================
+
+Las tres pruebas anteriores siguen el mismo esquema:
+\begin{enumerate}[label=\textbf{(\Roman*)}]
+\item una descripción \emph{independiente} del espectro (o de su parte
+baja): el teorema espectral, la conservación de la energía, Picone;
+\item para cada autovalor $\mu$, un \emph{certificado}: un conjunto de género
+$a(\mu)+1$ en el subnivel $\E^\mu$;
+\item un control de las \emph{multiplicidades} $\gen(K_\lambda)$, para contar
+$a(\mu)$.
+\end{enumerate}
+Por la Proposición~\ref{prop:topo}, una versión de (II) es incluso
+\emph{necesaria}: $\mu$ es LS si y solo si, para todo $\varepsilon>0$,
+$\E^{\mu+\varepsilon}$ contiene un conjunto de género $a(\mu)+1$. Veamos qué paso
+se rompe en cada caso.
+
+\subsection{La prueba lineal}\label{ss:fallalineal}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{No hay teorema espectral.} $-\Delta_p$ no es lineal; no hay
+``base de autofunciones'' ni ninguna lista conocida que contenga a $\sig$.
+Falta (I).
+\item \emph{No hay fórmula para la energía de una combinación.} Si $u$ y $v$
+son autofunciones cuyos soportes se solapan, $\E(tu+sv)$ no se expresa en
+términos de $\E(u)$, $\E(v)$, $t$ y $s$. La esfera de
+$\mathrm{span}\{u_1,\dots,u_k\}$ ya no está, en general, en el subnivel
+correcto. Solo sobreviven los certificados de \emph{soporte disjunto}
+(Lema~\ref{lem:certif}), donde la energía sí se suma.
+\item \emph{Los minimax sobre subespacios no son autovalores.} Las cantidades
+\[
+\lambda_k^\sharp=\inf_{\dim V=k}\ \max_{V\cap\Sp}\E,\qquad
+\lambda_k^\flat=\sup_{\operatorname{codim}Y=k-1}\ \inf_{Y\cap\Sp}\E
+\]
+siguen cumpliendo $\lambda_k^\flat\le\lambda_k\le\lambda_k^\sharp$ (por los Pasos 4 y
+5 de la prueba del Teorema~\ref{thm:p2}, que solo usan género), pero para
+$p\ne2$ no hay razón para que sean autovalores: la familia de esferas de
+subespacios no se conserva al deformar con el flujo no lineal.
+\end{enumerate}
+
+\subsection{La prueba unidimensional}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{No hay conservación de la energía ni separación de variables.}
+La identidad $(p-1)|u'|^p+\lambda|u|^p=C$ es propia de una variable. En $n\ge2$
+el $p$-Laplaciano no se separa: por ejemplo, $\sin_p(x)\sin_p(y)$ no es
+autofunción para $p=3$ (lo comprobamos numéricamente: el cociente
+$-\Delta_pu/(|u|^{p-2}u)$ toma valores muy distintos en distintos puntos).
+Falta (I).
+\item \emph{Los dominios nodales ya no tienen tamaño fijo.} En cualquier
+dimensión, la restricción $u_i=u\chi_{\Omega_i}$ de una autofunción de
+$\lambda$ a un dominio nodal cumple $R_p(u_i)=\lambda$, y si $\Omega_i$ es regular,
+$\lambda=\lambda_1(\Omega_i)$. En dimensión uno los dominios nodales son
+intervalos y esto fija su longitud: por eso $\nu(u)=L/\ell(\lambda)$
+exactamente. En dimensión $\ge2$, un mismo $\lambda$ es compatible con
+infinitas formas, y solo queda la desigualdad de Faber--Krahn
+$|\Omega_i|\ge|B_1|(\lambda_1(B_1)/\lambda)^{n/p}$ \cite{Kaw85}, que da una cota
+\emph{superior} para $\nu(u)$ y ninguna inferior. Pero (II) necesita
+\emph{muchos} dominios nodales.
+\item \emph{Pleijel.} De hecho, el certificado nodal es insuficiente para casi
+todos los autovalores: para $p=2$ (Pleijel \cite{Ple56}, Bérard--Meyer
+\cite{BM82}) y para $p$ cerca de $2$ (Bobkov \cite{Bob26b}), las autofunciones
+de $\lambda_k$ tienen menos de $k$ dominios nodales si $k$ es grande. Para
+$p=2$ esto no importa porque se usan combinaciones lineales; para $p\ne2$ no
+hay sustituto.
+\item \emph{Multiplicidades.} En un intervalo todos los autovalores son
+simples. En $n\ge2$ las simetrías producen autovalores múltiples cuyo
+conjunto de autofunciones no se conoce; falta (III). Ni siquiera se sabe si
+hay finitos autovalores por debajo de un nivel dado.
+\end{enumerate}
+
+\subsection{La prueba de la parte baja: por qué no llega a \texorpdfstring{$\lambda_3$}{λ3}}
+El argumento del Teorema~\ref{thm:bajo} usa que \emph{toda} autofunción de
+$\mu\ne\lambda_1$ cambia de signo, lo que da un certificado de tamaño $2$
+($u^+,u^-$). Para llegar a $\lambda_3$ haría falta un certificado de tamaño
+$3$ para cada autovalor $\mu>\lambda_2$. Los candidatos fallan:
+\begin{enumerate}[label=(\alph*)]
+\item una autofunción de $\mu>\lambda_2$ puede tener \emph{solo dos} dominios
+nodales: por ejemplo $\lv(p;R_a)$ y $\lh(p;R_a)$, que son mayores que
+$\lambda_2$ para $p>2$ próximo a $2$ y $a$ próximo a $1$
+(Sección~\ref{sec:bobkov});
+\item no se pueden combinar $u^\pm$ con autofunciones de autovalores menores
+(por ejemplo $\varphi_1$), porque los soportes se solapan
+(\S\ref{ss:fallalineal}(b));
+\item el análogo de ``toda autofunción de $\mu\ne\lambda_1$ cambia de signo''
+sería ``toda autofunción de $\mu>\lambda_2$ tiene al menos tres dominios
+nodales'', que es falso por (a).
+\end{enumerate}
+Y esto es coherente con \eqref{eq:pobres}: las autofunciones de los
+autovalores no LS tienen pocos dominios nodales; en el ejemplo de Bobkov,
+dos.
+
+\subsection{Conclusión}
+Por el Teorema~\ref{thm:bobkov} (y por los resultados de la
+Sección~\ref{sec:primerorden}), si se validan los pasos numéricos, el enunciado
+``$\sig=\sigLS$ para todo $\Omega$'' es \emph{falso} en dimensión $\ge2$ y no
+puede tener prueba. El mecanismo es el del Teorema~\ref{thm:conteo}: al
+perder (I)--(III), nada impide que un autovalor se desdoble en más ramas
+de las que el género puede contar.
+
+\begin{remark}[El caso periódico como test]
+En una circunferencia de longitud $T$ con potencial pequeño, los valores LS
+son $\lambda_1$ (cerca de $0$) y parejas $\lambda_{2k}\le\lambda_{2k+1}$ cerca de
+$(p-1)(2k\pi_p/T)^p$. Si $\mu$ es un autovalor no LS del racimo $k$-ésimo,
+$a(\mu)=2k$, y por \eqref{eq:pobres} sus autofunciones tienen a lo sumo $2k$
+dominios nodales. Si tienen $2k$ (lo esperable por continuidad), al
+certificado nodal le falta \emph{exactamente una} función: la ``dimensión
+extra'' que sin potencial daban las traslaciones (una circunferencia de
+autofunciones, de género $2$) desaparece al perturbar.
+\end{remark}
+
+
+%=====================================================================
+\section{Análisis de primer orden en \texorpdfstring{$p=2$}{p=2}: autovalores no LS en toda dimensión}\label{sec:primerorden}
+%=====================================================================
+
+En esta sección convertimos el principio de conteo en un criterio que se
+puede \emph{calcular}. La idea es estudiar qué pasa con los autovalores
+cuando $p$ se aparta un poco de $2$, a primer orden en $p-2$.
+
+\begin{idea}[El plan]
+Partimos de un autovalor $\lambda^*$ del Laplaciano de multiplicidad $m\ge2$,
+con autoespacio $V$. Cuando $p$ se separa de $2$:
+\begin{itemize}
+\item las ramas de reflexión $\mu^i(p)$ (como $\lv,\lh$) se mueven con
+``velocidad'' $G(v_i)$, donde $G$ es la derivada en $p$ del cociente de
+Rayleigh y $v_i\in V$ es la autofunción de la celda correspondiente;
+\item el valor LS más bajo del racimo puede moverse con velocidad
+$\min_VG$ (si $p>2$) o $\max_VG$ (si $p<2$).
+\end{itemize}
+Si el mínimo (o máximo) de $G$ en $V$ no está en ninguna dirección de
+reflexión, el valor LS más bajo se separa de las $m$ ramas de reflexión;
+tenemos $m+1$ autovalores distintos donde solo caben $m$ valores LS, y el
+principio de conteo hace el resto.
+\end{idea}
+
+Con este método probamos la existencia de autovalores no LS en rectángulos
+fijos, para todo $p$ de un intervalo a la derecha o a la izquierda de $2$
+(Teorema~\ref{thm:rect}), y en cajas de cualquier dimensión
+(Teorema~\ref{thm:conjlocal}). Estos resultados dependen de una hipótesis de
+regularidad, (H8), y de doce integrales calculadas numéricamente.
+
+\subsection{Herramientas generales}
+
+\begin{lemma}[El espectro es cerrado]\label{lem:cerrado}
+Para todo abierto acotado $\Omega$, $\sig_p(\Omega)$ es cerrado.
+\end{lemma}
+
+\begin{proof}
+Sea $\lambda^{(j)}\in\sig$, $\lambda^{(j)}\to\mu$, con autofunciones $u_j\in\Sp$. Como
+$\E(u_j)=\lambda^{(j)}$ está acotado, una subsucesión converge débilmente en $\W$ y
+fuertemente en $L^p$ a algún $u\in\Sp$. Probando la ecuación de $u_j$ con
+$u_j-u$,
+$\int|\nabla u_j|^{p-2}\nabla u_j\cdot\nabla(u_j-u)=\lambda^{(j)}\int|u_j|^{p-2}u_j(u_j-u)\to0$.
+La propiedad $(S_+)$ (Lema~\ref{lem:S+}) convierte esto en convergencia
+fuerte $u_j\to u$ en $\W$, y pasando al límite en la ecuación, $u$ es
+autofunción de $\mu$.
+\end{proof}
+
+\begin{lemma}[Reflexión en mallas de cajas]\label{lem:reflexion}
+Sea $Q=\prod_{i=1}^n(0,a_i)$, $j\in\N^n$ y $T=\prod_i(0,a_i/j_i)$ una celda de
+la malla. Entonces $\lambda_1(p;T)$ es un autovalor de $Q$ para todo $p$. La
+autofunción es la primera autofunción $\varphi$ de $T$, copiada en cada celda
+$\tau$ por reflexiones y con signo $\varepsilon_\tau=\pm1$ alternado como en un
+tablero de ajedrez (Figura~\ref{fig:malla}). Para $p=2$ es
+$\prod_i\sin(j_i\pi x_i/a_i)$.
+\end{lemma}
+
+\begin{idea}
+Al probar la ecuación con una función $v$, la integral sobre $Q$ se parte en
+celdas y cada celda se lleva a $T$ por una reflexión. Todo se reduce a la
+ecuación de $\varphi$ en $T$ con la función test
+$w=\sum_\tau\varepsilon_\tau v\circ g_\tau$, y $w$ se anula en el borde de $T$
+porque las contribuciones de celdas vecinas se cancelan (tienen signos
+opuestos y coinciden sobre la pared común).
+\end{idea}
+
+\begin{proof}
+\paso{1} Las celdas son $\tau=\prod_i(m_ia_i/j_i,(m_i+1)a_i/j_i)$. Sea
+$g_\tau:T\to\tau$ la isometría que en la coordenada $i$ es la traslación
+$x_i\mapsto x_i+m_ia_i/j_i$ si $m_i$ es par y la reflexión
+$x_i\mapsto(m_i+1)a_i/j_i-x_i$ si $m_i$ es impar; y $\varepsilon_\tau=(-1)^{\sum m_i}$.
+Así, si $\tau'$ es la celda vecina a $\tau$ al otro lado de una pared, $g_{\tau'}$
+es la composición de $g_\tau$ con la reflexión respecto de esa pared. Sea
+$u=\varepsilon_\tau\varphi\circ g_\tau^{-1}$ en $\tau$. Cada pieza está en
+$W^{1,p}_0(\tau)$; extendidas por cero y sumadas, dan $u\in W^{1,p}_0(Q)$.
+\paso{2} Sea $v\in C^\infty_c(Q)$ y $w=\sum_\tau\varepsilon_\tau v\circ g_\tau$ (en
+$\overline T$). Cambiando variables en cada celda,
+\[
+\int_Q|\nabla u|^{p-2}\nabla u\cdot\nabla v=\int_T|\nabla\varphi|^{p-2}\nabla\varphi\cdot\nabla w,
+\qquad \int_Q|u|^{p-2}uv=\int_T\varphi^{p-1}w .
+\]
+\paso{3} $w$ es lipschitziana y se anula en $\partial T$. Sea $\xi$ en una cara
+de $T$. Para cada celda $\tau$, $g_\tau(\xi)$ está en una pared de la malla.
+Si esa pared es parte de $\partial Q$, $v(g_\tau\xi)=0$. Si es interior, la
+celda $\tau'$ del otro lado de la pared cumple $g_{\tau'}(\xi)=g_\tau(\xi)$ y
+$\varepsilon_{\tau'}=-\varepsilon_\tau$: los dos términos se cancelan. Luego
+$w(\xi)=0$, y como $w$ es lipschitziana y se anula en $\partial T$, $w\in W^{1,p}_0(T)$ (Lema~\ref{lem:reticulo}(b)).
+\paso{4} Por la ecuación de $\varphi$ en $T$ con función test $w$, los dos lados
+del Paso~2 son iguales salvo el factor $\lambda_1(p;T)$. Por densidad, vale
+para toda $v\in W^{1,p}_0(Q)$.
+\end{proof}
+
+\begin{proposition}[Estabilidad en $p$]\label{prop:estab}
+Sea $\Omega$ fijo y $p\mapsto\mu(p)\in\sig_p(\Omega)$ continua en un intervalo
+$I$ (por ejemplo una rama de reflexión, continua por \cite{Lin93}). Entonces
+el conjunto de los $p\in I$ con $\mu(p)$ no LS es abierto.
+\end{proposition}
+
+\begin{proof}
+Sea $\mu(p_0)$ no LS y supongamos que hay $p_n\to p_0$ con
+$\mu(p_n)=\lambda_{k_n}(p_n)$. Tomemos $K$ con $\lambda_K(p_0)>\mu(p_0)+1$; por
+continuidad, $\lambda_K(p_n)>\mu(p_n)$ para $n$ grande, así que $k_n<K$. Pasando a
+una subsucesión, $k_n=k$ fijo, y en el límite $\mu(p_0)=\lambda_k(p_0)$:
+contradicción.
+\end{proof}
+
+\subsection{Continuidad de los valores LS en \texorpdfstring{$p=2$}{p=2}}
+El principio de conteo necesita que los $\lambda_j(p)$ dependan
+continuamente de $p$. En general esto es un teorema de Degiovanni--Marzocchi
+\cite{DM15}; en el punto $p=2$ y para cajas lo probamos directamente.
+
+\begin{proposition}\label{prop:cont2}
+Sea $Q\subset\R^n$ una caja (más en general, un abierto acotado con frontera
+lipschitziana cuyas autofunciones del Laplaciano sean lipschitzianas).
+Entonces, para todo $j$, $\lambda_j(p;Q)\to\lambda_j(2;Q)$ cuando $p\to2$.
+\end{proposition}
+
+\begin{idea}
+Hacia arriba: la esfera del subespacio $\mathrm{span}\{e_1,\dots,e_j\}$ sirve
+para todo $p$, y en ella $R_p\to R_2$ uniformemente. Hacia abajo: todo conjunto
+de género $j$ contiene una función ``ortogonal'' a $e_1,\dots,e_{j-1}$, y el
+mínimo de $R_p$ sobre esas funciones no puede caer por debajo de $\mu_j$ en
+el límite, por compacidad.
+\end{idea}
+
+\begin{proof}
+Usamos la notación del Teorema~\ref{thm:p2}: $e_i$ y $\mu_i=\lambda_i(2)$.
+\paso{1 (cota superior)} Sea $K=\{u\in\mathrm{span}\{e_1,\dots,e_j\}:\|u\|_2=1\}$.
+Las $e_i$ son lipschitzianas y nulas en $\partial Q$, luego están en
+$W^{1,p}_0(Q)$ para todo $p$ (Lema~\ref{lem:reticulo}(b)). Normalizado en $L^p$, $K$
+da un conjunto de género $j$, luego
+$\lambda_j(p)\le\max_KR_p$. Como las $e_i$ son lipschitzianas, en $K$ los
+gradientes están acotados y $\int|u|^p$ está acotada inferiormente, así que
+$R_p\to R_2$ uniformemente en $K$ y $\max_KR_p\to\max_KR_2=\mu_j$. Luego
+$\limsup_{p\to2}\lambda_j(p)\le\mu_j$.
+\paso{2 (reducción de la cota inferior)} Sea $Y=\{u:\int ue_i=0,\
+i<j\}$, que es cerrado de codimensión $j-1$ en $W^{1,p}_0(Q)$ (las $e_i$ son
+acotadas). Todo $A\in\Sigma_j$ corta a $Y$ (Proposición~\ref{prop:genero}(iv)),
+luego $\lambda_j(p)\ge\Lambda(p):=\inf\{R_p(u):u\in Y\setminus\{0\}\}$. Basta ver que
+$\liminf\Lambda(p)\ge\mu_j$. Tomamos $p_n\to2$ y $u_n\in Y$ con
+$\|u_n\|_{p_n}=1$ y $R_{p_n}(u_n)\le\Lambda(p_n)+|p_n-2|$; podemos suponer
+$\Lambda(p_n)$ acotada (por el Paso~1).
+\paso{3 ($p_n\downarrow2$)} Por Hölder, $\|\nabla u_n\|_2\le|Q|^{\frac12-\frac1{p_n}}\|\nabla u_n\|_{p_n}$
+está acotada; una subsucesión converge débilmente en $H^1_0$ y fuertemente
+en $L^2$ a $u\in Y$. Además $\|u\|_2=1$: por un lado
+$\|u_n\|_2\le|Q|^{\frac12-\frac1{p_n}}$; por otro, si $r>2$ es tal que $(u_n)$
+está acotada en $L^r$ (Sobolev en $H^1_0$), la interpolación
+$1=\|u_n\|_{p_n}\le\|u_n\|_2^{\theta_n}\|u_n\|_r^{1-\theta_n}$ con $\theta_n\to1$
+da $\liminf\|u_n\|_2\ge1$. Así
+\[
+\begin{aligned}
+\mu_j\le R_2(u)&\le\liminf\|\nabla u_n\|_2^2\le\liminf|Q|^{1-\frac2{p_n}}\|\nabla u_n\|_{p_n}^2\\
+&\le\liminf\big(\Lambda(p_n)+|p_n-2|\big)^{2/p_n}=\liminf\Lambda(p_n),
+\end{aligned}
+\]
+donde la primera desigualdad es la del Paso~5 del Teorema~\ref{thm:p2}.
+\paso{4 ($p_n\uparrow2$)} Ahora $u_n$ está acotada en $W^{1,q}_0$ para cada
+$q<2$ fijo, con $\|\nabla u_n\|_q\le|Q|^{\frac1q-\frac1{p_n}}\|\nabla u_n\|_{p_n}$.
+Una subsucesión converge débilmente en $W^{1,q}_0$ (para todo $q<2$, por un
+argumento diagonal) y fuertemente en $L^2$ (Rellich, ya que $q^*>2$ si $q$ está
+cerca de $2$) a algún $u\in Y$. Además $\|u\|_2=1$: ahora Hölder da
+$1=\|u_n\|_{p_n}\le|Q|^{\frac1{p_n}-\frac12}\|u_n\|_2$, luego $\liminf\|u_n\|_2\ge1$; y si
+$r\in(2,q^*)$, $(u_n)$ está acotada en $L^r$ (Sobolev en $W^{1,q}_0$), y la
+interpolación $\|u_n\|_2\le\|u_n\|_{p_n}^{\theta_n}\|u_n\|_r^{1-\theta_n}$ con
+$\theta_n\to1$ da $\limsup\|u_n\|_2\le1$. Por semicontinuidad,
+$\|\nabla u\|_q\le|Q|^{\frac1q-\frac12}\liminf\Lambda(p_n)^{1/p_n}$ para todo $q<2$;
+haciendo $q\uparrow2$ y usando el lema de Fatou
+($\int|\nabla u|^2\le\liminf_{q\uparrow2}\int|\nabla u|^q$), $\nabla u\in L^2$ y
+$\|\nabla u\|_2^2\le\liminf\Lambda(p_n)$. Falta ver que $u\in H^1_0(Q)$: la
+extensión por cero $\tilde u$ de $u$ está en $W^{1,q}(\R^n)$ con gradiente
+$\nabla u\,\chi_Q\in L^2$, luego $\tilde u\in H^1(\R^n)$ y se anula fuera de $Q$;
+como $Q$ es lipschitziano, esto implica $u\in H^1_0(Q)$ (C4). Otra vez
+$\mu_j\le R_2(u)\le\liminf\Lambda(p_n)$.
+\end{proof}
+
+\subsection{El funcional \texorpdfstring{$G$}{G}}
+Para una función lipschitziana $u\ne0$ que se anula en $\partial\Omega$, la
+función $p\mapsto R_p(u)=\int|\nabla u|^p/\int|u|^p$ es infinitamente
+derivable. Su derivada en $p=2$ es
+\begin{equation}\label{eq:G}
+G(u):=\frac{d}{dp}R_p(u)\Big|_{p=2}
+=\frac{\int_\Omega|\nabla u|^2\ln|\nabla u|-R_2(u)\int_\Omega u^2\ln|u|}{\int_\Omega u^2}
+\end{equation}
+(derivando $|s|^p=e^{p\ln|s|}$). Así, para $p$ cerca de $2$,
+\[
+R_p(u)\approx R_2(u)+(p-2)\,G(u).
+\]
+$G$ es par y no cambia al multiplicar $u$ por una constante. Al dilatar el
+dominio, si $u_t(x)=u(x/t)$ en $t\Omega$,
+\begin{equation}\label{eq:Gescala}
+G_{t\Omega}(u_t)=t^{-2}\big(G_\Omega(u)-R_2(u)\ln t\big),
+\end{equation}
+porque $R_p(u_t)=t^{-p}R_p(u)$.
+
+\subsection{La derivada del primer autovalor}
+Necesitamos saber que el primer autovalor de una celda se mueve, a primer
+orden, con velocidad $G$ de su autofunción. Para eso hace falta una cota
+del gradiente de las primeras autofunciones que no dependa de $p$:
+
+\begin{enumerate}[label=\textup{(H8)},leftmargin=*]
+\item\label{H:lip} Si $T$ es una caja y $\varphi_p>0$ es su primera
+autofunción con $\|\varphi_p\|_{L^p}=1$, existen $\delta,M>0$ tales que
+$\|\nabla\varphi_p\|_\infty\le M$ para $|p-2|<\delta$.
+\end{enumerate}
+
+La deducimos de la estimación \emph{interior} del gradiente de
+DiBenedetto--Tolksdorf--Lieberman, en la forma (con constantes uniformes en
+$p$) que se recoge en el Apéndice~\ref{app:clasicos}, (C9).
+
+\begin{proposition}\label{prop:H8}
+(C9) implica (H8).
+\end{proposition}
+
+\begin{idea}
+Una caja tiene la ventaja de que, reflejando la autofunción de forma impar a
+través de las caras, se obtiene una solución de la misma ecuación en todo
+$\R^n$ (periódica). Así no hay borde, y la estimación interior, aplicada en
+cualquier bola, da una cota global.
+\end{idea}
+
+\begin{proof}
+\paso{1 (normalización en $L^\infty$)} Sea $\psi_p=\varphi_p/\|\varphi_p\|_\infty$,
+de modo que $0\le\psi_p\le1$ y $-\Delta_p\psi_p=\lambda_1(p)\psi_p^{p-1}$, con
+$\lambda_1(p)\le\Lambda$ para $|p-2|<\delta$ (Proposición~\ref{prop:cont2}).
+\paso{2 (reflexión)} Sea $\Psi$ la extensión de $\psi_p$ a $\R^n$ por
+reflexiones impares a través de las caras de $T$ (como en el
+Lema~\ref{lem:reflexion}, con infinitas celdas). Para $v\in C^\infty_c(\R^n)$,
+el soporte de $v$ corta solo a finitas celdas, y el argumento del
+Lema~\ref{lem:reflexion} (Pasos 2--4) muestra que
+$\int|\nabla\Psi|^{p-2}\nabla\Psi\cdot\nabla v=\lambda_1(p)\int|\Psi|^{p-2}\Psi v$. Es
+decir (como $\Psi\in W^{1,p}_{\mathrm{loc}}(\R^n)$, por el Paso~1 del
+Lema~\ref{lem:reflexion} aplicado a cajas grandes), $\Psi$ es solución débil en
+todo $\R^n$, con $|\Psi|\le1$.
+\paso{3 (cota global)} Por (C9), en cada bola $B_1(x_0)$ se tiene
+$|\nabla\Psi|\le C$, con $C$ que depende solo de $n$ y de cotas para $p$ y
+$\Lambda$. Luego $\|\nabla\psi_p\|_\infty\le C$.
+\paso{4 (vuelta a la normalización en $L^p$)} Sea $x_0$ un punto de máximo de
+$\psi_p$ ($\psi_p(x_0)=1$). Como $\psi_p$ es $C$-lipschitziana y se anula en
+$\partial T$, la bola $B=B_{1/(2C)}(x_0)$ está en $T$ y en ella $\psi_p\ge\frac12$.
+Así $\|\psi_p\|_p\ge\frac12|B|^{1/p}\ge c_0>0$, y
+$\|\nabla\varphi_p\|_\infty=\|\nabla\psi_p\|_\infty/\|\psi_p\|_p\le C/c_0=:M$.
+\end{proof}
+
+\begin{lemma}\label{lem:deriv}
+Bajo (H8), $p\mapsto\lambda_1(p;T)$ es derivable en $p=2$ y su derivada es
+$G(\varphi_2)$.
+\end{lemma}
+
+\begin{idea}
+Dos desigualdades. Usar $\varphi_2$ como función test da
+$\lambda_1(p)\le R_p(\varphi_2)$, y usar $\varphi_p$ en el problema con $p=2$ da
+$\lambda_1(2)\le R_2(\varphi_p)$. Restando, el cociente incremental de
+$\lambda_1$ queda entre derivadas de $R$ en $\varphi_2$ y en $\varphi_p$; como
+$\varphi_p\to\varphi_2$, ambas tienden a $G(\varphi_2)$.
+\end{idea}
+
+\begin{proof}
+\paso{1 ($\varphi_p\to\varphi_2$)} Por (H8) y $\varphi_p=0$ en $\partial T$, las
+$\varphi_p$ son equilipschitzianas y equiacotadas. Como $|s^p-s^2|\le C|p-2|$
+para $s\in[0,M]$, se tiene $\int|\nabla\varphi_p|^2=\lambda_1(p)+O(|p-2|)$ y
+$\int\varphi_p^2=1+O(|p-2|)$. Dada $p_n\to2$, por Arzelà--Ascoli una
+subsucesión converge uniformemente a $\varphi\ge0$ con $\int\varphi^2=1$, y los
+gradientes convergen débilmente en $L^2$. Como $\lambda_1(p)\le R_p(\varphi_2)\to\lambda_1(2)$,
+\[
+\lambda_1(2)\le\int|\nabla\varphi|^2\le\liminf\int|\nabla\varphi_{p_n}|^2\le\limsup\lambda_1(p_n)\le\lambda_1(2).
+\]
+Luego $\varphi$ es primera autofunción normalizada no negativa, o sea
+$\varphi=\varphi_2$ (Proposición~\ref{prop:primero}); y las normas
+$\|\nabla\varphi_{p_n}\|_2$ convergen a $\|\nabla\varphi_2\|_2$, lo que junto con la
+convergencia débil da $\nabla\varphi_{p_n}\to\nabla\varphi_2$ en $L^2$ y, para una
+subsucesión, casi en todo punto. Como el límite es único, argumentando por
+subsucesiones se ve que toda la familia converge.
+\paso{2 (las dos cotas)} Escribiendo $R_p(u)-R_2(u)=\int_2^p\partial_rR_r(u)\,dr$,
+de $\lambda_1(p)\le R_p(\varphi_2)$ y $\lambda_1(2)\le R_2(\varphi_p)$ resulta, para
+$p>2$,
+\[
+\frac1{p-2}\int_2^p\partial_rR_r(\varphi_p)\,dr\ \le\ \frac{\lambda_1(p)-\lambda_1(2)}{p-2}\ \le\ \frac1{p-2}\int_2^p\partial_rR_r(\varphi_2)\,dr,
+\]
+y las mismas desigualdades al revés para $p<2$.
+\paso{3 (límite)} $\partial_rR_r(u)$ se escribe con las integrales de
+$|\nabla u|^r\ln|\nabla u|$, $|\nabla u|^r$, $|u|^r\ln|u|$ y $|u|^r$. Para
+$u=\varphi_p$ los integrandos están acotados uniformemente (porque
+$|\nabla\varphi_p|\le M$ y $|\varphi_p|\le C$) y convergen casi en todo punto a
+los de $\varphi_2$ con $r=2$; por convergencia dominada,
+$\partial_rR_r(\varphi_p)\to G(\varphi_2)$ uniformemente en $r$ entre $2$ y $p$.
+Los dos extremos tienden a $G(\varphi_2)$.
+\end{proof}
+
+\subsection{Cuánto puede bajar el valor LS más bajo}
+\begin{proposition}\label{prop:cotaLS}
+Usamos la notación del Teorema~\ref{thm:p2}: $e_j$ autofunciones del
+Laplaciano, $\mu_j=\lambda_j(2)$ sus autovalores, $c_j=\int ue_j$. Sea
+$\lambda^*=\lambda_k(2)$ un autovalor con $\lambda_{k-1}(2)<\lambda^*$ y autoespacio $V$,
+y supongamos que las autofunciones $e_1,\dots,e_{k-1}$ de los autovalores menores y las de $V$ son
+lipschitzianas (así ocurre en cajas). Entonces, para todo $v^*\in V\setminus\{0\}$,
+\[
+\lambda_k(p)\ \le\ \lambda^*+(p-2)\,G(v^*)+o(|p-2|)\qquad(p\to2),
+\]
+con $o(\cdot)$ uniforme en $v^*$. En particular, $\lambda_k(p)\le\lambda^*+(p-2)\min_VG+o(p-2)$
+si $p>2$, y $\lambda_k(p)\le\lambda^*-(2-p)\max_VG+o(2-p)$ si $p<2$.
+\end{proposition}
+
+\begin{idea}
+La esfera de $Z=\mathrm{span}\{e_1,\dots,e_{k-1},v^*\}$ tiene género $k$, así que
+$\lambda_k(p)$ es como mucho el máximo de $R_p$ en ella. Para $p=2$ ese máximo
+es $\lambda^*$ y se alcanza solo en $\pm v^*$, con una caída cuadrática al
+alejarse. Al pasar a $p$, el máximo se mueve como mucho un poco, y su valor
+cambia en $(p-2)G(v^*)$ más términos de orden superior.
+\end{idea}
+
+\begin{proof}
+Normalizamos $\|v^*\|_2=1$ y sea $Z=\mathrm{span}\{e_1,\dots,e_{k-1},v^*\}$. Sea
+$K=\{u\in Z:\|u\|_2=1\}$ (compacto). Las
+normalizaciones en $L^p$ de los elementos de $K$ forman un conjunto de género
+$k$, y $\lambda_k(p)\le\max_KR_p$. Escribimos $u\in K$ como
+$u=\sum_{j<k}c_je_j+c\,v^*$, con $\sum c_j^2+c^2=1$, y llamamos $s^2=1-c^2$ (la
+``parte de $u$ fuera de $v^*$'').
+\paso{1 (caída cuadrática en $p=2$)} Por \eqref{eq:parseval},
+$R_2(u)=\sum\mu_jc_j^2+\lambda^*c^2\le\lambda^*-\delta_0s^2$, con
+$\delta_0=\lambda^*-\lambda_{k-1}(2)>0$.
+\paso{2 (Taylor en $p$)} En $K$ los gradientes están acotados por una
+constante $M$ y $\int|u|^p\ge c_0>0$, de modo que $|\partial_p^2R_p(u)|\le C$;
+así $R_p(u)\le R_2(u)+(p-2)G(u)+C(p-2)^2$ en $K$.
+\paso{3 ($G$ casi lipschitziano)} La función $f(s)=\frac12s\ln s$ cumple
+$|f(a)-f(b)|\le C\omega(|a-b|)$ en $[0,M^2]$, con $\omega(r)=r(1+|\ln r|)$. Como
+$Z$ tiene dimensión finita, $\|\nabla u-\nabla v\|_\infty+\|u-v\|_\infty\le C\|u-v\|_2$
+en $Z$, y de ahí sale
+$|G(u)-G(v)|\le C\omega(\|u-v\|_2)$ en $K$. Si $c\ge0$ (si no, se cambia $v^*$
+por $-v^*$), $\|u-v^*\|_2^2=(1-c)^2+s^2\le2s^2$.
+\paso{4 (juntar)} Con $t=|p-2|$,
+\[
+R_p(u)\le\lambda^*+(p-2)G(v^*)\ \underbrace{-\ \delta_0s^2+Ct\,\omega(\sqrt2s)}_{\le\ C't^2\ln^2t}\ +Ct^2 .
+\]
+El máximo en $s\in[0,1]$ de la parte señalada es de orden $t^2\ln^2t$
+(se alcanza para $s\approx t|\ln t|$), que es $o(t)$.
+\end{proof}
+
+\subsection{El criterio}
+\begin{theorem}[Criterio de primer orden]\label{thm:primerorden}
+Sea $Q$ una caja y $\lambda^*$ un autovalor del Laplaciano en $Q$ de
+multiplicidad $m\ge2$, con autoespacio $V=\mathrm{span}\{v_1,\dots,v_m\}$ formado
+por productos de senos $v_i$. Sea $T_i$ la celda de $v_i$ y
+$\mu^i(p)=\lambda_1(p;T_i)$, que es autovalor de $Q$ (Lema~\ref{lem:reflexion}).
+Supongamos (H8) y:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item los números $G(v_1),\dots,G(v_m)$ son distintos;
+\item \emph{(para $p>2$)} hay $v^*\in V$ con $G(v^*)<\min_iG(v_i)$;\quad
+\emph{(para $p<2$)} hay $v^*\in V$ con $G(v^*)>\max_iG(v_i)$.
+\end{enumerate}
+Entonces existe $\delta>0$ tal que, para todo $p\in(2,2+\delta)$ (resp.
+$p\in(2-\delta,2)$), alguno de los $\mu^i(p)$ es un autovalor no LS de $Q$.
+\end{theorem}
+
+\begin{proof}
+Caso $p>2$ (el otro es igual). Sea $\lambda^*=\lambda_k(2)=\dots=\lambda_{k+m-1}(2)$.
+\paso{1 (ventana)} Por la continuidad en $p=2$ de los $\lambda_j$
+(Proposición~\ref{prop:cont2}) y el Teorema~\ref{thm:conteo}, hay una ventana
+$J=(\lambda^*-\varepsilon,\lambda^*+\varepsilon)$ que, para $p$ cerca de $2$,
+contiene a lo sumo $m$ valores LS distintos.
+\paso{2 (velocidades)} Por el Lema~\ref{lem:deriv},
+$\mu^i(p)=\lambda^*+(p-2)G(v_i)+o(p-2)$ (la autofunción de $T_i$ y su reflexión
+$v_i$ tienen el mismo $R_p$ para todo $p$, luego la misma $G$). Por la
+Proposición~\ref{prop:cotaLS}, $\lambda_k(p)\le\lambda^*+(p-2)G(v^*)+o(p-2)$.
+\paso{3 (separación)} Sea $\gamma>0$ el menor de los números
+$\min_iG(v_i)-G(v^*)$ y $|G(v_i)-G(v_l)|$ ($i\ne l$). Para $p-2$ pequeño, todos
+los errores son menores que $\gamma(p-2)/3$, de modo que $\lambda_k(p)<\mu^i(p)$
+para todo $i$ y los $\mu^i(p)$ son distintos entre sí. Todos están en $J$.
+\paso{4 (conteo)} Hay $m+1$ autovalores distintos en $J$, y $\lambda_k(p)$ es LS.
+Si todos los $\mu^i(p)$ fueran LS, $J$ contendría $m+1$ valores LS distintos:
+contradicción.
+\end{proof}
+
+\begin{remark}[El cuadrado]\label{rem:cuadrado}
+En $(0,1)^2$ con $\lambda^*=5\pi^2$, el autoespacio es
+\[
+V=\mathrm{span}\{\sin2\pi x\sin\pi y,\ \sin\pi x\sin2\pi y\}.
+\]
+Numéricamente, $G=88.0204$ en las direcciones de los
+semicuadrados (el máximo de $G$ en $V$) y $G=85.9286$ en las diagonales (el
+mínimo); ver la Figura~\ref{fig:G}. Son exactamente la mitad de los números
+$176.04$ y $171.86$ de \cite{Bob26a}. Como $G$ no depende de la
+normalización de $u$, la diferencia debe venir de una definición distinta de
+la cantidad derivada (por ejemplo, usar el logaritmo de $|\nabla u|^2$ en vez
+del de $|\nabla u|$); el orden,
+que es lo que importa, es el mismo. Aquí el criterio no se aplica: los dos
+semicuadrados son congruentes (falla (a)), y el mínimo y el máximo están en
+direcciones de reflexión (falla (b)). Por eso Bobkov tiene que deformar el
+cuadrado. Por otra parte, la Proposición~\ref{prop:cotaLS} ``predice'' que
+$\lambda_2(p)$ sigue la dirección diagonal si $p>2$ y la de los semicuadrados
+si $p<2$, como en la conjetura de Kawohl.
+\end{remark}
+
+\subsection{Rectángulos con degeneraciones accidentales}
+En $R_a=(0,a)\times(0,1)$, los modos $(j,k)$ y $(j',k')$ tienen el mismo
+autovalor si $a^2=(j'^2-j^2)/(k^2-k'^2)$, y en general sus celdas
+$(0,a/j)\times(0,1/k)$ y $(0,a/j')\times(0,1/k')$ \emph{no} son congruentes:
+eso da la hipótesis (a) gratis. Exploramos los 47 casos con índices $\le5$,
+$1\le a^2\le6$ y multiplicidad exactamente $2$, calculando $G$ sobre la
+circunferencia $\cos\theta\,v_1+\sin\theta\,v_2$. Elegimos los casos de la Tabla~\ref{tab:G}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Caso & $a^2$ & modos & $G(v_1)$ & $G(v_2)$ & $G(v^*)$ & $\theta^*$ & tipo\\
+\midrule
+A ($p>2$) & $8/3$ & $(1,2)$, $(3,1)$ & $77.28253$ & $73.56215$ & $72.44957$ & $1.00094$ & mín.\\
+B ($p<2$) & $7/5$ & $(3,3)$, $(4,2)$ & $347.59866$ & $353.47883$ & $357.02865$ & $0.92875$ & máx.\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\caption{Valores de $G$ en los dos rectángulos elegidos;
+$v^*=\cos\theta^*v_1+\sin\theta^*v_2$, con $v_1,v_2$ normalizados en
+$L^2$.}\label{tab:G}
+\end{table}
+
+En A, $\lambda^*=\frac{35}8\pi^2$ y $3j^2+8k^2=35$ solo tiene las soluciones
+$(1,2),(3,1)$; en B, $\lambda^*=\frac{108}7\pi^2$ y $5j^2+7k^2=108$ solo tiene
+$(3,3),(4,2)$. Las integrales se calcularon con cuadratura de
+Gauss--Legendre compuesta con $150^2$, $300^2$ y $600^2$ paneles, que coinciden
+en los cinco decimales mostrados (Apéndice~\ref{app:codigo}). Los márgenes son
+$\approx1.11$ (A) y $\approx3.55$ (B), muy por encima del error observado, pero
+\emph{no} hemos hecho una verificación con aritmética de intervalos.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=a1,width=5.3cm,height=4.4cm,xmin=0,xmax=3.1416,xtick={0,1.5708,3.1416},
+ xticklabels={$0$,$\frac\pi2$,$\pi$},title={\small Cuadrado},ylabel={\small $G$},tick label style={font=\scriptsize}]
+\addplot[thick,black] coordinates {(0.0000,88.0204) (0.0524,87.9986) (0.1047,87.9340) (0.1571,87.8295) (0.2094,87.6892) (0.2618,87.5189) (0.3142,87.3254) (0.3665,87.1164) (0.4189,86.9004) (0.4712,86.6862) (0.5236,86.4829) (0.5760,86.2997) (0.6283,86.1453) (0.6807,86.0277) (0.7330,85.9538) (0.7854,85.9286) (0.8378,85.9538) (0.8901,86.0277) (0.9425,86.1453) (0.9948,86.2997) (1.0472,86.4829) (1.0996,86.6862) (1.1519,86.9004) (1.2043,87.1164) (1.2566,87.3254) (1.3090,87.5189) (1.3614,87.6892) (1.4137,87.8295) (1.4661,87.9340) (1.5184,87.9986) (1.5708,88.0204) (1.6232,87.9986) (1.6755,87.9340) (1.7279,87.8295) (1.7802,87.6892) (1.8326,87.5189) (1.8850,87.3254) (1.9373,87.1164) (1.9897,86.9004) (2.0420,86.6862) (2.0944,86.4829) (2.1468,86.2997) (2.1991,86.1453) (2.2515,86.0277) (2.3038,85.9538) (2.3562,85.9286) (2.4086,85.9538) (2.4609,86.0277) (2.5133,86.1453) (2.5656,86.2997) (2.6180,86.4829) (2.6704,86.6862) (2.7227,86.9004) (2.7751,87.1164) (2.8274,87.3254) (2.8798,87.5189) (2.9322,87.6892) (2.9845,87.8295) (3.0369,87.9340) (3.0892,87.9986) (3.1416,88.0204)};
+\addplot[only marks,mark=*,red,mark size=1.6pt] coordinates {(0,88.0204)(1.5708,88.0204)(3.1416,88.0204)};
+\addplot[only marks,mark=square*,ForestGreen,mark size=1.6pt] coordinates {(0.7854,85.9286)(2.3562,85.9286)};
+\end{axis}
+\begin{axis}[at={(a1.east)},anchor=west,xshift=0.9cm,name=a2,width=5.3cm,height=4.4cm,xmin=0,xmax=3.1416,xtick={0,1.5708,3.1416},
+ xticklabels={$0$,$\frac\pi2$,$\pi$},title={\small Caso A ($a^2=8/3$)},tick label style={font=\scriptsize}]
+\addplot[thick,black] coordinates {(0.0000,77.2825) (0.0524,77.2528) (0.1047,77.1637) (0.1571,77.0162) (0.2094,76.8115) (0.2618,76.5525) (0.3142,76.2454) (0.3665,75.8986) (0.4189,75.5225) (0.4712,75.1283) (0.5236,74.7275) (0.5760,74.3317) (0.6283,73.9515) (0.6807,73.5968) (0.7330,73.2763) (0.7854,72.9981) (0.8378,72.7702) (0.8901,72.5993) (0.9425,72.4914) (0.9948,72.4500) (1.0472,72.4748) (1.0996,72.5578) (1.1519,72.6793) (1.2043,72.8227) (1.2566,72.9762) (1.3090,73.1287) (1.3614,73.2701) (1.4137,73.3911) (1.4661,73.4838) (1.5184,73.5422) (1.5708,73.5622) (1.6232,73.5422) (1.6755,73.4838) (1.7279,73.3911) (1.7802,73.2701) (1.8326,73.1287) (1.8850,72.9762) (1.9373,72.8227) (1.9897,72.6793) (2.0420,72.5578) (2.0944,72.4748) (2.1468,72.4500) (2.1991,72.4914) (2.2515,72.5993) (2.3038,72.7702) (2.3562,72.9981) (2.4086,73.2763) (2.4609,73.5968) (2.5133,73.9515) (2.5656,74.3317) (2.6180,74.7275) (2.6704,75.1283) (2.7227,75.5225) (2.7751,75.8986) (2.8274,76.2454) (2.8798,76.5525) (2.9322,76.8115) (2.9845,77.0162) (3.0369,77.1637) (3.0892,77.2528) (3.1416,77.2825)};
+\addplot[only marks,mark=*,red,mark size=1.6pt] coordinates {(0,77.2825)(1.5708,73.5622)(3.1416,77.2825)};
+\end{axis}
+\begin{axis}[at={(a2.east)},anchor=west,xshift=0.9cm,width=5.3cm,height=4.4cm,xmin=0,xmax=3.1416,xtick={0,1.5708,3.1416},
+ xticklabels={$0$,$\frac\pi2$,$\pi$},title={\small Caso B ($a^2=7/5$)},tick label style={font=\scriptsize}]
+\addplot[thick,black] coordinates {(0.0000,347.5986) (0.0524,347.7159) (0.1047,348.0455) (0.1571,348.5536) (0.2094,349.2056) (0.2618,349.9664) (0.3142,350.8006) (0.3665,351.6731) (0.4189,352.5496) (0.4712,353.3975) (0.5236,354.1878) (0.5760,354.8964) (0.6283,355.5062) (0.6807,356.0085) (0.7330,356.4028) (0.7854,356.6956) (0.8378,356.8949) (0.8901,357.0047) (0.9425,357.0256) (0.9948,356.9583) (1.0472,356.8028) (1.0996,356.5624) (1.1519,356.2446) (1.2043,355.8623) (1.2566,355.4340) (1.3090,354.9832) (1.3614,354.5379) (1.4137,354.1296) (1.4661,353.7928) (1.5184,353.5635) (1.5708,353.4788) (1.6232,353.5635) (1.6755,353.7928) (1.7279,354.1296) (1.7802,354.5379) (1.8326,354.9832) (1.8850,355.4340) (1.9373,355.8623) (1.9897,356.2446) (2.0420,356.5624) (2.0944,356.8028) (2.1468,356.9583) (2.1991,357.0256) (2.2515,357.0047) (2.3038,356.8949) (2.3562,356.6956) (2.4086,356.4028) (2.4609,356.0085) (2.5133,355.5062) (2.5656,354.8964) (2.6180,354.1878) (2.6704,353.3975) (2.7227,352.5496) (2.7751,351.6731) (2.8274,350.8006) (2.8798,349.9664) (2.9322,349.2056) (2.9845,348.5536) (3.0369,348.0455) (3.0892,347.7159) (3.1416,347.5986)};
+\addplot[only marks,mark=*,red,mark size=1.6pt] coordinates {(0,347.5987)(1.5708,353.4788)(3.1416,347.5987)};
+\end{axis}
+\end{tikzpicture}
+\caption{$G(\cos\theta\,v_1+\sin\theta\,v_2)$ en función de $\theta$. Los puntos
+rojos son las direcciones de reflexión de rectángulos ($\theta=0,\pi/2$); en el
+cuadrado, los verdes son las diagonales (también de reflexión). En A el
+mínimo está estrictamente por debajo de los puntos rojos (sirve para $p>2$);
+en B el máximo está estrictamente por encima (sirve para $p<2$).}\label{fig:G}
+\end{figure}
+
+\begin{theorem}\label{thm:rect}
+Supongamos (H8) y los valores de la Tabla~\ref{tab:G}.
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item Si $a=\sqrt{8/3}$, existe $\delta>0$ tal que para todo $p\in(2,2+\delta)$
+uno de los autovalores $\lambda_1(p;(0,a)\times(0,\frac12))$,
+$\lambda_1(p;(0,\frac a3)\times(0,1))$ de $R_a$ no es LS.
+\item Si $a=\sqrt{7/5}$, existe $\delta>0$ tal que para todo $p\in(2-\delta,2)$
+uno de los autovalores $\lambda_1(p;(0,\frac a3)\times(0,\frac13))$,
+$\lambda_1(p;(0,\frac a4)\times(0,\frac12))$ de $R_a$ no es LS.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Es el Teorema~\ref{thm:primerorden} con los datos de la tabla.
+\end{proof}
+
+\begin{remark}[Comparación con Bobkov]
+Respecto del Teorema~\ref{thm:bobkov}: (1) el dominio está fijo y la
+conclusión vale para \emph{todo} $p$ de un intervalo; (2) hay un caso con
+$p<2$; (3) basta evaluar $G$ en tres funciones explícitas. Comparte la
+dependencia de cálculos numéricos no validados y añade la hipótesis (H8).
+\end{remark}
+
+\begin{remark}[Muchos autovalores no LS a la vez]\label{rem:escala}
+Si $V$ es el autoespacio de $\lambda^*$ en $R_a$ y $s\in\N$, las funciones
+$v(sx,sy)$ (extendidas por reflexión) están en el autoespacio de $s^2\lambda^*$,
+y por \eqref{eq:Gescala}, $G(v(s\,\cdot))=s^2G(v)+s^2\lambda^*\ln s$: una
+transformación creciente, igual para todo $v\in V$. Así (a) y (b) se
+conservan, y si la multiplicidad de $s^2\lambda^*$ sigue siendo $2$ el criterio
+vuelve a aplicarse. Comprobamos que es $2$ para
+$s\in\{1,2,3,4,6,8,9,12\}$ en el caso A y $s\in\{1,2,4,5,7,8,10\}$ en el caso B
+(entre $s\le12$). Por ejemplo, para $p$ suficientemente cerca de $2$ por la
+derecha, $R_{\sqrt{8/3}}$ tiene al menos ocho autovalores no LS distintos.
+\end{remark}
+
+\subsection{Todas las dimensiones}
+Para subir de dimensión se multiplica el rectángulo por un cubo grande.
+
+\begin{lemma}[Levantamiento]\label{lem:lift}
+Sea $R\subset\R^2$ un rectángulo, $V$ un autoespacio de dimensión $2$ con
+autovalor $\lambda_V$, $d\ge1$ y $w_c(z)=\prod_{i=1}^d\sqrt{2/c}\sin(\pi z_i/c)$ en
+$(0,c)^d$. Entonces, para $v\in V$ con $\|v\|_2=1$,
+\[
+G_{R\times(0,c)^d}(v\otimes w_c)=G_R(v)+K_c+o(1)\qquad(c\to\infty),
+\]
+donde $K_c$ no depende de $v$ y $o(1)$ es uniforme en $v$.
+\end{lemma}
+
+\begin{idea}
+Si $c$ es grande, $w_c$ varía muy despacio, el gradiente de $u=v\otimes w_c$ es
+casi $w_c\nabla v$ y $\ln|\nabla u|\approx\ln|\nabla v|+\ln w_c$. Los términos con
+$\ln w_c$ no dependen de $v$; lo que queda es $G_R(v)$.
+\end{idea}
+
+\begin{proof}
+Sea $u=v\otimes w$, $w=w_c$; así $\int u^2=1$ y $R_2(u)=\lambda_V+\varepsilon_c$
+con $\varepsilon_c=d\pi^2/c^2$.
+\paso{1} $\int u^2\ln|u|=\int_Rv^2\ln|v|+\int w^2\ln w$.
+\paso{2} $|\nabla u|^2=w^2(|\nabla v|^2+v^2q)$ con $q=|\nabla w|^2/w^2$, y con
+$f(t)=\frac12t\ln t$,
+\[
+\int|\nabla u|^2\ln|\nabla u|=\tfrac12\int\big(w^2|\nabla v|^2+v^2|\nabla w|^2\big)\ln w^2+\int w^2f\big(|\nabla v|^2+v^2q\big).
+\]
+El primer término vale $\frac12\lambda_V\int w^2\ln w^2+\frac12\int|\nabla w|^2\ln w^2$,
+que no depende de $v$.
+\paso{3} Comparamos el segundo con $\int w^2f(|\nabla v|^2)=\int_R|\nabla v|^2\ln|\nabla v|$.
+Como $|\nabla v|^2,v^2\le M$ en la esfera de $V$, $|f(a+t)-f(a)|\le C\omega_1(t)$
+con $\omega_1(t)=t(1+|\ln t|)+t\ln(1+t)$, y con $\zeta=z/c$,
+\[
+\Big|\int w^2f(|\nabla v|^2+v^2q)-\int_R|\nabla v|^2\ln|\nabla v|\Big|
+\le C|R|\int_{(0,1)^d}\prod_i2\sin^2(\pi\zeta_i)\,\omega_1\Big(\frac{M\pi^2}{c^2}\sum_i\cot^2(\pi\zeta_i)\Big)d\zeta .
+\]
+El integrando tiende a $0$ cuando $c\to\infty$ y está dominado (para $c\ge1$)
+por $C\prod_i\sin^2(\pi\zeta_i)\,(1+\sum_i\cot^2(\pi\zeta_i))^{1+\beta}$ con
+$\beta\in(0,\frac12)$, que es integrable (cerca de $\zeta_i=0$ se comporta como
+$\zeta_i^{-2\beta}$). Por convergencia dominada, la diferencia tiende a $0$,
+uniformemente en $v$.
+\paso{4} $R_2(u)\int u^2\ln|u|=(\lambda_V+\varepsilon_c)(\int v^2\ln|v|+\int w^2\ln w)$,
+cuya parte que depende de $v$ es $\lambda_V\int v^2\ln|v|+o(1)$. Restando, se
+obtiene el enunciado.
+\end{proof}
+
+\begin{theorem}[La Conjetura~\ref{conj:1} cerca de $p=2$]\label{thm:conjlocal}
+Supongamos (H8) y los valores de la Tabla~\ref{tab:G}. Para todo $n\ge2$ existen
+$\delta_n>0$ y cajas $Q_n^+,Q_n^-\subset\R^n$ con
+\[
+\sig_p(Q_n^+)\ne\sigLS\ \ \text{para }p\in(2,2+\delta_n),\qquad
+\sig_p(Q_n^-)\ne\sigLS\ \ \text{para }p\in(2-\delta_n,2).
+\]
+Sirven $Q_n^\pm=R_{a_\pm}\times(0,c)^{n-2}$ con $a_+^2=8/3$, $a_-^2=7/5$ y $c$
+grande con $c^2$ irracional.
+\end{theorem}
+
+\begin{proof}
+Para $n=2$ es el Teorema~\ref{thm:rect}. Sea $n\ge3$, $d=n-2$ y $c^2\notin\mathbb Q$.
+\paso{1 (el autoespacio no crece)} El autovalor $\lambda^*_c=\lambda_V+d\pi^2/c^2$ de
+$Q_n^\pm$ tiene autoespacio exactamente $V\otimes w_c$: si
+$\pi^2(j^2/a^2+k^2)+\pi^2\sum_il_i^2/c^2=\lambda^*_c$, entonces
+$(\sum_il_i^2-d)/c^2$ es racional, luego $\sum l_i^2=d$, todos los $l_i=1$, y
+$(j,k)$ es uno de los dos modos de $V$.
+\paso{2 (las hipótesis pasan)} Las celdas son $T_i\times(0,c)^d$ (cajas), y
+las direcciones de reflexión son $v_i\otimes w_c$. Por el Lema~\ref{lem:lift},
+las desigualdades estrictas (a) y (b) para $G_R$ en $V$ implican las mismas
+para $G$ en $V\otimes w_c$ si $c$ es grande.
+\paso{3} Se aplica el Teorema~\ref{thm:primerorden}.
+\end{proof}
+
+\begin{remark}
+Para $n=3$ comprobamos numéricamente que las diferencias
+$G(v_i\otimes w_c)-G(v^*\otimes w_c)$ (en valor absoluto) en $R_a\times(0,c)$
+convergen a las bidimensionales cuando $c$ crece (caso A:
+$4.83$ y $1.11$; caso B: $9.43$ y $3.55$). Para $c^2$ racional el autoespacio
+puede ser mayor, por eso el teorema pide $c^2$ irracional.
+\end{remark}
+
+\subsection{Sobre la Pregunta~\ref{q:1}}
+
+\paragraph{(i) Una condición necesaria.} Por el Teorema~\ref{thm:primerorden}:
+
+\begin{corollary}\label{cor:necesaria}
+Supongamos (H8). Si $\sig_p(Q)=\sigLS$ para todo $p\in(2,2+\delta)$ (resp.
+$(2-\delta,2)$), entonces, para cada autovalor múltiple del Laplaciano en la caja
+$Q$ cuyas direcciones de reflexión tienen valores de $G$ distintos, el mínimo
+(resp. máximo) de $G$ en $V$ se alcanza en una dirección de reflexión.
+\end{corollary}
+
+\paragraph{(ii) El disco: el método es ciego.}
+\begin{proposition}\label{prop:disco}
+Admitamos (H8) para sectores de ángulo $\le\pi$ (se deduce, reflejando la
+autofunción del sector al disco, de la versión hasta el borde de (C9)
+\cite{Lie88}). En un disco $D\subset\R^2$, $G$ es constante en cada autoespacio. En
+consecuencia, para cada autovalor doble $\lambda^*=j_{k,1}^2$ ($k\ge1$), los dos
+valores LS del racimo y el autovalor de sector $\tau(p)$ (primer autovalor de un
+sector de ángulo $\pi/k$, extendido por reflexiones) cumplen
+$\lambda_i(p),\lambda_{i+1}(p)\le\tau(p)+o(|p-2|)$: el análisis de primer orden no
+los separa.
+\end{proposition}
+
+\begin{proof}
+Los autovalores del disco unidad son $j_{k,l}^2$, ceros de las funciones de
+Bessel $J_k$. Por la hipótesis de Bourget (probada por Siegel \cite{Sie29}),
+$J_k$ y $J_{k'}$ no tienen ceros positivos comunes si $k\ne k'$. Así cada
+autoespacio tiene dimensión $1$ ($k=0$) o $2$, y en el segundo caso es
+$\{J_k(j_{k,l}r)(\alpha\cos k\theta+\beta\sin k\theta)\}$. Como $\alpha\cos k\theta+\beta\sin
+k\theta=\rho\cos k(\theta-\theta_0)$, las rotaciones mueven cualquier elemento
+normalizado a cualquier otro, y $G$ es invariante por rotaciones: es
+constante. La segunda afirmación es la Proposición~\ref{prop:cotaLS} (y el
+mismo argumento con $Z=\mathrm{span}\{e_1,\dots,e_{i-1}\}\oplus V$ para
+$\lambda_{i+1}$), junto con el Lema~\ref{lem:deriv} para el sector (el Lema~\ref{lem:reflexion}
+se adapta sin cambios a la teselación del disco por sectores). Para $l\ge2$ no
+hay rama de reflexión en $V$: el primer autovalor del sector es $j_{k,1}^2$.
+\end{proof}
+
+En la bola de $\R^n$, $n\ge3$, las rotaciones no actúan transitivamente sobre
+los armónicos esféricos de grado $\ge2$, así que $G$ puede variar y el método
+podría servir; queda abierto.
+
+\paragraph{(iii) Genericidad.} Por la Proposición~\ref{prop:estab}, para un
+dominio fijo el conjunto de $p$ con una rama de reflexión no LS es abierto;
+los Teoremas~\ref{thm:rect} y~\ref{thm:conjlocal} muestran que no es vacío, y
+la Observación~\ref{rem:escala} que puede contener muchas ramas a la vez. No
+sabemos si es denso, ni si contiene puntos lejos de $2$.
+
+\paragraph{(iv) Un principio de primer orden (conjetural).}
+\begin{conjecture}[Principio de primer orden]\label{conj:primerorden}
+Sea $\lambda^*=\lambda_k(2)=\dots=\lambda_{k+m-1}(2)$ de multiplicidad $m$ con
+autoespacio $V$ (en un dominio regular) y $S_V=V\cap\{\|v\|_2=1\}$. Para
+$p\downarrow2$,
+\[
+\lambda_{k-1+i}(p)=\lambda^*+(p-2)\,c_i+o(p-2),
+\]
+donde
+\[
+c_i=\inf\Big\{\max_AG:\ A\subset S_V\ \text{cerrado simétrico},\ \gen(A)\ge i\Big\},
+\]
+y para $p\uparrow2$ lo mismo con $\tilde c_i=\sup\{\min_AG:\gen(A)\ge i\}$ en lugar
+de $c_i$.
+\end{conjecture}
+Es decir: a primer orden, los valores LS del racimo serían los valores LS de
+$G$ en la esfera de $V$. La Proposición~\ref{prop:cotaLS} es la mitad
+``superior'' para $i=1$. La dificultad de la otra mitad es que el desarrollo
+$R_p\approx R_2+(p-2)G$ solo es uniforme para funciones lipschitzianas, y los
+conjuntos minimax pueden contener funciones arbitrarias. Si la conjetura es
+cierta, en el caso A el autovalor no LS es
+$\lambda_1(p;(0,\frac a3)\times(0,1))$ (su $G=73.56$ no es ni $c_1=72.45$ ni
+$c_2=77.28$).
+
+\subsection{Balance de esta sección}
+\begin{itemize}[leftmargin=*]
+\item \emph{Probado}: Lemas~\ref{lem:cerrado}, \ref{lem:reflexion},
+\ref{lem:deriv}, \ref{lem:lift}; Proposiciones~\ref{prop:estab},
+\ref{prop:cont2}, \ref{prop:H8}, \ref{prop:cotaLS}; Teorema~\ref{thm:primerorden}.
+\item \emph{Admitido}: la estimación interior del gradiente (C9) con
+constantes uniformes para $p$ cerca de $2$ (de ella sale (H8) para cajas,
+Proposición~\ref{prop:H8}); para la Proposición~\ref{prop:disco}, su versión
+hasta el borde.
+\item \emph{Numérico, no validado}: seis valores de $G$ (doce integrales
+de funciones trigonométricas explícitas). Validarlos con aritmética de
+intervalos es un cálculo finito.
+\item \emph{Abierto}: la Conjetura~\ref{conj:1} lejos de $p=2$; la
+Pregunta~\ref{q:1}; la Conjetura~\ref{conj:primerorden}.
+\end{itemize}
+
+
+%=====================================================================
+\section{Síntesis, conjeturas y problemas abiertos}\label{sec:sintesis}
+%=====================================================================
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.0cm}>{\centering\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Situación & ¿$\sig=\sigLS$? & Mecanismo & Dónde\\
+\midrule
+$p=2$, $n$ y $\Omega$ cualesquiera & sí & linealidad & Teor.~\ref{thm:p2}\\
+$n=1$, intervalos y uniones, $p$ cualquiera & sí & conservación de la energía, conteo nodal & Teor.~\ref{thm:1Dcompleto}, \ref{thm:1Dunion}\\
+Grafos sin ciclos & sí & Sturm discreto & \cite{DPT23}\\
+Cualquier $n$, $p$, $\Omega$: parte $(-\infty,\lambda_2]$ & sí & Picone + certificado $u^\pm$ & Teor.~\ref{thm:bajo}\\
+$n\ge2$, $p\ne2$: por encima de $\lambda_2$ & abierto en general & --- & \cite{LinN,BD18}\\
+$n=2$, $p>2$ cerca de $2$, $R_a$ con $a>1$ cerca de $1$ & \textbf{no} & desdoblamiento & \cite{Bob26a}$^{(*)}$\\
+$n=2$, $R_a$ fijo, $a^2=8/3$, todo $p\in(2,2+\delta)$ & \textbf{no} & primer orden & Teor.~\ref{thm:rect}$^{(**)}$\\
+$n=2$, $R_a$ fijo, $a^2=7/5$, todo $p\in(2-\delta,2)$ & \textbf{no} & primer orden & Teor.~\ref{thm:rect}$^{(**)}$\\
+Todo $n\ge2$, cajas, $0<|p-2|<\delta_n$ & \textbf{no} & primer orden + levantamiento & Teor.~\ref{thm:conjlocal}$^{(**)}$\\
+$n=1$ periódico con potencial, $p\ne2$ & \textbf{no} & desdoblamiento de autovalor doble & \cite{BR08,DT10}\\
+Problema $(p,q)$, $q<p$, dos bolas & \textbf{no} (ni discreto) & subhomogeneidad & \cite{BF17}\\
+Grafos con ciclos & \textbf{no} & degeneraciones en ciclos & \cite{DPT23,Zha}\\
+\bottomrule
+\end{tabular}
+\caption{Estado actual. $^{(*)}$Con un paso numérico no validado.
+$^{(**)}$Resultados de estas notas; admiten (H8) y doce integrales evaluadas
+numéricamente.}\label{tab:resumen}
+\end{table}
+
+\begin{theorem}[Estado actual del Problema~\ref{prob:P}]\label{thm:sintesis}
+Sea $\Omega\subset\R^n$ un abierto acotado y $1<p<\infty$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Si $p=2$, $\sig_p(\Omega)=\sigLS$.
+\item Si $n=1$, $\sig_p(\Omega)=\sigLS$; en un intervalo de longitud $L$,
+$\lambda_k=(p-1)(k\pi_p/L)^p$.
+\item Siempre, $\sig\cap(-\infty,\lambda_2]=\{\lambda_1,\lambda_2\}$, con
+$\lambda_1<\lambda_2$ si $\Omega$ es conexo.
+\item Hay rectángulos con $\sig_p\ne\sigLS$ para ciertos $p>2$ cerca de $2$
+\cite{Bob26a}.
+\item Admitiendo (H8) y la tabla numérica, para todo $n\ge2$ hay cajas con
+$\sig_p\ne\sigLS$ para todo $p\in(2,2+\delta_n)$, y otras para todo
+$p\in(2-\delta_n,2)$.
+\end{enumerate}
+En todos los casos: $\mu$ es LS si y solo si en $\mu$ salta el género de los
+subniveles (Proposición~\ref{prop:topo}); es LS si tiene un certificado de
+más de $a(\mu)$ funciones (Teorema~\ref{thm:criterio}); y aparecen autovalores
+no LS cuando un autovalor de multiplicidad LS $m$ se desdobla en más de $m$
+ramas (Teorema~\ref{thm:conteo}).
+\end{theorem}
+
+\subsection*{Qué es lo que está ocurriendo}
+\begin{quote}
+\emph{El espectro coincide con el LS cuando el problema tiene algo que
+``cuenta'' los autovalores: la linealidad ($p=2$), o una teoría de Sturm con
+autovalores simples y dominios nodales de tamaño fijo ($n=1$, árboles).
+Cuando no hay nada de eso ---$n\ge2$ con $p\ne2$, o ciclos---, los
+autovalores múltiples que aparecen por simetría o en el caso lineal se
+desdoblan al variar $p$ o el dominio en más ramas de las que el género
+puede ver, y las que sobran no son LS.}
+\end{quote}
+El análisis de primer orden de la Sección~\ref{sec:primerorden} hace esto
+cuantitativo: las ramas de reflexión se mueven con velocidad $G(v_i)$,
+mientras que el valor LS más bajo puede seguir el extremo de $G$ en el
+autoespacio.
+
+\begin{conjecture}\label{conj:1}
+Para todo $n\ge2$ y todo $p\in(1,\infty)\setminus\{2\}$ existe un dominio
+acotado, conexo y regular $\Omega\subset\R^n$ con $\sig_p(\Omega)\ne\sigLS$.
+\end{conjecture}
+\emph{Estado:} probada para $p$ en un entorno de $2$, a ambos lados y en toda
+dimensión, módulo (H8) y doce integrales (Teorema~\ref{thm:conjlocal}).
+Abierta lejos de $2$.
+
+\begin{question}\label{q:1}
+¿Existe algún dominio $\Omega\subset\R^n$, $n\ge2$, y algún $p\ne2$ con
+$\sig_p(\Omega)=\sigLS$? ¿Ocurre en la bola? ¿Es ``genérico'' que
+$\sig_p(\Omega)\ne\sigLS$?
+\end{question}
+\emph{Estado:} abierta. Respuestas parciales: una condición necesaria cerca
+de $p=2$ (Corolario~\ref{cor:necesaria}); en el disco el análisis de primer
+orden no detecta nada (Proposición~\ref{prop:disco}); el conjunto de $p$ con
+autovalores no LS de reflexión es abierto (Proposición~\ref{prop:estab}) y
+puede contener muchos a la vez (Observación~\ref{rem:escala}).
+
+\subsection{Problemas abiertos}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Validar con aritmética de intervalos las integrales de la
+Sección~\ref{sec:primerorden} (y las de \cite{Bob26a}), y probar (H8) con
+constantes explícitas en $p$.
+\item Probar la Conjetura~\ref{conj:primerorden}; en particular, decidir cuál
+de las dos ramas es no LS en el Teorema~\ref{thm:rect}.
+\item Autovalores no LS para $p$ lejos de $2$; aplicar el método a la bola de
+$\R^n$, $n\ge3$.
+\item ¿Es $\sig_p(\Omega)$ discreto? ¿Numerable? ¿Es $\lambda_2$ aislado? ¿Es
+$\sig\cap(\lambda_2,\lambda_3)=\emptyset$?
+\item ¿Coinciden $\lambda_k$, $\lambda_k^P$ y $\lambda_k^{DR}$ para $k\ge3$?
+\item ¿Son LS los autovalores radiales de la bola, o los de reflexión en
+cuadrados y polígonos regulares?
+\item Ley de Weyl para el género y valor de $C_W(n,p)$; Pleijel para todo $p$
+\cite{Bob26b}.
+\item ¿Qué ocurre en los límites $p\to\infty$ \cite{JLM99} y $p\to1$
+(constante de Cheeger)?
+\end{enumerate}
+
+\appendix
+%=====================================================================
+\section{Las herramientas y dónde se prueban}\label{app:herramientas}
+%=====================================================================
+En el texto se usan las siguientes herramientas. Las que no son teoremas de
+libro se prueban en el Apéndice~\ref{app:pruebas}; los teoremas de libro se
+listan en el Apéndice~\ref{app:clasicos}.
+
+\begin{enumerate}[label=\textup{(H\arabic*)},leftmargin=*]
+\item \emph{Género.} Proposición~\ref{prop:genero} (probada en el texto) y
+el teorema de Borsuk--Ulam (C2).
+\item \emph{Compacidad y Palais--Smale.} Poincaré, Rellich--Kondrachov y
+semicontinuidad débil (C4); la propiedad $(S_+)$ y la condición de
+Palais--Smale: Lema~\ref{lem:S+} y Proposición~\ref{prop:PS}.
+\item \emph{Lema de deformación}: Teorema~\ref{thm:deformacion}.
+\item \emph{Regularidad y principio del máximo}: (C8), (C9).
+\item \emph{Retículo de Sobolev}: $u^\pm$ y la regla de la cadena (C5); el
+lema ``$0\le w\le v\in\W\Rightarrow w\in\W$'' y ``lipschitziana y nula en el
+borde $\Rightarrow W^{1,p}_0$'': Lema~\ref{lem:reticulo}.
+\item \emph{Teorema espectral}: (C3).
+\item \emph{Desigualdades y funciones especiales}: Sobolev y Pólya--Szegő
+(C4), (C11); hipótesis de Bourget (C10).
+\item \emph{Lipschitz uniforme}: Proposición~\ref{prop:H8} (a partir de (C9)).
+\end{enumerate}
+
+%=====================================================================
+\section{Pruebas de los resultados auxiliares}\label{app:pruebas}
+%=====================================================================
+Sea $X=\W$ con la norma $\|u\|=\|\nabla u\|_p$, y $A:X\to X^*$,
+$\langle A(u),v\rangle=\int|\nabla u|^{p-2}\nabla u\cdot\nabla v$. Por Hölder,
+$|\langle A(u),v\rangle|\le\|u\|^{p-1}\|v\|$.
+
+\subsection{La propiedad \texorpdfstring{$(S_+)$}{(S+)} y Palais--Smale}
+
+\begin{lemma}[$(S_+)$]\label{lem:S+}
+Si $u_j\rightharpoonup u$ débilmente en $X$ y
+$\limsup_j\langle A(u_j),u_j-u\rangle\le0$, entonces $u_j\to u$ en $X$.
+\end{lemma}
+
+\begin{proof}
+\paso{1} Desarrollando y usando Hölder,
+\begin{align*}
+\langle A(u_j)-A(u),u_j-u\rangle&\ge\|u_j\|^p-\|u_j\|^{p-1}\|u\|-\|u\|^{p-1}\|u_j\|+\|u\|^p\\
+&=\big(\|u_j\|^{p-1}-\|u\|^{p-1}\big)\big(\|u_j\|-\|u\|\big)\ge0 .
+\end{align*}
+\paso{2} Como $u_j\rightharpoonup u$, $\langle A(u),u_j-u\rangle\to0$; por la
+hipótesis, $\limsup\langle A(u_j)-A(u),u_j-u\rangle\le0$, luego el producto del
+Paso~1 tiende a $0$ y $\|u_j\|\to\|u\|$.
+\paso{3} Los gradientes $\nabla u_j$ convergen débilmente en $L^p$ a $\nabla u$ y
+sus normas convergen a la de $\nabla u$; como $L^p$ es uniformemente convexo
+($1<p<\infty$), esto implica convergencia fuerte (propiedad de Radon--Riesz,
+(C4)).
+\end{proof}
+
+Sea $J(u)=\E(u)/\int|u|^p$ en $X\setminus\{0\}$: es par, de clase $C^1$,
+$0$-homogénea ($J(tu)=J(u)$), coincide con $\E$ en $\Sp$, y
+\[
+\langle J'(u),v\rangle=\frac{p}{\int|u|^p}\Big(\langle A(u),v\rangle-J(u)\int|u|^{p-2}uv\Big).
+\]
+Así $u\in\Sp$ es punto crítico de $\E|_\Sp$ si y solo si $J'(u)=0$, y entonces
+$u$ es autofunción de $J(u)$. Además $J'(tu)=t^{-1}J'(u)$ para $t>0$.
+
+\begin{proposition}[Palais--Smale]\label{prop:PS}
+Si $u_j\in\Sp$, $J(u_j)$ está acotada y $J'(u_j)\to0$ en $X^*$, entonces
+$(u_j)$ tiene una subsucesión convergente en $X$. En particular, cada $K_c$ es
+compacto.
+\end{proposition}
+
+\begin{proof}
+Como $\|u_j\|^p=J(u_j)$, la sucesión está acotada; una subsucesión converge
+débilmente en $X$ y fuertemente en $L^p$ a algún $u\in\Sp$ (C4). Como
+$(u_j-u)$ está acotada, $\langle J'(u_j),u_j-u\rangle\to0$, es decir
+$\langle A(u_j),u_j-u\rangle-J(u_j)\int|u_j|^{p-2}u_j(u_j-u)\to0$. El segundo
+término tiende a $0$ por Hölder ($|u_j|^{p-2}u_j$ está acotada en $L^{p'}$ y
+$u_j-u\to0$ en $L^p$). Por el Lema~\ref{lem:S+}, $u_j\to u$ en $X$. Si
+$u_j\in K_c$, el límite está en $K_c$ (por continuidad de $J$ y $J'$).
+\end{proof}
+
+\subsection{Dos lemas sobre \texorpdfstring{$W^{1,p}_0$}{W0}}
+
+\begin{lemma}\label{lem:reticulo}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Si $w\in W^{1,p}(\Omega)$, $v\in\W$ y $0\le w\le v$, entonces $w\in\W$.
+\item Si $T$ es un abierto acotado y $w$ es lipschitziana en $\overline T$ con
+$w=0$ en $\partial T$, entonces $w\in W^{1,p}_0(T)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Usamos que una función de $W^{1,p}(\Omega)$ con soporte compacto en $\Omega$
+está en $\W$ (se regulariza por convolución, (C5)), y que $\W$ es un
+subespacio cerrado y convexo, luego débilmente cerrado.
+
+(a) Sean $v_k\in C^\infty_c(\Omega)$ con $v_k\to v$ en $W^{1,p}$. La función
+$w_k=\min\{w,v_k^+\}$ está en $W^{1,p}$ (C5), tiene soporte compacto
+(contenido en el de $v_k$), luego está en $\W$. Además
+$|\nabla w_k|\le|\nabla w|+|\nabla v_k|$, así que $(w_k)$ está acotada en
+$W^{1,p}$, y $w_k\to\min\{w,v^+\}=w$ en $L^p$. Una subsucesión converge
+débilmente en $W^{1,p}$, necesariamente a $w$; como $\W$ es débilmente
+cerrado, $w\in\W$.
+
+(b) Para $\varepsilon>0$ sea $w_\varepsilon=\operatorname{sign}(w)(|w|-\varepsilon)^+$.
+Como $|w(x)|\le\mathrm{Lip}(w)\operatorname{dist}(x,\partial T)$, $w_\varepsilon$
+se anula a distancia $<\varepsilon/\mathrm{Lip}(w)$ del borde: tiene soporte
+compacto en $T$ y es lipschitziana, luego está en $W^{1,p}_0(T)$. Cuando
+$\varepsilon\to0$, $w_\varepsilon\to w$ en $W^{1,p}$ (convergencia dominada, ya
+que $\nabla w_\varepsilon=\nabla w\,\chi_{\{|w|>\varepsilon\}}$ y $\nabla w=0$ c.t.p. en
+$\{w=0\}$).
+\end{proof}
+
+\subsection{El lema de deformación}
+
+\begin{theorem}[Lema de deformación]\label{thm:deformacion}
+Sea $c\in\R$ y $N\subset\Sp$ un abierto simétrico que contiene a $K_c$ (si
+$K_c=\emptyset$ se permite $N=\emptyset$). Existen $\varepsilon\in(0,1)$ y una
+aplicación continua e impar $\eta:\Sp\to\Sp$ tales que
+$\eta(\E^{c+\varepsilon}\setminus N)\subset\E^{c-\varepsilon}$.
+\end{theorem}
+
+\begin{aviso}
+En las pruebas de la Proposición~\ref{prop:LS} basta que $\eta$ sea continua e
+impar: si $A$ es cerrado simétrico, $\overline{\eta(A)}$ es cerrado, simétrico,
+de género $\ge\gen(A)$ (Proposición~\ref{prop:genero}(i)), y si $\eta(A)\subset\E^{c-\varepsilon}$
+también su clausura (pues $\E^{c-\varepsilon}$ es cerrado).
+\end{aviso}
+
+\begin{idea}
+Se construye un campo de vectores impar que apunta ``cuesta abajo'' para $J$
+(un pseudo-gradiente), se lo apaga cerca de los puntos críticos y lejos del
+nivel $c$, y se sigue su flujo durante un tiempo corto. Como fuera de $N$ y
+cerca del nivel $c$ el gradiente no es pequeño (Palais--Smale), el valor de
+$J$ baja al menos $2\varepsilon$. Al final se vuelve a normalizar.
+\end{idea}
+
+\begin{proof}
+\paso{1 (gradiente lejos de $K_c$)} Como $K_c$ es compacto (Proposición~\ref{prop:PS})
+y $N$ es abierto, existe $\delta>0$ tal que todo $u\in\Sp$ con
+$\operatorname{dist}(u,K_c)<3\delta$ está en $N$ (si $K_c=\emptyset$, la
+distancia es $+\infty$). \emph{Afirmación:} existen $\varepsilon_1,b>0$ tales que
+$\|J'(u)\|\ge b$ si $u\in\Sp$, $|J(u)-c|\le\varepsilon_1$ y
+$\operatorname{dist}(u,K_c)\ge\delta/4$. Si no, habría $u_j\in\Sp$ con
+$|J(u_j)-c|\le1/j$, $\operatorname{dist}(u_j,K_c)\ge\delta/4$ y $J'(u_j)\to0$; por
+Palais--Smale, una subsucesión converge a un punto de $K_c$, a distancia
+$\ge\delta/4$ de $K_c$: absurdo.
+
+\paso{2 (pseudo-gradiente)} Sea $\widetilde X=\{u\ne0:J'(u)\ne0\}$, abierto y
+simétrico. Existe $V:\widetilde X\to X$ localmente lipschitziana e impar con
+\[
+\|V(u)\|\le2\|J'(u)\|,\qquad\langle J'(u),V(u)\rangle\ge\|J'(u)\|^2 .
+\]
+En efecto, para cada $u\in\widetilde X$ hay $z_u\in X$ con
+$\|z_u\|<2\|J'(u)\|$ y $\langle J'(u),z_u\rangle>\|J'(u)\|^2$ (por la definición
+de la norma dual), y por continuidad de $J'$ esas dos desigualdades valen con
+$v$ en lugar de $u$ para $v$ en un entorno abierto $U_u$ de $u$. Por el
+teorema de Stone (C6) hay una partición de la unidad localmente finita y
+localmente lipschitziana $\{\rho_i\}$ subordinada al recubrimiento
+$\{U_u\}$; $\widetilde V=\sum_i\rho_iz_{u_i}$ cumple las dos desigualdades
+(son condiciones convexas). Finalmente $V(u)=\frac12(\widetilde V(u)-\widetilde
+V(-u))$ es impar y las cumple también, porque $J'(-u)=-J'(u)$.
+
+\paso{3 (corte)} Sea $\nu(u)=u/\|u\|_p$ la normalización (impar y localmente
+lipschitziana en $X\setminus\{0\}$). Fijamos
+$\varepsilon\le\varepsilon_1/2$ (lo achicaremos en el Paso~5) y
+\[
+\chi(u)=\phi_1(J(u))\,\phi_2\big(\operatorname{dist}(\nu(u),K_c)\big),
+\]
+con $\phi_1,\phi_2$ lipschitzianas, $\phi_1=1$ en $[c-\varepsilon,c+\varepsilon]$,
+$\phi_1=0$ fuera de $(c-2\varepsilon,c+2\varepsilon)$, $\phi_2=1$ en $[\delta,\infty]$ y
+$\phi_2=0$ en $[0,\delta/2]$. $\chi$ es par, localmente lipschitziana y vale entre
+$0$ y $1$. Si $\chi(u)>0$, entonces $|J(\nu(u))-c|<2\varepsilon\le\varepsilon_1$ y
+$\operatorname{dist}(\nu(u),K_c)>\delta/2$, luego $\|J'(\nu(u))\|\ge b$ por el Paso~1 y
+$\|J'(u)\|=\|J'(\nu(u))\|/\|u\|_p\ge b/\|u\|_p$. En particular $\{\chi>0\}\subset\widetilde
+X$, y lo mismo vale para su clausura.
+
+\paso{4 (flujo)} El campo $F=-\chi V/\|V\|$ (y $F=0$ donde $\chi=0$) es impar,
+localmente lipschitziano en $X\setminus\{0\}$ y $\|F\|\le1$. Para $u\in\Sp$ sea
+$\sigma(t,u)$ la solución de $\sigma'=F(\sigma)$, $\sigma(0)=u$ (C7). Como
+$\|\sigma(t)-u\|\le t$ y $\|u\|\ge\lambda_1^{1/p}$, la solución existe y no se
+anula para $0\le t\le T$ si $T<\lambda_1^{1/p}$; además, por Poincaré
+($\|v\|_p\le C_P\|v\|$), $\|\sigma(t)\|_p\in[\frac12,\frac32]$ si $T\le1/(2C_P)$.
+La aplicación $u\mapsto\sigma(T,u)$ es continua (dependencia continua de los datos
+iniciales) e impar (porque $F$ es impar, $t\mapsto-\sigma(t,u)$ resuelve la
+ecuación con dato $-u$). Y $J$ decrece a lo largo del flujo:
+$\frac{d}{dt}J(\sigma)=-\chi\langle J'(\sigma),V(\sigma)\rangle/\|V(\sigma)\|\le-\frac\chi2\|J'(\sigma)\|\le0$.
+
+\paso{5 (elección de $T$ y $\varepsilon$)} Podemos suponer $c>0$ (si $c\le0$,
+$\E^{c+\varepsilon}=\emptyset$ para $\varepsilon$ pequeño). Sea $R=(c+1)^{1/p}$. Para $v,w$ con
+$\|v\|_p,\|w\|_p\ge\frac12$ y $\|w\|\le R+1$,
+$\|\nu(v)-\nu(w)\|\le\frac{\|v-w\|}{\|v\|_p}+\|w\|\,\big|\tfrac1{\|v\|_p}-\tfrac1{\|w\|_p}\big|\le L\|v-w\|$
+con $L=2+4(R+1)C_P$. Tomamos
+$T=\min\{\frac12\lambda_1^{1/p},\ \frac1{2C_P},\ \frac\delta L,\ 1\}$ y
+$\varepsilon<\min\{\frac{\varepsilon_1}2,\frac{bT}6,1\}$. Definimos $\eta(u)=\nu(\sigma(T,u))$:
+es continua, impar, con valores en $\Sp$, y $J(\eta(u))=J(\sigma(T,u))$.
+
+\paso{6 (conclusión)} Sea $u\in\E^{c+\varepsilon}\setminus N$, de modo que
+$\|u\|\le R$ y $\operatorname{dist}(u,K_c)\ge3\delta$. Supongamos que
+$J(\sigma(t,u))>c-\varepsilon$ para todo $t\in[0,T]$. Entonces, en $[0,T]$:
+$|J(\sigma)-c|\le\varepsilon$ (pues $J$ decrece desde $J(u)\le c+\varepsilon$), y
+$\operatorname{dist}(\nu(\sigma(t)),K_c)\ge3\delta-Lt\ge2\delta$; así $\chi(\sigma(t))=1$
+y, por el Paso~3, $\frac{d}{dt}J(\sigma)\le-\frac12\|J'(\sigma)\|\le-\frac b{2\|\sigma\|_p}\le-\frac b3$.
+Integrando, $J(\sigma(T))\le c+\varepsilon-\frac{bT}3<c-\varepsilon$, contra lo supuesto.
+Luego $J(\sigma(t_0,u))\le c-\varepsilon$ para algún $t_0\le T$ y, como $J$ decrece,
+$J(\eta(u))=J(\sigma(T,u))\le c-\varepsilon$.
+\end{proof}
+
+%=====================================================================
+\section{Teoremas de libro que se usan sin prueba}\label{app:clasicos}
+%=====================================================================
+\begin{enumerate}[label=\textup{(C\arabic*)},leftmargin=*]
+\item Teorema de extensión de Tietze (en espacios métricos).
+\item Teorema de Borsuk--Ulam: toda función continua e impar
+$\mathbb S^{k-1}\to\R^{k-1}$ se anula \cite[Cap.~7]{Rab86}.
+\item Teorema de representación de Riesz y teorema espectral para
+operadores compactos autoadjuntos en un espacio de Hilbert \cite{Bre11}.
+\item Espacios de Sobolev: desigualdades de Poincaré y Poincaré--Wirtinger
+(en cubos), Rellich--Kondrachov ($\W\hookrightarrow L^p$ compacta, $\Omega$
+acotado), desigualdad de Gagliardo--Nirenberg--Sobolev, semicontinuidad
+inferior débil de la norma, propiedad de Radon--Riesz en $L^p$, y, en dominios lipschitzianos $Q$, la caracterización de $W^{1,q}_0(Q)$: una
+función de $W^{1,q}(Q)$ está en $W^{1,q}_0(Q)$ si y solo si su extensión por cero
+está en $W^{1,q}(\R^n)$ (equivalentemente, si su traza es nula) \cite{Bre11,GT}.
+\item Retículo de Sobolev: si $u\in W^{1,p}$, entonces $u^\pm,\min\{u,v\}\in
+W^{1,p}$ con $\nabla u^+=\nabla u\,\chi_{\{u>0\}}$ y $\nabla u=0$ c.t.p. en $\{u=0\}$
+\cite[Lema~7.6]{GT}; regla de la cadena para funciones $C^1$ con derivadas
+acotadas; las funciones de $W^{1,p}$ con soporte compacto en $\Omega$ están en
+$\W$; las funciones lipschitzianas están en $W^{1,\infty}$ (Rademacher).
+\item Teorema de Stone: todo espacio métrico es paracompacto; en
+particular, todo recubrimiento abierto admite una partición de la unidad
+localmente finita y localmente lipschitziana.
+\item Existencia, unicidad y dependencia continua para ecuaciones
+$\sigma'=F(\sigma)$ con $F$ localmente lipschitziano en un abierto de un espacio
+de Banach.
+\item Acotación $L^\infty$ de las autofunciones \cite{Ana87,Lin90} y
+principio del máximo fuerte de Vázquez \cite{Vaz84}: si $\Omega$ es conexo,
+$u\in C^1(\Omega)$, $u\ge0$ y $-\Delta_pu\ge0$, entonces $u>0$ o $u\equiv0$.
+\item Estimación interior del gradiente \cite{DiB83,Tol84,Lie91}: si $u$ es
+solución débil de $-\Delta_pu=f$ en $B_2(x_0)$ con $|u|\le1$ y $|f|\le\Lambda$,
+entonces $u\in C^{1,\alpha}(B_1(x_0))$ y $|\nabla u|\le C$ en $B_1(x_0)$, con $C$
+dependiente solo de $n$, $\Lambda$ y $p$, y \emph{acotada cuando $p$ recorre un
+compacto de $(1,\infty)$} (las constantes dependen de $p$ solo a través de
+cotas de las condiciones estructurales). La versión hasta el borde para
+dominios regulares es de Lieberman \cite{Lie88}.
+\item Funciones de Bessel: hipótesis de Bourget (Siegel \cite{Sie29}).
+\item Desigualdad de Pólya--Szegő y su consecuencia, la desigualdad de
+Faber--Krahn \cite{Kaw85}.
+\end{enumerate}
+
+%=====================================================================
+\section{Código para calcular \texorpdfstring{$G$}{G}}\label{app:codigo}
+%=====================================================================
+Para $u=\sum_ic_i\sin(j_i\pi x/a)\sin(k_i\pi y)$ en $R_a$, con cuadratura de
+Gauss--Legendre compuesta ($N$ paneles por dirección, $6$ nodos por panel;
+$\texttt{slog}(s)=\frac12s\ln s$, con $\texttt{slog}(0)=0$):
+\begin{verbatim}
+def G_rect(a, modes, coef, N):
+    x, wx = gl(0, a, N); y, wy = gl(0, 1, N)
+    X, Y = meshgrid(x, y, indexing='ij'); W = outer(wx, wy)
+    u = ux = uy = 0
+    for (j, k), c in zip(modes, coef):
+        u  += c*sin(j*pi*X/a)*sin(k*pi*Y)
+        ux += c*(j*pi/a)*cos(j*pi*X/a)*sin(k*pi*Y)
+        uy += c*(k*pi)*sin(j*pi*X/a)*cos(k*pi*Y)
+    g2 = ux**2 + uy**2; I2 = (W*u**2).sum(); R = (W*g2).sum()/I2
+    return ((W*slog(g2)).sum() - R*(W*slog(u**2)).sum())/I2
+\end{verbatim}
+Con $N=150,300,600$ los valores de la tabla coinciden en cinco decimales. El
+script completo se distribuye junto con estas notas (\texttt{calculo\_G.py}).
+
+%=====================================================================
+\begin{thebibliography}{99}
+%=====================================================================
+
+\bibitem{Ana87} A.~Anane, \emph{Simplicité et isolation de la première valeur
+propre du $p$-laplacien avec poids}, C.~R. Acad. Sci. Paris Sér.~I Math.
+\textbf{305} (1987), 725--728.
+
+\bibitem{AT96} A.~Anane, N.~Tsouli, \emph{On the second eigenvalue of the
+$p$-Laplacian}, en: Nonlinear Partial Differential Equations (Fès, 1994),
+Pitman Res. Notes Math. Ser. \textbf{343}, Longman, 1996, 1--9.
+
+\bibitem{ADS16} T.~V.~Anoop, P.~Drábek, S.~Sasi, \emph{On the structure of the
+second eigenfunctions of the $p$-Laplacian on a ball}, Proc. Amer. Math. Soc.
+\textbf{144} (2016), 2503--2512.
+\href{https://arxiv.org/abs/1506.05184}{arXiv:1506.05184}.
+
+\bibitem{AH98} W.~Allegretto, Y.~X.~Huang, \emph{A Picone's identity for the
+$p$-Laplacian and applications}, Nonlinear Anal. \textbf{32} (1998), 819--830.
+
+\bibitem{Bon93} A.~Bonnet, \emph{A deformation lemma on a $C^1$ manifold},
+Manuscripta Math. \textbf{81} (1993), 339--359.
+
+\bibitem{BM82} P.~Bérard, D.~Meyer, \emph{Inégalités isopérimétriques et
+applications}, Ann. Sci. École Norm. Sup. \textbf{15} (1982), 513--541.
+
+\bibitem{Bin13} P.~A.~Binding, \emph{Exploding eigenvalues involving the
+$p$-Laplacian}, RIMS Kôkyûroku \textbf{1850} (2013), 34--47.
+
+\bibitem{Bre11} H.~Brezis, \emph{Functional Analysis, Sobolev Spaces and Partial
+Differential Equations}, Springer, 2011.
+
+\bibitem{BR08} P.~A.~Binding, B.~P.~Rynne, \emph{Variational and
+non-variational eigenvalues of the $p$-Laplacian}, J. Differential Equations
+\textbf{244} (2008), 24--39.
+\href{https://doi.org/10.1016/j.jde.2007.10.010}{doi:10.1016/j.jde.2007.10.010}.
+
+\bibitem{Bob26a} V.~Bobkov, \emph{Non-Ljusternik--Schnirelman eigenvalues of
+the pure $p$-Laplacian exist}, preprint (2026).
+\href{https://arxiv.org/abs/2604.01138}{arXiv:2604.01138}.
+
+\bibitem{Bob26b} V.~Bobkov, \emph{On Pleijel-type nodal domain bounds for the
+$p$-Laplacian}, preprint (2026).
+\href{https://arxiv.org/abs/2606.31305}{arXiv:2606.31305}.
+
+\bibitem{BD18} V.~Bobkov, P.~Drábek, \emph{On some unexpected properties of
+radial and symmetric eigenvalues and eigenfunctions of the $p$-Laplacian on a
+disk}, Topol. Methods Nonlinear Anal. (2018).
+\href{https://arxiv.org/abs/1605.01175}{arXiv:1605.01175}.
+
+\bibitem{BK19} V.~Bobkov, S.~Kolonitskii, \emph{On a property of the nodal set
+of least energy sign-changing solutions for quasilinear elliptic equations},
+Proc. Roy. Soc. Edinburgh Sect.~A \textbf{149} (2019), 1163--1173.
+\href{https://arxiv.org/abs/1707.02816}{arXiv:1707.02816}.
+
+\bibitem{BF17} L.~Brasco, G.~Franzina, \emph{A pathological example in
+nonlinear spectral theory}, Adv. Nonlinear Anal. \textbf{8} (2019), 707--714
+(en línea 2017).
+\href{https://arxiv.org/abs/1707.00867}{arXiv:1707.00867}.
+
+\bibitem{CM11} A.~Cianchi, V.~G.~Maz'ya, \emph{Global Lipschitz regularity for
+a class of quasilinear elliptic equations}, Comm. Partial Differential
+Equations \textbf{36} (2011), 100--133.
+
+\bibitem{Cue00} M.~Cuesta, \emph{On the Fučík spectrum of the Laplacian and
+the $p$-Laplacian}, en: Proceedings of the ``2000 Seminar in Differential
+Equations'', Kvilda (Rep. Checa), 2000.
+
+\bibitem{CdFG99} M.~Cuesta, D.~de Figueiredo, J.-P.~Gossez, \emph{The
+beginning of the Fučík spectrum for the $p$-Laplacian}, J. Differential
+Equations \textbf{159} (1999), 212--238.
+
+\bibitem{DM15} M.~Degiovanni, M.~Marzocchi, \emph{On the dependence on $p$ of
+the variational eigenvalues of the $p$-Laplace operator}, Potential Anal.
+\textbf{43} (2015), 593--609.
+
+\bibitem{DPT23} P.~Deidda, M.~Putti, F.~Tudisco, \emph{Nodal domain count for
+the generalized graph $p$-Laplacian}, Appl. Comput. Harmon. Anal. \textbf{64}
+(2023), 1--32.
+\href{https://arxiv.org/abs/2201.01248}{arXiv:2201.01248}.
+
+\bibitem{DiB83} E.~DiBenedetto, \emph{$C^{1+\alpha}$ local regularity of weak
+solutions of degenerate elliptic equations}, Nonlinear Anal. \textbf{7}
+(1983), 827--850.
+
+\bibitem{dPEM89} M.~del Pino, M.~Elgueta, R.~Manásevich, \emph{A homotopic
+deformation along $p$ of a Leray--Schauder degree result and existence for
+$(|u'|^{p-2}u')'+f(t,u)=0$, $u(0)=u(T)=0$, $p>1$}, J. Differential Equations
+\textbf{80} (1989), 1--13.
+
+\bibitem{dPM91} M.~del Pino, R.~Manásevich, \emph{Global bifurcation from the
+eigenvalues of the $p$-Laplacian}, J. Differential Equations \textbf{92}
+(1991), 226--251.
+
+\bibitem{Dra12} P.~Drábek, \emph{On the variational eigenvalues which are not
+of Ljusternik--Schnirelmann type}, Abstr. Appl. Anal. \textbf{2012}, Art. ID
+434631, 9 pp.
+
+\bibitem{DR99} P.~Drábek, S.~B.~Robinson, \emph{Resonance problems for the
+$p$-Laplacian}, J. Funct. Anal. \textbf{169} (1999), 189--200.
+
+\bibitem{DR02} P.~Drábek, S.~B.~Robinson, \emph{On the generalization of the
+Courant nodal domain theorem}, J. Differential Equations \textbf{181} (2002),
+58--71.
+
+\bibitem{DT10} P.~Drábek, P.~Takáč, \emph{On variational eigenvalues of the
+$p$-Laplacian which are not of Ljusternik--Schnirelmann type}, J. London Math.
+Soc. \textbf{81} (2010), 625--649.
+
+\bibitem{FR77} E.~R.~Fadell, P.~H.~Rabinowitz, \emph{Bifurcation for odd
+potential operators and an alternative topological index}, J. Funct. Anal.
+\textbf{26} (1977), 48--67.
+
+\bibitem{Fri89} L.~Friedlander, \emph{Asymptotic behavior of the eigenvalues
+of the $p$-Laplacian}, Comm. Partial Differential Equations \textbf{14}
+(1989), 1059--1069.
+
+\bibitem{FNSS73} S.~Fučík, J.~Nečas, J.~Souček, V.~Souček, \emph{Spectral
+Analysis of Nonlinear Operators}, Lecture Notes in Math. \textbf{346},
+Springer, 1973.
+
+\bibitem{GAP87} J.~García Azorero, I.~Peral Alonso, \emph{Existence and
+nonuniqueness for the $p$-Laplacian: nonlinear eigenvalues}, Comm. Partial
+Differential Equations \textbf{12} (1987), 1389--1430.
+
+\bibitem{GT} D.~Gilbarg, N.~S.~Trudinger, \emph{Elliptic Partial Differential
+Equations of Second Order}, Springer, 2001 (reimpr. de la 2.\textsuperscript{a} ed.).
+
+\bibitem{HKM} J.~Heinonen, T.~Kilpeläinen, O.~Martio, \emph{Nonlinear
+Potential Theory of Degenerate Elliptic Equations}, Oxford Univ. Press, 1993
+(reimpr. Dover, 2006).
+
+\bibitem{Hor11} J.~Horák, \emph{Numerical investigation of the smallest
+eigenvalues of the $p$-Laplace operator on planar domains}, Electron. J.
+Differential Equations \textbf{2011}, No.~132, 1--30.
+
+\bibitem{JLM99} P.~Juutinen, P.~Lindqvist, J.~J.~Manfredi, \emph{The
+$\infty$-eigenvalue problem}, Arch. Ration. Mech. Anal. \textbf{148} (1999),
+89--105.
+
+\bibitem{Kaw85} B.~Kawohl, \emph{Rearrangements and Convexity of Level Sets in
+PDE}, Lecture Notes in Math. \textbf{1150}, Springer, 1985.
+
+\bibitem{Kaw11} B.~Kawohl, \emph{Variations on the $p$-Laplacian}, en:
+Nonlinear Elliptic Partial Differential Equations, Contemp. Math.
+\textbf{540}, Amer. Math. Soc., 2011, 35--46.
+
+\bibitem{Lie88} G.~M.~Lieberman, \emph{Boundary regularity for solutions of
+degenerate elliptic equations}, Nonlinear Anal. \textbf{12} (1988), 1203--1219.
+
+\bibitem{Lie91} G.~M.~Lieberman, \emph{The natural generalization of the
+natural conditions of Ladyzhenskaya and Ural'tseva for elliptic equations},
+Comm. Partial Differential Equations \textbf{16} (1991), 311--361.
+
+\bibitem{Lin90} P.~Lindqvist, \emph{On the equation
+$\operatorname{div}(|\nabla u|^{p-2}\nabla u)+\lambda|u|^{p-2}u=0$}, Proc.
+Amer. Math. Soc. \textbf{109} (1990), 157--164; Addendum, ibid. \textbf{116}
+(1992), 583--584.
+
+\bibitem{Lin93} P.~Lindqvist, \emph{On non-linear Rayleigh quotients},
+Potential Anal. \textbf{2} (1993), 199--218.
+
+\bibitem{LinN} P.~Lindqvist, \emph{A nonlinear eigenvalue problem}, notas de
+curso (Padova, 2000), NTNU.
+
+\bibitem{Lin17} P.~Lindqvist, \emph{Notes on the $p$-Laplace equation}, 2.\textsuperscript{a}
+ed., Univ. Jyväskylä, Report 161, 2017.
+
+\bibitem{Maz25} L.~Mazurowski, \emph{A Weyl law for the $p$-Laplacian}, J.
+Funct. Anal. \textbf{288} (2025), 110734.
+\href{https://arxiv.org/abs/1910.11855}{arXiv:1910.11855}.
+
+\bibitem{Ota84} M.~Ôtani, \emph{On certain second order ordinary differential
+equations associated with Sobolev--Poincaré-type inequalities}, Nonlinear
+Anal. \textbf{8} (1984), 1255--1270.
+
+\bibitem{Par11} E.~Parini, \emph{Continuity of the variational eigenvalues of
+the $p$-Laplacian with respect to $p$}, Bull. Aust. Math. Soc. \textbf{83}
+(2011), 376--381.
+
+\bibitem{Per03} K.~Perera, \emph{Nontrivial critical groups in $p$-Laplacian
+problems via the Yang index}, Topol. Methods Nonlinear Anal. \textbf{21}
+(2003), 301--309.
+
+\bibitem{PAO10} K.~Perera, R.~P.~Agarwal, D.~O'Regan, \emph{Morse Theoretic
+Aspects of $p$-Laplacian Type Operators}, Math. Surveys Monogr. \textbf{161},
+Amer. Math. Soc., 2010.
+
+\bibitem{Ple56} Å.~Pleijel, \emph{Remarks on Courant's nodal line theorem},
+Comm. Pure Appl. Math. \textbf{9} (1956), 543--550.
+
+\bibitem{Rab86} P.~H.~Rabinowitz, \emph{Minimax Methods in Critical Point
+Theory with Applications to Differential Equations}, CBMS Reg. Conf. Ser.
+Math. \textbf{65}, Amer. Math. Soc., 1986.
+
+\bibitem{Sie29} C.~L.~Siegel, \emph{Über einige Anwendungen diophantischer
+Approximationen}, Abh. Preuss. Akad. Wiss., Phys.-Math. Kl. (1929), no.~1;
+ver también G.~N.~Watson, \emph{A Treatise on the Theory of Bessel
+Functions}, \S15.28.
+
+\bibitem{Str08} M.~Struwe, \emph{Variational Methods}, 4.\textsuperscript{a} ed.,
+Springer, 2008.
+
+\bibitem{Tol84} P.~Tolksdorf, \emph{Regularity for a more general class of
+quasilinear elliptic equations}, J. Differential Equations \textbf{51} (1984),
+126--150.
+
+\bibitem{TH18} F.~Tudisco, M.~Hein, \emph{A nodal domain theorem and a
+higher-order Cheeger inequality for the graph $p$-Laplacian}, J. Spectral
+Theory \textbf{8} (2018), 883--908.
+
+\bibitem{Vaz84} J.~L.~Vázquez, \emph{A strong maximum principle for some
+quasilinear elliptic equations}, Appl. Math. Optim. \textbf{12} (1984),
+191--202.
+
+\bibitem{Wal98} W.~Walter, \emph{Sturm--Liouville theory for the radial
+$\Delta_p$-operator}, Math. Z. \textbf{227} (1998), 175--185.
+
+\bibitem{Zha} D.~Zhang, \emph{Homological eigenvalues of graph
+$p$-Laplacians}, J. Topol. Anal.
+\href{https://arxiv.org/abs/2110.06054}{arXiv:2110.06054}.
+
+\end{thebibliography}
+
+\end{document}
