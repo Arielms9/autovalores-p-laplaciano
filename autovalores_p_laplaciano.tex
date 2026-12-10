@@ -123,8 +123,10 @@ que ocurre.
 \item Secciones~\ref{sec:p2}--\ref{sec:bajo}: pruebas completas de los casos
 en que todos los autovalores son LS.
 \item Sección~\ref{sec:falla}: qué falla en dimensión $\ge2$ con $p\ne2$.
+\item Sección~\ref{sec:metodobobkov}: la prueba de Bobkov, paso a paso.
 \item Sección~\ref{sec:primerorden}: resultados nuevos (existencia de
-autovalores no LS cerca de $p=2$ en toda dimensión).
+autovalores no LS cerca de $p=2$ en toda dimensión) y comparación con el
+método de Bobkov (\S\ref{ss:comparacion}).
 \item Sección~\ref{sec:sintesis}: síntesis, conjeturas y problemas abiertos.
 \end{itemize}
 
@@ -605,7 +607,10 @@ $\#\{j:\lambda_j\le\mu\}$ dominios nodales; en particular $\nu(\varphi_k)\le k$ 
 $\lambda_k<\lambda_{k+1}$ (Proposición~\ref{prop:courant}, con prueba). Hay además
 una cota $\nu(\varphi_k)\le2k-2$ ($k\ge2$), probada para la sucesión de
 Drábek--Robinson \cite{DR02} y válida también para las autofunciones de los
-$\lambda_k$ del género \cite[\S5]{Bob26b}.
+$\lambda_k$ del género \cite[\S5]{Bob26b}. Asintóticamente se puede mejorar:
+$\limsup_k\nu(\varphi_k)/k$ es menor que $1$ para $p$ en un entorno de $2$, y
+menor que $1.103$ para todo $p$ si $n=2$ (cotas de tipo Pleijel
+\cite{Bob26b}).
 \item \emph{(Crecimiento)} $c\,k^{p/n}\le\lambda_k\le C\,k^{p/n}$ para $k\ge2$, con
 constantes explícitas (Teorema~\ref{thm:weyl}, con prueba; ver también
 \cite{Fri89,GAP87}). La ley de Weyl
@@ -665,6 +670,16 @@ $p\ne2$, al perturbar con un potencial adecuado cada autovalor doble se
 desdobla en un ``racimo'' con tantos autovalores no LS como se quiera; los
 dos LS son el mínimo y el máximo del racimo. Drábek y Takáč \cite{DT10,Dra12}
 caracterizan algunos de ellos con un minimax local.
+\item \textbf{Problema de Neumann con peso en un anillo o un toro.} En el
+mismo trabajo, Binding y Rynne dan el primer ejemplo en dimensión $n\ge2$:
+si $\Omega\subset\R^n$ es un anillo ($n=2$) o un toro sólido ($n\ge3$) y
+$p\ne2$, para todo $N$ hay un peso $r\in C^1(\overline\Omega)$, $r>0$, tal que
+$-\Delta_pu=\lambda r|u|^{p-2}u$ con condición de Neumann tiene al menos $N$
+autovalores no LS \cite[Teorema~7.1]{BR08}. La construcción reduce el
+problema al periódico unidimensional (autofunciones que solo dependen del
+ángulo), y por eso necesita el peso, la condición de Neumann y un dominio no
+simplemente conexo. Los autores señalan que el caso de coeficientes
+constantes queda abierto.
 \item \textbf{Problemas subhomogéneos.} Para $-\Delta_pu=\lambda\|u\|_q^{p-q}|u|^{q-2}u$
 con $q<p$, en dos bolas disjuntas el espectro no coincide con el LS y ni
 siquiera es discreto \cite{BF17}.
@@ -681,6 +696,13 @@ No se sabe si los $\mu_k^{\mathrm{rad}}$, $k\ge2$, son LS.
 \end{itemize}
 
 \subsection{El caso puro: el teorema de Bobkov (2026)}\label{sec:bobkov}
+Ninguno de los ejemplos anteriores es el problema ``puro'': Dirichlet, sin
+peso ni potencial, en un dominio conexo y con la misma homogeneidad en los
+dos lados. La pregunta de si en ese caso hay autovalores no LS aparece ya en
+el entorno de la monografía de Fučík, Nečas, Souček y Souček \cite{FNSS73} y
+se formula explícitamente, entre otros, en \cite{Fri89}; ver la introducción
+de \cite{Bob26a} para la historia. La primera respuesta es de 2026.
+
 En $R_a=(0,a)\times(0,1)$ consideramos los autovalores por reflexión
 (Figura~\ref{fig:rect})
 \[
@@ -739,8 +761,9 @@ autofunción de un subrectángulo) \cite[Observación~3.2]{Bob26a}. Es coherente
 \cite{Kaw11} y los cálculos de Horák \cite{Hor11}: la segunda autofunción del
 cuadrado tiene línea nodal recta paralela a un lado si $p<2$ y diagonal si
 $p>2$. En la Sección~\ref{sec:principios} se explica el mecanismo
-(Ejemplo~\ref{ex:bobkov}), y en la Sección~\ref{sec:primerorden} se
-generaliza.
+(Ejemplo~\ref{ex:bobkov}), en la Sección~\ref{sec:metodobobkov} se recorre la
+prueba completa, y en la Sección~\ref{sec:primerorden} se generaliza con un
+método distinto.
 \end{remark}
 
 
@@ -1663,38 +1686,14 @@ autofunciones, de género $2$) desaparece al perturbar.
 
 
 %=====================================================================
-\section{Análisis de primer orden en \texorpdfstring{$p=2$}{p=2}: autovalores no LS en toda dimensión}\label{sec:primerorden}
+\section{Ramas de reflexión y la prueba de Bobkov}\label{sec:metodobobkov}
 %=====================================================================
 
-En esta sección convertimos el principio de conteo en un criterio que se
-puede \emph{calcular}. La idea es estudiar qué pasa con los autovalores
-cuando $p$ se aparta un poco de $2$, a primer orden en $p-2$.
-
-\begin{idea}[El plan]
-Partimos de un autovalor $\lambda^*$ del Laplaciano de multiplicidad $m\ge2$,
-con autoespacio $V$. Cuando $p$ se separa de $2$:
-\begin{itemize}
-\item las ramas de reflexión $\mu^i(p)$ (como $\lv,\lh$) se mueven con
-``velocidad'' $G(v_i)$, donde $G$ es la derivada en $p$ del cociente de
-Rayleigh y $v_i\in V$ es la autofunción de la celda correspondiente;
-\item el valor LS más bajo del racimo puede moverse con velocidad
-$\min_VG$ (si $p>2$) o $\max_VG$ (si $p<2$).
-\end{itemize}
-Si el mínimo (o máximo) de $G$ en $V$ no está en ninguna dirección de
-reflexión, el valor LS más bajo se separa de las $m$ ramas de reflexión;
-tenemos $m+1$ autovalores distintos donde solo caben $m$ valores LS, y el
-principio de conteo hace el resto.
-\end{idea}
-
-Con este método probamos la existencia de autovalores no LS en rectángulos
-fijos, para todo $p$ de un intervalo a la derecha o a la izquierda de $2$
-(Teorema~\ref{thm:rect}), y en cajas de cualquier dimensión
-(Teorema~\ref{thm:conjlocal}). Estos resultados usan una cota del gradiente
-uniforme en $p$, (H8), que se deduce de un teorema de regularidad de Lieberman
-(Proposición~\ref{prop:H8}), y doce integrales de funciones trigonométricas
-explícitas, que se acotan rigurosamente con aritmética de intervalos
-(Proposición~\ref{prop:validacion}): las pruebas de los
-Teoremas~\ref{thm:rect} y~\ref{thm:conjlocal} son asistidas por computadora.
+En esta sección se recorre con detalle la prueba del
+Teorema~\ref{thm:bobkov}, siguiendo la versión revisada de \cite{Bob26a}.
+Conviene tenerla delante para entender, en la sección siguiente, qué se
+conserva y qué cambia. Empezamos por tres herramientas generales, que se
+usan aquí y después.
 
 \subsection{Herramientas generales}
 
@@ -1776,6 +1775,285 @@ grande, así que $k_n<K$. Pasando a
 una subsucesión, $k_n=k$ fijo, y en el límite $\mu(p_0)=\lambda_k(p_0)$:
 contradicción.
 \end{proof}
+
+\subsection{El plan}
+Recordemos la notación de la Sección~\ref{sec:bobkov}: en
+$R_a=(0,a)\times(0,1)$, $\lv$ y $\lh$ son los primeros autovalores de las dos
+mitades (vertical y horizontal), y en el cuadrado $\ld$ es el del triángulo
+mitad. Por el Lema~\ref{lem:reflexion} (y su análogo para la diagonal) los
+tres son autovalores del rectángulo o del cuadrado para todo $p$.
+
+\begin{idea}[El plan de Bobkov]
+En el cuadrado y para $p=2$, el autovalor $5\pi^2=\lambda_2=\lambda_3$ es
+doble, y por él pasan las tres ramas $\lv$, $\lh$, $\ld$. Para $p\ne2$ las
+tres siguen siendo autovalores, pero cerca de $5\pi^2$ solo caben dos valores
+LS, $\lambda_2$ y $\lambda_3$. La prueba tiene tres pasos.
+\begin{enumerate}[leftmargin=*]
+\item \emph{En el cuadrado, con $p>2$:} $\ld<\lv=\lh$. Se obtiene comparando
+las derivadas respecto de $p$ de dos \emph{primeros} autovalores (el del
+triángulo y el del semicuadrado). Como $\lambda_2$ es el menor autovalor por
+encima de $\lambda_1$, $\lambda_2\le\ld<\lv$.
+\item \emph{Deformar el cuadrado:} para $a>1$ las ramas $\lv$ y $\lh$ se
+separan, $\lv<\lh$, y si $a$ está suficientemente cerca de $1$ (según $p$) se
+conserva $\lambda_2<\lv$.
+\item \emph{Contar:} queda $\lambda_2<\lv<\lh<\lambda_4$. Entre $\lambda_2$ y
+$\lambda_4$ solo hay un valor LS, $\lambda_3$, y hay dos autovalores
+distintos: uno de ellos no es LS.
+\end{enumerate}
+\end{idea}
+
+La simetría del cuadrado da las tres ramas, pero también obliga a que dos de
+ellas coincidan para todo $p$; por eso hace falta un segundo parámetro, el
+lado $a$, y por eso casi todo el trabajo técnico consiste en controlar los
+autovalores \emph{uniformemente} en $(p,a)$ cerca de $(2,1)$.
+
+\subsection{Los ingredientes}
+Enunciamos los lemas de \cite{Bob26a} con una idea de su prueba.
+
+\begin{lemma}[Regularidad uniforme y compacidad {\cite[Lemas~2.1 y~2.2]{Bob26a}}]\label{lem:B1}
+Dados $1<p_1\le p_2$, $0<a_1\le a_2$ y $0<b_1\le b_2$, existen
+$\beta\in(0,1)$ y $C>0$ tales que toda autofunción $u$ de $R_a$, con
+$\|u\|_p=1$, $p\in[p_1,p_2]$, $a\in[a_1,a_2]$ y autovalor en $[b_1,b_2]$,
+está en $C^{1,\beta}(\overline{R_a})$ con norma $\le C$. En consecuencia, si
+$p_n\to p$, $a_n\to a$ y $\lambda^{(n)}\to\lambda$ son autovalores de $R_{a_n}$
+para $p_n$, con autofunciones normalizadas $u_n$, entonces una subsucesión
+de $(u_n)$ converge en $C^1$ a una autofunción de $R_a$ para $p$ con
+autovalor $\lambda$.
+\end{lemma}
+
+\begin{proof}[Idea de la prueba]
+Las autofunciones normalizadas están acotadas en $L^\infty$ uniformemente en
+$p$ \cite[Lema~4.1]{Lin93}. La extensión impar de $u$ a través de los lados
+resuelve la misma ecuación en todo $\R^2$ (como en el
+Lema~\ref{lem:reflexion}), de modo que la estimación \emph{interior} del
+gradiente (C9), que es uniforme en $p$, da una cota global. La segunda parte
+sale de Arzelà--Ascoli y de pasar al límite en la formulación débil. La
+Proposición~\ref{prop:H8} es el caso particular de este lema que usaremos en
+la sección siguiente.
+\end{proof}
+
+El Lema~\ref{lem:B1} es la versión con $p$ variable del
+Lema~\ref{lem:cerrado}: un límite de autovalores es un autovalor, aunque
+cambien $p$ y el dominio. Es lo que permite trasladar a $(p,a)$ cercanos lo
+que se sabe del espectro completo en $p=2$.
+
+\begin{lemma}[Continuidad de los valores LS {\cite[Lema~2.3]{Bob26a}}]\label{lem:B2}
+Para cada $k$, $(p,a)\mapsto\lambda_k(p;R_a)$ es continua en
+$(1,\infty)\times(0,\infty)$.
+\end{lemma}
+
+\begin{proof}[Idea de la prueba]
+En $p$ es el Teorema~\ref{thm:basic}(g). En $a$: si $a_1<a_2$, el rectángulo
+$R_{a_1}$ contiene una copia de $R_{a_2}$ reducida en el factor $a_1/a_2$ y
+está contenido en $R_{a_2}$. Como $\lambda_k$ decrece al agrandar el dominio
+y $\lambda_k(p;t\Omega)=t^{-p}\lambda_k(p;\Omega)$,
+\[
+0\le\lambda_k(p;R_{a_1})-\lambda_k(p;R_{a_2})\le\Big(\big(\tfrac{a_2}{a_1}\big)^p-1\Big)\lambda_k(p;R_{a_2}).
+\]
+Las dos continuidades se combinan con la desigualdad triangular.
+\end{proof}
+
+\begin{lemma}[El primer autovalor es $C^1$ en $(p,a)$ {\cite[Lema~2.4]{Bob26a}}]\label{lem:B3}
+$(p,a)\mapsto\lambda_1(p;R_a)$ es de clase $C^1$, con
+\[
+\partial_p\lambda_1=\int_{R_a}|\nabla u|^p\ln|\nabla u|-\lambda_1\int_{R_a}u^p\ln u,
+\qquad
+\partial_a\lambda_1=-(p-1)\int_0^1|\partial_xu(a,y)|^p\,dy,
+\]
+donde $u>0$ es la primera autofunción con $\|u\|_p=1$. Lo mismo vale para
+$p\mapsto\lambda_1(p;T)$ en el triángulo. En consecuencia $\lv$ y $\lh$ son de
+clase $C^1$ en $(p,a)$, y $\ld$ lo es en $p$, porque
+$\lv(p;R_a)=\lambda_1(p;R_{a/2})$ y $\lh(p;R_a)=2^p\lambda_1(p;R_{2a})$.
+\end{lemma}
+
+\begin{proof}[Idea de la prueba]
+La fórmula para $\partial_p$ es de Barbatis y Lamberti \cite{BL16} en
+dominios $C^{1,\alpha}$; su prueba solo usa la regularidad uniforme del
+Lema~\ref{lem:B1}. La de $\partial_a$ es la fórmula de Hadamard para el
+$p$-Laplaciano \cite{GMS01}, probada en dominios $C^{2,\alpha}$; Bobkov
+indica cómo adaptarla a rectángulos con la extensión impar, sin detallarlo.
+La continuidad de las derivadas sale de la segunda parte del
+Lema~\ref{lem:B1}. En $p=2$ la primera fórmula es $G(\varphi_2)$
+(Lema~\ref{lem:deriv}).
+\end{proof}
+
+\begin{lemma}[El cuadrado {\cite[Lema~2.7]{Bob26a}}]\label{lem:B4}
+En el cuadrado, para $p$ suficientemente próximo a $2$,
+\[
+\lambda_2(p)\le\lv(p)=\lh(p)<\ld(p)\ \ \text{si }p<2,\qquad
+\lambda_2(p)\le\ld(p)<\lv(p)=\lh(p)\ \ \text{si }p>2.
+\]
+\end{lemma}
+
+\begin{proof}[Idea de la prueba]
+$\lv=\lh$ por simetría, y $\lambda_2$ es el menor autovalor distinto de
+$\lambda_1$ (Teorema~\ref{thm:bajo}). En $p=2$ las tres ramas valen $5\pi^2$,
+y por el Lema~\ref{lem:B3} sus derivadas son
+\begin{align*}
+\partial_p\lv\big|_{p=2}&=G(\sin2\pi x\sin\pi y)\approx88.0203,\\
+\partial_p\ld\big|_{p=2}&=G(\sin2\pi x\sin\pi y+\sin\pi x\sin2\pi y)\approx85.9285.
+\end{align*}
+Como la primera es mayor, $\lv-\ld$ tiene el signo de $p-2$ cerca de $2$. Los
+dos números se obtienen en \cite{Bob26a} por cuadratura numérica; la
+desigualdad entre ellos está certificada en la
+Proposición~\ref{prop:validacion}.
+\end{proof}
+
+\begin{lemma}[Del cuadrado al rectángulo {\cite[Lemas~2.8--2.11]{Bob26a}}]\label{lem:B5}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Para cada $p>2$ suficientemente próximo a $2$ existe $\sigma(p)>0$ tal
+que $\lambda_2(p;R_a)<\lv(p;R_a)$ si $|a-1|\le\sigma(p)$.
+\item Si $1<a<\sqrt{8/3}$, en $p=2$ se tiene
+$\lv=\lambda_2<\lambda_3=\lh<\lambda_4$, y $\lv(p;R_a)\to\lambda_2(2;R_a)$,
+$\lh(p;R_a)\to\lambda_3(2;R_a)$ cuando $p\to2$.
+\item Existe $\gamma>0$ tal que $\lv(p;R_a)<\lh(p;R_a)$ para todo
+$a\in(1,1+\gamma]$ y $p\in[2-\gamma,2+\gamma]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Idea de la prueba]
+(i) Para $p$ fijo, la desigualdad estricta $\lambda_2<\lv$ del
+Lema~\ref{lem:B4} se conserva al mover $a$, porque los dos miembros son
+continuos en $a$ (Lemas~\ref{lem:B2} y~\ref{lem:B3}). (ii) Los autovalores de
+$R_a$ para $p=2$ son $\pi^2(j^2a^{-2}+k^2)$; el modo $(2,1)$ da $\lv$, el
+$(1,2)$ da $\lh$, y el siguiente, $(3,1)$, queda por encima de $(1,2)$
+exactamente cuando $a^2<8/3$. (iii) Sea $f=\lh-\lv$. Se tiene $f(p,1)=0$ para
+todo $p$ y $\partial_af(2,a)=6\pi^2a^{-3}>0$. Como $f$ es $C^1$
+(Lema~\ref{lem:B3}), $\partial_af>0$ cerca de $(2,1)$, y
+$f(p,a)=\int_1^a\partial_af(p,t)\,dt>0$ para $a>1$.
+\end{proof}
+
+En (iii) lo delicado es la uniformidad: para $a>1$ fijo, $\lv<\lh$ cerca de
+$p=2$ es inmediato por continuidad, pero el entorno de $p=2$ se encoge
+cuando $a\to1$. Para tener un entorno común hace falta la derivada respecto
+de $a$, es decir, la fórmula de Hadamard.
+
+\begin{lemma}[Hueco espectral uniforme {\cite[Lema~2.13]{Bob26a}}]\label{lem:B6}
+Sea $0<A\le\frac32\pi^2$. Existe $\delta>0$ tal que, si $|a-1|\le\delta$ y
+$|p-2|\le\delta$, $R_a$ no tiene \emph{ningún} autovalor (LS o no) en
+$[5\pi^2+A,\,8\pi^2-A]$, y
+$\lambda_3(p;R_a)<5\pi^2+A\le8\pi^2-A<\lambda_4(p;R_a)$.
+\end{lemma}
+
+\begin{proof}[Idea de la prueba]
+Si hubiera autovalores en ese intervalo para $(p_n,a_n)\to(2,1)$, por el
+Lema~\ref{lem:B1} un límite sería un autovalor del Laplaciano en el cuadrado
+estrictamente entre $5\pi^2=\lambda_3(2)$ y $8\pi^2=\lambda_4(2)$, que no
+existe. La segunda afirmación es el Lema~\ref{lem:B2}.
+\end{proof}
+
+\subsection{La prueba}
+\begin{proof}[Prueba del Teorema~\ref{thm:bobkov}]
+Fijamos $A\in(0,\frac32\pi^2]$ y sean $\delta$, $\gamma$ y $\sigma(\cdot)$ los
+de los Lemas~\ref{lem:B6} y~\ref{lem:B5}. Sea $p_0\in(2,2+\min\{\delta,\gamma\}]$
+suficientemente próximo a $2$ y
+$1<a\le1+\min\{\delta,\sigma(p_0),\gamma,\sqrt{8/3}-1\}$. Entonces
+\begin{equation}\label{eq:bobkovcadena}
+\lambda_2(p_0;R_a)<\lv(p_0;R_a)<\lh(p_0;R_a),\qquad
+8\pi^2-A<\lambda_4(p_0;R_a).
+\end{equation}
+Supongamos que $\lv(p_0;R_a)$ y $\lh(p_0;R_a)$ son los dos LS. Por la primera
+desigualdad, $\lv=\lambda_k$ con $k\ge3$; por la segunda, $\lh=\lambda_m$ con
+$m\ge4$. Luego $\lh(p_0;R_a)\ge\lambda_4(p_0;R_a)>8\pi^2-A$. Por otro lado,
+con $a$ fijo, $\lh(p;R_a)\to\lambda_3(2;R_a)<5\pi^2+A$ cuando $p\to2$
+(Lema~\ref{lem:B5}(ii)). Como $p\mapsto\lh(p;R_a)$ es continua, para algún
+$p_1\in(2,p_0)$ el autovalor $\lh(p_1;R_a)$ cae en $[5\pi^2+A,8\pi^2-A]$, lo
+que contradice el Lema~\ref{lem:B6}.
+
+La estabilidad es la Proposición~\ref{prop:estab}, con $(p,a)$ en lugar de
+$p$ y el Lema~\ref{lem:B2} para la continuidad.
+\end{proof}
+
+\begin{remark}[La misma prueba, con el principio de conteo]
+Por la continuidad de $\lh$ en $(p,a)$ y $\lh(2;R_1)=5\pi^2$, achicando el
+entorno se tiene además $\lh(p_0;R_a)<5\pi^2+A$, y \eqref{eq:bobkovcadena} se
+convierte en la cadena
+\[
+\lambda_2(p_0;R_a)<\lv(p_0;R_a)<\lh(p_0;R_a)<\lambda_4(p_0;R_a)
+\]
+que Bobkov destaca en su introducción. En el intervalo
+$(\lambda_2,\lambda_4)$ solo puede estar el valor LS $\lambda_3$, y hay dos
+autovalores distintos: es el Teorema~\ref{thm:conteo} con
+$\theta=(p,a)$, $\theta_0=(2,1)$ y $m=2$ (Ejemplo~\ref{ex:bobkov}).
+\end{remark}
+
+\subsection{Qué da la prueba y qué no}\label{ss:bobkovcomentarios}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Qué se deriva.} Solo se derivan respecto de $p$ \emph{primeros}
+autovalores de subdominios, que son simples y de clase $C^1$. Del valor LS
+$\lambda_2$ no se necesita ningún desarrollo: basta la cota
+$\lambda_2\le\ld$, que es gratis porque $\ld$ es un autovalor y $\lambda_2$ es
+el menor autovalor por encima de $\lambda_1$. Este argumento es propio del
+índice $k=2$.
+\item \textbf{Por qué $p>2$.} Para $p<2$ el orden en el cuadrado es
+$\lv=\lh<\ld$, y la cota disponible para $\lambda_2$ es $\lambda_2\le\lv$: no
+separa $\lambda_2$ de las ramas que después se desdoblan.
+\item \textbf{Por qué $a$ depende de $p$.} El rango $1<a<a^*(p)$ viene de
+$\sigma(p)$ en el Lema~\ref{lem:B5}(i), que no se cuantifica. Horák
+\cite{Hor11} conjetura que, para cada $a>1$,
+$\lambda_2(p;R_a)=\lv(p;R_a)$ si $2\le p\le p^*(a)$; si es así,
+necesariamente $a^*(p)\to1$ cuando $p\to2$, y para un rectángulo fijo
+próximo al cuadrado este mecanismo no produce autovalores no LS con $p$
+arbitrariamente cerca de $2$ \cite[Observación~3.6]{Bob26a}.
+\item \textbf{Cuál de los dos.} La prueba no dice cuál de $\lv$, $\lh$ es el
+autovalor no LS.
+\item \textbf{Otros índices.} La prueba solo usa de la sucesión
+$(\lambda_k)$ que es monótona, que coincide con la lineal en $p=2$ para
+$k=2,3,4$, que es continua en $(p,a)$ y que su segundo término es el segundo
+autovalor. Por eso vale igual para el cogénero y el índice cohomológico
+\cite[Observación~3.3]{Bob26a}.
+\item \textbf{Siguen siendo variacionales en otro sentido.} $\lv$ (o $\lh$)
+es el mínimo del cociente de Rayleigh en el subespacio de funciones
+antisimétricas respecto de la mediatriz
+\cite[Observación~3.4]{Bob26a}; compárese con \cite{DT10,Dra12}.
+\item \textbf{Abierto.} Si un autovalor no LS de este tipo persiste al
+perturbar el rectángulo rompiendo la simetría
+\cite[Observación~3.5]{Bob26a}.
+\item \textbf{El tercer valor LS del cuadrado.} Sería natural esperar que en
+el cuadrado $\lambda_3$ fuera la rama de reflexión que no es $\lambda_2$
+($\ld$ si $p<2$, $\lv$ si $p>2$). No puede ser así para $p$ grande:
+$\lambda_3(p)<\lv(p)$ para todo $p$ suficientemente grande
+\cite[Teorema~4.1]{Bob26a}. La prueba compara los límites de
+$\lambda^{1/p}$ cuando $p\to\infty$: $\lv^{1/p}\to4$ (el inverso del inradio
+del semicuadrado \cite{JLM99}), mientras que tres discos iguales
+disjuntos en el cuadrado, de radio $0.2543\ldots$, dan un conjunto de género
+$3$ con $\limsup\lambda_3^{1/p}\le3.9318\ldots$
+\end{itemize}
+
+%=====================================================================
+\section{Análisis de primer orden en \texorpdfstring{$p=2$}{p=2}: autovalores no LS en toda dimensión}\label{sec:primerorden}
+%=====================================================================
+
+En esta sección convertimos el principio de conteo en un criterio que se
+puede \emph{calcular}. La idea es estudiar qué pasa con los autovalores
+cuando $p$ se aparta un poco de $2$, a primer orden en $p-2$.
+
+\begin{idea}[El plan]
+Partimos de un autovalor $\lambda^*$ del Laplaciano de multiplicidad $m\ge2$,
+con autoespacio $V$. Cuando $p$ se separa de $2$:
+\begin{itemize}
+\item las ramas de reflexión $\mu^i(p)$ (como $\lv,\lh$) se mueven con
+``velocidad'' $G(v_i)$, donde $G$ es la derivada en $p$ del cociente de
+Rayleigh y $v_i\in V$ es la autofunción de la celda correspondiente;
+\item el valor LS más bajo del racimo puede moverse con velocidad
+$\min_VG$ (si $p>2$) o $\max_VG$ (si $p<2$).
+\end{itemize}
+Si el mínimo (o máximo) de $G$ en $V$ no está en ninguna dirección de
+reflexión, el valor LS más bajo se separa de las $m$ ramas de reflexión;
+tenemos $m+1$ autovalores distintos donde solo caben $m$ valores LS, y el
+principio de conteo hace el resto.
+\end{idea}
+
+Con este método probamos la existencia de autovalores no LS en rectángulos
+fijos, para todo $p$ de un intervalo a la derecha o a la izquierda de $2$
+(Teorema~\ref{thm:rect}), y en cajas de cualquier dimensión
+(Teorema~\ref{thm:conjlocal}). Estos resultados usan una cota del gradiente
+uniforme en $p$, (H8), que se deduce de un teorema de regularidad de Lieberman
+(Proposición~\ref{prop:H8}), y doce integrales de funciones trigonométricas
+explícitas, que se acotan rigurosamente con aritmética de intervalos
+(Proposición~\ref{prop:validacion}): las pruebas de los
+Teoremas~\ref{thm:rect} y~\ref{thm:conjlocal} son asistidas por computadora.
 
 \subsection{Continuidad de los valores LS en \texorpdfstring{$p=2$}{p=2}}
 El principio de conteo necesita que los $\lambda_j(p)$ dependan
@@ -2098,8 +2376,9 @@ si $p<2$, como en la conjetura de Kawohl.
 \subsection{Rectángulos con degeneraciones accidentales}
 En $R_a=(0,a)\times(0,1)$, los modos $(j,k)$ y $(j',k')$ tienen el mismo
 autovalor si $a^2=(j'^2-j^2)/(k^2-k'^2)$, y en general sus celdas
-$(0,a/j)\times(0,1/k)$ y $(0,a/j')\times(0,1/k')$ \emph{no} son congruentes:
-eso da la hipótesis (a) gratis. Exploramos los 47 casos con índices $\le5$,
+$(0,a/j)\times(0,1/k)$ y $(0,a/j')\times(0,1/k')$ \emph{no} son congruentes,
+de modo que no hay ninguna simetría que fuerce $G(v_1)=G(v_2)$: la hipótesis (a)
+es esperable (y se verifica en cada caso). Exploramos los 47 casos con índices $\le5$,
 $1\le a^2\le6$ y multiplicidad exactamente $2$, calculando $G$ sobre la
 circunferencia $\cos\theta\,v_1+\sin\theta\,v_2$. Elegimos los casos de la Tabla~\ref{tab:G}.
 
@@ -2200,7 +2479,25 @@ Es el Teorema~\ref{thm:primerorden}: sus hipótesis (a) y (b) son las
 desigualdades de la Proposición~\ref{prop:validacion}.
 \end{proof}
 
+\begin{remark}[Relación con el teorema de Bobkov]
+El caso (A) ocurre justo en el extremo $a=\sqrt{8/3}$ del rango del
+Lema~\ref{lem:B5}(ii): allí el modo $(3,1)$ alcanza al $(1,2)$, de modo que
+$\lambda^*=\lambda_3(2)=\lambda_4(2)$, y una de las dos ramas del teorema es
+$\lh(p;R_a)$. En el caso (B), $\lambda^*=\lambda_{10}(2)=\lambda_{11}(2)$.
+\end{remark}
+
+\begin{remark}[Estabilidad en el lado]
+Por el argumento de la Proposición~\ref{prop:estab} con $(p,a)$ en lugar de
+$p$ (la continuidad de los $\lambda_k$ en $(p,a)$ es el Lema~\ref{lem:B2}, y
+la de las ramas de reflexión sale igual), los pares $(p,a)$ para los que una
+rama de reflexión dada es no LS forman un abierto. Así, en el
+Teorema~\ref{thm:rect} hay autovalores no LS para $(p,a)$ en un abierto del
+plano que contiene al segmento $(2,2+\delta)\times\{\sqrt{8/3}\}$, y lo mismo
+en (B).
+\end{remark}
+
 \begin{remark}[Comparación con Bobkov]
+(La comparación detallada de los métodos está en \S\ref{ss:comparacion}.)
 Respecto del Teorema~\ref{thm:bobkov}: (1) el dominio está fijo y la
 conclusión vale para \emph{todo} $p$ de un intervalo $(2,2+\delta)$ (en
 \cite{Bob26a} el rango de valores de $a$ depende de $p$); (2) hay un caso con
@@ -2379,9 +2676,103 @@ cierta, en el caso A el autovalor no LS es
 $\lambda_1(p;(0,\frac a3)\times(0,1))$ (su $G=73.56$ no es ni $c_1=72.45$ ni
 $c_2=77.28$).
 
+\subsection{Comparación de métodos: qué es nuevo}\label{ss:comparacion}
+Las dos pruebas tienen el mismo esqueleto, el principio de conteo
+(Teorema~\ref{thm:conteo}): cerca de un autovalor del Laplaciano de
+multiplicidad $m$ se exhiben $m+1$ autovalores distintos, y solo $m$ pueden
+ser LS. También comparten los ingredientes analíticos: la regularidad
+uniforme en $p$ (Lema~\ref{lem:B1}, Proposición~\ref{prop:H8}), la derivada
+del primer autovalor respecto de $p$ (Lemas~\ref{lem:B3} y~\ref{lem:deriv}),
+la continuidad de los valores LS y la estabilidad. Difieren en de dónde
+sale la degeneración, en cuántos parámetros se mueven y, sobre todo, en
+cómo se controla el valor LS más bajo del racimo (Tabla~\ref{tab:comparacion}).
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+ & Bobkov \cite{Bob26a} & Sección~\ref{sec:primerorden}\\
+\midrule
+Degeneración en $p=2$ & por simetría (cuadrado), $\lambda_2=\lambda_3$ & accidental (aritmética), $\lambda_k=\lambda_{k+1}$ con $k=3$ y $k=10$ en los ejemplos\\
+Parámetros & $(p,a)$ cerca de $(2,1)$ & solo $p$; dominio fijo\\
+Ramas de reflexión & $\lv$, $\lh$ (iguales si $a=1$) y $\ld$ & una por modo, con celdas no congruentes\\
+Cota superior del valor LS más bajo & otra rama de autovalores: $\lambda_2\le\ld$ & un conjunto de prueba: la esfera de $\mathrm{span}\{e_1,\dots,e_{k-1},v^*\}$, con $v^*\in V$ arbitrario\\
+Qué se desarrolla en $p$ & primeros autovalores de subdominios & además, una cota unilateral de primer orden del minimax $\lambda_k(p)$\\
+Lado de $p=2$ & $p>2$ & $p>2$ y $p<2$\\
+Dimensión & $2$ & todo $n\ge2$ (levantamiento)\\
+Integrales numéricas & $4$ (sin validar en \cite{Bob26a}) & $12$, certificadas (y las $4$ anteriores)\\
+\bottomrule
+\end{tabular}
+\caption{Los dos métodos.}\label{tab:comparacion}
+\end{table}
+
+\paragraph{La dificultad.} En el argumento de Bobkov, todo lo que se
+compara a primer orden son primeros autovalores de subdominios: funciones
+de $p$ de clase $C^1$, con una fórmula para la derivada. El valor LS
+$\lambda_2$ entra solo a través de $\lambda_2\le\ld$, y el precio es que
+hace falta una \emph{tercera} rama de reflexión que quede por debajo de las
+otras dos. Esa rama existe en el cuadrado por la simetría diagonal, pero no
+en un rectángulo, ni para $p<2$ (donde $\ld$ queda por encima), ni para
+índices $k\ge3$ (donde ``ser un autovalor mayor que $\lambda_1$'' ya no
+acota a $\lambda_k$). Para un racimo general habría que saber cómo se mueve
+con $p$ un valor minimax $\lambda_k(p)$, del que no se conoce ni la
+derivabilidad.
+
+\paragraph{La idea nueva.} No hace falta conocer $\lambda_k(p)$: basta
+acotarlo \emph{por arriba}, y para eso sirve cualquier conjunto de género
+$k$. La Proposición~\ref{prop:cotaLS} usa la esfera del subespacio
+$\mathrm{span}\{e_1,\dots,e_{k-1},v^*\}$, donde $v^*$ es una dirección
+\emph{cualquiera} del autoespacio $V$, y obtiene
+\[
+\lambda_k(p)\le\lambda^*+(p-2)\,G(v^*)+o(|p-2|).
+\]
+La función $v^*$ no es autofunción para $p\ne2$ ni tiene asociada ninguna
+rama de autovalores; es solo una función de prueba. Así se desacopla la
+cota del valor LS de la existencia de una tercera rama: el valor LS más
+bajo del racimo puede seguir el \emph{extremo} de $G$ en la circunferencia
+unidad de $V$, mientras que las ramas de reflexión se mueven con los valores
+de $G$ en $m$ puntos concretos de esa circunferencia. Si el extremo no está
+en esos puntos, aparece el autovalor de más. En el cuadrado el mínimo de $G$
+\emph{sí} está en una dirección de reflexión (la diagonal), y la
+Proposición~\ref{prop:cotaLS} se reduce a $\lambda_2\le\ld$ a primer orden;
+lo nuevo aparece cuando no hay simetría.
+
+\paragraph{Los puntos técnicos.}
+\begin{itemize}[leftmargin=*]
+\item \emph{El conjunto de prueba es lineal.} Su género es $k$ sin más, y
+está formado por funciones lipschitzianas que se anulan en el borde, así que
+sirve para todo $p$ y en él $R_p$ es una función suave de $p$ con derivadas
+acotadas. Aquí se usa que el dominio es una caja (o, en general, que las
+autofunciones del Laplaciano son lipschitzianas).
+\item \emph{El máximo sobre la esfera.} En $p=2$ el máximo de $R_2$ sobre la
+esfera de prueba es $\lambda^*$, se alcanza solo en $\pm v^*$ y cae
+cuadráticamente al alejarse ($-\delta_0s^2$, con $\delta_0$ el hueco
+espectral). Al pasar a $p$ se suma $(p-2)G$, y $G$ no es lipschitziano: por
+el logaritmo solo tiene módulo de continuidad $r|\ln r|$. Compensar las dos
+cosas da un error $O(t^2\ln^2t)$, con $t=|p-2|$, que es $o(t)$ pero no
+$O(t^2)$.
+\item \emph{Las degeneraciones accidentales} hacen innecesario el parámetro
+$a$: si dos modos $(j,k)\ne(j',k')$ tienen el mismo autovalor, sus celdas no
+son congruentes y los valores de $G$ en las dos direcciones de reflexión son
+distintos, de modo que las ramas se separan a primer orden en $p$ sin tocar
+el dominio. Por eso la conclusión vale en un rectángulo fijo y para todo
+$p$ de un intervalo, sin la restricción $a<a^*(p)$.
+\item \emph{El levantamiento} (Lema~\ref{lem:lift}) pasa las desigualdades
+entre valores de $G$ de un rectángulo a $R\times(0,c)^{n-2}$ con $c$ grande;
+no tiene análogo en \cite{Bob26a}.
+\end{itemize}
+
+\paragraph{Lo que el método no da.} Como en \cite{Bob26a}, los intervalos de
+$p$ no son explícitos y no se sabe cuál de las ramas es la no LS. La cota de
+la Proposición~\ref{prop:cotaLS} es unilateral: la igualdad es la
+Conjetura~\ref{conj:primerorden}. Y cuando $G$ es constante en el
+autoespacio (el disco, Proposición~\ref{prop:disco}) el primer orden no
+distingue nada.
+
 \subsection{Balance de esta sección}
 \begin{itemize}[leftmargin=*]
-\item \emph{Probado}: Lemas~\ref{lem:cerrado}, \ref{lem:reflexion},
+\item \emph{Probado} (aquí y en \S\ref{sec:metodobobkov}): Lemas~\ref{lem:cerrado}, \ref{lem:reflexion},
 \ref{lem:deriv}, \ref{lem:lift}; Proposiciones~\ref{prop:estab},
 \ref{prop:cont2}, \ref{prop:H8}, \ref{prop:cotaLS}; Teorema~\ref{thm:primerorden}.
 \item \emph{Citado}: la estimación interior del gradiente (C9) con
@@ -3048,6 +3439,10 @@ Springer, 1973.
 \bibitem{GAP87} J.~García Azorero, I.~Peral Alonso, \emph{Existence and
 nonuniqueness for the $p$-Laplacian: nonlinear eigenvalues}, Comm. Partial
 Differential Equations \textbf{12} (1987), 1389--1430.
+
+\bibitem{GMS01} J.~García Melián, J.~Sabina de Lis, \emph{On the perturbation
+of eigenvalues for the $p$-Laplacian}, C.~R. Acad. Sci. Paris Sér.~I Math.
+\textbf{332} (2001), 893--898.
 
 \bibitem{GT} D.~Gilbarg, N.~S.~Trudinger, \emph{Elliptic Partial Differential
 Equations of Second Order}, Springer, 2001 (reimpr. de la 2.\textsuperscript{a} ed.).

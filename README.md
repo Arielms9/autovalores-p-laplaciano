@@ -12,8 +12,10 @@ Contenido:
 - estado del arte;
 - pruebas completas de los casos positivos (p = 2, dimensión uno, parte baja del espectro);
 - qué falla en dimensión ≥ 2 con p ≠ 2;
+- la prueba de Bobkov (2026) del primer autovalor no LS, lema por lema, y qué da y qué no da;
 - un análisis de primer orden en p = 2 que da autovalores no LS en cajas de toda dimensión para p cerca de 2
   (prueba asistida por computadora: doce integrales acotadas con aritmética de intervalos);
+- una comparación de los dos métodos (qué es nuevo respecto de Bobkov);
 - apéndices con las pruebas de los resultados auxiliares (incluido el lema de deformación).
 
 Archivos:
