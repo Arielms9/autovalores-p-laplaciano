@@ -85,8 +85,8 @@ Rayleigh quotient
 R_p(u)=R_p(u;\Omega)=\frac{\int_\Omega|\nabla u|^p}{\int_\Omega|u|^p},\qquad u\in W^{1,p}_0(\Omega)\setminus\{0\}.
 \]
 For $p=2$ the Courant--Fischer formula describes the whole spectrum. For
-$p\ne2$ the only general construction of eigenvalues is the
-Ljusternik--Schnirelmann minimax scheme. Let $\gen(A)$ be the Krasnoselskii
+$p\ne2$ no such description is available, and the classical way of producing
+eigenvalues is the Ljusternik--Schnirelmann minimax scheme. Let $\gen(A)$ be the Krasnoselskii
 genus of a symmetric set $A$, i.e.\ the least $m$ for which there is a
 continuous odd map $A\to\R^m\setminus\{0\}$, and let $\Sigma_k$ be the family
 of compact symmetric sets $A\subset W^{1,p}_0(\Omega)\setminus\{0\}$ with
@@ -96,7 +96,13 @@ $\gen(A)\ge k$. Then
 \end{equation}
 is a nondecreasing unbounded sequence of eigenvalues \cite{GAP87,FNSS73}. We
 call the numbers \eqref{eq:LS} \emph{LS eigenvalues}, and we write
-$\lambda_k(p)$ when the domain is clear. The following question is as old as
+$\lambda_k(p)$ when the domain is clear. This is not the only construction
+of this kind: replacing $\Sigma_k$ by other families of sets, for instance
+the odd continuous images of the sphere $S^{k-1}$ \cite{DR99} or the sets of
+cohomological index at least $k$ \cite{Bob26b}, one obtains other minimax sequences of
+eigenvalues, which are not known to coincide with \eqref{eq:LS} for $k\ge3$;
+see \cite{Dra12} for a discussion. Our results apply to these sequences as
+well (Remark~\ref{rem:other}). The following question is as old as
 the subject; see \cite{Bob26a} for its history, which goes back to the work
 of Fu\v{c}\'ik, Ne\v{c}as, Sou\v{c}ek and Sou\v{c}ek \cite{FNSS73}.
 
@@ -613,12 +619,23 @@ LS eigenvalues, $J$ would contain $m+1$ distinct LS eigenvalues, contradicting
 Lemma~\ref{lem:counting}.
 \end{proof}
 
-\begin{remark}[Other indices]
-By Remark~\ref{rem:indices}, the proof works for any nondecreasing sequence of
-eigenvalues defined by a minimax over sets of index at least $k$, provided
-the index of a sphere of a $k$-dimensional subspace is $k$ and the analogues
-of \ref{F1} and \ref{F2} hold. For the cogenus and the cohomological index in
-rectangles, see \cite[Remark~3.3]{Bob26a} and \cite{Bob26b}.
+\begin{remark}[Other minimax sequences]\label{rem:other}
+Theorem~\ref{thm:criterion} holds, with the same proof, for any nondecreasing
+sequence $(\nu_j(p))_j$ of eigenvalues of $Q$ such that
+$\nu_j(p)\ge\lambda_j(p)$ and
+$\nu_j(p)\le\max\{R_p(u):u\in Z\setminus\{0\}\}$ for every $j$-dimensional
+subspace $Z\subset W^{1,p}_0(Q)$: for every $p$ close to $2$ on the
+appropriate side, some $\mu^i(p)$ is not in the sequence. Indeed, the second
+property gives \eqref{eq:upper} for $\nu_k$ (Remark~\ref{rem:indices}) and
+$\limsup_{p\to2}\nu_{k-1}(p)\le\lambda_{k-1}(2)$, while the first one gives
+$\nu_{k+m}(p)\ge\lambda_{k+m}(p)$; hence the window $J$ of
+Lemma~\ref{lem:counting} contains at most $m$ terms of the sequence. Both
+properties hold for the sequence defined by odd continuous images of spheres
+\cite{DR99,Dra12}, which is the cogenus sequence \cite[Lemma~1.4]{Bob26b}:
+these images belong to $\Sigma_j$ and include the spheres of $j$-dimensional
+subspaces. Hence they also hold for the sequence defined by the cohomological
+index, which lies between that one and \eqref{eq:LS} \cite[(1.7)]{Bob26b}.
+Compare \cite[Remark~3.3]{Bob26a}.
 \end{remark}
 
 \begin{remark}[Stability]\label{rem:stability}
@@ -1107,6 +1124,9 @@ solutions of degenerate elliptic equations}, Nonlinear Anal. \textbf{7}
 \bibitem{Dra12} P.~Dr\'abek, \emph{On the variational eigenvalues which are
 not of Ljusternik--Schnirelmann type}, Abstr. Appl. Anal. \textbf{2012},
 Art.~ID 434631, 9~pp.
+
+\bibitem{DR99} P.~Dr\'abek, S.~B.~Robinson, \emph{Resonance problems for the
+$p$-Laplacian}, J. Funct. Anal. \textbf{169} (1999), 189--200.
 
 \bibitem{DT10} P.~Dr\'abek, P.~Tak\'a\v{c}, \emph{On variational eigenvalues
 of the $p$-Laplacian which are not of Ljusternik--Schnirelmann type}, J.
