@@ -1,0 +1,189 @@
+# Ideas para retomar: cota inferior, dominios con simetría, dominios genéricos
+
+Nota de trabajo (diciembre de 2026). **Nada de esto está en el artículo ni en la
+nota larga, y nada está escrito en detalle ni verificado.** Son ideas surgidas
+al discutir qué pasa fuera de los rectángulos. Decisiones vigentes: no
+modificar `articulo.tex` ni certificar casos nuevos hasta que se decida cómo
+seguir.
+
+Notación: la del artículo (`articulo.tex`). `G(u) = d/dp R_p(u)` en `p = 2`;
+`λ* = λ_k(2)` con autoespacio `V`; `e_1, …, e_{k-1}` autofunciones por debajo.
+
+## 1. La cota superior del artículo parece ser exacta (argumento de dos lados)
+
+Afirmación (en cajas): si `λ_{k-1}(2) < λ* = λ_k(2)`, entonces
+
+- `λ_k(p) = λ* + (p-2)·min_V G + o(p-2)` para `p ↓ 2`,
+- `λ_k(p) = λ* - (2-p)·max_V G + o(2-p)` para `p ↑ 2`.
+
+La cota superior es la Proposición 3.2. Esquema de la inferior:
+
+1. Sea `Y = {u : ∫ u e_j = 0, j < k}` (codimensión `k-1`). Todo conjunto de
+   género `≥ k` corta a `Y`, así que `λ_k(p) ≥ Λ(p) := inf_Y R_p`.
+2. El ínfimo se alcanza en `u_p` (`‖u_p‖_p = 1`), que cumple
+   `-Δ_p u = Λ |u|^{p-2} u + Σ α_j e_j`, con multiplicadores `α_j` acotados
+   (se obtienen probando con `e_j`).
+3. En una caja, los `e_j` son productos de senos, así que la extensión impar
+   de `u_p` resuelve la misma ecuación en todo `R^n` con segundo miembro
+   acotado. Estimación interior (Lieberman, Teorema 1.7) ⇒ `|∇u_p| ≤ M`
+   uniforme en `p`. **Falta:** una cota `L^∞` de `u_p` uniforme en `p`
+   (iteración de Moser para la ecuación no homogénea; aquí no se puede
+   normalizar en `L^∞` como en el Lema 2.3).
+4. `u_p → u ∈ V` (por subsucesiones; `u` minimiza `R_2` en `Y`), con
+   convergencia fuerte de gradientes, como en el Lema 3.1.
+5. Como `u_p ∈ Y ∩ H^1_0`, `R_2(u_p) ≥ λ*`. Entonces, para `p > 2`,
+   `Λ(p) - λ* ≥ R_p(u_p) - R_2(u_p) = ∫_2^p ∂_r R_r(u_p) dr
+   = (p-2)(G(u) + o(1)) ≥ (p-2)(min_V G - o(1))`.
+   Para `p < 2` sale `Λ(p) - λ* ≥ -(2-p)(max_V G + o(1))`.
+
+Valor LS más alto del racimo (multiplicidad `m`, `λ_{k+m}(2) > λ*`):
+
+- cota superior con la esfera de `span{e_1..e_{k-1}} ⊕ V` (género `k+m-1`):
+  misma prueba que la Proposición 3.2, da pendiente `≤ max_V G` (`p > 2`);
+- cota inferior con `Y' = Y ∩ U^⊥`, `U ⊂ V` de dimensión `m-1` elegido de modo
+  que `V ∩ U^⊥` sea la dirección donde `G` es máxima: pendiente `≥ max_V G`.
+
+Resultado: para `p > 2` las pendientes del más bajo y del más alto son
+`min_V G` y `max_V G`; para `p < 2` se intercambian. Para `m = 2` eso es la
+Conjetura 8.1 completa. Para `m ≥ 3` los valores intermedios quedan entre
+anchos "lineales" (max-min sobre subespacios), que no tienen por qué coincidir
+con los minimax de género.
+
+Corrección a lo dicho en el artículo y en la nota larga: ahí se afirma que la
+dificultad de la cota inferior es que los competidores del minimax son
+arbitrarios. Eso vale para los índices intermedios, no para los extremos.
+
+## 2. Consecuencias para los rectángulos (si la sección 1 aguanta)
+
+Criterio nuevo (`m = 2`): toda rama de autovalores que pase por `λ*` con
+pendiente estrictamente entre `min_V G` y `max_V G` es no LS, **a ambos lados
+de `p = 2`**.
+
+- Caso A (`a² = 8/3`): `G(v*) < G(v_2) < G(v_1)`, o sea
+  `min ≤ 72.451 < 73.561 ≤ G(v_2) ≤ 73.563 < 77.281 ≤ max`. El autovalor no LS
+  es `λ_1(p; (0, a/3) × (0, 1))` (modo `(3,1)`), para todo
+  `p ∈ (2-δ, 2+δ)`, `p ≠ 2`.
+- Caso B (`a² = 7/5`): `G(v_1) < G(v_2) < G(v*)`. El no LS es
+  `λ_1(p; (0, a/4) × (0, 1/2))` (modo `(4,2)`), también a ambos lados.
+- Alcanzan las desigualdades ya certificadas (Proposición 5.1): no hace falta
+  cómputo nuevo.
+- Responde las preguntas abiertas (2) y (5) del artículo e identifica el
+  autovalor (subsección 8.2).
+- El criterio se simplifica: basta que algún producto de senos no sea extremo
+  global de `G` en `S_V`.
+- El cuadrado queda indeciso a primer orden: las ramas de reflexión
+  (`G ≈ 88.02` y diagonal `≈ 85.93`) están en los extremos de `G`. Explica por
+  qué Bobkov necesita el segundo parámetro.
+- El levantamiento a dimensión `n` (Lema 6.1) sigue funcionando igual.
+
+## 3. Dominios con una simetría de reflexión
+
+Enunciado esperado. `Ω` acotado, regular, invariante por una reflexión `σ`.
+`λ*` doble con `V = span{e, o}`, `e` par y `o` impar. Sea `μ(p)` el autovalor
+LS de la clase impar que pasa por `λ*` (es autovalor de `Ω` por criticidad
+simétrica; la clase impar es el problema de Dirichlet en la mitad `Ω⁺`).
+
+> Si `min_V G < G(o) < max_V G`, entonces `μ(p)` es no LS para todo
+> `p ∈ (2-δ, 2+δ)`, `p ≠ 2`. Ídem con `e` y la clase par.
+
+- La pendiente de la rama de clase es exactamente `G(o)` por el argumento de
+  dos lados hecho dentro de la clase (autovalor simple en la clase). No hace
+  falta que `o` sea primera autofunción de ningún subdominio: desaparecen las
+  celdas.
+- Para las ramas de clase no hace falta la continuidad de Parini: la dan las
+  dos cotas. Parini solo se usa para la sucesión LS completa (lema de conteo),
+  y pide borde Lipschitz.
+- Por la simetría, `G(cos θ e + sin θ o)` es par respecto de `θ = 0` y de
+  `θ = π/2`: `e` y `o` siempre son puntos críticos de `G` en el círculo. La
+  pregunta es si son extremos globales.
+- Vale para cualquier grupo finito de isometrías y cualquier clase definida
+  por un carácter `±1` (la elipse tiene cuatro clases).
+
+Regularidad. Lipschitz o `C^1` no alcanza: hace falta gradiente acotado hasta
+el borde, uniforme en `p` cerca de 2, para autofunciones y para los
+minimizantes con restricciones. Debería alcanzar con `C^{1,α}` (Lieberman
+1988, regularidad hasta el borde; Barbatis–Lamberti ya usan regularidad
+uniforme en `p` en dominios `C^{1,α}`) o con convexidad (Cianchi–Maz'ya 2011).
+**Falta verificar la uniformidad en `p` en esas referencias.**
+
+Lo que la simetría no resuelve:
+
+- Hace falta una degeneración accidental par/impar; no es genérica ni entre
+  dominios simétricos. Familia a un parámetro (elipses): el cruce existe por
+  valor intermedio pero no es explícito.
+- Hay que verificar la desigualdad de `G` en el cruce. En la elipse las
+  autofunciones son de Mathieu: explorar es fácil, certificar es pesado.
+- Degeneraciones forzadas por la simetría (cuadrado; presumiblemente simetría
+  diedral y la bola): las ramas simétricas caen en los extremos de `G`, no se
+  separan a primer orden. Esto último es una expectativa, no un cálculo.
+- Familias con autofunciones explícitas donde buscar cruces accidentales:
+  cajas, cilindros disco × intervalo (Bessel × seno, parámetro la altura),
+  sectores y anillos, elipses (Mathieu).
+
+Relación con los rectángulos: ninguno contiene al otro. El teorema simétrico
+cubre A y B (los modos tienen paridades distintas). No cubre degeneraciones
+entre modos de la misma paridad, donde el rectángulo conserva las celdas.
+
+## 4. Exploración numérica en rectángulos (sin certificar)
+
+`barrido_G.py J` barre los autovalores exactamente dobles de `R_a` con
+`1 ≤ a² ≤ 6` e índices de modo `≤ J`, y evalúa `G` en 72 direcciones del
+círculo. Con `J = 5` (17 s) reproduce los 47 casos de la nota larga: 11
+cumplen el criterio para `p > 2` y 6 para `p < 2`. Con `J = 9` tarda más de
+diez minutos; se cortó en `a² ≈ 5.4`, con 516 racimos en 228 valores de `a²`:
+
+| | Cantidad |
+|---|---|
+| Racimos con el criterio para `p > 2` | 143 de 516 |
+| Racimos con el criterio para `p < 2` | 96 de 516 |
+| Valores de `a²` con algún racimo que lo cumple | 155 de 228 |
+| Entre los `a²` con ≥ 3 racimos: alguno lo cumple | 54 de 56 |
+| Entre esos: uno para `p > 2` y otro para `p < 2` | 34 de 56 |
+
+- La proporción (40–50 %) y los márgenes relativos a `λ` no decaen con el
+  índice (6 a 9).
+- El cuadrado: 0 de 29 (la simetría iguala los dos valores de `G`).
+- Con el criterio nuevo de la sección 2, "cumple para `p > 2` o para `p < 2`"
+  pasa a significar "no LS a ambos lados".
+- `a² = 7/5` cumple también para `p > 2` con los modos `(2,4)`, `(5,1)`
+  (`λ*/π² = 132/7`). Con la sección 2 ya no hace falta para tener ambos lados.
+- Todo `a²` racional `m/n` tiene autovalores al menos dobles: los modos
+  `(m-1, n+1)` y `(m+1, n-1)` coinciden.
+
+## 5. Escalera de objetivos
+
+1. Escribir en detalle la cota inferior (sección 1). Todo lo demás depende de
+   ella. Punto delicado: cota `L^∞` uniforme en `p` de los minimizantes.
+2. Rehacer el criterio y el Teorema 1.2 con la versión de dos lados
+   (identificación del autovalor, ambos lados de `p = 2`).
+3. Teorema abstracto para dominios simétricos regulares (sección 3), con las
+   cajas como aplicación certificada. Requiere la regularidad uniforme hasta
+   el borde.
+4. Todo `a²` racional: reemplazar el caso por caso por una asintótica de `G`
+   en familias de modos altos (límite de dos escalas) y certificar el perfil
+   límite. Con Baire daría: para `a` genérico (espectro lineal simple), `R_a`
+   tiene autovalores no LS para `p_n → 2`.
+5. Evidencia numérica en elipses (localizar un cruce par/impar, evaluar `G`).
+6. Abierto de dominios sin simetría alrededor de un rectángulo: hace falta
+   fabricar la rama extra con un minimax local, porque los puntos críticos
+   restringidos a `Y` no son autofunciones (aparecen multiplicadores). No lo
+   veo cerrado. Es la pregunta abierta de Bobkov (Remark 3.5).
+7. Todo dominio: sin camino a la vista.
+
+## 6. Heurística para dominios genéricos (opinión, nada demostrado)
+
+- Ya es riguroso (Observación 4.3 del artículo): los rectángulos `R_a` con `a`
+  cerca de `√(8/3)` y `a²` irracional tienen espectro lineal simple y
+  autovalores no LS para `p` en un intervalo que no llega a 2. En el plano
+  `(p, a)` la región no LS es una "lengua" abierta con vértice en `(2, a_0)`.
+- Reducción heurística cerca de dos autovalores con hueco `η`:
+  `R_p ≈ λ' cos²θ + λ'' sin²θ + (p-2) G(θ)` en el círculo. Si `|p-2|` es chico
+  frente a `η`, dos valores críticos y todo es LS; si es grande, mandan los
+  puntos críticos de `G`.
+- La variación de `G` en un autoespacio crece como `λ` (observación de
+  escala), y en dimensión 2 los huecos medios son constantes (Weyl). Para
+  `p ≠ 2` fijo, a energías `λ ≳ 1/|p-2|` la no linealidad domina: ahí cabría
+  esperar autovalores no LS en cualquier dominio. Falta una reducción a
+  dimensión finita rigurosa (no hay Lyapunov–Schmidt para el `p`-Laplaciano).
+- En un dominio genérico fijo y un autovalor fijo, cabría esperar que el
+  fenómeno **no** llegue hasta `p = 2`.
