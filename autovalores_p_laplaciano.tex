@@ -63,7 +63,7 @@
 \DeclareMathOperator{\supp}{supp}
 
 \title[Espectro del $p$-Laplaciano de Dirichlet]{Autovalores del $p$-Laplaciano con condición de Dirichlet:\\ autovalores de Ljusternik--Schnirelmann y autovalores\\ que no lo son}
-\date{Octubre de 2026 (versión didáctica)}
+\date{Diciembre de 2026 (versión didáctica)}
 
 \begin{document}
 
@@ -79,9 +79,8 @@ minimax), recogen el estado del arte, demuestran con detalle los casos en los
 que la respuesta es afirmativa ($p=2$; dimensión uno; la parte baja del
 espectro en cualquier dimensión), explican qué falla en general, y presentan
 tres principios que ordenan todos los resultados conocidos. Finalmente,
-mediante un análisis de primer orden en $p=2$, se muestra (admitiendo que las
-estimaciones interiores del gradiente son uniformes en $p$ y doce integrales
-evaluadas numéricamente) que en
+mediante un análisis de primer orden en $p=2$, se muestra (a partir de doce
+integrales evaluadas numéricamente, sin cotas de error validadas) que en
 toda dimensión $n\ge2$ y para todo $p\ne2$ próximo a $2$ existen dominios
 ---cajas--- con autovalores que no son LS.
 \end{abstract}
@@ -602,19 +601,35 @@ Teorema~\ref{thm:bajo}); $\lambda_2$ es un valor de paso de montaña
 \cite{CdFG99} y sus autofunciones tienen exactamente dos dominios nodales.
 \item \emph{(Courant)} Toda autofunción de $\mu$ tiene a lo sumo
 $\#\{j:\lambda_j\le\mu\}$ dominios nodales; en particular $\nu(\varphi_k)\le k$ si
-$\lambda_k<\lambda_{k+1}$ (Proposición~\ref{prop:courant}, con prueba). Para la
-sucesión de Drábek--Robinson hay además una cota $2k-2$ \cite{DR02,Bob26b}.
+$\lambda_k<\lambda_{k+1}$ (Proposición~\ref{prop:courant}, con prueba). Hay además
+una cota $\nu(\varphi_k)\le2k-2$ ($k\ge2$), probada para la sucesión de
+Drábek--Robinson \cite{DR02} y válida también para las autofunciones de los
+$\lambda_k$ del género \cite[\S5]{Bob26b}.
 \item \emph{(Crecimiento)} $c\,k^{p/n}\le\lambda_k\le C\,k^{p/n}$ para $k\ge2$, con
 constantes explícitas (Teorema~\ref{thm:weyl}, con prueba; ver también
 \cite{Fri89,GAP87}). La ley de Weyl
 $\lambda_k\sim C_W(n,p)(k/|\Omega|)^{p/n}$ está probada para el índice
 cohomológico \cite{Maz25} y para el cogénero \cite{Bob26b}; para el género
 sigue abierta. $C_W(n,p)$ no se conoce si $p\ne2$.
-\item \emph{(Continuidad en $p$)} Cada $p\mapsto\lambda_k(p;\Omega)$ es continua
-en $(1,\infty)$ \cite{Lin93,Par11,DM15}; en $p=2$, para cajas, lo probamos en la
+\item \emph{(Continuidad en $p$)} Si $\partial\Omega$ es lipschitziana, cada
+$p\mapsto\lambda_k(p;\Omega)$ es continua en $(1,\infty)$ \cite{Par11,DM15}
+(para $\lambda_1$, \cite{Lin93}); en $p=2$, para cajas, lo probamos en la
 Proposición~\ref{prop:cont2}.
 \end{enumerate}
 \end{theorem}
+
+\begin{aviso}
+En (g) hace falta alguna regularidad del borde. Para un abierto acotado
+cualquiera, $\lambda_1$ es continua por la derecha en $p$
+\cite[Teorema~3.5]{Lin93}, pero puede no serlo por la izquierda: Lindqvist
+construye un dominio con $\lim_{s\to p^-}\lambda_1(s)<\lambda_1(p)$
+\cite[\S7]{Lin93}. Degiovanni y Marzocchi prueban que, si $\Omega$ es conexo,
+todos los $\lambda_k$ son continuos en $p$ si y solo si $\lambda_1$ es continua
+por la izquierda en $p$, y que esto ocurre, por ejemplo, si $\Omega$ tiene la
+propiedad del segmento
+\cite[Corolario~6.2, Teorema~4.1 y Proposición~2.1]{DM15}. En las cajas, que
+es donde usaremos la continuidad, no hay problema.
+\end{aviso}
 
 \begin{remark}[Lo que no se sabe]\label{rem:nosabe}
 Para $n\ge2$ y $p\ne2$ no se sabe si $\sig$ es discreto (ni siquiera en la
@@ -656,10 +671,12 @@ siquiera es discreto \cite{BF17}.
 autovalores del $p$-Laplaciano que no son min-max \cite{DPT23,Zha}.
 \item \textbf{La bola.} Los autovalores radiales $\mu_k^{\mathrm{rad}}$ (de
 una EDO \cite{dPM91,Wal98}) son autovalores; las segundas autofunciones no son radiales
-\cite{ADS16,BK19}; en el disco $\lambda_k<\mu_k^{\mathrm{rad}}$ para $k\ge2$, y
-ciertos autovalores radiales y ``de sector'' coinciden para algún $p>2$ con
-multiplicidad $\ge3$, cosa imposible si $p=2$ \cite{BD18}. No se sabe si los
-$\mu_k^{\mathrm{rad}}$, $k\ge2$, son LS.
+\cite{ADS16,BK19}; en la bola de $\R^n$, $n\ge2$,
+$\lambda_k<\mu_k^{\mathrm{rad}}$ para todo $k\ge2$ y todo $p$; y en el disco
+ciertos autovalores radiales y ``de sector'' coinciden para algún $p$ (con
+$p<2$ para $\mu_2^{\mathrm{rad}}$ y con $p>2$ para cada $\mu_k^{\mathrm{rad}}$,
+$k\ge3$), lo que da multiplicidad $\ge3$, cosa imposible si $p=2$ \cite{BD18}.
+No se sabe si los $\mu_k^{\mathrm{rad}}$, $k\ge2$, son LS.
 \end{itemize}
 
 \subsection{El caso puro: el teorema de Bobkov (2026)}\label{sec:bobkov}
@@ -695,17 +712,28 @@ Bobkov.}\label{fig:rect}
 \end{figure}
 
 \begin{theorem}[Bobkov \cite{Bob26a}]\label{thm:bobkov}
-Para todo $a>1$ suficientemente próximo a $1$ existe $p>2$ suficientemente
-próximo a $2$ tal que $\lv(p;R_a)$ o $\lh(p;R_a)$ es un autovalor no LS de
-$R_a$. Además, ser no LS es estable bajo pequeñas perturbaciones de $(p,a)$.
+Para todo $p>2$ suficientemente próximo a $2$ existe $a^*>1$ tal que, para
+todo $a\in(1,a^*)$, al menos uno de $\lv(p;R_a)$, $\lh(p;R_a)$ es un autovalor
+no LS de $R_a$. Además, si $\lv(p;R_a)$ (o $\lh(p;R_a)$) es no LS, lo sigue
+siendo bajo pequeñas perturbaciones de $(p,a)$
+\cite[Proposición~3.1]{Bob26a}.
 \end{theorem}
 
 \begin{remark}[Sobre la prueba]
-El paso clave es que, en el cuadrado y para $p>2$ próximo a $2$,
-$\lambda_2(p)\le\ld(p)<\lv(p)=\lh(p)$: el triángulo ``gana'' al
-semicuadrado. Bobkov lo obtiene comparando derivadas en $p=2$ evaluadas por
-cuadratura numérica, sin cotas de error validadas. Para $p<2$ el orden se
-invierte y el argumento no sirve. Es coherente con la conjetura de Kawohl
+Citamos la versión revisada (v2) de \cite{Bob26a}; en la primera versión los
+cuantificadores estaban en el otro orden (``para todo $a>1$ próximo a $1$
+existe $p>2$ próximo a $2$''). El paso clave es que, en el cuadrado y para
+$p>2$ próximo a $2$, $\lambda_2(p)\le\ld(p)<\lv(p)=\lh(p)$: el triángulo
+``gana'' al semicuadrado \cite[Lema~2.7]{Bob26a}. Bobkov lo obtiene
+comparando las derivadas en $p=2$ de $\lambda_1(p;\cdot)$ en el semicuadrado
+y en el triángulo, evaluadas por cuadratura numérica, sin cotas de error
+validadas. Para $p<2$ el orden se invierte y el argumento no sirve. La misma
+prueba vale para las sucesiones del cogénero y del índice cohomológico
+(Observación~\ref{rem:indices}), que por tanto tampoco agotan el espectro
+\cite[Observación~3.3]{Bob26a}; y el teorema responde negativamente a la
+segunda conjetura de Friedlander \cite{Fri89} (en esencia: que todo autovalor
+LS de un rectángulo tiene una autofunción obtenida reflejando la primera
+autofunción de un subrectángulo) \cite[Observación~3.2]{Bob26a}. Es coherente con la conjetura de Kawohl
 \cite{Kaw11} y los cálculos de Horák \cite{Hor11}: la segunda autofunción del
 cuadrado tiene línea nodal recta paralela a un lado si $p<2$ y diagonal si
 $p>2$. En la Sección~\ref{sec:principios} se explica el mecanismo
@@ -865,7 +893,9 @@ autofunciones cambian de signo ($\nu\ge2$), y por lo anterior $\nu\le2$.
 Drábek y Robinson \cite{DR02} prueban una cota $\nu(\varphi_k)\le2k-2$
 ($k\ge2$) que no depende de la multiplicidad, para autofunciones de los valores
 minimax de su propia sucesión (la del cogénero, $\lambda_k^{DR}$, ver
-\cite{Bob26b}); no la usamos. La de la
+\cite{Bob26b}); el mismo argumento vale para las autofunciones de los
+$\lambda_k$ del género y del índice cohomológico \cite[\S5]{Bob26b}. No la
+usamos. La de la
 Proposición~\ref{prop:courant} sí depende de cuántos $\lambda_j$ coinciden con
 $\mu$, pero su prueba es inmediata.
 \end{aviso}
@@ -1054,8 +1084,7 @@ autovalores distintos cerca de $5\pi^2$: $\lambda_2(p;R_a)$, que es menor que
 los otros dos gracias a la desigualdad $\ld<\lv$ del cuadrado, y
 $\lv(p;R_a)\ne\lh(p;R_a)$. Solo caben dos valores LS, así que uno de $\lv$,
 $\lh$ no es LS. (Hacen falta además la continuidad de $\lambda_1,\lambda_2,\lambda_4,\lv,\lh$
-en $(p,a)$, que Bobkov establece; su organización de los cuantificadores es
-algo distinta.)
+en $(p,a)$, que Bobkov establece \cite[Lema~2.3 y Corolario~2.6]{Bob26a}.)
 \end{example}
 
 \begin{example}[Lectura de Binding--Rynne]
@@ -1419,8 +1448,7 @@ máximo fuerte de Vázquez (C8) da $\varphi_1:=|u|>0$.
 $v>0$. Para $\varepsilon>0$ sea $\psi_\varepsilon=\varphi_1^p/(v+\varepsilon)^{p-1}$.
 Como $\varphi_1$ es acotada (C8) y $v+\varepsilon\ge\varepsilon$, la regla de la
 cadena (C5) da $\psi_\varepsilon\in W^{1,p}(\Omega)$; y como
-$0\le\psi_\varepsilon\le\varepsilon^{1-p}\|\varphi_1\|_\infty^{p-1}\varphi_1$, la otra
-el Lema~\ref{lem:reticulo}(a) da $\psi_\varepsilon\in\W$. Integrando la identidad de Picone con $u=\varphi_1$ y $v+\varepsilon$ (cuyo
+$0\le\psi_\varepsilon\le\varepsilon^{1-p}\|\varphi_1\|_\infty^{p-1}\varphi_1$, el Lema~\ref{lem:reticulo}(a) da $\psi_\varepsilon\in\W$. Integrando la identidad de Picone con $u=\varphi_1$ y $v+\varepsilon$ (cuyo
 gradiente es $\nabla v$), y usando la ecuación de $\varphi_1$ y la de $v$ (esta
 última con función test $\psi_\varepsilon$):
 \[
@@ -1622,7 +1650,9 @@ En una circunferencia de longitud $T$ con potencial pequeño, los valores LS
 son $\lambda_1$ (cerca de $0$) y parejas $\lambda_{2k}\le\lambda_{2k+1}$ cerca de
 $(p-1)(2k\pi_p/T)^p$. Si $\mu$ es un autovalor no LS del racimo $k$-ésimo,
 $a(\mu)=2k$, y por \eqref{eq:pobres} sus autofunciones tienen a lo sumo $2k$
-dominios nodales. Si tienen $2k$ (lo esperable por continuidad), al
+dominios nodales. Los autovalores no LS construidos en
+\cite[Teorema~4.5]{BR08} tienen autofunciones con exactamente $2k$ ceros en
+un período, o sea $2k$ dominios nodales: al
 certificado nodal le falta \emph{exactamente una} función: la ``dimensión
 extra'' que sin potencial daban las traslaciones (una circunferencia de
 autofunciones, de género $2$) desaparece al perturbar.
@@ -1656,8 +1686,10 @@ principio de conteo hace el resto.
 Con este método probamos la existencia de autovalores no LS en rectángulos
 fijos, para todo $p$ de un intervalo a la derecha o a la izquierda de $2$
 (Teorema~\ref{thm:rect}), y en cajas de cualquier dimensión
-(Teorema~\ref{thm:conjlocal}). Estos resultados dependen de una hipótesis de
-regularidad, (H8), y de doce integrales calculadas numéricamente.
+(Teorema~\ref{thm:conjlocal}). Estos resultados usan una cota del gradiente
+uniforme en $p$, (H8), que se deduce de un teorema de regularidad de Lieberman
+(Proposición~\ref{prop:H8}), y dependen de doce integrales calculadas
+numéricamente, sin cotas de error validadas.
 
 \subsection{Herramientas generales}
 
@@ -1721,23 +1753,30 @@ para toda $v\in W^{1,p}_0(Q)$.
 \end{proof}
 
 \begin{proposition}[Estabilidad en $p$]\label{prop:estab}
-Sea $\Omega$ fijo y $p\mapsto\mu(p)\in\sig_p(\Omega)$ continua en un intervalo
-$I$ (por ejemplo una rama de reflexión, continua por \cite{Lin93}). Entonces
+Sea $\Omega$ un abierto acotado con frontera lipschitziana y
+$p\mapsto\mu(p)\in\sig_p(\Omega)$ continua en un intervalo $I$ (por ejemplo
+una rama de reflexión en una caja, continua por \cite{Lin93}). Entonces
 el conjunto de los $p\in I$ con $\mu(p)$ no LS es abierto.
 \end{proposition}
+
+Para rectángulos, y variando a la vez $p$ y el lado $a$, es
+\cite[Proposición~3.1]{Bob26a}; el argumento es el mismo.
 
 \begin{proof}
 Sea $\mu(p_0)$ no LS y supongamos que hay $p_n\to p_0$ con
 $\mu(p_n)=\lambda_{k_n}(p_n)$. Tomemos $K$ con $\lambda_K(p_0)>\mu(p_0)+1$; por
-continuidad, $\lambda_K(p_n)>\mu(p_n)$ para $n$ grande, así que $k_n<K$. Pasando a
+la continuidad de $\lambda_K$ y de $\mu$ (Teorema~\ref{thm:basic}(g); aquí se
+usa que $\partial\Omega$ es lipschitziana), $\lambda_K(p_n)>\mu(p_n)$ para $n$
+grande, así que $k_n<K$. Pasando a
 una subsucesión, $k_n=k$ fijo, y en el límite $\mu(p_0)=\lambda_k(p_0)$:
 contradicción.
 \end{proof}
 
 \subsection{Continuidad de los valores LS en \texorpdfstring{$p=2$}{p=2}}
 El principio de conteo necesita que los $\lambda_j(p)$ dependan
-continuamente de $p$. En general esto es un teorema de Degiovanni--Marzocchi
-\cite{DM15}; en el punto $p=2$ y para cajas lo probamos directamente.
+continuamente de $p$. En dominios lipschitzianos esto es un teorema de Parini
+\cite{Par11} (ver también \cite{DM15} y el Teorema~\ref{thm:basic}(g)); en el
+punto $p=2$ y para cajas lo probamos directamente.
 
 \begin{proposition}\label{prop:cont2}
 Sea $Q\subset\R^n$ una caja (más en general, un abierto acotado con frontera
@@ -1834,11 +1873,12 @@ $\|\nabla\varphi_p\|_\infty\le M$ para $|p-2|<\delta$.
 \end{enumerate}
 
 La deducimos de la estimación \emph{interior} del gradiente de
-DiBenedetto--Tolksdorf--Lieberman, en la forma (con constantes uniformes en
-$p$) que se recoge en el Apéndice~\ref{app:clasicos}, (C9).
+DiBenedetto--Tolksdorf--Lieberman, en la forma con constantes uniformes en
+$p$ que da el teorema de Lieberman \cite[Teorema~1.7]{Lie91} y que se recoge
+en el Apéndice~\ref{app:clasicos}, (C9).
 
 \begin{proposition}\label{prop:H8}
-(C9) implica (H8).
+(H8) es cierta: se deduce de (C9).
 \end{proposition}
 
 \begin{idea}
@@ -1871,8 +1911,21 @@ Así $\|\psi_p\|_p\ge\frac12|B|^{1/p}\ge c_0>0$, y
 $\|\nabla\varphi_p\|_\infty=\|\nabla\psi_p\|_\infty/\|\psi_p\|_p\le C/c_0=:M$.
 \end{proof}
 
+\begin{remark}
+El mismo argumento (extensión impar más estimación interior) es el de
+\cite[Lema~2.1]{Bob26a}, que da una cota $C^{1,\beta}$ uniforme para
+\emph{todas} las autofunciones normalizadas de los rectángulos $R_a$, con
+$p$, $a$ y el autovalor en compactos. Allí la uniformidad en $p$ se toma de
+\cite{Tol84} y de una observación de Lindqvist
+\cite[prueba del Teorema~6.3]{Lin93}; aquí, del enunciado de
+\cite[Teorema~1.7]{Lie91} (ver (C9)).
+\end{remark}
+
 \begin{lemma}\label{lem:deriv}
-Bajo (H8), $p\mapsto\lambda_1(p;T)$ es derivable en $p=2$ y su derivada es
+Sea $T$ un abierto acotado y conexo, con frontera lipschitziana, cuyas
+primeras autofunciones cumplen la cota de (H8); por ejemplo una caja
+(Proposición~\ref{prop:H8}). Entonces
+$p\mapsto\lambda_1(p;T)$ es derivable en $p=2$ y su derivada es
 $G(\varphi_2)$.
 \end{lemma}
 
@@ -1915,6 +1968,19 @@ los de $\varphi_2$ con $r=2$; por convergencia dominada,
 $\partial_rR_r(\varphi_p)\to G(\varphi_2)$ uniformemente en $r$ entre $2$ y $p$.
 Los dos extremos tienden a $G(\varphi_2)$.
 \end{proof}
+
+\begin{remark}
+El Lema~\ref{lem:deriv} no es nuevo. Barbatis y Lamberti \cite[Teorema~9]{BL16} prueban que,
+en dominios de clase $C^{1,\alpha}$, $p\mapsto\lambda_1(p;\Omega)$ es de clase
+$C^1$ en $(1,\infty)$, y Bobkov \cite[Lema~2.4]{Bob26a} lo extiende a
+rectángulos (y al triángulo mitad del cuadrado), con la fórmula
+\[
+\partial_p\lambda_1(p;\Omega)=\int_\Omega|\nabla\varphi_p|^p\ln|\nabla\varphi_p|
+-\lambda_1(p;\Omega)\int_\Omega\varphi_p^p\ln\varphi_p,\qquad\|\varphi_p\|_p=1,
+\]
+que en $p=2$ es $G(\varphi_2)$. Incluimos una prueba directa de lo que
+necesitamos (la derivada en $p=2$) porque es corta y solo usa (H8).
+\end{remark}
 
 \subsection{Cuánto puede bajar el valor LS más bajo}
 \begin{proposition}\label{prop:cotaLS}
@@ -1971,7 +2037,7 @@ Sea $Q$ una caja y $\lambda^*$ un autovalor del Laplaciano en $Q$ de
 multiplicidad $m\ge2$, con autoespacio $V=\mathrm{span}\{v_1,\dots,v_m\}$ formado
 por productos de senos $v_i$. Sea $T_i$ la celda de $v_i$ y
 $\mu^i(p)=\lambda_1(p;T_i)$, que es autovalor de $Q$ (Lema~\ref{lem:reflexion}).
-Supongamos (H8) y:
+Supongamos:
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item los números $G(v_1),\dots,G(v_m)$ son distintos;
 \item \emph{(para $p>2$)} hay $v^*\in V$ con $G(v^*)<\min_iG(v_i)$;\quad
@@ -2007,12 +2073,12 @@ V=\mathrm{span}\{\sin2\pi x\sin\pi y,\ \sin\pi x\sin2\pi y\}.
 \]
 Numéricamente, $G=88.0204$ en las direcciones de los
 semicuadrados (el máximo de $G$ en $V$) y $G=85.9286$ en las diagonales (el
-mínimo); ver la Figura~\ref{fig:G}. Son exactamente la mitad de los números
-$176.04$ y $171.86$ de \cite{Bob26a}. Como $G$ no depende de la
-normalización de $u$, la diferencia debe venir de una definición distinta de
-la cantidad derivada (por ejemplo, usar el logaritmo de $|\nabla u|^2$ en vez
-del de $|\nabla u|$); el orden,
-que es lo que importa, es el mismo. Aquí el criterio no se aplica: los dos
+mínimo); ver la Figura~\ref{fig:G}. Coinciden, salvo la última cifra, con los
+valores $88.0203$ y $85.9285$ que Bobkov obtiene para las derivadas en $p=2$
+del primer autovalor del semicuadrado y del triángulo
+\cite[prueba del Lema~2.7]{Bob26a} (la primera versión de ese trabajo daba
+el doble, $176.04$ y $171.86$; está corregido en la versión revisada). Aquí
+el criterio no se aplica: los dos
 semicuadrados son congruentes (falla (a)), y el mínimo y el máximo están en
 direcciones de reflexión (falla (b)). Por eso Bobkov tiene que deformar el
 cuadrado. Por otra parte, la Proposición~\ref{prop:cotaLS} ``predice'' que
@@ -2081,7 +2147,8 @@ en B el máximo está estrictamente por encima (sirve para $p<2$).}\label{fig:G}
 \end{figure}
 
 \begin{theorem}\label{thm:rect}
-Supongamos (H8) y los valores de la Tabla~\ref{tab:G}.
+Supongamos correctos los valores de la Tabla~\ref{tab:G} (bastan las
+desigualdades estrictas entre ellos).
 \begin{enumerate}[label=\textup{(\Alph*)}]
 \item Si $a=\sqrt{8/3}$, existe $\delta>0$ tal que para todo $p\in(2,2+\delta)$
 uno de los autovalores $\lambda_1(p;(0,a)\times(0,\frac12))$,
@@ -2098,9 +2165,15 @@ Es el Teorema~\ref{thm:primerorden} con los datos de la tabla.
 
 \begin{remark}[Comparación con Bobkov]
 Respecto del Teorema~\ref{thm:bobkov}: (1) el dominio está fijo y la
-conclusión vale para \emph{todo} $p$ de un intervalo; (2) hay un caso con
+conclusión vale para \emph{todo} $p$ de un intervalo $(2,2+\delta)$ (en
+\cite{Bob26a} el rango de valores de $a$ depende de $p$); (2) hay un caso con
 $p<2$; (3) basta evaluar $G$ en tres funciones explícitas. Comparte la
-dependencia de cálculos numéricos no validados y añade la hipótesis (H8).
+dependencia de cálculos numéricos no validados. Los ingredientes analíticos
+---regularidad uniforme, derivada de $\lambda_1$ respecto de $p$, continuidad
+y estabilidad--- son comunes con \cite[Lemas~2.1, 2.3 y~2.4,
+Proposición~3.1]{Bob26a}; lo que se añade aquí es la cota superior de primer
+orden para el valor LS en una dirección cualquiera del autoespacio
+(Proposición~\ref{prop:cotaLS}) y su uso con degeneraciones accidentales.
 \end{remark}
 
 \begin{remark}[Muchos autovalores no LS a la vez]\label{rem:escala}
@@ -2163,7 +2236,7 @@ obtiene el enunciado.
 \end{proof}
 
 \begin{theorem}[La Conjetura~\ref{conj:1} cerca de $p=2$]\label{thm:conjlocal}
-Supongamos (H8) y los valores de la Tabla~\ref{tab:G}. Para todo $n\ge2$ existen
+Supongamos correctos los valores de la Tabla~\ref{tab:G}. Para todo $n\ge2$ existen
 $\delta_n>0$ y cajas $Q_n^+,Q_n^-\subset\R^n$ con
 \[
 \sig_p(Q_n^+)\ne\sigLS\ \ \text{para }p\in(2,2+\delta_n),\qquad
@@ -2200,7 +2273,7 @@ puede ser mayor, por eso el teorema pide $c^2$ irracional.
 \paragraph{(i) Una condición necesaria.} Por el Teorema~\ref{thm:primerorden}:
 
 \begin{corollary}\label{cor:necesaria}
-Supongamos (H8). Si $\sig_p(Q)=\sigLS$ para todo $p\in(2,2+\delta)$ (resp.
+Si $\sig_p(Q)=\sigLS$ para todo $p\in(2,2+\delta)$ (resp.
 $(2-\delta,2)$), entonces, para cada autovalor múltiple del Laplaciano en la caja
 $Q$ cuyas direcciones de reflexión tienen valores de $G$ distintos, el mínimo
 (resp. máximo) de $G$ en $V$ se alcanza en una dirección de reflexión.
@@ -2228,7 +2301,7 @@ k\theta=\rho\cos k(\theta-\theta_0)$, las rotaciones mueven cualquier elemento
 normalizado a cualquier otro, y $G$ es invariante por rotaciones: es
 constante. La segunda afirmación es la Proposición~\ref{prop:cotaLS} (y el
 mismo argumento con $Z=\mathrm{span}\{e_1,\dots,e_{i-1}\}\oplus V$ para
-$\lambda_{i+1}$), junto con el Lema~\ref{lem:deriv} para el sector (el Lema~\ref{lem:reflexion}
+$\lambda_{i+1}$), junto con el Lema~\ref{lem:deriv} para el sector, donde (H8) está admitida (el Lema~\ref{lem:reflexion}
 se adapta sin cambios a la teselación del disco por sectores). Para $l\ge2$ no
 hay rama de reflexión en $V$: el primer autovalor del sector es $j_{k,1}^2$.
 \end{proof}
@@ -2272,10 +2345,16 @@ $c_2=77.28$).
 \item \emph{Probado}: Lemas~\ref{lem:cerrado}, \ref{lem:reflexion},
 \ref{lem:deriv}, \ref{lem:lift}; Proposiciones~\ref{prop:estab},
 \ref{prop:cont2}, \ref{prop:H8}, \ref{prop:cotaLS}; Teorema~\ref{thm:primerorden}.
-\item \emph{Admitido}: la estimación interior del gradiente (C9) con
-constantes uniformes para $p$ cerca de $2$ (de ella sale (H8) para cajas,
-Proposición~\ref{prop:H8}); para la Proposición~\ref{prop:disco}, su versión
-hasta el borde.
+\item \emph{Citado}: la estimación interior del gradiente (C9) con
+constantes uniformes para $p$ en un compacto, que es
+\cite[Teorema~1.7]{Lie91} (de ella sale (H8) para cajas,
+Proposición~\ref{prop:H8}).
+\item \emph{Admitido}: solo para la Proposición~\ref{prop:disco}, la versión
+hasta el borde de (C9) con constantes uniformes en $p$.
+\item \emph{Ya en la literatura}: el Lema~\ref{lem:deriv}
+\cite{BL16,Bob26a} y, para rectángulos, las Proposiciones~\ref{prop:H8}
+y~\ref{prop:estab} \cite[Lema~2.1 y Proposición~3.1]{Bob26a}; se incluyen con
+prueba para que el texto sea autocontenido.
 \item \emph{Numérico, no validado}: seis valores de $G$ (doce integrales
 de funciones trigonométricas explícitas). Validarlos con aritmética de
 intervalos es un cálculo finito.
@@ -2300,7 +2379,7 @@ $n=1$, intervalos y uniones, $p$ cualquiera & sí & conservación de la energía
 Grafos sin ciclos & sí & Sturm discreto & \cite{DPT23}\\
 Cualquier $n$, $p$, $\Omega$: parte $(-\infty,\lambda_2]$ & sí & Picone + certificado $u^\pm$ & Teor.~\ref{thm:bajo}\\
 $n\ge2$, $p\ne2$: por encima de $\lambda_2$ & abierto en general & --- & \cite{LinN,BD18}\\
-$n=2$, $p>2$ cerca de $2$, $R_a$ con $a>1$ cerca de $1$ & \textbf{no} & desdoblamiento & \cite{Bob26a}$^{(*)}$\\
+$n=2$, cada $p>2$ cerca de $2$, $R_a$ con $1<a<a^*(p)$ & \textbf{no} & desdoblamiento & \cite{Bob26a}$^{(*)}$\\
 $n=2$, $R_a$ fijo, $a^2=8/3$, todo $p\in(2,2+\delta)$ & \textbf{no} & primer orden & Teor.~\ref{thm:rect}$^{(**)}$\\
 $n=2$, $R_a$ fijo, $a^2=7/5$, todo $p\in(2-\delta,2)$ & \textbf{no} & primer orden & Teor.~\ref{thm:rect}$^{(**)}$\\
 Todo $n\ge2$, cajas, $0<|p-2|<\delta_n$ & \textbf{no} & primer orden + levantamiento & Teor.~\ref{thm:conjlocal}$^{(**)}$\\
@@ -2310,8 +2389,8 @@ Grafos con ciclos & \textbf{no} & degeneraciones en ciclos & \cite{DPT23,Zha}\\
 \bottomrule
 \end{tabular}
 \caption{Estado actual. $^{(*)}$Con un paso numérico no validado.
-$^{(**)}$Resultados de estas notas; admiten (H8) y doce integrales evaluadas
-numéricamente.}\label{tab:resumen}
+$^{(**)}$Resultados de estas notas; dependen de doce integrales evaluadas
+numéricamente, sin validar.}\label{tab:resumen}
 \end{table}
 
 \begin{theorem}[Estado actual del Problema~\ref{prob:P}]\label{thm:sintesis}
@@ -2322,9 +2401,11 @@ Sea $\Omega\subset\R^n$ un abierto acotado y $1<p<\infty$.
 $\lambda_k=(p-1)(k\pi_p/L)^p$.
 \item Siempre, $\sig\cap(-\infty,\lambda_2]=\{\lambda_1,\lambda_2\}$, con
 $\lambda_1<\lambda_2$ si $\Omega$ es conexo.
-\item Hay rectángulos con $\sig_p\ne\sigLS$ para ciertos $p>2$ cerca de $2$
-\cite{Bob26a}.
-\item Admitiendo (H8) y la tabla numérica, para todo $n\ge2$ hay cajas con
+\item Para todo $p>2$ cerca de $2$ hay rectángulos $R_a$, con $a>1$ cerca de
+$1$ (según $p$), con $\sig_p\ne\sigLS$ \cite{Bob26a} (con un paso numérico no
+validado).
+\item Admitiendo los valores numéricos de la Tabla~\ref{tab:G}, para todo
+$n\ge2$ hay cajas con
 $\sig_p\ne\sigLS$ para todo $p\in(2,2+\delta_n)$, y otras para todo
 $p\in(2-\delta_n,2)$.
 \end{enumerate}
@@ -2355,7 +2436,8 @@ Para todo $n\ge2$ y todo $p\in(1,\infty)\setminus\{2\}$ existe un dominio
 acotado, conexo y regular $\Omega\subset\R^n$ con $\sig_p(\Omega)\ne\sigLS$.
 \end{conjecture}
 \emph{Estado:} probada para $p$ en un entorno de $2$, a ambos lados y en toda
-dimensión, módulo (H8) y doce integrales (Teorema~\ref{thm:conjlocal}).
+dimensión, módulo doce integrales evaluadas numéricamente
+(Teorema~\ref{thm:conjlocal}).
 Abierta lejos de $2$.
 
 \begin{question}\label{q:1}
@@ -2372,8 +2454,8 @@ puede contener muchos a la vez (Observación~\ref{rem:escala}).
 \subsection{Problemas abiertos}
 \begin{enumerate}[label=\textup{(\arabic*)}]
 \item Validar con aritmética de intervalos las integrales de la
-Sección~\ref{sec:primerorden} (y las de \cite{Bob26a}), y probar (H8) con
-constantes explícitas en $p$.
+Sección~\ref{sec:primerorden} (y las de \cite{Bob26a}), y hacer explícitas
+las constantes de (H8).
 \item Probar la Conjetura~\ref{conj:primerorden}; en particular, decidir cuál
 de las dos ramas es no LS en el Teorema~\ref{thm:rect}.
 \item Autovalores no LS para $p$ lejos de $2$; aplicar el método a la bola de
@@ -2625,11 +2707,29 @@ principio del máximo fuerte de Vázquez \cite{Vaz84}: si $\Omega$ es conexo,
 $u\in C^1(\Omega)$, $u\ge0$ y $-\Delta_pu\ge0$, entonces $u>0$ o $u\equiv0$.
 \item Estimación interior del gradiente \cite{DiB83,Tol84,Lie91}: si $u$ es
 solución débil de $-\Delta_pu=f$ en $B_2(x_0)$ con $|u|\le1$ y $|f|\le\Lambda$,
-entonces $u\in C^{1,\alpha}(B_1(x_0))$ y $|\nabla u|\le C$ en $B_1(x_0)$, con $C$
-dependiente solo de $n$, $\Lambda$ y $p$, y \emph{acotada cuando $p$ recorre un
-compacto de $(1,\infty)$} (las constantes dependen de $p$ solo a través de
-cotas de las condiciones estructurales). La versión hasta el borde para
-dominios regulares es de Lieberman \cite{Lie88}.
+entonces $u\in C^{1,\beta}(B_1(x_0))$ y $|\nabla u|\le C$ en $B_1(x_0)$, con $C$
+y $\beta$ dependientes solo de $n$, $\Lambda$ y $p$, y \emph{uniformes cuando
+$p$ recorre un compacto $[a,b]\subset(1,\infty)$}. La uniformidad se lee en el
+enunciado de \cite[Teorema~1.7]{Lie91}: para soluciones acotadas de
+$\operatorname{div}A(x,u,\nabla u)+B(x,u,\nabla u)=0$, la constante depende
+solo de $n$, de la cota de $u$, de la distancia al borde y de los parámetros
+$\delta,g_0,L,\Lambda_1,g(1)$ de las condiciones estructurales
+\[
+\begin{gathered}
+\delta\le\frac{tg'(t)}{g(t)}\le g_0,\qquad
+\sum_{i,j}\frac{\partial A^i}{\partial\xi_j}\eta_i\eta_j\ge\frac{g(|\xi|)}{|\xi|}|\eta|^2,\\
+\Big|\frac{\partial A}{\partial\xi}\Big|\le L\,\frac{g(|\xi|)}{|\xi|},\qquad
+|B|\le\Lambda_1\big(1+g(|\xi|)|\xi|\big).
+\end{gathered}
+\]
+Para $A=|\xi|^{p-2}\xi$, $B=f$ y $p\in[a,b]$ se cumplen con $g(t)=mt^{p-1}$,
+$m=\min\{1,a-1\}$, $\delta=a-1$, $g_0=b-1$, $L=\sqrt n\max\{1,b-1\}/m$,
+$\Lambda_1=\Lambda$ y $g(1)=m$, que no dependen de $p$. (En \cite{Tol84} las
+constantes dependen de $p$ sin más precisión; que la dependencia es continua
+se afirma, sin detalles, en \cite[prueba del Teorema~6.3]{Lin93}.) La versión
+hasta el borde para dominios regulares es de Lieberman \cite{Lie88}; no hemos
+comprobado en ella la uniformidad en $p$, que solo se usa en la
+Proposición~\ref{prop:disco}.
 \item Funciones de Bessel: hipótesis de Bourget (Siegel \cite{Sie29}).
 \item Desigualdad de Pólya--Szegő y su consecuencia, la desigualdad de
 Faber--Krahn \cite{Kaw85}.
@@ -2676,6 +2776,11 @@ second eigenfunctions of the $p$-Laplacian on a ball}, Proc. Amer. Math. Soc.
 \bibitem{AH98} W.~Allegretto, Y.~X.~Huang, \emph{A Picone's identity for the
 $p$-Laplacian and applications}, Nonlinear Anal. \textbf{32} (1998), 819--830.
 
+\bibitem{BL16} G.~Barbatis, P.~D.~Lamberti, \emph{Monotonicity, continuity and
+differentiability results for the $L^p$ Hardy constant}, Israel J. Math.
+\textbf{215} (2016), 1011--1024.
+\href{https://doi.org/10.1007/s11856-016-1400-z}{doi:10.1007/s11856-016-1400-z}.
+
 \bibitem{Bon93} A.~Bonnet, \emph{A deformation lemma on a $C^1$ manifold},
 Manuscripta Math. \textbf{81} (1993), 339--359.
 
@@ -2694,8 +2799,10 @@ non-variational eigenvalues of the $p$-Laplacian}, J. Differential Equations
 \href{https://doi.org/10.1016/j.jde.2007.10.010}{doi:10.1016/j.jde.2007.10.010}.
 
 \bibitem{Bob26a} V.~Bobkov, \emph{Non-Ljusternik--Schnirelman eigenvalues of
-the pure $p$-Laplacian exist}, preprint (2026).
-\href{https://arxiv.org/abs/2604.01138}{arXiv:2604.01138}.
+the pure $p$-Laplacian exist}, preprint (2026), aceptado en Algebra i Analiz
+(St.~Petersburg Math.~J.).
+\href{https://arxiv.org/abs/2604.01138v2}{arXiv:2604.01138v2} (versión
+revisada, noviembre de 2026).
 
 \bibitem{Bob26b} V.~Bobkov, \emph{On Pleijel-type nodal domain bounds for the
 $p$-Laplacian}, preprint (2026).
@@ -2703,7 +2810,8 @@ $p$-Laplacian}, preprint (2026).
 
 \bibitem{BD18} V.~Bobkov, P.~Drábek, \emph{On some unexpected properties of
 radial and symmetric eigenvalues and eigenfunctions of the $p$-Laplacian on a
-disk}, Topol. Methods Nonlinear Anal. (2018).
+disk}, J. Differential Equations \textbf{263} (2017), 1755--1772.
+\href{https://doi.org/10.1016/j.jde.2017.03.028}{doi:10.1016/j.jde.2017.03.028},
 \href{https://arxiv.org/abs/1605.01175}{arXiv:1605.01175}.
 
 \bibitem{BK19} V.~Bobkov, S.~Kolonitskii, \emph{On a property of the nodal set
@@ -2875,7 +2983,8 @@ quasilinear elliptic equations}, Appl. Math. Optim. \textbf{12} (1984),
 $\Delta_p$-operator}, Math. Z. \textbf{227} (1998), 175--185.
 
 \bibitem{Zha} D.~Zhang, \emph{Homological eigenvalues of graph
-$p$-Laplacians}, J. Topol. Anal.
+$p$-Laplacians}, J. Topol. Anal. \textbf{17} (2025), 555--606.
+\href{https://doi.org/10.1142/S1793525323500346}{doi:10.1142/S1793525323500346},
 \href{https://arxiv.org/abs/2110.06054}{arXiv:2110.06054}.
 
 \end{thebibliography}

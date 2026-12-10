@@ -13,7 +13,7 @@ Contenido:
 - pruebas completas de los casos positivos (p = 2, dimensión uno, parte baja del espectro);
 - qué falla en dimensión ≥ 2 con p ≠ 2;
 - un análisis de primer orden en p = 2 que da autovalores no LS en cajas de toda dimensión para p cerca de 2
-  (admitiendo estimaciones de gradiente uniformes en p y doce integrales evaluadas numéricamente);
+  (a partir de doce integrales evaluadas numéricamente, sin cotas de error validadas);
 - apéndices con las pruebas de los resultados auxiliares (incluido el lema de deformación).
 
 Archivos:
