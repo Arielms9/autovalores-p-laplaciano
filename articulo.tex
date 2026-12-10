@@ -1,0 +1,1164 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\emergencystretch=1.5em
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=ForestGreen,urlcolor=MidnightBlue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\gen}{\gamma}
+\newcommand{\lv}{\lambda_{\mathrm{v}}}
+\newcommand{\lh}{\lambda_{\mathrm{h}}}
+\newcommand{\ld}{\lambda_{\mathrm{d}}}
+\newcommand{\step}[1]{\par\smallskip\noindent\emph{#1.}\ }
+
+% ---------------------------------------------------------------------
+% TODO (authors): names, addresses, e-mails, acknowledgements, and the
+% declaration on the use of AI tools that the target journal requires.
+% ---------------------------------------------------------------------
+\title[Non-LS eigenvalues of the $p$-Laplacian in fixed boxes]{Non-Ljusternik--Schnirelmann eigenvalues of the $p$-Laplacian in fixed boxes: a first-order analysis at $p=2$}
+\author{[Authors]}
+\address{[Affiliation]}
+\date{December 2026}
+\subjclass[2020]{35J92, 35P30, 47J10, 58E05, 65G30}
+\keywords{$p$-Laplacian, nonlinear eigenvalues, Ljusternik--Schnirelmann theory, variational eigenvalues, computer-assisted proof}
+
+\begin{document}
+
+\begin{abstract}
+Bobkov has recently shown that the Dirichlet $p$-Laplacian may have
+eigenvalues outside the Ljusternik--Schnirelmann (LS) sequence: this happens
+for $p>2$ close to $2$ in planar rectangles close to the square, the
+admissible rectangles depending on $p$. We develop a first-order analysis at
+$p=2$ which produces non-LS eigenvalues in \emph{fixed} domains. Its core is
+the bound $\lambda_k(p)\le\lambda^*+(p-2)\,G(v)+o(|p-2|)$ for the lowest LS
+eigenvalue emanating from a multiple eigenvalue $\lambda^*$ of the Laplacian,
+valid for \emph{every} $v$ in the eigenspace, where $G$ is the derivative of
+the Rayleigh quotient with respect to $p$ at $p=2$. If the extremum of $G$
+over the eigenspace is not attained at the product eigenfunctions, a counting
+argument gives a non-LS eigenvalue. Using accidental degeneracies of
+rectangles we exhibit a rectangle with a non-LS eigenvalue for every
+$p\in(2,2+\delta)$, another one for every $p\in(2-\delta,2)$, and boxes with
+these properties in every dimension $n\ge2$. The proofs are computer-assisted:
+they rest on twelve explicit integrals, which we enclose rigorously by
+interval arithmetic.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+\subsection{The problem}
+Let $\Omega\subset\R^n$ be a bounded open set and $1<p<\infty$. We consider
+the eigenvalue problem for the Dirichlet $p$-Laplacian
+\begin{equation}\label{eq:P}
+-\operatorname{div}\big(|\nabla u|^{p-2}\nabla u\big)=\lambda|u|^{p-2}u\quad\text{in }\Omega,
+\qquad u=0\quad\text{on }\partial\Omega,
+\end{equation}
+in the weak sense: $\lambda\in\R$ is an \emph{eigenvalue} if there is
+$u\in W^{1,p}_0(\Omega)\setminus\{0\}$ with
+$\int_\Omega|\nabla u|^{p-2}\nabla u\cdot\nabla\varphi=\lambda\int_\Omega|u|^{p-2}u\varphi$
+for all $\varphi\in W^{1,p}_0(\Omega)$. We write $\sigma_p(\Omega)$ for the set
+of eigenvalues. Equivalently, eigenvalues are the critical values of the
+Rayleigh quotient
+\[
+R_p(u)=R_p(u;\Omega)=\frac{\int_\Omega|\nabla u|^p}{\int_\Omega|u|^p},\qquad u\in W^{1,p}_0(\Omega)\setminus\{0\}.
+\]
+For $p=2$ the Courant--Fischer formula describes the whole spectrum. For
+$p\ne2$ the only general construction of eigenvalues is the
+Ljusternik--Schnirelmann minimax scheme. Let $\gen(A)$ be the Krasnoselskii
+genus of a symmetric set $A$, i.e.\ the least $m$ for which there is a
+continuous odd map $A\to\R^m\setminus\{0\}$, and let $\Sigma_k$ be the family
+of compact symmetric sets $A\subset W^{1,p}_0(\Omega)\setminus\{0\}$ with
+$\gen(A)\ge k$. Then
+\begin{equation}\label{eq:LS}
+\lambda_k(p;\Omega)=\inf_{A\in\Sigma_k}\ \max_{u\in A}R_p(u),\qquad k\in\N,
+\end{equation}
+is a nondecreasing unbounded sequence of eigenvalues \cite{GAP87,FNSS73}. We
+call the numbers \eqref{eq:LS} \emph{LS eigenvalues}, and we write
+$\lambda_k(p)$ when the domain is clear. The following question is as old as
+the subject; see \cite{Bob26a} for its history, which goes back to the work
+of Fu\v{c}\'ik, Ne\v{c}as, Sou\v{c}ek and Sou\v{c}ek \cite{FNSS73}.
+
+\begin{enumerate}[label=\textup{(P)},leftmargin=*]
+\item \emph{Is every eigenvalue of \eqref{eq:P} an LS eigenvalue?}
+\end{enumerate}
+
+The answer is yes if $p=2$, and if $n=1$; see \cite{Cue00} and the references
+in \cite{Bob26a}. For a
+connected $\Omega$ it is also known that $\lambda_1$ is simple and isolated
+\cite{Ana87,Lin90} and that there is no eigenvalue between $\lambda_1$ and
+$\lambda_2$ \cite{AT96}. Beyond this, almost nothing is known when $n\ge2$ and
+$p\ne2$; not even whether $\sigma_p(\Omega)$ is discrete. On the other hand,
+non-LS eigenvalues do exist in several neighbouring problems: for the
+one-dimensional periodic problem with a potential or a weight, and for a
+weighted Neumann problem in annuli and solid tori, which reduces to the
+former \cite{BR08} (see also \cite{DT10,Dra12}); for a subhomogeneous variant
+of \eqref{eq:P} in a disconnected set \cite{BF17}; and for the $p$-Laplacian
+on some graphs \cite{DPT23,Zha}. None of these is the pure problem
+\eqref{eq:P} in a connected domain.
+
+\subsection{Bobkov's theorem}
+The first answer to (P) for the pure problem was given by Bobkov
+\cite{Bob26a}. Let $R_a=(0,a)\times(0,1)$. Reflecting oddly the first
+eigenfunction of a half of $R_a$ across the middle line one obtains an
+eigenfunction of $R_a$, so that
+\[
+\lv(p;R_a)=\lambda_1\big(p;(0,\tfrac a2)\times(0,1)\big),\qquad
+\lh(p;R_a)=\lambda_1\big(p;(0,a)\times(0,\tfrac12)\big)
+\]
+are eigenvalues of $R_a$.
+
+\begin{theorem}[Bobkov {\cite[Theorem~1.1]{Bob26a}}]\label{thm:bobkov}
+For any $p>2$ sufficiently close to $2$ there exists $a^*>1$ such that, for
+every $a\in(1,a^*)$, at least one of $\lv(p;R_a)$, $\lh(p;R_a)$ is a non-LS
+eigenvalue of $R_a$.
+\end{theorem}
+
+The mechanism is the following. In the square, $5\pi^2=\lambda_2(2)=\lambda_3(2)$
+is a double eigenvalue of the Laplacian, and three branches of eigenvalues of
+the $p$-Laplacian pass through it: $\lv=\lh$ (equal by symmetry) and $\ld(p)$,
+the first eigenvalue of the triangle which is half of the square. Being first
+eigenvalues of subdomains, these branches are of class $C^1$ in $p$, with an
+explicit formula for the derivative \cite{BL16}, \cite[Lemma~2.4]{Bob26a}. A
+numerical evaluation at $p=2$ gives $\partial_p\ld<\partial_p\lv$, so
+$\ld<\lv=\lh$ for $p>2$ close to $2$; and since $\lambda_2$ is the least
+eigenvalue above $\lambda_1$, $\lambda_2\le\ld<\lv=\lh$. Stretching the square
+slightly (how slightly depends on $p$) one gets
+$\lambda_2<\lv<\lh$, while a uniform spectral gap shows that, among the LS
+eigenvalues, only $\lambda_2$ and $\lambda_3$ are near $5\pi^2$. As
+$\lambda_2<\lv$, only $\lambda_3$ is available for the two distinct
+eigenvalues $\lv$, $\lh$. The inequality $\ld<\lv$ for $p>2$ agrees with a
+conjecture of Kawohl \cite{Kaw11}, supported by the computations of Hor\'ak
+\cite{Hor11}, according to which in the square $\lambda_2=\ld<\lv$ for $p>2$
+and $\lambda_2=\lv<\ld$ for $p<2$.
+Theorem~\ref{thm:bobkov} also disproves a conjecture of Friedlander
+\cite{Fri89}; see \cite[Remark~3.2]{Bob26a}.
+
+Three features of this argument are relevant here. The degeneracy at $p=2$
+comes from a symmetry, which makes two of the three branches coincide; this
+is why a second parameter $a$ is needed, and its range depends on $p$. The
+upper bound for the LS eigenvalue comes from a third branch of eigenvalues
+together with the characterization of $\lambda_2$, both specific to the index
+$k=2$ in the square. And for $p<2$ the order of the derivatives is reversed,
+so the argument gives nothing. In particular, Theorem~\ref{thm:bobkov} does
+not provide a domain with non-LS eigenvalues for all $p$ in a one-sided
+neighbourhood of $2$, nor any example with $p<2$ or with $n\ge3$; see also the
+open questions in \cite[Section~3]{Bob26a}.
+
+\subsection{Results}
+We call \emph{box} a set $Q=\prod_{i=1}^n(0,a_i)$. If $j\in\N^n$, the box
+$T=\prod_i(0,a_i/j_i)$ is a \emph{cell} of $Q$, and $\lambda_1(p;T)$ is an
+eigenvalue of $Q$ for every $p$ (Lemma~\ref{lem:reflection}); for $p=2$ it is
+the eigenvalue of the mode $\prod_i\sin(j_i\pi x_i/a_i)$.
+
+\begin{theorem}\label{thm:rect}
+Let $R_a=(0,a)\times(0,1)$.
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item If $a=\sqrt{8/3}$, there is $\delta>0$ such that for every
+$p\in(2,2+\delta)$ at least one of
+$\lambda_1\big(p;(0,a)\times(0,\frac12)\big)$,
+$\lambda_1\big(p;(0,\frac a3)\times(0,1)\big)$ is a non-LS eigenvalue of
+$R_a$.
+\item If $a=\sqrt{7/5}$, there is $\delta>0$ such that for every
+$p\in(2-\delta,2)$ at least one of
+$\lambda_1\big(p;(0,\frac a3)\times(0,\frac13)\big)$,
+$\lambda_1\big(p;(0,\frac a4)\times(0,\frac12)\big)$ is a non-LS eigenvalue of
+$R_a$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:dim}
+For every $n\ge2$ there are $\delta_n>0$ and boxes $Q_n^+,Q_n^-\subset\R^n$
+such that $Q_n^+$ has a non-LS eigenvalue for every $p\in(2,2+\delta_n)$ and
+$Q_n^-$ has a non-LS eigenvalue for every $p\in(2-\delta_n,2)$. One can take
+$Q_n^\pm=R_{a_\pm}\times(0,c)^{n-2}$ with $a_+^2=8/3$, $a_-^2=7/5$ and any
+sufficiently large $c$ with $c^2\notin\Q$.
+\end{theorem}
+
+In (A) the two cells correspond to the modes $(1,2)$ and $(3,1)$, which share
+the eigenvalue $\frac{35}{8}\pi^2=\lambda_3(2)=\lambda_4(2)$; the first of the
+two eigenvalues is $\lh(p;R_a)$. In (B) the modes are $(3,3)$ and $(4,2)$,
+with eigenvalue $\frac{108}7\pi^2=\lambda_{10}(2)=\lambda_{11}(2)$. Both
+theorems are consequences of a general criterion,
+Theorem~\ref{thm:criterion}, whose hypotheses are strict inequalities between
+values of an explicit functional. For the two rectangles these inequalities
+involve twelve integrals of elementary functions, and we prove them with
+interval arithmetic (Proposition~\ref{prop:validation}); in this sense the
+proofs are computer-assisted. As a by-product we obtain rigorous enclosures
+for the two numerical values on which the proof of
+Theorem~\ref{thm:bobkov} relies (Remark~\ref{rem:square}).
+
+\subsection{The method, informally}
+Let $Q$ be a box and $\lambda^*=\lambda_k(2)=\dots=\lambda_{k+m-1}(2)$ an
+eigenvalue of the Dirichlet Laplacian in $Q$ of multiplicity $m\ge2$, with
+eigenspace $V$ spanned by products of sines $v_1,\dots,v_m$. Each $v_i$
+gives a branch of eigenvalues $\mu^i(p)=\lambda_1(p;T_i)$, where $T_i$ is the
+cell of $v_i$. For a Lipschitz function $u$ let
+\[
+G(u)=\frac{d}{dp}R_p(u)\Big|_{p=2}
+=\frac{\int|\nabla u|^2\ln|\nabla u|-R_2(u)\int u^2\ln|u|}{\int u^2}.
+\]
+Since $\mu^i$ is a first eigenvalue, it is differentiable at $p=2$ and
+$\mu^i(p)=\lambda^*+(p-2)G(v_i)+o(|p-2|)$. The new ingredient is a one-sided
+first-order bound for the LS eigenvalue itself
+(Proposition~\ref{prop:upper}):
+\begin{equation}\label{eq:intro-upper}
+\lambda_k(p)\le\lambda^*+(p-2)\,G(v)+o(|p-2|)\qquad\text{for every }v\in V\setminus\{0\}.
+\end{equation}
+Its proof uses a \emph{linear} competitor in \eqref{eq:LS}: the unit sphere of
+$\operatorname{span}\{e_1,\dots,e_{k-1},v\}$, where $e_1,\dots,e_{k-1}$ are the
+eigenfunctions of the Laplacian below $\lambda^*$. This set has genus $k$ for
+every $p$; on it $R_2\le\lambda^*$, with equality only at $\pm v$ and a
+quadratic decay away from $\pm v$; and $R_p=R_2+(p-2)G+O(|p-2|^2)$ uniformly on
+it. The only delicate point is that $G$ is not Lipschitz but merely
+log-Lipschitz, which costs an error $O(t^2\ln^2t)$, $t=|p-2|$, still $o(t)$.
+
+Now suppose $p>2$ and $\min_VG<\min_iG(v_i)$. By \eqref{eq:intro-upper} with $v$
+a minimizer, $\lambda_k(p)$ lies strictly below all the $\mu^i(p)$. If moreover
+the numbers $G(v_i)$ are distinct, we have $m+1$ distinct eigenvalues near
+$\lambda^*$; but by continuity only the $m$ LS eigenvalues
+$\lambda_k(p),\dots,\lambda_{k+m-1}(p)$ can be near $\lambda^*$, and one of
+them is already used. Hence some $\mu^i(p)$ is not LS
+(Figure~\ref{fig:mechanism}). For $p<2$ the same holds with maxima instead of
+minima.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[xscale=2.1,yscale=1.25]
+\fill[gray!10] (0,-1.05) rectangle (2.6,1.5);
+\draw[dashed] (0,1.5)--(2.6,1.5) node[right]{\small $\lambda^*+\varepsilon$};
+\draw[dashed] (0,-1.05)--(2.6,-1.05) node[right]{\small $\lambda^*-\varepsilon$};
+\fill[MidnightBlue!18] (0,0)--(2.6,-0.25)--(2.6,-1.05)--(0,-1.05)--cycle;
+\draw[->] (-0.15,-1.3)--(2.9,-1.3) node[right]{\small $p$};
+\draw (0,-1.35)--(0,1.7); \node[below] at (0,-1.35) {\small $2$};
+\draw[very thick,red] (0,0)--(2.6,1.0) node[right]{\small $\mu^1(p)$, slope $G(v_1)$};
+\draw[very thick,red] (0,0)--(2.6,0.42) node[right]{\small $\mu^2(p)$, slope $G(v_2)$};
+\draw[thick,MidnightBlue,dashed] (0,0)--(2.6,-0.25) node[right]{\small slope $G(v^*)$};
+\node[MidnightBlue] at (1.75,-0.65) {\small $\lambda_k(p)$ lies here};
+\fill (0,0) circle (1.3pt); \node[left] at (0,0) {\small $\lambda^*$};
+\end{tikzpicture}
+\caption{The mechanism for $m=2$ and $p>2$. Two reflection branches leave
+$\lambda^*$ with distinct slopes $G(v_1)$, $G(v_2)$, and by
+\eqref{eq:intro-upper} the LS eigenvalue $\lambda_k(p)$ stays below the line
+of slope $G(v^*)<\min_iG(v_i)$. Three distinct eigenvalues lie in a window
+which contains only the two LS eigenvalues $\lambda_k(p)$,
+$\lambda_{k+1}(p)$.}\label{fig:mechanism}
+\end{figure}
+
+Compared with \cite{Bob26a}, the differences are the following.
+\begin{itemize}[leftmargin=*]
+\item \emph{No third branch is needed.} The direction $v$ in
+\eqref{eq:intro-upper} is arbitrary; it need not be related to any
+eigenfunction for $p\ne2$. In the square, taking for $v$ the diagonal
+direction, \eqref{eq:intro-upper} reproduces $\lambda_2\le\ld$ to first order; in a rectangle there is no such symmetry,
+and no characterization of $\lambda_k$ for $k\ge3$ is available.
+\item \emph{Accidental degeneracies.} In $R_a$ two modes $(j,k)\ne(j',k')$
+have the same eigenvalue when $a^2=(j'^2-j^2)/(k^2-k'^2)$, and their cells are
+not congruent. The reflection branches then leave $\lambda^*$ with different
+slopes, and no second parameter is required: the domain is fixed and the
+conclusion holds for all $p$ on one side of $2$.
+\item \emph{Both sides of $p=2$, any index, any dimension.} The criterion
+is symmetric in the sign of $p-2$, applies to clusters of any index
+($k=3$ and $k=10$ in Theorem~\ref{thm:rect}), and is stable under taking
+products with large cubes (Lemma~\ref{lem:lift}), which gives
+Theorem~\ref{thm:dim}.
+\item \emph{Certified numerics.} Everything reduces to finitely many integrals
+of explicit trigonometric expressions, which can be enclosed rigorously.
+\end{itemize}
+The method shares some limitations with \cite{Bob26a}: it does not tell which
+of the two eigenvalues is non-LS (but see Conjecture~\ref{conj:first}), and
+$\delta$ is not explicit. The analytic prerequisites (uniform regularity of
+eigenfunctions in $p$, continuity of LS eigenvalues, differentiability of
+first eigenvalues) are also common to both approaches.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects the preliminaries. Section~\ref{sec:G}
+studies the functional $G$ and proves \eqref{eq:intro-upper}.
+Section~\ref{sec:criterion} contains the criterion. Theorems~\ref{thm:rect}
+and~\ref{thm:dim} are proved in Sections~\ref{sec:rect} and~\ref{sec:dim},
+and the interval-arithmetic computation is described in
+Section~\ref{sec:validation}. Section~\ref{sec:final} contains further remarks
+and open questions.
+
+%=====================================================================
+\section{Preliminaries}\label{sec:prelim}
+%=====================================================================
+
+\subsection{LS eigenvalues}
+We use the following known facts.
+\begin{enumerate}[label=\textup{(F\arabic*)},leftmargin=*]
+\item\label{F1} $\lambda_k(2;\Omega)$ is the $k$-th eigenvalue of the
+Dirichlet Laplacian, counted with multiplicity; see e.g.\ \cite{Cue00,Bob26a}.
+\item\label{F2} If $\Omega$ is a bounded domain with Lipschitz boundary, then
+$p\mapsto\lambda_k(p;\Omega)$ is continuous on $(1,\infty)$ for every $k$
+\cite{Par11,DM15}.
+\item\label{F3} If $Z\subset W^{1,p}_0(\Omega)$ is a subspace of dimension
+$k$, then
+$\lambda_k(p;\Omega)\le\max\{R_p(u):u\in Z\setminus\{0\}\}$. Indeed, a sphere
+of $Z$ is compact, symmetric and of genus $k$, and $R_p$ is homogeneous of
+degree $0$.
+\end{enumerate}
+
+\begin{lemma}[Counting]\label{lem:counting}
+Let $\Omega$ be a bounded Lipschitz domain and let $\lambda^*$ be an
+eigenvalue of the Dirichlet Laplacian in $\Omega$ of multiplicity $m$, so that
+$\lambda_{k-1}(2)<\lambda^*=\lambda_k(2)=\dots=\lambda_{k+m-1}(2)<\lambda_{k+m}(2)$
+for some $k$ (with $\lambda_0:=-\infty$). Then there are $\varepsilon,\eta>0$
+such that, for $|p-2|<\eta$, the only LS eigenvalues in
+$J=(\lambda^*-\varepsilon,\lambda^*+\varepsilon)$ are
+$\lambda_k(p),\dots,\lambda_{k+m-1}(p)$. In particular, if for such a $p$ the
+interval $J$ contains $m+1$ distinct eigenvalues, one of them is not LS.
+\end{lemma}
+
+\begin{proof}
+Take $\varepsilon$ with $\lambda_{k-1}(2)<\lambda^*-2\varepsilon$ and
+$\lambda_{k+m}(2)>\lambda^*+2\varepsilon$. By \ref{F1} and \ref{F2} there is
+$\eta>0$ such that $\lambda_{k-1}(p)<\lambda^*-\varepsilon$ and
+$\lambda_{k+m}(p)>\lambda^*+\varepsilon$ for $|p-2|<\eta$, and the sequence
+$j\mapsto\lambda_j(p)$ is nondecreasing.
+\end{proof}
+
+\subsection{Reflection eigenvalues}
+\begin{lemma}\label{lem:reflection}
+Let $Q=\prod_{i=1}^n(0,a_i)$, $j\in\N^n$ and $T=\prod_i(0,a_i/j_i)$. Then
+$\lambda_1(p;T)\in\sigma_p(Q)$ for every $p\in(1,\infty)$. An eigenfunction
+$u$ is obtained from the first eigenfunction $\varphi$ of $T$ by successive
+odd reflections across the faces of the cells, and $R_q(u;Q)=R_q(\varphi;T)$
+for every $q$ for which the quotients are defined.
+\end{lemma}
+
+\begin{proof}
+The cells are $\tau_m=\prod_i\big(m_ia_i/j_i,(m_i+1)a_i/j_i\big)$,
+$0\le m_i<j_i$. Let $g_m\colon T\to\tau_m$ be the isometry which, in the
+$i$-th coordinate, is the translation by $m_ia_i/j_i$ if $m_i$ is even and
+the reflection $x_i\mapsto(m_i+1)a_i/j_i-x_i$ if $m_i$ is odd, and let
+$\varepsilon_m=(-1)^{m_1+\dots+m_n}$. Define
+$u=\varepsilon_m\,\varphi\circ g_m^{-1}$ on $\tau_m$; then
+$u\in W^{1,p}_0(Q)$ and the statement on $R_q$ is clear. For
+$v\in C^\infty_c(Q)$ put $w=\sum_m\varepsilon_m\,v\circ g_m$ on $\overline T$.
+Changing variables in each cell,
+\[
+\int_Q|\nabla u|^{p-2}\nabla u\cdot\nabla v=\int_T|\nabla\varphi|^{p-2}\nabla\varphi\cdot\nabla w,
+\qquad\int_Q|u|^{p-2}uv=\int_T\varphi^{p-1}w.
+\]
+The function $w$ is Lipschitz and vanishes on $\partial T$. Indeed, let $\xi$
+be in the relative interior of a face of $T$. For each $m$, the point
+$g_m(\xi)$ lies on a face of $\tau_m$. If this face is contained in
+$\partial Q$, then $v(g_m(\xi))=0$; otherwise the cell $\tau_{m'}$ on the
+other side of that face satisfies $g_{m'}(\xi)=g_m(\xi)$ and
+$\varepsilon_{m'}=-\varepsilon_m$, and the two terms cancel. Hence
+$w\in W^{1,p}_0(T)$, and the equation of $\varphi$ tested with $w$ gives the
+equation of $u$ tested with $v$. By density, $u$ is an eigenfunction.
+\end{proof}
+
+\subsection{A gradient bound uniform in $p$}
+\begin{lemma}\label{lem:gradient}
+Let $T\subset\R^n$ be a box and, for $p\in[\frac32,3]$, let $\varphi_p>0$ be
+its first eigenfunction with $\|\varphi_p\|_{L^p(T)}=1$. Then there is
+$M=M(T)$ such that $\|\nabla\varphi_p\|_{L^\infty(T)}\le M$ for all
+$p\in[\frac32,3]$.
+\end{lemma}
+
+\begin{proof}
+For rectangles this is contained in \cite[Lemma~2.1]{Bob26a}, which gives a
+uniform $C^{1,\beta}$ bound for all normalized eigenfunctions with bounded
+eigenvalue. The argument is independent of the dimension; we recall it,
+making explicit where the uniformity in $p$ comes from.
+
+Eigenfunctions are bounded \cite[Lemma~4.1]{Lin93}. Let
+$\psi_p=\varphi_p/\|\varphi_p\|_\infty$, so that $0\le\psi_p\le1$ and
+$-\Delta_p\psi_p=\lambda_1(p;T)\psi_p^{p-1}$, and note that
+$\lambda_1(p;T)\le R_p(\varphi_2)\le\Lambda$ for $p\in[\frac32,3]$. Let $\Psi$
+be the extension of $\psi_p$ to $\R^n$ by odd reflections across the faces of
+$T$ and of its translates. The argument of Lemma~\ref{lem:reflection}, applied
+to boxes made of many cells, shows that $\Psi\in W^{1,p}_{\mathrm{loc}}(\R^n)$
+is a weak solution of $-\Delta_p\Psi=\lambda_1(p;T)|\Psi|^{p-2}\Psi$ in $\R^n$,
+with $|\Psi|\le1$. By the interior gradient estimate
+\cite{DiB83,Tol84}, $|\nabla\Psi|\le C$ in every unit ball. In the form given
+by Lieberman \cite[Theorem~1.7]{Lie91} for bounded solutions of
+$\operatorname{div}A(x,u,\nabla u)+B(x,u,\nabla u)=0$, the constant depends
+only on $n$, on the bound for the solution and on the constants
+$\delta,g_0,L,\Lambda_1$ and $g(1)$ in the structure conditions (with summation over repeated indices)
+\[
+\delta\le\frac{tg'(t)}{g(t)}\le g_0,\qquad
+\frac{\partial A^i}{\partial\xi_j}\eta_i\eta_j\ge\frac{g(|\xi|)}{|\xi|}|\eta|^2,\qquad
+\Big|\frac{\partial A}{\partial\xi}\Big|\le L\,\frac{g(|\xi|)}{|\xi|},\qquad
+|B|\le\Lambda_1\big(1+g(|\xi|)|\xi|\big).
+\]
+For $A=|\xi|^{p-2}\xi$, $|B|\le\Lambda$ and $p\in[\frac32,3]$ they hold with
+$g(t)=\frac12t^{p-1}$, $\delta=\frac12$, $g_0=2$, $L=4\sqrt n$ and
+$\Lambda_1=\Lambda$, which do not depend on $p$. Thus
+$\|\nabla\psi_p\|_\infty\le C$ with $C$ independent of $p$.
+
+Finally, let $x_0\in T$ be a maximum point of $\psi_p$. Since $\psi_p$ is
+$C$-Lipschitz and vanishes on $\partial T$, the ball $B=B_{1/(2C)}(x_0)$ is
+contained in $T$ and $\psi_p\ge\frac12$ on $B$. Hence
+$\|\psi_p\|_p\ge\frac12|B|^{1/p}\ge c_0>0$ and
+$\|\nabla\varphi_p\|_\infty=\|\nabla\psi_p\|_\infty/\|\psi_p\|_p\le C/c_0$.
+\end{proof}
+
+%=====================================================================
+\section{The functional \texorpdfstring{$G$}{G} and a first-order upper bound}\label{sec:G}
+%=====================================================================
+
+Let $u\ne0$ be a Lipschitz function on $\overline\Omega$ vanishing on
+$\partial\Omega$. Then $p\mapsto R_p(u)$ is smooth on $(1,\infty)$, and
+differentiating $|s|^p=e^{p\ln|s|}$ under the integral sign,
+\begin{equation}\label{eq:dR}
+\partial_pR_p(u)=\frac{\int_\Omega|\nabla u|^p\ln|\nabla u|-R_p(u)\int_\Omega|u|^p\ln|u|}{\int_\Omega|u|^p}
+\end{equation}
+(with $s^p\ln s=0$ at $s=0$). We set
+\begin{equation}\label{eq:G}
+G(u)=G_\Omega(u):=\partial_pR_p(u)\big|_{p=2}
+=\frac{\int_\Omega|\nabla u|^2\ln|\nabla u|-R_2(u)\int_\Omega u^2\ln|u|}{\int_\Omega u^2}.
+\end{equation}
+$G$ is even and homogeneous of degree $0$. Two elementary properties will be
+used. First, since $R_p(u(\cdot/t);t\Omega)=t^{-p}R_p(u;\Omega)$,
+\begin{equation}\label{eq:Gscale}
+G_{t\Omega}\big(u(\cdot/t)\big)=t^{-2}\big(G_\Omega(u)-R_2(u)\ln t\big),\qquad t>0.
+\end{equation}
+Second, if $u$ is the odd reflection to a box $Q$ of a function $\varphi$
+defined on a cell $T$, as in Lemma~\ref{lem:reflection}, then
+$G_Q(u)=G_T(\varphi)$.
+
+\subsection{The derivative of a first eigenvalue}
+For $C^{1,\alpha}$ domains, Barbatis and Lamberti proved that
+$p\mapsto\lambda_1(p;\Omega)$ is of class $C^1$ and computed its derivative
+\cite[Theorem~9]{BL16}; Bobkov extended this to rectangles and to the
+triangle \cite[Lemma~2.4]{Bob26a}. We only need the derivative at $p=2$, in
+boxes of any dimension, and for the reader's convenience we include a short
+proof based on Lemma~\ref{lem:gradient}.
+
+\begin{lemma}\label{lem:deriv}
+Let $T\subset\R^n$ be a box and $\varphi_2$ its first Dirichlet
+eigenfunction for $p=2$. Then $p\mapsto\lambda_1(p;T)$ is differentiable at
+$p=2$, with derivative $G_T(\varphi_2)$.
+\end{lemma}
+
+\begin{proof}
+Let $\varphi_p>0$ be the first eigenfunction with $\|\varphi_p\|_p=1$, and
+write $\lambda_1(p)=\lambda_1(p;T)$. Throughout, $p\in[\frac32,3]$.
+\step{Step 1: $\varphi_p\to\varphi_2$} By Lemma~\ref{lem:gradient} the
+functions $\varphi_p$ are equi-Lipschitz, and they vanish on $\partial T$, so
+they are equibounded. Since $|s^p-s^2|\le C|p-2|$ for $s$ in a bounded interval, we have
+$\int|\nabla\varphi_p|^2=\lambda_1(p)+O(|p-2|)$ and
+$\int\varphi_p^2=1+O(|p-2|)$. Let $p_n\to2$. By Arzel\`a--Ascoli a subsequence
+of $\varphi_{p_n}$ converges uniformly to some $\varphi\ge0$ with
+$\int\varphi^2=1$, $\varphi\in H^1_0(T)$, and the gradients converge weakly in
+$L^2$. Since $\lambda_1(p)\le R_p(\varphi_2)\to\lambda_1(2)$,
+\[
+\lambda_1(2)\le\int|\nabla\varphi|^2\le\liminf\int|\nabla\varphi_{p_n}|^2
+\le\limsup\lambda_1(p_n)\le\lambda_1(2).
+\]
+Hence $\varphi=\varphi_2$ (normalized in $L^2$), the norms
+$\|\nabla\varphi_{p_n}\|_2$ converge to $\|\nabla\varphi_2\|_2$, and therefore
+$\nabla\varphi_{p_n}\to\nabla\varphi_2$ in $L^2$ and, for a further
+subsequence, almost everywhere.
+\step{Step 2: two inequalities} Both $\varphi_2$ and $\varphi_p$ are
+admissible in $R_p$ and in $R_2$. From $\lambda_1(p)\le R_p(\varphi_2)$ and
+$\lambda_1(2)\le R_2(\varphi_p)$ we get
+\[
+\int_2^p\partial_rR_r(\varphi_p)\,dr=R_p(\varphi_p)-R_2(\varphi_p)\ \le\ \lambda_1(p)-\lambda_1(2)\ \le\
+R_p(\varphi_2)-R_2(\varphi_2)=\int_2^p\partial_rR_r(\varphi_2)\,dr.
+\]
+\step{Step 3: limit} By \eqref{eq:dR}, $\partial_rR_r(u)$ is a combination of
+the integrals of $|\nabla u|^r\ln|\nabla u|$, $|\nabla u|^r$, $|u|^r\ln|u|$ and
+$|u|^r$. For $u=\varphi_{p_n}$ and any $r_n$ between $2$ and $p_n$, the
+integrands are uniformly bounded and converge almost everywhere to those of
+$\varphi_2$ with $r=2$. By dominated convergence,
+$\partial_rR_r(\varphi_{p_n})\to G(\varphi_2)$ uniformly for $r$ between $2$
+and $p_n$; the same is trivially true for $\partial_rR_r(\varphi_2)$. Dividing
+the inequalities of Step~2 by $p_n-2$ (which reverses them if $p_n<2$), both
+bounds tend to $G(\varphi_2)$. Since the limit does not depend on the
+subsequence, the lemma follows.
+\end{proof}
+
+\subsection{The upper bound}
+The next proposition is the main new tool. We state it for boxes, but the
+proof only uses that the eigenfunctions involved are Lipschitz up to the
+boundary.
+
+\begin{proposition}\label{prop:upper}
+Let $Q$ be a box, $(e_j)_{j\ge1}$ an $L^2$-orthonormal basis of eigenfunctions
+of the Dirichlet Laplacian in $Q$ with eigenvalues $\lambda_j(2)$, and
+$\lambda^*=\lambda_k(2)>\lambda_{k-1}(2)$ an eigenvalue with eigenspace $V$.
+Then there are $C,t_0>0$ such that, for every $v\in V\setminus\{0\}$ and
+$0<|p-2|<t_0$,
+\begin{equation}\label{eq:upper}
+\lambda_k(p;Q)\ \le\ \lambda^*+(p-2)\,G(v)+C\,|p-2|^2\ln^2|p-2|.
+\end{equation}
+In particular, as $p\to2$,
+\[
+\lambda_k(p)\le\lambda^*+(p-2)\min_VG+o(p-2)\ \ (p>2),\qquad
+\lambda_k(p)\le\lambda^*-(2-p)\max_VG+o(2-p)\ \ (p<2).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $W=\operatorname{span}\{e_1,\dots,e_{k-1}\}\oplus V$, a fixed
+finite-dimensional space of functions which are smooth on $\overline Q$ and
+vanish on $\partial Q$; in particular $W\subset W^{1,p}_0(Q)$ for every $p$,
+and there is $C_W$ with
+\begin{equation}\label{eq:equiv}
+\|\nabla u\|_\infty+\|u\|_\infty\le C_W\|u\|_2\qquad(u\in W).
+\end{equation}
+Fix $v\in V$ with $\|v\|_2=1$, let $Z=\operatorname{span}\{e_1,\dots,e_{k-1},v\}$
+and $K=\{u\in Z:\|u\|_2=1\}$. By \ref{F3},
+$\lambda_k(p)\le\max_KR_p$. All constants below depend on $W$ but not on $v$.
+We write $u\in K$ as $u=\sum_{j<k}c_je_j+c\,v$ with $\sum_jc_j^2+c^2=1$, and
+put $s^2=1-c^2$. As $R_p$ and $G$ are even we may assume $c\ge0$.
+
+\step{Step 1: quadratic decay at $p=2$} Since $v\perp e_j$,
+$R_2(u)=\sum_{j<k}\lambda_j(2)c_j^2+\lambda^*c^2\le\lambda^*-\delta_0s^2$ with
+$\delta_0=\lambda^*-\lambda_{k-1}(2)>0$.
+
+\step{Step 2: Taylor expansion in $p$} On the compact set
+$\{u\in W:\|u\|_2=1\}\times[\frac32,3]$ the function $(u,p)\mapsto\int|u|^p$ is
+continuous and positive, and by \eqref{eq:equiv} the integrals of
+$|\nabla u|^p|\ln|\nabla u||^i$ and $|u|^p|\ln|u||^i$, $i\le2$, are bounded.
+Hence $|\partial_p^2R_p(u)|\le C$ there, and
+\[
+R_p(u)\le R_2(u)+(p-2)\,G(u)+C(p-2)^2\qquad(u\in K).
+\]
+
+\step{Step 3: a modulus of continuity for $G$} Let $f(\rho)=\frac12\rho\ln\rho$,
+so that $G(u)=\int f(|\nabla u|^2)-R_2(u)\int f(u^2)$ when $\|u\|_2=1$. As
+$f'(\rho)=\frac12(1+\ln\rho)$, on bounded intervals
+$|f(\rho)-f(\rho')|\le C\omega(|\rho-\rho'|)$ with
+$\omega(r)=r(1+|\ln r|)$. For $u,u'\in W$ of norm one, \eqref{eq:equiv} gives
+$\big||\nabla u|^2-|\nabla u'|^2\big|+|u^2-u'^2|\le C\|u-u'\|_2$ pointwise and
+$|R_2(u)-R_2(u')|\le C\|u-u'\|_2$, whence
+\[
+|G(u)-G(u')|\le C\,\omega(\|u-u'\|_2).
+\]
+Moreover $\|u-v\|_2^2=s^2+(1-c)^2\le2s^2$, because $1-c\le1-c^2=s^2\le s$.
+
+\step{Step 4: conclusion} Let $t=|p-2|$. By Steps 1--3, for $u\in K$,
+\[
+R_p(u)\le\lambda^*+(p-2)\,G(v)-\delta_0s^2+C\,t\,\omega(s)+Ct^2 .
+\]
+If $s\le t$, then $t\,\omega(s)\le t^2(1+|\ln t|)$. If $s\ge t$, then
+$\omega(s)\le s(1+|\ln t|)$ and
+$-\delta_0s^2+Ct(1+|\ln t|)s\le C^2t^2(1+|\ln t|)^2/(4\delta_0)$. In both
+cases $R_p(u)\le\lambda^*+(p-2)G(v)+C't^2\ln^2t$ for small $t$.
+\end{proof}
+
+\begin{remark}\label{rem:indices}
+The proof uses the genus only through \ref{F3}. Hence \eqref{eq:upper}
+holds for any minimax sequence defined through an index which assigns the
+value $k$ to spheres of $k$-dimensional subspaces, such as the cogenus or the
+$\mathbb Z_2$-cohomological index.
+\end{remark}
+
+%=====================================================================
+\section{The first-order criterion}\label{sec:criterion}
+%=====================================================================
+
+\begin{theorem}\label{thm:criterion}
+Let $Q\subset\R^n$ be a box and $\lambda^*$ an eigenvalue of the Dirichlet
+Laplacian in $Q$ of multiplicity $m\ge2$, with eigenspace
+$V=\operatorname{span}\{v_1,\dots,v_m\}$, where the $v_i$ are products of
+sines. Let $T_i$ be the cell of $v_i$ and $\mu^i(p)=\lambda_1(p;T_i)$. Assume:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=3.2em]
+\item[\textup{(a)}] the numbers $G(v_1),\dots,G(v_m)$ are distinct;
+\item[\textup{(b$^+$)}] there is $v^*\in V$ with $G(v^*)<\min_iG(v_i)$.
+\end{enumerate}
+Then there is $\delta>0$ such that, for every $p\in(2,2+\delta)$, at least one
+of the eigenvalues $\mu^1(p),\dots,\mu^m(p)$ of $Q$ is not an LS eigenvalue.
+The same holds for every $p\in(2-\delta,2)$ if \textup{(b$^+$)} is replaced by
+\begin{enumerate}[leftmargin=3.2em]
+\item[\textup{(b$^-$)}] there is $v^*\in V$ with $G(v^*)>\max_iG(v_i)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We treat $p>2$; the other case is identical. Let
+$\lambda^*=\lambda_k(2)=\dots=\lambda_{k+m-1}(2)$ and let $J$, $\eta$ be given
+by Lemma~\ref{lem:counting}. The restriction of $v_i$ to $T_i$ is the first
+eigenfunction of $T_i$ for $p=2$, and $v_i$ is its odd reflection, so by
+Lemma~\ref{lem:deriv} and the remark after \eqref{eq:Gscale},
+\[
+\mu^i(p)=\lambda^*+(p-2)\,G(v_i)+o(p-2).
+\]
+By Proposition~\ref{prop:upper},
+$\lambda_k(p)\le\lambda^*+(p-2)G(v^*)+o(p-2)$. Let $\gamma>0$ be the least
+of the numbers $\min_iG(v_i)-G(v^*)$ and $|G(v_i)-G(v_l)|$, $i\ne l$. For
+$p-2>0$ small all the error terms are smaller than $\gamma(p-2)/3$; then
+$\lambda_k(p)<\mu^i(p)$ for all $i$, the $\mu^i(p)$ are pairwise distinct, and
+all these numbers lie in $J$ (recall \ref{F2}). The $\mu^i(p)$ are eigenvalues
+of $Q$ by Lemma~\ref{lem:reflection}. Thus $J$ contains the $m+1$ distinct
+eigenvalues $\lambda_k(p),\mu^1(p),\dots,\mu^m(p)$. If all the $\mu^i(p)$ were
+LS eigenvalues, $J$ would contain $m+1$ distinct LS eigenvalues, contradicting
+Lemma~\ref{lem:counting}.
+\end{proof}
+
+\begin{remark}[Other indices]
+By Remark~\ref{rem:indices}, the proof works for any nondecreasing sequence of
+eigenvalues defined by a minimax over sets of index at least $k$, provided
+the index of a sphere of a $k$-dimensional subspace is $k$ and the analogues
+of \ref{F1} and \ref{F2} hold. For the cogenus and the cohomological index in
+rectangles, see \cite[Remark~3.3]{Bob26a} and \cite{Bob26b}.
+\end{remark}
+
+\begin{remark}[Stability]\label{rem:stability}
+If a reflection eigenvalue $\lambda_1(p_0;T)$ of the rectangle $R_{a_0}$ is
+not LS, the same is true for $(p,a)$ close to $(p_0,a_0)$ and the
+corresponding cell of $R_a$. This is proved in
+\cite[Proposition~3.1]{Bob26a} for $\lv$ and $\lh$, and the argument, based on
+the continuity of $(p,a)\mapsto\lambda_k(p;R_a)$ \cite[Lemma~2.3]{Bob26a},
+applies verbatim to any cell. Hence the set of pairs $(p,a)$ for which $R_a$
+has a non-LS reflection eigenvalue is open, and by Theorem~\ref{thm:rect} it
+contains the segments $(2,2+\delta)\times\{\sqrt{8/3}\}$ and
+$(2-\delta,2)\times\{\sqrt{7/5}\}$.
+\end{remark}
+
+\begin{remark}[The square]\label{rem:square}
+In the unit square, $V=\operatorname{span}\{v_1,v_2\}$ with
+$v_1=\sin2\pi x\sin\pi y$, $v_2=\sin\pi x\sin2\pi y$ and $\lambda^*=5\pi^2$.
+Here $G(v_1)=G(v_2)$ by symmetry, so (a) fails; this is why a second
+parameter is needed in \cite{Bob26a}. The proof of
+\cite[Lemma~2.7]{Bob26a} relies on the numerical values
+$G(v_1)\approx88.0203$ and $G(v_1+v_2)\approx85.9285$, computed there by
+floating-point quadrature. With the method of Section~\ref{sec:validation} we
+obtain the rigorous enclosures
+\[
+G(v_1)\in[88.019,\,88.022],\qquad G(v_1+v_2)\in[85.927,\,85.930],
+\]
+which certify the inequality $\partial_p\ld<\partial_p\lv$ at $p=2$ used in
+that proof. Note also that Proposition~\ref{prop:upper} with $v=v_1+v_2$ gives
+$\lambda_2(p)\le5\pi^2+(p-2)G(v_1+v_2)+o(p-2)$ without using the triangle.
+\end{remark}
+
+%=====================================================================
+\section{Rectangles with accidental degeneracies}\label{sec:rect}
+%=====================================================================
+
+In $R_a=(0,a)\times(0,1)$ the mode $(j,k)$, i.e.\ the eigenfunction
+$\sin(j\pi x/a)\sin(k\pi y)$, has eigenvalue $\pi^2(j^2/a^2+k^2)$ and cell
+$(0,a/j)\times(0,1/k)$. Two modes $(j,k)$ and $(j',k')$ with $j<j'$, $k>k'$
+have the same eigenvalue exactly when $a^2=(j'^2-j^2)/(k^2-k'^2)$. Their cells
+are then not congruent in general, and there is no symmetry forcing the two
+values of $G$ to coincide. A non-rigorous exploration of the double
+eigenvalues with indices at most $5$ and $1\le a^2\le6$, evaluating $G$ on
+the circle $\cos\theta\,v_1+\sin\theta\,v_2$, led us to the two cases of
+Table~\ref{tab:G}; see Figures~\ref{fig:cells} and~\ref{fig:G}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Case & $a^2$ & $\lambda^*/\pi^2$ & modes of $v_1$, $v_2$ & $G(v_1)$ & $G(v_2)$ & $G(v^*)$ & $\theta^*$\\
+\midrule
+A & $8/3$ & $35/8$ & $(1,2)$, $(3,1)$ & $77.28253$ & $73.56215$ & $72.44957$ & $1.00094$\\
+B & $7/5$ & $108/7$ & $(3,3)$, $(4,2)$ & $347.59866$ & $353.47883$ & $357.02865$ & $0.92875$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\caption{Approximate values of $G$ in the two rectangles; $v_1,v_2$ are
+normalized in $L^2$ and $v^*=\cos\theta^*v_1+\sin\theta^*v_2$.}\label{tab:G}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.25]
+% case A: a = 1.633
+\begin{scope}
+ \draw[thick] (0,0) rectangle (1.633,1); \draw[thick,red] (0,0.5)--(1.633,0.5);
+ \node[below] at (0.816,-0.03) {\small A: $(1,2)$};
+\end{scope}
+\begin{scope}[xshift=2.2cm]
+ \draw[thick] (0,0) rectangle (1.633,1);
+ \draw[thick,red] (0.544,0)--(0.544,1); \draw[thick,red] (1.089,0)--(1.089,1);
+ \node[below] at (0.816,-0.03) {\small A: $(3,1)$};
+\end{scope}
+% case B: a = 1.183
+\begin{scope}[xshift=4.7cm]
+ \draw[thick] (0,0) rectangle (1.183,1);
+ \draw[thick,blue] (0.394,0)--(0.394,1); \draw[thick,blue] (0.789,0)--(0.789,1);
+ \draw[thick,blue] (0,0.333)--(1.183,0.333); \draw[thick,blue] (0,0.667)--(1.183,0.667);
+ \node[below] at (0.59,-0.03) {\small B: $(3,3)$};
+\end{scope}
+\begin{scope}[xshift=6.5cm]
+ \draw[thick] (0,0) rectangle (1.183,1);
+ \draw[thick,blue] (0.296,0)--(0.296,1); \draw[thick,blue] (0.592,0)--(0.592,1); \draw[thick,blue] (0.887,0)--(0.887,1);
+ \draw[thick,blue] (0,0.5)--(1.183,0.5);
+ \node[below] at (0.59,-0.03) {\small B: $(4,2)$};
+\end{scope}
+\end{tikzpicture}
+\caption{Nodal lines of the two modes in case A ($a^2=8/3$) and in case B
+($a^2=7/5$). In each case the two cells are not congruent.}\label{fig:cells}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=a2,width=6.4cm,height=4.6cm,xmin=0,xmax=3.1416,xtick={0,1.5708,3.1416},
+ xticklabels={$0$,$\frac\pi2$,$\pi$},title={\small Case A ($a^2=8/3$)},ylabel={\small $G$},xlabel={\small $\theta$},tick label style={font=\scriptsize}]
+\addplot[thick,black] coordinates {(0.0000,77.2825) (0.0524,77.2528) (0.1047,77.1637) (0.1571,77.0162) (0.2094,76.8115) (0.2618,76.5525) (0.3142,76.2454) (0.3665,75.8986) (0.4189,75.5225) (0.4712,75.1283) (0.5236,74.7275) (0.5760,74.3317) (0.6283,73.9515) (0.6807,73.5968) (0.7330,73.2763) (0.7854,72.9981) (0.8378,72.7702) (0.8901,72.5993) (0.9425,72.4914) (0.9948,72.4500) (1.0472,72.4748) (1.0996,72.5578) (1.1519,72.6793) (1.2043,72.8227) (1.2566,72.9762) (1.3090,73.1287) (1.3614,73.2701) (1.4137,73.3911) (1.4661,73.4838) (1.5184,73.5422) (1.5708,73.5622) (1.6232,73.5422) (1.6755,73.4838) (1.7279,73.3911) (1.7802,73.2701) (1.8326,73.1287) (1.8850,72.9762) (1.9373,72.8227) (1.9897,72.6793) (2.0420,72.5578) (2.0944,72.4748) (2.1468,72.4500) (2.1991,72.4914) (2.2515,72.5993) (2.3038,72.7702) (2.3562,72.9981) (2.4086,73.2763) (2.4609,73.5968) (2.5133,73.9515) (2.5656,74.3317) (2.6180,74.7275) (2.6704,75.1283) (2.7227,75.5225) (2.7751,75.8986) (2.8274,76.2454) (2.8798,76.5525) (2.9322,76.8115) (2.9845,77.0162) (3.0369,77.1637) (3.0892,77.2528) (3.1416,77.2825)};
+\addplot[only marks,mark=*,red,mark size=1.6pt] coordinates {(0,77.2825)(1.5708,73.5622)(3.1416,77.2825)};
+\end{axis}
+\begin{axis}[at={(a2.east)},anchor=west,xshift=1.4cm,width=6.4cm,height=4.6cm,xmin=0,xmax=3.1416,xtick={0,1.5708,3.1416},
+ xticklabels={$0$,$\frac\pi2$,$\pi$},title={\small Case B ($a^2=7/5$)},xlabel={\small $\theta$},tick label style={font=\scriptsize}]
+\addplot[thick,black] coordinates {(0.0000,347.5986) (0.0524,347.7159) (0.1047,348.0455) (0.1571,348.5536) (0.2094,349.2056) (0.2618,349.9664) (0.3142,350.8006) (0.3665,351.6731) (0.4189,352.5496) (0.4712,353.3975) (0.5236,354.1878) (0.5760,354.8964) (0.6283,355.5062) (0.6807,356.0085) (0.7330,356.4028) (0.7854,356.6956) (0.8378,356.8949) (0.8901,357.0047) (0.9425,357.0256) (0.9948,356.9583) (1.0472,356.8028) (1.0996,356.5624) (1.1519,356.2446) (1.2043,355.8623) (1.2566,355.4340) (1.3090,354.9832) (1.3614,354.5379) (1.4137,354.1296) (1.4661,353.7928) (1.5184,353.5635) (1.5708,353.4788) (1.6232,353.5635) (1.6755,353.7928) (1.7279,354.1296) (1.7802,354.5379) (1.8326,354.9832) (1.8850,355.4340) (1.9373,355.8623) (1.9897,356.2446) (2.0420,356.5624) (2.0944,356.8028) (2.1468,356.9583) (2.1991,357.0256) (2.2515,357.0047) (2.3038,356.8949) (2.3562,356.6956) (2.4086,356.4028) (2.4609,356.0085) (2.5133,355.5062) (2.5656,354.8964) (2.6180,354.1878) (2.6704,353.3975) (2.7227,352.5496) (2.7751,351.6731) (2.8274,350.8006) (2.8798,349.9664) (2.9322,349.2056) (2.9845,348.5536) (3.0369,348.0455) (3.0892,347.7159) (3.1416,347.5986)};
+\addplot[only marks,mark=*,red,mark size=1.6pt] coordinates {(0,347.5987)(1.5708,353.4788)(3.1416,347.5987)};
+\end{axis}
+\end{tikzpicture}
+\caption{$G(\cos\theta\,v_1+\sin\theta\,v_2)$ as a function of $\theta$. The
+dots are the product eigenfunctions $\pm v_1$ ($\theta=0,\pi$) and $v_2$
+($\theta=\pi/2$). In case A the minimum lies strictly below the dots; in case
+B the maximum lies strictly above them.}\label{fig:G}
+\end{figure}
+
+The equation $3j^2+8k^2=35$ has only the solutions $(1,2)$ and $(3,1)$, and
+$5j^2+7k^2=108$ only $(3,3)$ and $(4,2)$, so both eigenvalues are double.
+Listing the smaller values of $3j^2+8k^2$ (namely $11$ and $20$) and of
+$5j^2+7k^2$ ($12,27,33,48,52,68,73,83,87$) one sees that
+$\lambda^*=\lambda_3(2)=\lambda_4(2)$ in case A and
+$\lambda^*=\lambda_{10}(2)=\lambda_{11}(2)$ in case B. The values in
+Table~\ref{tab:G} were computed by composite Gauss--Legendre quadrature and
+are only approximate. What the criterion needs are strict inequalities, and
+these are certified separately.
+
+\begin{proposition}\label{prop:validation}
+Let $v_1,v_2$ be the modes of Table~\ref{tab:G}, normalized as
+$\frac{2}{\sqrt a}\sin(j\pi x/a)\sin(k\pi y)$, and
+$v^*=\cos\theta^*v_1+\sin\theta^*v_2$, with $\theta^*=1.00094$ in case A and
+$\theta^*=0.92875$ in case B \textup{(}exact decimal numbers\textup{)}. Then
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Case & $G(v_1)$ & $G(v_2)$ & $G(v^*)$\\
+\midrule
+A & $[77.281,\,77.284]$ & $[73.561,\,73.563]$ & $[72.448,\,72.451]$\\
+B & $[347.597,\,347.600]$ & $[353.478,\,353.480]$ & $[357.027,\,357.030]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $G(v^*)<G(v_2)<G(v_1)$ in case A and $G(v_1)<G(v_2)<G(v^*)$
+in case B.
+\end{proposition}
+
+The proof is computer-assisted and is given in Section~\ref{sec:validation}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rect}]
+By Proposition~\ref{prop:validation}, hypotheses (a) and (b$^+$) of
+Theorem~\ref{thm:criterion} hold in case A, and (a) and (b$^-$) in case B.
+\end{proof}
+
+\begin{remark}[Relation with Theorem~\ref{thm:bobkov}]
+The value $a=\sqrt{8/3}$ is the right endpoint of the range of sides
+considered in \cite[Lemmas~2.9 and~2.10]{Bob26a}: it is where the mode
+$(3,1)$ catches up with the mode $(1,2)$. One of the two eigenvalues in
+Theorem~\ref{thm:rect}(A) is $\lh(p;R_a)$.
+\end{remark}
+
+\begin{remark}[Many non-LS eigenvalues]\label{rem:scaling}
+If $v\in V$ and $s\in\N$, the function $v(sx,sy)$, extended by odd
+reflections, belongs to the eigenspace $V_s$ of $s^2\lambda^*$, and by
+\eqref{eq:Gscale} and the remark following it,
+$G(v(s\,\cdot))=s^2G(v)+s^2\lambda^*\ln s$. This is the same increasing affine
+transformation for all $v\in V$, so (a) and (b$^\pm$) are inherited by the
+functions $v_i(s\,\cdot)$, $v^*(s\,\cdot)$. If $s^2\lambda^*$ is still a double
+eigenvalue, then $V_s=\{v(s\,\cdot):v\in V\}$ and
+Theorem~\ref{thm:criterion} applies again. This is the case for
+$s\in\{1,2,3,4,6,8,9,12\}$ in case A and for $s\in\{1,2,4,5,7,8,10\}$ in case
+B (and for no other $s\le12$). Consequently, for $p>2$ sufficiently close to
+$2$ the rectangle $R_{\sqrt{8/3}}$ has at least eight non-LS eigenvalues, and
+for $p<2$ sufficiently close to $2$ the rectangle $R_{\sqrt{7/5}}$ has at
+least seven.
+\end{remark}
+
+%=====================================================================
+\section{Higher dimensions}\label{sec:dim}
+%=====================================================================
+
+To pass to dimension $n\ge3$ we multiply the rectangle by a large cube. Let
+$d\ge1$ and
+\[
+w_c(z)=\prod_{i=1}^d\sqrt{2/c}\,\sin(\pi z_i/c),\qquad z\in(0,c)^d,
+\]
+the normalized first eigenfunction of the cube $(0,c)^d$.
+
+\begin{lemma}[Lifting]\label{lem:lift}
+Let $R\subset\R^2$ be a rectangle and $V$ an eigenspace of the Dirichlet
+Laplacian in $R$, with eigenvalue $\lambda_V$. Then there are numbers $K_c$
+such that
+\[
+\sup\big\{\big|G_{R\times(0,c)^d}(v\otimes w_c)-G_R(v)-K_c\big|:\ v\in V,\ \|v\|_2=1\big\}\longrightarrow0
+\qquad(c\to\infty).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $w=w_c$, $u=v\otimes w$ and $f(\rho)=\frac12\rho\ln\rho$. Then
+$\int u^2=1$ and $R_2(u)=\lambda_V+\varepsilon_c$, $\varepsilon_c=d\pi^2/c^2$.
+First, $\int u^2\ln|u|=\int_Rv^2\ln|v|+\int w^2\ln w$. Second,
+$|\nabla u|^2=w^2\big(|\nabla v|^2+v^2q\big)$ with $q=|\nabla w|^2/w^2$, so
+\[
+\int|\nabla u|^2\ln|\nabla u|=\frac12\int\big(w^2|\nabla v|^2+v^2|\nabla w|^2\big)\ln w^2
++\int w^2f\big(|\nabla v|^2+v^2q\big).
+\]
+The first term equals
+$\frac12\lambda_V\int w^2\ln w^2+\frac12\int|\nabla w|^2\ln w^2$ and does not
+depend on $v$. We compare the second one with
+$\int w^2f(|\nabla v|^2)=\int_R|\nabla v|^2\ln|\nabla v|$. There is $M$ with
+$|\nabla v|^2,v^2\le M$ on the unit sphere of $V$, and for
+$0\le\rho\le M$, $r\ge0$ we have
+$|f(\rho+r)-f(\rho)|\le C\omega_1(r)$ with the increasing function
+$\omega_1(r)=r(1+|\ln r|)+r\ln(1+r)$. With $\zeta=z/c$,
+\[
+\Big|\int w^2f\big(|\nabla v|^2+v^2q\big)-\!\int_R|\nabla v|^2\ln|\nabla v|\Big|
+\le C\!\int_{(0,1)^d}\prod_i\sin^2(\pi\zeta_i)\,\omega_1\Big(\frac{M\pi^2}{c^2}\sum_i\cot^2(\pi\zeta_i)\Big)d\zeta .
+\]
+The integrand tends to $0$ pointwise as $c\to\infty$, and for $c\ge1$ it is
+dominated by
+$C\prod_i\sin^2(\pi\zeta_i)\,\big(1+\sum_i\cot^2(\pi\zeta_i)\big)^{1+\beta}$,
+which is integrable if $0<\beta<\frac12$. By dominated convergence the
+difference tends to $0$, uniformly in $v$. Finally,
+$R_2(u)\int u^2\ln|u|=(\lambda_V+\varepsilon_c)\big(\int_Rv^2\ln|v|+\int w^2\ln w\big)$,
+and its part depending on $v$ is $\lambda_V\int_Rv^2\ln|v|+O(\varepsilon_c)$.
+Collecting terms gives the statement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dim}]
+For $n=2$ this is Theorem~\ref{thm:rect}. Let $n\ge3$, $d=n-2$,
+$R=R_{a_\pm}$, and let $V=\operatorname{span}\{v_1,v_2\}$, $\lambda_V$, $v^*$ be
+as in Section~\ref{sec:rect}. Let $c^2\notin\Q$ and $Q=R\times(0,c)^d$.
+
+The eigenvalues of $Q$ are $\pi^2(j^2/a^2+k^2)+\pi^2c^{-2}\sum_il_i^2$ with
+$j,k,l_i\in\N$. If such a number equals
+$\lambda^*_c:=\lambda_V+d\pi^2/c^2$, then $(\sum_il_i^2-d)/c^2$ is rational,
+because $a^2\in\Q$ and $\lambda_V/\pi^2\in\Q$; hence $\sum_il_i^2=d$, all
+$l_i=1$, and $(j,k)$ is one of the two modes of $V$. Thus the eigenspace of
+$\lambda^*_c$ is exactly $V\otimes w_c$, it is spanned by the products of
+sines $v_i\otimes w_c$, and their cells are $T_i\times(0,c)^d$.
+
+By Lemma~\ref{lem:lift}, the differences
+$G(v_i\otimes w_c)-G(v_l\otimes w_c)$ and
+$G(v_i\otimes w_c)-G(v^*\otimes w_c)$ converge, as $c\to\infty$, to the
+corresponding differences for $G_R$, which are nonzero and have the signs
+given by Proposition~\ref{prop:validation}. So for $c$ large the hypotheses
+of Theorem~\ref{thm:criterion} hold in $Q$.
+\end{proof}
+
+\begin{remark}
+The proof does not give an explicit value of $c$; this would require a
+quantitative version of Lemma~\ref{lem:lift}. For $n=3$ we checked
+numerically (without error bounds) that the gaps
+$|G(v_i\otimes w_c)-G(v^*\otimes w_c)|$ approach their two-dimensional values
+($4.83$ and $1.11$ in case A, $9.43$ and $3.55$ in case B) as $c$ grows. The
+irrationality of $c^2$ is used only to keep the eigenspace two-dimensional.
+\end{remark}
+
+%=====================================================================
+\section{Proof of Proposition~\ref{prop:validation}}\label{sec:validation}
+%=====================================================================
+
+\subsection{Reduction to two integrals}
+Let $w_i=\frac{2}{\sqrt a}\sin(j_i\pi x/a)\sin(k_i\pi y)$ be distinct modes
+of $R_a$ with the same eigenvalue $\lambda^*$, and $u=\sum_ic_iw_i$ with
+$\sum_ic_i^2=1$. The $w_i$ are orthonormal in $L^2(R_a)$, so $\int u^2=1$,
+$R_2(u)=\lambda^*$, and by \eqref{eq:G}
+\[
+G(u)=I_1(u)-\lambda^*I_2(u),\qquad
+I_1(u)=\int_{R_a}\phi\big(|\nabla u|^2\big),\quad I_2(u)=\int_{R_a}\psi(u),
+\]
+where $\phi(s)=\frac12s\ln s$ and $\psi(t)=t^2\ln|t|$, with
+$\phi(0)=\psi(0)=0$. The six functions of Proposition~\ref{prop:validation}
+give twelve integrals, and the two functions of Remark~\ref{rem:square} give
+four more.
+
+\subsection{Quadrature with a rigorous remainder}
+\begin{lemma}\label{lem:midpoint}
+Let $B=[c_1-r_1,c_1+r_1]\times[c_2-r_2,c_2+r_2]$, $c=(c_1,c_2)$, and
+$F\in C^2(B)$ with $m_i\le\partial_{ii}F\le M_i$ on $B$, $i=1,2$. Then
+\[
+|B|\Big(F(c)+\frac{r_1^2}6m_1+\frac{r_2^2}6m_2\Big)\ \le\ \int_BF\ \le\
+|B|\Big(F(c)+\frac{r_1^2}6M_1+\frac{r_2^2}6M_2\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+By Taylor's formula, first in $x_1$ and then in $x_2$,
+\begin{align*}
+F(x)&=F(c_1,x_2)+\partial_1F(c_1,x_2)(x_1-c_1)+\tfrac12\partial_{11}F(\xi,x_2)(x_1-c_1)^2,\\
+F(c_1,x_2)&=F(c)+\partial_2F(c)(x_2-c_2)+\tfrac12\partial_{22}F(c_1,\eta)(x_2-c_2)^2.
+\end{align*}
+Integrating over $B$, the linear terms vanish by symmetry, and
+$\int_B\frac12(x_i-c_i)^2\,dx=|B|r_i^2/6$.
+\end{proof}
+
+On a box $B$ we compute, in interval arithmetic, enclosures of $u$ and of its
+derivatives up to order three (explicit trigonometric polynomials), and from
+them enclosures of $g=|\nabla u|^2$, $\partial_ig$, $\partial_{ii}g$ and of
+\[
+\partial_{ii}\phi(g)=\phi'(g)\,\partial_{ii}g+\phi''(g)(\partial_ig)^2,\qquad
+\partial_{ii}\psi(u)=\psi'(u)\,\partial_{ii}u+\psi''(u)(\partial_iu)^2,
+\]
+where $\phi'(s)=\frac12(1+\ln s)$, $\phi''(s)=\frac1{2s}$,
+$\psi'(t)=t(1+2\ln|t|)$ and $\psi''(t)=3+2\ln|t|$. If the enclosure of $g$
+(respectively of $u$) does not contain $0$, the integrand $F$ is of class
+$C^2$ on $B$ and Lemma~\ref{lem:midpoint} applies. In any case one has the
+trivial bound $|B|\min_BF\le\int_BF\le|B|\max_BF$, and the range of $F$ on
+$B$ is obtained from that of $g$ (respectively $|u|$), because $\phi$ is
+decreasing on $[0,e^{-1}]$ and increasing afterwards, $\psi$ is decreasing on
+$[0,e^{-1/2}]$ and increasing afterwards, and both have minimum
+$-\frac1{2e}$. Of the two enclosures we keep the narrower one. The trivial
+bound is the only one available on boxes meeting the critical points of $u$
+(for $I_1$) or its nodal lines (for $I_2$), where the integrand is not $C^2$
+but is small.
+
+\subsection{Refinement and arithmetic}
+We start from a grid of $8\times8$ boxes in the variables
+$(x/a,y)\in(0,1)^2$, so that centres and half-sides are exact dyadic numbers,
+and repeatedly split into four the boxes with the largest uncertainty, until
+the sum of the radii of all enclosures is below $10^{-3}$ for $I_1$ and
+$10^{-6}$ for $I_2$. The integral is enclosed by the sum of the enclosures of
+all boxes. All computations use the ball arithmetic of Arb \cite{Joh17}
+(through \texttt{python-flint}) with $64$ bits of precision: every operation
+returns a ball containing the exact result, including rounding errors and the
+errors in $\pi$, $a$, $\cos\theta^*$, $\sin\theta^*$ and in the elementary
+functions. The inequalities of Proposition~\ref{prop:validation} are checked
+between endpoints of enclosures. The results are in
+Table~\ref{tab:validation}. The program (about $300$ lines of Python) and its
+output are available at
+\url{https://github.com/arielms9/autovalores-p-laplaciano}; the whole
+computation takes a few minutes. As in every computer-assisted proof, the
+conclusion presupposes the correctness of the program and of the library.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+ & Function & $I_1$ & $I_2$ & $G=I_1-\lambda^*I_2$\\
+\midrule
+A & $v_1$ & $[79.943,\,79.946]$ & $[0.061644,\,0.061647]$ & $[77.281,\,77.284]$\\
+  & $v_2$ & $[76.223,\,76.225]$ & $[0.061644,\,0.061647]$ & $[73.561,\,73.563]$\\
+  & $v^*$ & $[77.125,\,77.127]$ & $[0.108305,\,0.108307]$ & $[72.448,\,72.451]$\\
+\midrule
+B & $v_1$ & $[381.514,\,381.517]$ & $[0.222734,\,0.222736]$ & $[347.597,\,347.600]$\\
+  & $v_2$ & $[387.394,\,387.397]$ & $[0.222734,\,0.222736]$ & $[353.478,\,353.480]$\\
+  & $v^*$ & $[395.100,\,395.102]$ & $[0.250022,\,0.250025]$ & $[357.027,\,357.030]$\\
+\midrule
+Square & $v_1$ & $[103.162,\,103.164]$ & $[0.306852,\,0.306854]$ & $[88.019,\,88.022]$\\
+  & $(v_1+v_2)/\sqrt2$ & $[104.529,\,104.531]$ & $[0.376945,\,0.376947]$ & $[85.927,\,85.930]$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\caption{Guaranteed enclosures (rounded outwards) of the integrals and of
+$G$. Here $\lambda^*=\frac{35}8\pi^2$ in case A, $\frac{108}7\pi^2$ in case B
+and $5\pi^2$ in the square. Each integral uses between $5\cdot10^4$ and
+$1.7\cdot10^6$ boxes.}\label{tab:validation}
+\end{table}
+
+\subsection{Two consistency checks}
+(i) For a pure mode $u=\frac2{\sqrt a}\sin(j\pi x/a)\sin(k\pi y)$ the
+integral $I_2$ is elementary: since
+$\frac2\pi\int_0^\pi\sin^2t\,\ln\sin t\,dt=\frac12-\ln2$,
+\[
+I_2(u)=1-\ln2-\tfrac12\ln a,
+\]
+independently of the mode. This gives $0.0616455\ldots$ in case A,
+$0.2227347\ldots$ in case B and $0.3068528\ldots$ in the square, all inside
+the computed enclosures; the program verifies this. (ii) The floating-point
+values of Table~\ref{tab:G} and of Remark~\ref{rem:square}, obtained with an
+independent code, lie inside the enclosures of $G$.
+
+%=====================================================================
+\section{Further remarks and open questions}\label{sec:final}
+%=====================================================================
+
+\subsection{A necessary condition}
+Theorem~\ref{thm:criterion} can be read as a necessary condition for a
+positive answer to (P) near $p=2$: \emph{if all eigenvalues of a box $Q$ are
+LS for every $p\in(2,2+\delta)$, then for each multiple eigenvalue of the
+Laplacian in $Q$ whose product eigenfunctions have distinct values of $G$,
+the minimum of $G$ over the eigenspace is attained at a product
+eigenfunction} (and similarly with the maximum for $p<2$).
+
+\subsection{Which eigenvalue is not LS?}
+Neither Theorem~\ref{thm:bobkov} nor Theorem~\ref{thm:rect} identifies the
+non-LS eigenvalue. Proposition~\ref{prop:upper} suggests that, to first
+order, the LS eigenvalues of a cluster are governed by the minimax values of
+$G$ on the unit sphere $S_V$ of the eigenspace.
+
+\begin{conjecture}\label{conj:first}
+Let $\lambda^*=\lambda_k(2)=\dots=\lambda_{k+m-1}(2)$ be an eigenvalue of the
+Dirichlet Laplacian in a box, with eigenspace $V$. Then, for $i=1,\dots,m$,
+\begin{gather*}
+\lambda_{k-1+i}(p)=\lambda^*+(p-2)\,c_i+o(p-2)\qquad(p\downarrow2),\\
+c_i=\inf\big\{\max\nolimits_AG:\ A\subset S_V\text{ closed and symmetric},\ \gen(A)\ge i\big\},
+\end{gather*}
+and the same holds for $p\uparrow2$ with
+$\tilde c_i=\sup\{\min_AG:\gen(A)\ge i\}$ in place of $c_i$.
+\end{conjecture}
+
+Proposition~\ref{prop:upper} is the upper bound for $i=1$. The difficulty in
+the lower bounds is that the expansion $R_p=R_2+(p-2)G+\dots$ is uniform only
+on sets of equi-Lipschitz functions, whereas the competitors in
+\eqref{eq:LS} are arbitrary. If Conjecture~\ref{conj:first} holds, then in
+Theorem~\ref{thm:rect}(A) one has, numerically (Figure~\ref{fig:G}),
+$c_1=\min G\approx72.45$ and $c_2=\max G=G(v_1)\approx77.28$ (the only subset
+of the circle $S_V$ of genus $2$ is $S_V$ itself), so that $\lh(p;R_a)$ is the LS eigenvalue
+$\lambda_4(p)$ and the non-LS eigenvalue is
+$\lambda_1\big(p;(0,\frac a3)\times(0,1)\big)$, whose slope
+$G(v_2)\approx73.56$ is neither $c_1$ nor $c_2$.
+
+\subsection{The disk}
+In a disk, the eigenspace of a double eigenvalue of the Laplacian consists
+of the functions $J_k(jr)\cos k(\theta-\theta_0)$ and their multiples, so
+rotations act transitively on its unit sphere. Since $G$ is invariant under rotations, it
+is constant on the eigenspace, and the first-order analysis cannot separate
+the LS eigenvalues of the cluster from the eigenvalue of the corresponding
+sector. (Other spectral phenomena in the disk which are specific to $p\ne2$
+are described in \cite{BD18}.) In balls of dimension $n\ge3$ rotations do not act transitively on
+spherical harmonics of degree at least $2$, so $G$ may vary on eigenspaces;
+we have not explored this.
+
+\subsection{Open questions}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item Give an explicit lower bound for $\delta$ in Theorem~\ref{thm:rect}.
+This requires quantitative versions of Lemmas~\ref{lem:gradient}
+and~\ref{lem:deriv}.
+\item Does a fixed box have non-LS eigenvalues for every $p\ne2$? For $p$ on
+both sides of $2$? Our examples for $p>2$ and for $p<2$ are different
+rectangles.
+\item By Remark~\ref{rem:scaling}, a fixed rectangle may have several non-LS
+eigenvalues. Is their number unbounded as $p\to2$? Are the multiplicities of
+$s^2\lambda^*$ equal to $2$ for infinitely many $s$?
+\item Is the set of eigenvalues in the window $J$ of
+Lemma~\ref{lem:counting} finite for $p$ close to $2$?
+\item Prove Conjecture~\ref{conj:first}, at least for $i=1$.
+\end{enumerate}
+
+%=====================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Ana87} A.~Anane, \emph{Simplicit\'e et isolation de la premi\`ere
+valeur propre du $p$-laplacien avec poids}, C.~R. Acad. Sci. Paris S\'er.~I
+Math. \textbf{305} (1987), 725--728.
+
+\bibitem{AT96} A.~Anane, N.~Tsouli, \emph{On the second eigenvalue of the
+$p$-Laplacian}, in: Nonlinear Partial Differential Equations (F\`es, 1994),
+Pitman Res. Notes Math. Ser. \textbf{343}, Longman, 1996, 1--9.
+
+\bibitem{BL16} G.~Barbatis, P.~D.~Lamberti, \emph{Monotonicity, continuity and
+differentiability results for the $L^p$ Hardy constant}, Israel J. Math.
+\textbf{215} (2016), 1011--1024.
+
+\bibitem{BR08} P.~A.~Binding, B.~P.~Rynne, \emph{Variational and
+non-variational eigenvalues of the $p$-Laplacian}, J. Differential Equations
+\textbf{244} (2008), 24--39.
+
+\bibitem{Bob26a} V.~Bobkov, \emph{Non-Ljusternik--Schnirelman eigenvalues of
+the pure $p$-Laplacian exist}, preprint (2026), to appear in Algebra i Analiz.
+\href{https://arxiv.org/abs/2604.01138v2}{arXiv:2604.01138v2}.
+
+\bibitem{Bob26b} V.~Bobkov, \emph{On Pleijel-type nodal domain bounds for the
+$p$-Laplacian}, preprint (2026).
+\href{https://arxiv.org/abs/2606.31305}{arXiv:2606.31305}.
+
+\bibitem{BD18} V.~Bobkov, P.~Dr\'abek, \emph{On some unexpected properties of
+radial and symmetric eigenvalues and eigenfunctions of the $p$-Laplacian on a
+disk}, J. Differential Equations \textbf{263} (2017), 1755--1772.
+
+\bibitem{BF17} L.~Brasco, G.~Franzina, \emph{A pathological example in
+nonlinear spectral theory}, Adv. Nonlinear Anal. \textbf{8} (2019), 707--714.
+
+\bibitem{Cue00} M.~Cuesta, \emph{On the Fu\v{c}\'ik spectrum of the Laplacian
+and the $p$-Laplacian}, in: Proceedings of the ``2000 Seminar in Differential
+Equations'', Kvilda (Czech Republic), 2000.
+
+\bibitem{DM15} M.~Degiovanni, M.~Marzocchi, \emph{On the dependence on $p$ of
+the variational eigenvalues of the $p$-Laplace operator}, Potential Anal.
+\textbf{43} (2015), 593--609.
+
+\bibitem{DPT23} P.~Deidda, M.~Putti, F.~Tudisco, \emph{Nodal domain count for
+the generalized graph $p$-Laplacian}, Appl. Comput. Harmon. Anal. \textbf{64}
+(2023), 1--32.
+
+\bibitem{DiB83} E.~DiBenedetto, \emph{$C^{1+\alpha}$ local regularity of weak
+solutions of degenerate elliptic equations}, Nonlinear Anal. \textbf{7}
+(1983), 827--850.
+
+\bibitem{Dra12} P.~Dr\'abek, \emph{On the variational eigenvalues which are
+not of Ljusternik--Schnirelmann type}, Abstr. Appl. Anal. \textbf{2012},
+Art.~ID 434631, 9~pp.
+
+\bibitem{DT10} P.~Dr\'abek, P.~Tak\'a\v{c}, \emph{On variational eigenvalues
+of the $p$-Laplacian which are not of Ljusternik--Schnirelmann type}, J.
+London Math. Soc. \textbf{81} (2010), 625--649.
+
+\bibitem{Fri89} L.~Friedlander, \emph{Asymptotic behavior of the eigenvalues
+of the $p$-Laplacian}, Comm. Partial Differential Equations \textbf{14}
+(1989), 1059--1069.
+
+\bibitem{FNSS73} S.~Fu\v{c}\'ik, J.~Ne\v{c}as, J.~Sou\v{c}ek, V.~Sou\v{c}ek,
+\emph{Spectral Analysis of Nonlinear Operators}, Lecture Notes in Math.
+\textbf{346}, Springer, 1973.
+
+\bibitem{GAP87} J.~Garc\'ia Azorero, I.~Peral Alonso, \emph{Existence and
+nonuniqueness for the $p$-Laplacian: nonlinear eigenvalues}, Comm. Partial
+Differential Equations \textbf{12} (1987), 1389--1430.
+
+\bibitem{Hor11} J.~Hor\'ak, \emph{Numerical investigation of the smallest
+eigenvalues of the $p$-Laplace operator on planar domains}, Electron. J.
+Differential Equations \textbf{2011}, No.~132, 1--30.
+
+\bibitem{Joh17} F.~Johansson, \emph{Arb: efficient arbitrary-precision
+midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017),
+1281--1292.
+
+\bibitem{Kaw11} B.~Kawohl, \emph{Variations on the $p$-Laplacian}, in:
+Nonlinear Elliptic Partial Differential Equations, Contemp. Math.
+\textbf{540}, Amer. Math. Soc., 2011, 35--46.
+
+\bibitem{Lie91} G.~M.~Lieberman, \emph{The natural generalization of the
+natural conditions of Ladyzhenskaya and Ural'tseva for elliptic equations},
+Comm. Partial Differential Equations \textbf{16} (1991), 311--361.
+
+\bibitem{Lin90} P.~Lindqvist, \emph{On the equation
+$\operatorname{div}(|\nabla u|^{p-2}\nabla u)+\lambda|u|^{p-2}u=0$}, Proc.
+Amer. Math. Soc. \textbf{109} (1990), 157--164; Addendum, ibid. \textbf{116}
+(1992), 583--584.
+
+\bibitem{Lin93} P.~Lindqvist, \emph{On non-linear Rayleigh quotients},
+Potential Anal. \textbf{2} (1993), 199--218.
+
+\bibitem{Par11} E.~Parini, \emph{Continuity of the variational eigenvalues of
+the $p$-Laplacian with respect to $p$}, Bull. Aust. Math. Soc. \textbf{83}
+(2011), 376--381.
+
+\bibitem{Tol84} P.~Tolksdorf, \emph{Regularity for a more general class of
+quasilinear elliptic equations}, J. Differential Equations \textbf{51} (1984),
+126--150.
+
+\bibitem{Zha} D.~Zhang, \emph{Homological eigenvalues of graph
+$p$-Laplacians}, J. Topol. Anal. \textbf{17} (2025), 555--606.
+
+\end{thebibliography}
+
+\end{document}

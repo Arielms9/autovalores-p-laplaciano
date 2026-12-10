@@ -20,6 +20,9 @@ Contenido:
 
 Archivos:
 
+- `articulo.tex`, `articulo.pdf` — artículo corto (en inglés, 13 páginas) con los resultados nuevos y sus
+  demostraciones: cota superior de primer orden para el valor LS, criterio, rectángulos con degeneraciones
+  accidentales, cajas en toda dimensión y validación con aritmética de intervalos.
 - `autovalores_p_laplaciano.tex` — fuente LaTeX (compila con `pdflatex`, dos pasadas).
 - `autovalores_p_laplaciano.pdf` — versión compilada.
 - `calculo_G.py` — script (NumPy/SciPy) que reproduce los valores numéricos del funcional G.
