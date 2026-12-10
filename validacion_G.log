@@ -1,0 +1,52 @@
+Precisión de trabajo: 64 bits; tolerancias 0.001 (I1), 1e-06 (I2)
+
+Caso A: a^2 = 8/3, modos (1,2) y (3,1), theta* = 1.00094
+  v1 = modo (1,2)
+    I1 en [79.943461, 79.945314]   (53419 cajas, nivel máx. 9)
+    I2 en [0.06164484, 0.06164615]   (378652 cajas, nivel máx. 12)
+       (forma cerrada 1 - ln 2 - (ln a)/2 = 0.0616455061871: dentro)
+    G  en [77.281610, 77.283519]   [5 s]
+  v2 = modo (3,1)
+    I1 en [76.223316, 76.224671]   (128764 cajas, nivel máx. 10)
+    I2 en [0.06164478, 0.06164619]   (714253 cajas, nivel máx. 12)
+       (forma cerrada 1 - ln 2 - (ln a)/2 = 0.0616455061871: dentro)
+    G  en [73.561463, 73.562878]   [10 s]
+  v* = cos(theta*) v1 + sin(theta*) v2
+    I1 en [77.125372, 77.126993]   (111523 cajas, nivel máx. 10)
+    I2 en [0.10830517, 0.10830648]   (846751 cajas, nivel máx. 12)
+    G  en [72.448750, 72.450427]   [13 s]
+  G(v*) < G(v2) < G(v1): CERTIFICADO
+  G(v2) - G(v*) en [1.1110, 1.1142],  G(v1) - G(v2) en [3.7187, 3.7221]
+
+Caso B: a^2 = 7/5, modos (3,3) y (4,2), theta* = 0.92875
+  v1 = modo (3,3)
+    I1 en [381.514687, 381.516037]   (727777 cajas, nivel máx. 11)
+    I2 en [0.22273411, 0.22273539]   (1388272 cajas, nivel máx. 13)
+       (forma cerrada 1 - ln 2 - (ln a)/2 = 0.222734760285: dentro)
+    G  en [347.597903, 347.599445]   [28 s]
+  v2 = modo (4,2)
+    I1 en [387.394844, 387.396206]   (731104 cajas, nivel máx. 11)
+    I2 en [0.22273405, 0.22273545]   (1494961 cajas, nivel máx. 13)
+       (forma cerrada 1 - ln 2 - (ln a)/2 = 0.222734760285: dentro)
+    G  en [353.478050, 353.479624]   [28 s]
+  v* = cos(theta*) v1 + sin(theta*) v2
+    I1 en [395.100049, 395.101396]   (852679 cajas, nivel máx. 12)
+    I2 en [0.25002258, 0.25002445]   (1613251 cajas, nivel máx. 13)
+    G  en [357.027853, 357.029483]   [40 s]
+  G(v1) < G(v2) < G(v*): CERTIFICADO
+  G(v*) - G(v2) en [3.5482, 3.5515],  G(v2) - G(v1) en [5.8786, 5.8818]
+
+Cuadrado: a = 1, modos (2,1) y (1,2)
+  semicuadrado: modo (2,1)
+    I1 en [103.162335, 103.163582]   (68128 cajas, nivel máx. 10)
+    I2 en [0.30685212, 0.30685349]   (399763 cajas, nivel máx. 12)
+       (forma cerrada 1 - ln 2 - (ln a)/2 = 0.306852819440: dentro)
+    G  en [88.019722, 88.021036]   [6 s]
+  diagonal: (modo (2,1) + modo (1,2))/sqrt(2)
+    I1 en [104.529442, 104.530748]   (97324 cajas, nivel máx. 10)
+    I2 en [0.37694500, 0.37694655]   (748780 cajas, nivel máx. 12)
+    G  en [85.927875, 85.929258]   [12 s]
+  G(diagonal) < G(semicuadrado): CERTIFICADO
+  G(semicuadrado) - G(diagonal) en [2.0904, 2.0932]
+
+TODAS LAS DESIGUALDADES CERTIFICADAS

@@ -79,8 +79,9 @@ minimax), recogen el estado del arte, demuestran con detalle los casos en los
 que la respuesta es afirmativa ($p=2$; dimensión uno; la parte baja del
 espectro en cualquier dimensión), explican qué falla en general, y presentan
 tres principios que ordenan todos los resultados conocidos. Finalmente,
-mediante un análisis de primer orden en $p=2$, se muestra (a partir de doce
-integrales evaluadas numéricamente, sin cotas de error validadas) que en
+mediante un análisis de primer orden en $p=2$, se muestra (con una prueba
+asistida por computadora: doce integrales acotadas con aritmética de
+intervalos) que en
 toda dimensión $n\ge2$ y para todo $p\ne2$ próximo a $2$ existen dominios
 ---cajas--- con autovalores que no son LS.
 \end{abstract}
@@ -727,7 +728,8 @@ $p>2$ próximo a $2$, $\lambda_2(p)\le\ld(p)<\lv(p)=\lh(p)$: el triángulo
 ``gana'' al semicuadrado \cite[Lema~2.7]{Bob26a}. Bobkov lo obtiene
 comparando las derivadas en $p=2$ de $\lambda_1(p;\cdot)$ en el semicuadrado
 y en el triángulo, evaluadas por cuadratura numérica, sin cotas de error
-validadas. Para $p<2$ el orden se invierte y el argumento no sirve. La misma
+validadas (esa desigualdad numérica se certifica aquí con aritmética de
+intervalos, Proposición~\ref{prop:validacion}). Para $p<2$ el orden se invierte y el argumento no sirve. La misma
 prueba vale para las sucesiones del cogénero y del índice cohomológico
 (Observación~\ref{rem:indices}), que por tanto tampoco agotan el espectro
 \cite[Observación~3.3]{Bob26a}; y el teorema responde negativamente a la
@@ -1639,7 +1641,8 @@ dos.
 
 \subsection{Conclusión}
 Por el Teorema~\ref{thm:bobkov} (y por los resultados de la
-Sección~\ref{sec:primerorden}), si se validan los pasos numéricos, el enunciado
+Sección~\ref{sec:primerorden}), cuyos pasos numéricos están validados con
+aritmética de intervalos (Proposición~\ref{prop:validacion}), el enunciado
 ``$\sig=\sigLS$ para todo $\Omega$'' es \emph{falso} en dimensión $\ge2$ y no
 puede tener prueba. El mecanismo es el del Teorema~\ref{thm:conteo}: al
 perder (I)--(III), nada impide que un autovalor se desdoble en más ramas
@@ -1688,8 +1691,10 @@ fijos, para todo $p$ de un intervalo a la derecha o a la izquierda de $2$
 (Teorema~\ref{thm:rect}), y en cajas de cualquier dimensión
 (Teorema~\ref{thm:conjlocal}). Estos resultados usan una cota del gradiente
 uniforme en $p$, (H8), que se deduce de un teorema de regularidad de Lieberman
-(Proposición~\ref{prop:H8}), y dependen de doce integrales calculadas
-numéricamente, sin cotas de error validadas.
+(Proposición~\ref{prop:H8}), y doce integrales de funciones trigonométricas
+explícitas, que se acotan rigurosamente con aritmética de intervalos
+(Proposición~\ref{prop:validacion}): las pruebas de los
+Teoremas~\ref{thm:rect} y~\ref{thm:conjlocal} son asistidas por computadora.
 
 \subsection{Herramientas generales}
 
@@ -2077,7 +2082,11 @@ mínimo); ver la Figura~\ref{fig:G}. Coinciden, salvo la última cifra, con los
 valores $88.0203$ y $85.9285$ que Bobkov obtiene para las derivadas en $p=2$
 del primer autovalor del semicuadrado y del triángulo
 \cite[prueba del Lema~2.7]{Bob26a} (la primera versión de ese trabajo daba
-el doble, $176.04$ y $171.86$; está corregido en la versión revisada). Aquí
+el doble, $176.04$ y $171.86$; está corregido en la versión revisada). La
+Proposición~\ref{prop:validacion} certifica que $G\in[88.019,88.022]$ y
+$G\in[85.927,85.930]$, respectivamente; en particular certifica la
+desigualdad estricta entre las dos derivadas en la que se apoya
+\cite[Lema~2.7]{Bob26a}. Aquí
 el criterio no se aplica: los dos
 semicuadrados son congruentes (falla (a)), y el mínimo y el máximo están en
 direcciones de reflexión (falla (b)). Por eso Bobkov tiene que deformar el
@@ -2116,8 +2125,36 @@ $(1,2),(3,1)$; en B, $\lambda^*=\frac{108}7\pi^2$ y $5j^2+7k^2=108$ solo tiene
 $(3,3),(4,2)$. Las integrales se calcularon con cuadratura de
 Gauss--Legendre compuesta con $150^2$, $300^2$ y $600^2$ paneles, que coinciden
 en los cinco decimales mostrados (Apéndice~\ref{app:codigo}). Los márgenes son
-$\approx1.11$ (A) y $\approx3.55$ (B), muy por encima del error observado, pero
-\emph{no} hemos hecho una verificación con aritmética de intervalos.
+$\approx1.11$ (A) y $\approx3.55$ (B). Esos valores son aproximados; lo que
+usan los teoremas son las desigualdades estrictas entre ellos, que se
+certifican aparte:
+
+\begin{proposition}[Validación de la Tabla~\ref{tab:G}]\label{prop:validacion}
+Sean $v_1,v_2$ los modos de la Tabla~\ref{tab:G} y
+$v^*=\cos\theta^*v_1+\sin\theta^*v_2$, con $\theta^*=1.00094$ en el caso A y
+$\theta^*=0.92875$ en el caso B (como números decimales exactos). Entonces
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Caso & $G(v_1)$ & $G(v_2)$ & $G(v^*)$\\
+\midrule
+A & $[77.281,\,77.284]$ & $[73.561,\,73.563]$ & $[72.448,\,72.451]$\\
+B & $[347.597,\,347.600]$ & $[353.478,\,353.480]$ & $[357.027,\,357.030]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+En particular, $G(v^*)<G(v_2)<G(v_1)$ en el caso A y
+$G(v_1)<G(v_2)<G(v^*)$ en el caso B. Además, en el cuadrado $(0,1)^2$,
+$G(\sin2\pi x\sin\pi y)\in[88.019,\,88.022]$ y
+$G(\sin2\pi x\sin\pi y+\sin\pi x\sin2\pi y)\in[85.927,\,85.930]$.
+\end{proposition}
+
+\begin{proof}[Prueba (asistida por computadora)]
+Cada $G$ se escribe con dos integrales, que se encierran en intervalos con
+extremos garantizados mediante una regla de cuadratura con resto acotado,
+evaluada con aritmética de bolas. Los detalles, los intervalos de las
+integrales y el programa están en el Apéndice~\ref{app:codigo}.
+\end{proof}
 
 \begin{figure}[ht]
 \centering
@@ -2147,8 +2184,7 @@ en B el máximo está estrictamente por encima (sirve para $p<2$).}\label{fig:G}
 \end{figure}
 
 \begin{theorem}\label{thm:rect}
-Supongamos correctos los valores de la Tabla~\ref{tab:G} (bastan las
-desigualdades estrictas entre ellos).
+Sea $R_a=(0,a)\times(0,1)$.
 \begin{enumerate}[label=\textup{(\Alph*)}]
 \item Si $a=\sqrt{8/3}$, existe $\delta>0$ tal que para todo $p\in(2,2+\delta)$
 uno de los autovalores $\lambda_1(p;(0,a)\times(0,\frac12))$,
@@ -2160,15 +2196,18 @@ $\lambda_1(p;(0,\frac a4)\times(0,\frac12))$ de $R_a$ no es LS.
 \end{theorem}
 
 \begin{proof}
-Es el Teorema~\ref{thm:primerorden} con los datos de la tabla.
+Es el Teorema~\ref{thm:primerorden}: sus hipótesis (a) y (b) son las
+desigualdades de la Proposición~\ref{prop:validacion}.
 \end{proof}
 
 \begin{remark}[Comparación con Bobkov]
 Respecto del Teorema~\ref{thm:bobkov}: (1) el dominio está fijo y la
 conclusión vale para \emph{todo} $p$ de un intervalo $(2,2+\delta)$ (en
 \cite{Bob26a} el rango de valores de $a$ depende de $p$); (2) hay un caso con
-$p<2$; (3) basta evaluar $G$ en tres funciones explícitas. Comparte la
-dependencia de cálculos numéricos no validados. Los ingredientes analíticos
+$p<2$; (3) basta evaluar $G$ en tres funciones explícitas. Las dos pruebas
+usan valores numéricos de integrales; aquí están certificados con aritmética
+de intervalos (Proposición~\ref{prop:validacion}, que cubre también los dos
+valores que usa \cite{Bob26a}). Los ingredientes analíticos
 ---regularidad uniforme, derivada de $\lambda_1$ respecto de $p$, continuidad
 y estabilidad--- son comunes con \cite[Lemas~2.1, 2.3 y~2.4,
 Proposición~3.1]{Bob26a}; lo que se añade aquí es la cota superior de primer
@@ -2236,7 +2275,7 @@ obtiene el enunciado.
 \end{proof}
 
 \begin{theorem}[La Conjetura~\ref{conj:1} cerca de $p=2$]\label{thm:conjlocal}
-Supongamos correctos los valores de la Tabla~\ref{tab:G}. Para todo $n\ge2$ existen
+Para todo $n\ge2$ existen
 $\delta_n>0$ y cajas $Q_n^+,Q_n^-\subset\R^n$ con
 \[
 \sig_p(Q_n^+)\ne\sigLS\ \ \text{para }p\in(2,2+\delta_n),\qquad
@@ -2355,9 +2394,11 @@ hasta el borde de (C9) con constantes uniformes en $p$.
 \cite{BL16,Bob26a} y, para rectángulos, las Proposiciones~\ref{prop:H8}
 y~\ref{prop:estab} \cite[Lema~2.1 y Proposición~3.1]{Bob26a}; se incluyen con
 prueba para que el texto sea autocontenido.
-\item \emph{Numérico, no validado}: seis valores de $G$ (doce integrales
-de funciones trigonométricas explícitas). Validarlos con aritmética de
-intervalos es un cálculo finito.
+\item \emph{Asistido por computadora}: las desigualdades entre los seis
+valores de $G$ (doce integrales de funciones trigonométricas explícitas),
+certificadas con aritmética de intervalos (Proposición~\ref{prop:validacion},
+Apéndice~\ref{app:codigo}). De ellas dependen los Teoremas~\ref{thm:rect}
+y~\ref{thm:conjlocal}.
 \item \emph{Abierto}: la Conjetura~\ref{conj:1} lejos de $p=2$; la
 Pregunta~\ref{q:1}; la Conjetura~\ref{conj:primerorden}.
 \end{itemize}
@@ -2388,9 +2429,10 @@ Problema $(p,q)$, $q<p$, dos bolas & \textbf{no} (ni discreto) & subhomogeneidad
 Grafos con ciclos & \textbf{no} & degeneraciones en ciclos & \cite{DPT23,Zha}\\
 \bottomrule
 \end{tabular}
-\caption{Estado actual. $^{(*)}$Con un paso numérico no validado.
-$^{(**)}$Resultados de estas notas; dependen de doce integrales evaluadas
-numéricamente, sin validar.}\label{tab:resumen}
+\caption{Estado actual. $^{(*)}$Con un paso numérico, que se certifica en la
+Proposición~\ref{prop:validacion}. $^{(**)}$Resultados de estas notas; prueba
+asistida por computadora
+(Proposición~\ref{prop:validacion}).}\label{tab:resumen}
 \end{table}
 
 \begin{theorem}[Estado actual del Problema~\ref{prob:P}]\label{thm:sintesis}
@@ -2402,12 +2444,12 @@ $\lambda_k=(p-1)(k\pi_p/L)^p$.
 \item Siempre, $\sig\cap(-\infty,\lambda_2]=\{\lambda_1,\lambda_2\}$, con
 $\lambda_1<\lambda_2$ si $\Omega$ es conexo.
 \item Para todo $p>2$ cerca de $2$ hay rectángulos $R_a$, con $a>1$ cerca de
-$1$ (según $p$), con $\sig_p\ne\sigLS$ \cite{Bob26a} (con un paso numérico no
-validado).
-\item Admitiendo los valores numéricos de la Tabla~\ref{tab:G}, para todo
-$n\ge2$ hay cajas con
+$1$ (según $p$), con $\sig_p\ne\sigLS$ \cite{Bob26a} (el paso numérico de la
+prueba se certifica en la Proposición~\ref{prop:validacion}).
+\item Para todo $n\ge2$ hay cajas con
 $\sig_p\ne\sigLS$ para todo $p\in(2,2+\delta_n)$, y otras para todo
-$p\in(2-\delta_n,2)$.
+$p\in(2-\delta_n,2)$ (Teorema~\ref{thm:conjlocal}; prueba asistida por
+computadora).
 \end{enumerate}
 En todos los casos: $\mu$ es LS si y solo si en $\mu$ salta el género de los
 subniveles (Proposición~\ref{prop:topo}); es LS si tiene un certificado de
@@ -2436,8 +2478,8 @@ Para todo $n\ge2$ y todo $p\in(1,\infty)\setminus\{2\}$ existe un dominio
 acotado, conexo y regular $\Omega\subset\R^n$ con $\sig_p(\Omega)\ne\sigLS$.
 \end{conjecture}
 \emph{Estado:} probada para $p$ en un entorno de $2$, a ambos lados y en toda
-dimensión, módulo doce integrales evaluadas numéricamente
-(Teorema~\ref{thm:conjlocal}).
+dimensión (Teorema~\ref{thm:conjlocal}; la prueba es asistida por
+computadora).
 Abierta lejos de $2$.
 
 \begin{question}\label{q:1}
@@ -2453,9 +2495,8 @@ puede contener muchos a la vez (Observación~\ref{rem:escala}).
 
 \subsection{Problemas abiertos}
 \begin{enumerate}[label=\textup{(\arabic*)}]
-\item Validar con aritmética de intervalos las integrales de la
-Sección~\ref{sec:primerorden} (y las de \cite{Bob26a}), y hacer explícitas
-las constantes de (H8).
+\item Hacer explícitas las constantes de (H8) y, con ellas, los $\delta$ de
+los Teoremas~\ref{thm:rect} y~\ref{thm:conjlocal}.
 \item Probar la Conjetura~\ref{conj:primerorden}; en particular, decidir cuál
 de las dos ramas es no LS en el Teorema~\ref{thm:rect}.
 \item Autovalores no LS para $p$ lejos de $2$; aplicar el método a la bola de
@@ -2736,8 +2777,9 @@ Faber--Krahn \cite{Kaw85}.
 \end{enumerate}
 
 %=====================================================================
-\section{Código para calcular \texorpdfstring{$G$}{G}}\label{app:codigo}
+\section{Cálculo y validación de \texorpdfstring{$G$}{G}}\label{app:codigo}
 %=====================================================================
+\subsection{Cálculo aproximado}
 Para $u=\sum_ic_i\sin(j_i\pi x/a)\sin(k_i\pi y)$ en $R_a$, con cuadratura de
 Gauss--Legendre compuesta ($N$ paneles por dirección, $6$ nodos por panel;
 $\texttt{slog}(s)=\frac12s\ln s$, con $\texttt{slog}(0)=0$):
@@ -2755,6 +2797,124 @@ def G_rect(a, modes, coef, N):
 \end{verbatim}
 Con $N=150,300,600$ los valores de la tabla coinciden en cinco decimales. El
 script completo se distribuye junto con estas notas (\texttt{calculo\_G.py}).
+Este cálculo no da cotas de error; sirve para explorar y para elegir
+$\theta^*$.
+
+\subsection{Validación con aritmética de intervalos}\label{ss:validacion}
+Aquí se prueba la Proposición~\ref{prop:validacion}.
+
+\paragraph{Reducción a dos integrales.} Sea
+$u=\sum_ic_iw_i$ con $\sum_ic_i^2=1$ y
+$w_i=\frac{2}{\sqrt a}\sin(j_i\pi x/a)\sin(k_i\pi y)$ modos distintos con el
+mismo autovalor $\lambda^*$. Los $w_i$ son ortonormales en $L^2(R_a)$, luego
+$\int u^2=1$ y $R_2(u)=\lambda^*$, y por \eqref{eq:G}
+\[
+G(u)=I_1(u)-\lambda^*I_2(u),\qquad
+I_1(u)=\int_{R_a}|\nabla u|^2\ln|\nabla u|,\quad I_2(u)=\int_{R_a}u^2\ln|u|.
+\]
+Las seis funciones de la Tabla~\ref{tab:G} dan doce integrales (y las dos
+del cuadrado, cuatro más). Los integrandos son $F=\phi(g)$, con
+$g=|\nabla u|^2$ y $\phi(s)=\frac12s\ln s$, y $F=\psi(u)$, con
+$\psi(t)=t^2\ln|t|$ ($\phi(0)=\psi(0)=0$).
+
+\begin{lemma}[Punto medio con resto]\label{lem:puntomedio}
+Sea $B=[c_1-r_1,c_1+r_1]\times[c_2-r_2,c_2+r_2]$, $c=(c_1,c_2)$, y
+$F\in C^2(B)$ con $m_i\le\partial_{ii}F\le M_i$ en $B$ ($i=1,2$). Entonces
+\[
+|B|\Big(F(c)+\frac{r_1^2}6m_1+\frac{r_2^2}6m_2\Big)\ \le\ \int_BF\ \le\
+|B|\Big(F(c)+\frac{r_1^2}6M_1+\frac{r_2^2}6M_2\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+Por Taylor en la primera variable y después en la segunda,
+\[
+\begin{aligned}
+F(x)&=F(c_1,x_2)+\partial_1F(c_1,x_2)(x_1-c_1)+\tfrac12\partial_{11}F(\xi,x_2)(x_1-c_1)^2,\\
+F(c_1,x_2)&=F(c)+\partial_2F(c)(x_2-c_2)+\tfrac12\partial_{22}F(c_1,\eta)(x_2-c_2)^2.
+\end{aligned}
+\]
+Al integrar sobre $B$ los términos lineales se anulan por simetría, los
+cuadráticos quedan entre $\frac12m_i(x_i-c_i)^2$ y $\frac12M_i(x_i-c_i)^2$, y
+$\int_B\frac12(x_i-c_i)^2\,dx=|B|\,r_i^2/6$.
+\end{proof}
+
+\paragraph{Cotas en cada caja.} Sobre una caja $B$ se calculan, con
+aritmética de intervalos, intervalos que contienen a $u$ y a sus derivadas
+hasta orden tres (son polinomios trigonométricos explícitos), y con ellos a
+$g$, $\partial_ig$, $\partial_{ii}g$ y a
+\[
+\partial_{ii}\phi(g)=\phi'(g)\,\partial_{ii}g+\phi''(g)(\partial_ig)^2,\qquad
+\partial_{ii}\psi(u)=\psi'(u)\,\partial_{ii}u+\psi''(u)(\partial_iu)^2,
+\]
+con $\phi'(s)=\frac12(1+\ln s)$, $\phi''(s)=\frac1{2s}$,
+$\psi'(t)=t(1+2\ln|t|)$, $\psi''(t)=3+2\ln|t|$. Si el intervalo de $g$
+(resp. de $u$) no contiene al $0$, $F$ es de clase $C^2$ en $B$ y se aplica
+el Lema~\ref{lem:puntomedio}. En cualquier caso vale la cota trivial
+$|B|\min_BF\le\int_BF\le|B|\max_BF$, y el rango de $F$ en $B$ se obtiene del
+de $g$ (resp. $|u|$) porque $\phi$ es decreciente en $[0,e^{-1}]$ y creciente
+después, $\psi$ es decreciente en $[0,e^{-1/2}]$ y creciente después, y
+ambas tienen mínimo $-\frac1{2e}$. De las dos cotas se toma la más estrecha.
+La cota trivial es la única disponible en las cajas que tocan los puntos
+críticos de $u$ (para $I_1$) o sus líneas nodales (para $I_2$), donde el
+integrando no es $C^2$ pero es pequeño.
+
+\paragraph{Refinamiento.} Se parte de una malla de $8\times8$ cajas (en las
+variables $(x/a,y)\in(0,1)^2$, de modo que centros y lados son números
+diádicos exactos) y se subdividen en cuatro, repetidamente, las cajas con
+mayor incertidumbre, hasta que la suma de las semianchuras es menor que
+$10^{-3}$ para $I_1$ y que $10^{-6}$ para $I_2$. La integral es la suma de
+los intervalos de todas las cajas.
+
+\paragraph{Aritmética.} Se usa la aritmética de bolas de Arb \cite{Joh17}
+(a través de \texttt{python-flint}), con $64$ bits: cada operación devuelve
+un intervalo que contiene al resultado exacto, incluidos los errores de
+redondeo y los de $\pi$, $a$, $\cos\theta^*$, $\sin\theta^*$, senos, cosenos
+y logaritmos. Las desigualdades de la Proposición~\ref{prop:validacion} se
+comprueban entre extremos de intervalos. El programa es
+\texttt{validacion\_G.py}, y su salida, \texttt{validacion\_G.log}; tarda
+unos dos minutos y medio. Como en toda prueba asistida por computadora, la
+conclusión presupone que el programa y la biblioteca son correctos.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+ & Función & $I_1$ & $I_2$ & $G=I_1-\lambda^*I_2$\\
+\midrule
+A & $v_1$ & $[79.943,\,79.946]$ & $[0.061644,\,0.061647]$ & $[77.281,\,77.284]$\\
+  & $v_2$ & $[76.223,\,76.225]$ & $[0.061644,\,0.061647]$ & $[73.561,\,73.563]$\\
+  & $v^*$ & $[77.125,\,77.127]$ & $[0.108305,\,0.108307]$ & $[72.448,\,72.451]$\\
+\midrule
+B & $v_1$ & $[381.514,\,381.517]$ & $[0.222734,\,0.222736]$ & $[347.597,\,347.600]$\\
+  & $v_2$ & $[387.394,\,387.397]$ & $[0.222734,\,0.222736]$ & $[353.478,\,353.480]$\\
+  & $v^*$ & $[395.100,\,395.102]$ & $[0.250022,\,0.250025]$ & $[357.027,\,357.030]$\\
+\midrule
+Cuadrado & semicuadrado & $[103.162,\,103.164]$ & $[0.306852,\,0.306854]$ & $[88.019,\,88.022]$\\
+  & diagonal & $[104.529,\,104.531]$ & $[0.376945,\,0.376947]$ & $[85.927,\,85.930]$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\caption{Intervalos garantizados para las integrales y para $G$
+(redondeados hacia fuera). $\lambda^*=\frac{35}8\pi^2$ en A,
+$\frac{108}7\pi^2$ en B y $5\pi^2$ en el cuadrado. Cada integral usa entre
+$5\cdot10^4$ y $1.7\cdot10^6$ cajas.}\label{tab:validacion}
+\end{table}
+
+\paragraph{Dos comprobaciones.} (i) Para un modo puro
+$u=\frac{2}{\sqrt a}\sin(j\pi x/a)\sin(k\pi y)$ la integral $I_2$ es
+elemental: $\ln|u|$ es la suma de $\ln\frac{2}{\sqrt a}$ y de los logaritmos
+de los dos senos, y
+$\frac2\pi\int_0^\pi\sin^2t\,\ln\sin t\,dt=\frac12-\ln2$, de modo que
+\[
+I_2(u)=1-\ln2-\tfrac12\ln a
+\]
+(no depende del modo). Esto da $0.0616455\ldots$ en A, $0.2227347\ldots$ en
+B y $0.3068528\ldots$ en el cuadrado, que están dentro de los intervalos
+calculados; el programa lo verifica. (ii) Los valores aproximados de la
+Tabla~\ref{tab:G} y de la Observación~\ref{rem:cuadrado} están dentro de los
+intervalos de $G$.
 
 %=====================================================================
 \begin{thebibliography}{99}
@@ -2903,6 +3063,11 @@ Differential Equations \textbf{2011}, No.~132, 1--30.
 \bibitem{JLM99} P.~Juutinen, P.~Lindqvist, J.~J.~Manfredi, \emph{The
 $\infty$-eigenvalue problem}, Arch. Ration. Mech. Anal. \textbf{148} (1999),
 89--105.
+
+\bibitem{Joh17} F.~Johansson, \emph{Arb: efficient arbitrary-precision
+midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017),
+1281--1292.
+\href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}.
 
 \bibitem{Kaw85} B.~Kawohl, \emph{Rearrangements and Convexity of Level Sets in
 PDE}, Lecture Notes in Math. \textbf{1150}, Springer, 1985.
