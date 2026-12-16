@@ -170,6 +170,47 @@ diez minutos; se cortó en `a² ≈ 5.4`, con 516 racimos en 228 valores de `a²
    veo cerrado. Es la pregunta abierta de Bobkov (Remark 3.5).
 7. Todo dominio: sin camino a la vista.
 
+## 5 bis. Observación posterior: para `p > 2` la cota inferior no usa regularidad
+
+Agregado el 16/12/2026, al repasar el estado. **Sin escribir en detalle.**
+Modifica el punto "Falta" del paso 3 de la sección 1 y el párrafo
+"Regularidad" de la sección 3.
+
+Para `u ∈ Y ∩ W^{1,p}_0`, `p > 2`, sean `f(r) = ln ∫|∇u|^r` y
+`g(r) = ln ∫|u|^r`. Las dos son convexas en `r`, así que
+
+`ln R_p(u) - ln R_2(u) = [f(p)-f(2)] - [g(p)-g(2)] ≥ (p-2) [f'(2) - g'(p)]`,
+
+con `f'(2) = ∫|∇u|² ln|∇u| / ∫|∇u|²` y `g'(p) = ∫|u|^p ln|u| / ∫|u|^p`.
+Aplicado al minimizante `u_p` de `R_p` en `Y` (no hace falta su ecuación):
+
+- `R_2(u_p) ≥ λ*` porque `u_p ∈ Y ∩ H^1_0`;
+- `u_p → u ∈ V` fuerte en `H^1_0` (Hölder + semicontinuidad, usando
+  `Λ(p) ≤ λ* + o(1)`);
+- `liminf ∫|∇u_p|² ln|∇u_p| ≥ ∫|∇u|² ln|∇u|` por Fatou (`t² ln t` está
+  acotada por debajo);
+- `g'(p)` converge por la inmersión de Sobolev.
+
+Sale `Λ(p) ≥ λ* + (p-2)(min_V G - o(1))` sin ninguna estimación de
+regularidad de `u_p`. Lo mismo para el más alto del racimo (con `Y'`) y dentro
+de una clase de simetría.
+
+Consecuencias, si esto aguanta:
+
+- Para `p ↓ 2` solo hace falta que `G` sea finito y continuo en la esfera de
+  los autoespacios lineales involucrados y que valga la cota superior
+  (Proposición 3.2 con resto `o(p-2)`). Alcanza con `∇e_j ∈ L^{2+ε}`
+  (Meyers), que vale en dominios Lipschitz.
+- Para `p ↑ 2` la convexidad da la desigualdad en el otro sentido y hace falta
+  una cota **superior** de `∫|∇u_p|² ln|∇u_p|`: integrabilidad superior del
+  gradiente uniforme en `p` (Gehring/Meyers global para
+  `-Δ_p u = Λ|u|^{p-2}u + Σ α_j e_j`). Debería valer en Lipschitz; **falta
+  verificar** una referencia con constantes uniformes en `p`.
+- En ningún caso haría falta gradiente acotado ni Lieberman.
+- Tampoco hace falta el lema de conteo ni la continuidad de Parini: si
+  `λ_k(p) < μ(p) < λ_{k+1}(p)` por las pendientes, la monotonía de la sucesión
+  LS ya dice que `μ(p)` no es LS.
+
 ## 6. Heurística para dominios genéricos (opinión, nada demostrado)
 
 - Ya es riguroso (Observación 4.3 del artículo): los rectángulos `R_a` con `a`
