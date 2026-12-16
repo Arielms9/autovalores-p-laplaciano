@@ -2,7 +2,7 @@
 
 Nota de trabajo (diciembre de 2026).
 
-**Estado al 17/12/2026.** Las secciones 1 y 2 ya no son ideas: el argumento
+**Estado al 16/12/2026.** Las secciones 1 y 2 ya no son ideas: el argumento
 de dos lados está escrito con demostración completa **en cajas** y forma
 parte del artículo (`articulo.tex`: Lema 2.2, Proposiciones 3.2 y 3.3,
 Teoremas 1.4 y 4.2). El punto que figuraba como faltante (cota `L^∞`
