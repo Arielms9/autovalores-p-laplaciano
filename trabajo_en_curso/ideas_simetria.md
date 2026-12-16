@@ -1,10 +1,21 @@
 # Ideas para retomar: cota inferior, dominios con simetría, dominios genéricos
 
-Nota de trabajo (diciembre de 2026). **Nada de esto está en el artículo ni en la
-nota larga, y nada está escrito en detalle ni verificado.** Son ideas surgidas
-al discutir qué pasa fuera de los rectángulos. Decisiones vigentes: no
-modificar `articulo.tex` ni certificar casos nuevos hasta que se decida cómo
-seguir.
+Nota de trabajo (diciembre de 2026).
+
+**Estado al 17/12/2026.** Las secciones 1 y 2 ya no son ideas: el argumento
+de dos lados está escrito con demostración completa **en cajas** y forma
+parte del artículo (`articulo.tex`: Lema 2.2, Proposiciones 3.2 y 3.3,
+Teoremas 1.4 y 4.2). El punto que figuraba como faltante (cota `L^∞`
+uniforme de los minimizantes) se resolvió normalizando en `L^∞`, como para
+las autofunciones: el segundo miembro sigue acotado porque
+`‖u_p‖_∞ ≥ |Q|^{-1/p}`. La observación de la sección 5 bis está en el
+artículo como Observación 3.5. Chequeo de consistencia hecho: en dimensión
+uno, la derivada en `p = 2` de `(p-1)(k π_p)^p` coincide numéricamente con
+`G(√2 sin kπx)` para `k = 1, 2, 3, 5`.
+
+**Siguen sin verificar ni escribir:** todo lo de dominios con simetría
+(sección 3), el barrido (sección 4), los objetivos 3 a 7 de la sección 5 y la
+heurística de la sección 6. No certificar casos nuevos sin que se pida.
 
 Notación: la del artículo (`articulo.tex`). `G(u) = d/dp R_p(u)` en `p = 2`;
 `λ* = λ_k(2)` con autoespacio `V`; `e_1, …, e_{k-1}` autofunciones por debajo.

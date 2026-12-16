@@ -15,14 +15,21 @@ Contenido:
 - la prueba de Bobkov (2026) del primer autovalor no LS, lema por lema, y qué da y qué no da;
 - un análisis de primer orden en p = 2 que da autovalores no LS en cajas de toda dimensión para p cerca de 2
   (prueba asistida por computadora: doce integrales acotadas con aritmética de intervalos);
+- (actualización, en el artículo) el desarrollo a primer orden del valor LS más bajo y del más alto de cada
+  racimo, que identifica el autovalor no LS y lo da a ambos lados de p = 2;
 - una comparación de los dos métodos (qué es nuevo respecto de Bobkov);
 - apéndices con las pruebas de los resultados auxiliares (incluido el lema de deformación).
 
 Archivos:
 
-- `articulo.tex`, `articulo.pdf` — artículo corto (en inglés, 13 páginas) con los resultados nuevos y sus
-  demostraciones: cota superior de primer orden para el valor LS, criterio, rectángulos con degeneraciones
-  accidentales, cajas en toda dimensión y validación con aritmética de intervalos.
+- `articulo.tex`, `articulo.pdf` — artículo (en inglés, 17 páginas) con los resultados nuevos y sus
+  demostraciones: cotas superior e inferior de primer orden para los valores LS extremos de un racimo, criterio
+  (un autovalor de reflexión con pendiente estrictamente intermedia no es LS, a ambos lados de p = 2),
+  rectángulos con degeneraciones accidentales, cajas en toda dimensión y validación con aritmética de
+  intervalos. Es la versión más actualizada de los resultados; las notas largas solo resumen la mejora en una
+  actualización al final de la sección de problemas abiertos.
+- `trabajo_en_curso/` — nota de ideas sin verificar (dominios con simetría, dominios genéricos) y el script
+  del barrido numérico.
 - `autovalores_p_laplaciano.tex` — fuente LaTeX (compila con `pdflatex`, dos pasadas).
 - `autovalores_p_laplaciano.pdf` — versión compilada.
 - `calculo_G.py` — script (NumPy/SciPy) que reproduce los valores numéricos del funcional G.

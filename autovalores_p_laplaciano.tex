@@ -2669,12 +2669,70 @@ de $c_i$.
 \end{conjecture}
 Es decir: a primer orden, los valores LS del racimo serían los valores LS de
 $G$ en la esfera de $V$. La Proposición~\ref{prop:cotaLS} es la mitad
-``superior'' para $i=1$. La dificultad de la otra mitad es que el desarrollo
-$R_p\approx R_2+(p-2)G$ solo es uniforme para funciones lipschitzianas, y los
-conjuntos minimax pueden contener funciones arbitrarias. Si la conjetura es
-cierta, en el caso A el autovalor no LS es
-$\lambda_1(p;(0,\frac a3)\times(0,1))$ (su $G=73.56$ no es ni $c_1=72.45$ ni
-$c_2=77.28$).
+``superior'' para $i=1$.
+
+\paragraph{(v) Actualización (diciembre de 2026): los extremos del racimo.}
+Después de escritas estas notas se probó la Conjetura~\ref{conj:primerorden}
+en cajas para $i=1$ e $i=m$, y por lo tanto completa si $m\le2$. La
+demostración detallada está en el artículo (\texttt{articulo.tex},
+Teorema~1.4 y Sección~3); aquí solo dejamos el enunciado y la idea. Lo que
+sigue \emph{reemplaza} lo dicho más arriba sobre cuál de los dos autovalores
+de los Teoremas~\ref{thm:rect} y~\ref{thm:conjlocal} es el no LS y sobre los
+lados de $p=2$.
+
+\begin{theorem}[Extremos del racimo]\label{thm:extremos}
+Sea $Q\subset\R^n$ una caja y
+$\lambda_{k-1}(2)<\lambda^*=\lambda_k(2)=\dots=\lambda_{k+m-1}(2)<\lambda_{k+m}(2)$,
+con autoespacio $V$. Cuando $p\to2$,
+\begin{align*}
+\lambda_k(p)&=\lambda^*+\min_{v\in V\setminus\{0\}}(p-2)\,G(v)+o(|p-2|),\\
+\lambda_{k+m-1}(p)&=\lambda^*+\max_{v\in V\setminus\{0\}}(p-2)\,G(v)+o(|p-2|).
+\end{align*}
+\end{theorem}
+
+\begin{idea}
+Las cotas superiores salen como en la Proposición~\ref{prop:cotaLS}, con las
+esferas de $\mathrm{span}\{e_1,\dots,e_{k-1},v\}$ y de
+$\mathrm{span}\{e_1,\dots,e_{k-1}\}\oplus V$. Para las inferiores se usa la
+reducción del Paso~2 de la Proposición~\ref{prop:cont2}: todo conjunto de
+género $\ge N+1$ corta al subespacio $Y$ de las funciones ortogonales a $N$
+autofunciones dadas $w_1,\dots,w_N$ del Laplaciano, así que
+$\lambda_{N+1}(p)\ge\Lambda(p)=\inf_YR_p$. El minimizante $u_p$ no es una
+autofunción: cumple
+$-\Delta_pu_p=\Lambda(p)|u_p|^{p-2}u_p+\sum_j\alpha_jw_j$ con multiplicadores
+acotados. Pero en una caja las $w_j$ son combinaciones de productos de senos,
+así que la reflexión impar de $u_p$ resuelve la misma ecuación en $\R^n$ y la
+estimación interior da $\|\nabla u_p\|_\infty\le M$ uniforme en $p$ (se
+normaliza en $L^\infty$ como en el Lema~\ref{lem:B1}; el segundo miembro
+sigue acotado porque $\|u_p\|_\infty\ge|Q|^{-1/p}$). Además $u_p$ es
+admisible en el problema lineal con las mismas restricciones, de modo que
+$R_2(u_p)\ge\Lambda(2)$ y
+\[
+\Lambda(p)-\Lambda(2)\ \ge\ R_p(u_p)-R_2(u_p)=\int_2^p\partial_rR_r(u_p)\,dr=(p-2)\big(G(u)+o(1)\big),
+\]
+donde $u$ es un límite de $u_p$, que minimiza $R_2$ en $Y$. Con
+$w_j=e_j$, $j<k$, el límite está en $V$ y sale la cota para $\lambda_k$. Con
+$e_1,\dots,e_{k-1}$ y una base del ortogonal en $V$ de un $v_0\in V$ dado, el
+límite es $\pm v_0$ y sale $\lambda_{k+m-1}(p)\ge\lambda^*+(p-2)G(v_0)-o(|p-2|)$;
+se elige $v_0$ donde $G$ es máximo si $p>2$ y mínimo si $p<2$. Para $p>2$ la
+cota inferior sale incluso sin regularidad, por la convexidad en $r$ de
+$\ln\int|\nabla u|^r$ y de $\ln\int|u|^r$ y el lema de Fatou.
+\end{idea}
+
+Consecuencias. (1) Si $m=2$ y una rama de reflexión tiene pendiente $G(v)$
+\emph{estrictamente entre} el mínimo y el máximo de $G$ en $V$, entonces
+queda estrictamente entre $\lambda_k(p)$ y $\lambda_{k+1}(p)$ para todo
+$p\ne2$ cercano a $2$, a \emph{ambos lados}, y por lo tanto no es LS; ya no
+hace falta el principio de conteo ni la continuidad de los valores LS.
+(2) Con las desigualdades ya certificadas (Proposición~\ref{prop:validacion}),
+en el caso A el autovalor no LS es $\lambda_1(p;(0,\frac a3)\times(0,1))$
+(modo $(3,1)$; su $G\approx73.56$ está entre $72.45$ y $77.28$) y en el caso B
+es $\lambda_1(p;(0,\frac a4)\times(0,\frac12))$ (modo $(4,2)$; $G\approx353.48$
+entre $347.60$ y $357.03$), en los dos casos para $0<|p-2|<\delta$. (3) Si el
+autovalor del Laplaciano es simple, $\lambda_k(p)$ es derivable en $p=2$ con
+derivada $G(e_k)$. (4) En el cuadrado las tres ramas caen (numéricamente) en
+los extremos de $G$, y el primer orden no decide. Para los índices
+intermedios ($m\ge3$) la conjetura sigue abierta.
 
 \subsection{Comparación de métodos: qué es nuevo}\label{ss:comparacion}
 Las dos pruebas tienen el mismo esqueleto, el principio de conteo
