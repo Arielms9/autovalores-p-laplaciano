@@ -23,7 +23,7 @@
 \newcommand{\FBS}{\textup{[FBS]}}
 
 \title[The spectrum of the $p$-Laplacian near $p=2$]{The spectrum of the Dirichlet $p$-Laplacian near $p=2$:\\ a local positive conjecture}
-\date{Working draft, 18 December 2026. Nothing here has been checked by a second reader.}
+\date{Working draft, 18 December 2026 (revised after a literature review). Nothing here has been checked by a second reader.}
 
 \begin{document}
 
@@ -504,8 +504,12 @@ where $|\xi|\le e^{-c/|p-2|}$.
 \emph{Status of the references.} The two preprints of Mercuri
 \cite{Mer26a,Mer26b} were read for this draft (main theorem, Lemmas~2.3
 and~2.4 and Section~4 of \cite{Mer26b}); they are recent and, as far as we
-know, not yet refereed. The statement taken from \cite{DS04} is quoted from
-memory and has to be checked.
+know, not yet refereed. The statement taken from \cite{DS04} was quoted from
+memory; the literature review found it reproduced in later papers, but the
+original has still not been opened. The statements taken from
+\cite{MRS16,DKW17,BG25} come from the reviewers' reports of
+\texttt{revision\_bibliografica/} and have not been reread by the author of
+this draft.
 
 \step{The case $p=2$} For a product of sines $e$ in a box one has
 $\int|\nabla e|^{-\gamma}<\infty$ and $\int|e|^{-\gamma}<\infty$ for every
@@ -547,11 +551,12 @@ there, the consequence
 is immediate. This is an estimate of the type \ref{N}, at one point of
 $\Sigma_0$ and for one solution; note that $K\to1$ as $p\to2$.
 
-\step{Where the difficulty is located} Assume that the $C^{1,\alpha}$
-estimates of \cite{DiB83,Tol84} hold with constants uniform for $p$ close to
-$2$ (we expect this; after the reflection of \FBS, Lemma~2.1, only interior
-estimates are needed). Then the eigenfunctions $u$ of the cluster of
-$\lambda_k$ converge to $\pm e_k$ in $C^1(\overline Q)$ as $p\to2$, and:
+\step{Where the difficulty is located} The theorem of Lieberman used in
+\FBS, Lemma~2.2, gives in fact a bound in $C^{1,\beta}$, with $\beta$ and the
+constant independent of $p\in[\frac32,3]$ (after the reflection of \FBS,
+Lemma~2.1, only interior estimates are needed). Hence the eigenfunctions $u$
+of the cluster of $\lambda_k$ converge to $\pm e_k$ in $C^1(\overline Q)$ as
+$p\to2$, and:
 \begin{itemize}[leftmargin=*]
 \item away from the critical set of $e_k$ there is nothing to prove:
 $|\nabla u|\ge\rho/2$ where $|\nabla e_k|\ge\rho$; in the same way, near the
@@ -606,18 +611,81 @@ Consequently, the most accessible case of Conjecture~\ref{conj} seems to be:
 \emph{$n=2$, $p>2$, and $\Lambda\le4\pi^2(a_1^{-2}+a_2^{-2})$}, the eigenvalue
 of the mode $(2,2)$, so that all the modes below $\Lambda$ are of the form
 $(i,1)$ or $(1,i)$ and only (a) occurs. This includes the first open case
-$N=3$ (see below) in every rectangle in which $\lambda_2$ and $\lambda_3$ are
-simple. For $p<2$ one needs in addition the estimate for $|u|^{-\gamma}$ near
-the points of $\Sigma_0$, which does not follow directly from the lower bound
-for the gradient. In dimension $n\ge3$ we know of no technique.
+$N=2$ (see below) in every rectangle in which $\lambda_2$ is simple. In
+dimension $n\ge3$ we know of no technique for the crossings of nodal
+hyperplanes in the interior.
+
+\step{The part of \ref{N} on $|u|$ is redundant} Let $(\lambda,u)$ be a
+normalized eigenpair, $0<\beta<1$ and $\varepsilon>0$. Testing the equation
+with $\psi=u(u^2+\varepsilon^2)^{-\beta/2}$, for which
+$\nabla\psi=\nabla u\,(u^2+\varepsilon^2)^{-\beta/2}\big(1-\beta u^2/(u^2+\varepsilon^2)\big)$,
+and letting $\varepsilon\to0$,
+\[
+\int_Q|\nabla u|^p|u|^{-\beta}\le\frac{\lambda}{1-\beta}\int_Q|u|^{p-\beta}\le\frac{C}{1-\beta},
+\]
+in every dimension and uniformly in $p$. By H\"older's inequality, for
+$0<\vartheta<1$,
+\[
+\int_Q|u|^{-\beta\vartheta}\le\Big(\int_Q|\nabla u|^p|u|^{-\beta}\Big)^{\vartheta}\Big(\int_Q|\nabla u|^{-p\vartheta/(1-\vartheta)}\Big)^{1-\vartheta}.
+\]
+So a bound for $\int_Q|\nabla u|^{-\gamma_1}$ implies a bound for
+$\int_Q|u|^{-\gamma}$ for every $\gamma<\gamma_1/(p+\gamma_1)$: in \ref{N},
+and in its weak form of Remark~\ref{rem:kappa} (with a larger $\kappa$ for
+the gradient), only the gradient matters, also for $p<2$.
+
+\subsection{A route in the plane for $p>2$ (after a literature review)}
+\emph{This subsection records a plan, not a proof.} The review is summarized
+in \texttt{informe\_bibliografia.md} in this folder. Two further tools turn
+out to be available.
+\begin{itemize}[leftmargin=*]
+\item Mercuri, Riey and Sciunzi \cite{MRS16} treat \emph{sign-changing}
+solutions of $-\Delta_pu=f(u)$, eigenfunctions included, in any dimension.
+For $p>2$ they prove $\int|u|^{2p}|\nabla u|^{-\sigma}\le C$ for every
+$\sigma<p-1$ \cite[Proposition~4.2]{MRS16}. The uniformity of $C$ as $p\to2$
+is not stated; it has to be read off from the proofs. By Chebyshev's
+inequality, $\big|\{|\nabla u|<\varepsilon,\ |u|\ge\eta\}\big|\le C\varepsilon^\sigma\eta^{-2p}$,
+which reduces \ref{N} to the set where $u$ and $\nabla u$ are both small,
+and makes \cite{DS04} unnecessary near the maxima and minima.
+\item The similarity principle with bounds for the nonvanishing factor in
+terms of the bounds of the coefficients \cite[Lemma~4.8,
+Corollary~4.9]{DKW17}.
+\end{itemize}
+Let $R=h_p-v\,u_p$ be Mercuri's field near a nodal critical point of $e_k$,
+where $e_k=xy\,g$ in suitable coordinates. Since $|v|\le1$ and
+$e_k=O(|z|^2)$, one has $|\partial_ze_k-ve_k|\ge c|z|$ on a fixed disc, and
+$R$ is uniformly close to $\partial_ze_k-ve_k$. By the argument principle
+$R$ has exactly one zero $\hat z$ in that disc, and it is simple; with the
+quantitative similarity principle and the maximum principle for the
+holomorphic factor one expects $|R(z)|\ge c|z-\hat z|^K$ with $c$ uniform, so
+that $|\{|R|<\delta\}|\le C\delta^{2/K}$. The point $\hat z$ need not be a
+critical point of $u$; this is what removes the difficulty of case~(b).
+Finally, for $0<a\le1$ and $\varepsilon\le1$,
+\[
+\{|h_p|<\varepsilon\}\subset\{|R|<2\varepsilon^a\}\cup\{|u|^{p-1}\ge\varepsilon^a,\ |h_p|<\varepsilon\},
+\]
+because $|v\,u_p|=|h_p-R|\ge\varepsilon^a$ if $|R|\ge2\varepsilon^a$ and
+$|h_p|<\varepsilon$. The first set is controlled by the estimate for $R$ and
+the second by \cite{MRS16}. This would give
+$|\{|\nabla u|<\eta\}\cap B|\le C\eta^{c}$ with $c>0$ fixed, that is, \ref{N}
+with a fixed $\gamma$, for all the modes, in the plane and for $p>2$.
+
+To be written: Propositions~4.1 and~4.2 of \cite{MRS16} for eigenfunctions in
+the reflected box, tracking $p$; the representation of $R$ with bounds; and a
+line-by-line check of \cite[Lemmas~2.1--2.3]{Mer26b}. For $p<2$ the analogue
+of the weighted estimate is not available ($f'(u)=\lambda(p-1)|u|^{p-2}$ is
+unbounded).
 
 \begin{remark}[What is known unconditionally]
-For $N\le2$, part (i) of Theorem~\ref{thm:cond} holds for every $p$ and every
-domain: $\lambda_1(p)$ is simple and isolated \cite{Ana87,Lin90} and there is
-no eigenvalue between $\lambda_1(p)$ and $\lambda_2(p)$ \cite{AT96}. The
-first open case of Conjecture~\ref{conj} is therefore $N=3$: are all the
-eigenvalues of the $p$-Laplacian close to $\lambda_3$ equal to
-$\lambda_3(p)$? The simplicity of $\lambda_2(p)$ in (ii) is also open.
+For $N=1$, part (i) of Theorem~\ref{thm:cond} holds for every $p$ and every
+domain: $\lambda_1(p)$ is simple and isolated \cite{Ana87,Lin90}. For $N=2$
+it is \emph{not} known: by \cite{AT96} there is no eigenvalue between
+$\lambda_1(p)$ and $\lambda_2(p)$, but part (i) also excludes eigenvalues in
+$(\lambda_2(p),\Lambda)$, that is, it asserts that $\lambda_2(p)$ is isolated
+from above, which is an open problem for $p\ne2$ and $n\ge2$ (see
+\cite{BG25}). So the first open case of Conjecture~\ref{conj} is $N=2$, and
+Theorem~\ref{thm:weak} already gives there a weak form of isolation: every
+eigenvalue in $(\lambda_2(p),\Lambda)$ is within $\exp(-c/|p-2|)$ of
+$\lambda_2(p)$. The simplicity of $\lambda_2(p)$ in (ii) is also open.
 \end{remark}
 
 %=====================================================================
@@ -779,6 +847,15 @@ Math. \textbf{305} (1987), 725--728.
 $p$-Laplacian}, in: Nonlinear Partial Differential Equations (F\`es, 1994),
 Pitman Res. Notes Math. Ser. \textbf{343}, Longman, 1996, 1--9.
 
+\bibitem{BG25} V.~Bobkov, T.~Galimov, \emph{Inverse iteration method for
+higher eigenvalues of the $p$-Laplacian}, preprint (2025).
+\href{https://arxiv.org/abs/2504.12836}{arXiv:2504.12836}.
+
+\bibitem{DKW17} B.~Davey, C.~Kenig, J.-N.~Wang, \emph{The Landis conjecture
+for variable coefficient second-order elliptic PDEs}, Trans. Amer. Math. Soc.
+\textbf{369} (2017), 8209--8237.
+\href{https://arxiv.org/abs/1510.04762}{arXiv:1510.04762}.
+
 \bibitem{DS04} L.~Damascelli, B.~Sciunzi, \emph{Regularity, monotonicity and
 symmetry of positive solutions of $m$-Laplace equations}, J. Differential
 Equations \textbf{206} (2004), 483--515. \emph{(Quoted from memory.)}
@@ -811,6 +888,11 @@ bubbling for the critical $p$-Laplace equation in the plane}, preprint (2026).
 bubbling for the critical $p$-Laplace equation II: the degenerate elliptic
 case and higher dimensions}, preprint (2026).
 \href{https://arxiv.org/abs/2611.06694}{arXiv:2611.06694}.
+
+\bibitem{MRS16} C.~Mercuri, G.~Riey, B.~Sciunzi, \emph{A regularity result
+for the $p$-Laplacian near uniform ellipticity}, SIAM J. Math. Anal.
+\textbf{48} (2016), 2059--2075.
+\href{https://arxiv.org/abs/1601.07211}{arXiv:1601.07211}.
 
 \bibitem{Par11} E.~Parini, \emph{Continuity of the variational eigenvalues of
 the $p$-Laplacian with respect to $p$}, Bull. Aust. Math. Soc. \textbf{83}
