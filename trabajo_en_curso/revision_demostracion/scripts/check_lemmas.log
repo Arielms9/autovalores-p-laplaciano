@@ -1,0 +1,24 @@
+== Lemma lem:h ==  sup of  |h(xi)|/|t| ,  |h(xi)+t xi ln|xi||/t^2 ,  |h(xi)-h(xi')|/(|t| theta_t(d))
+ t=-0.50:     2.535      1.519      0.322     [text's majorant for (a)/t^2:  3.135e+00]
+ t=-0.20:     2.958      1.684      0.319     [text's majorant for (a)/t^2:  2.254e+00]
+ t=-0.01:     3.276      1.803      1.727     [text's majorant for (a)/t^2:  1.829e+00]
+ t=+0.01:     3.314      1.817      2.208     [text's majorant for (a)/t^2:  1.830e+00]
+ t=+0.20:     3.686      1.950      0.393     [text's majorant for (a)/t^2:  2.255e+00]
+ t=+0.50:     4.389      2.191      0.357     [text's majorant for (a)/t^2:  3.132e+00]
+ t=+0.90:     5.626      2.589      0.498     [text's majorant for (a)/t^2:  2.707e+01]
+ t=+1.00:     5.992      2.699      0.520     [text's majorant for (a)/t^2:  2.311e+03]
+
+== concavity/monotonicity of s -> theta_t(sqrt s)^2 on (0, K^2 e^-4] ==
+ t_-=0.00: min phi' sign ok: True,  max of s^(2-a) phi'' = -2.5000 (must be <0)
+ t_-=0.10: min phi' sign ok: True,  max of s^(2-a) phi'' = -2.7100 (must be <0)
+ t_-=0.25: min phi' sign ok: True,  max of s^(2-a) phi'' = -2.6875 (must be <0)
+ t_-=0.50: min phi' sign ok: True,  max of s^(2-a) phi'' = -1.7500 (must be <0)
+ (K^2 e^-4 = 4096.00  >=  (2 M0)^2 = 36.00)
+
+== eq:A and Lemma lem:NNq ==
+ relative error in  A(xi-xi') = phi(xi)-phi(xi')        : 1.39e-04
+ min  lambda_min(A)/(min(1,p-1) m)   (claim >= 1)        : 0.999906
+ max  lambda_max(A)/(max(1,p-1) m)   (claim <= 1)        : 1.000014
+ p>2: min m/a^tau   (claim >= 1/8)                       : 0.6107
+ p<2: max m*a^tau   (claim <= 4)                         : 2.3714
+ trivial bounds m<=M0^tau (p>2), m>=M0^-tau (p<2), ratio : 0.9976

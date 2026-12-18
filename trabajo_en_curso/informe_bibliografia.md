@@ -296,3 +296,10 @@ abierta (Observación `rem:n3` del borrador).
 
 Las secciones 3 y 4 de este informe (Ruta I, Ruta II, orden de trabajo)
 quedan como registro histórico.
+
+**Revisión de la demostración.** Dos revisores automáticos independientes
+leyeron el borrador nuevo (informes en `revision_demostracion/`): uno la
+sección de la demostración de (N) en el plano y el otro las secciones 2, 4 y
+el teorema condicional, más la consistencia con Bobkov y Horák. Ninguno
+encontró errores; los huecos menores que señalaron (diez en total) están
+corregidos en el borrador. No reemplaza la lectura de los autores.

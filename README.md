@@ -28,8 +28,13 @@ Archivos:
   rectángulos con degeneraciones accidentales, cajas en toda dimensión y validación con aritmética de
   intervalos. Es la versión más actualizada de los resultados; las notas largas solo resumen la mejora en una
   actualización al final de la sección de problemas abiertos.
-- `trabajo_en_curso/` — material sin verificar: nota de ideas (dominios con simetría, dominios genéricos), borrador `borrador_conjetura_local.tex` (conjetura local positiva: resultados parciales, hipótesis faltante y teorema condicional) , informe de la revisión bibliográfica sobre esa hipótesis (`informe_bibliografia.md`, con los informes individuales en `revision_bibliografica/`) y el script
-  del barrido numérico.
+- `trabajo_en_curso/` — material no revisado por los autores: nota de ideas (dominios con simetría, dominios
+  genéricos); borrador `borrador_conjetura_local.tex` (conjetura local positiva: pendientes = valores críticos de G,
+  racimos exponencialmente delgados, teorema condicional bajo la hipótesis (N) en toda dimensión, y **demostración
+  de (N) en dimensión 2**, con lo cual la conjetura queda demostrada en rectángulos; en dimensión ≥ 3 sigue
+  abierta); informe de la revisión bibliográfica (`informe_bibliografia.md`, con los informes individuales en
+  `revision_bibliografica/`); informes de dos revisores automáticos sobre las demostraciones del borrador
+  (`revision_demostracion/`); y el script del barrido numérico.
 - `autovalores_p_laplaciano.tex` — fuente LaTeX (compila con `pdflatex`, dos pasadas).
 - `autovalores_p_laplaciano.pdf` — versión compilada.
 - `calculo_G.py` — script (NumPy/SciPy) que reproduce los valores numéricos del funcional G.

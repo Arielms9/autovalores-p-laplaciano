@@ -304,3 +304,15 @@ representación cuasiconforme del campo de tensiones modificado da una cota
 `|∇u|^{p-1} ≥ c|z - z_0|^{nK}` en los puntos críticos nodales, que es del
 tipo (N) pero sin uniformidad en `p`. El caso más accesible de la conjetura
 parece ser `n = 2`, `p > 2`, `Λ` por debajo del modo `(2,2)`.
+
+**Actualización (18/12/2026, tarde).** La hipótesis (N) quedó **demostrada en
+dimensión 2** (sección "Proof of (N) in the plane" del borrador, 17 páginas):
+la conjetura local positiva vale en rectángulos, a ambos lados de `p = 2`, y
+las autofunciones son las reflejadas de la primera autofunción del
+subrectángulo. No se usa continuación única: es un argumento perturbativo
+(mejora de aproximación por compacidad, iterada en escalas alrededor de cada
+punto crítico nodal) más la estimación de Damascelli–Sciunzi localizada. Lo
+de "caso más accesible: `p > 2`, por debajo del modo `(2,2)`" quedó superado.
+Pendiente: dimensión `n ≥ 3` (cruces interiores de hiperplanos nodales) y
+otros dominios planos (hace falta la versión del lema de iteración hasta el
+borde, sin reflexión).

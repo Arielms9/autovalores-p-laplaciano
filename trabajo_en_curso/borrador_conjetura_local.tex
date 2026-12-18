@@ -23,7 +23,7 @@
 \newcommand{\FBS}{\textup{[FBS]}}
 
 \title[The spectrum of the $p$-Laplacian near $p=2$]{The spectrum of the Dirichlet $p$-Laplacian near $p=2$:\\ the local positive conjecture}
-\date{Working draft, 18 December 2026 (third version: with a proof of the missing estimate in the plane). Not yet checked by the authors of \FBS.}
+\date{Working draft, 18 December 2026 (third version: with a proof of the missing estimate in the plane). The proofs of Sections~2, 4, 6 and~7 were read by two independent automatic referees, which found no error (reports in \texttt{revision\_demostracion/}); they have not yet been checked by a human reader.}
 
 \begin{document}
 
@@ -197,12 +197,21 @@ For the second eigenvalue of a rectangle which is not a square this is the
 local part (near $p=2$) of a conjecture of Hor\'ak \cite[Section~4.3]{Hor11},
 who observed numerically that the nodal domains of the second eigenfunction
 are the two half-rectangles for $p$ below a threshold $p_0>2$ depending on
-the rectangle, and are not for $p>p_0$; compare \cite{Bob26a}, where it is
-proved that for rectangles close to the square the second eigenfunction is
-\emph{not} the reflected one when $p>2$ is fixed. There is no contradiction:
-the $\delta$ of Theorem~\ref{thm:cond} tends to $0$ when the gap
-$\lambda_3-\lambda_2$ does. (We quote \cite{Hor11} from the report of the
-literature review in \texttt{revision\_bibliografica/}.)
+the rectangle, and are not for $p>p_0$ (his thresholds decrease to $2$ as
+the rectangle approaches the square). It has to be compared with
+\cite{Bob26a}, where it is shown that for $p>2$ fixed and close to $2$, and
+for rectangles whose side ratio lies in a neighbourhood of $1$ depending on
+$p$, the second eigenvalue is strictly smaller than the eigenvalue of the
+reflected eigenfunction; this is the content of the sentence of
+\cite{Bob26a} that a simple eigenvalue of the Laplacian can be a common
+point for several branches of eigenvalues of the $p$-Laplacian as $p$
+varies. There is no contradiction with Theorem~\ref{thm:cond}: the
+quantifiers are in the opposite order. For a fixed rectangle which is not a
+square, by Corollary~\ref{cor:refl} the two branches coincide for
+$|p-2|<\delta'$ and can separate only later; and the result of \cite{Bob26a}
+then forces $\delta'\to0$ as the rectangle tends to the square. (We quote
+\cite{Hor11} and \cite{Bob26a} from the reports in
+\texttt{revision\_bibliografica/} and \texttt{revision\_demostracion/}.)
 
 %=====================================================================
 \section{The $p$-Laplacian as a perturbation of the Laplacian}
@@ -225,12 +234,22 @@ $p\in[\frac32,3]$ and $w$ is a weak solution of $-\Delta_pw=g$ in a ball
 $B_1\subset\R^n$ with $|w|\le M$ and $|g|\le M$ in $B_1$, then
 $\|w\|_{C^{1,\beta}(\overline B_{3/4})}\le C_M$. This is the theorem of
 Lieberman \cite[Theorem~1.7]{Lie91} which is used in the proof of \FBS,
-Lemma~2.2; as recalled there, for $p\in[\frac32,3]$ its structure constants
-do not depend on $p$ (see also \cite{DiB83,Tol84}). It is used only in
-Section~\ref{sec:plane}.
+Lemma~2.2 (see also \cite{DiB83,Tol84}). Its H\"older exponent and its
+constant depend on $p$ only through the constants of the structure
+conditions, which are recalled in that proof; for $A(\xi)=|\xi|^{p-2}\xi$,
+$|B|\le M$ and $p\in[\frac32,3]$ they hold with the function
+$\frac12t^{p-1}$ in the place of Lieberman's $g$ and with the constants
+$\delta=\frac12$, $g_0=2$, $L=4\sqrt n$, $\Lambda_1=M$ and $g(1)=\frac12$,
+none of which depends on $p$. A bounded measurable right-hand side is
+allowed. It is used only in Section~\ref{sec:plane}.
 \end{enumerate}
-From now on $\Lambda'=\Lambda+1$, $p\in[\frac32,3]$, and $C$ denotes constants
-depending only on $Q$ and $\Lambda$.
+From now on $p\in[\frac32,3]$, $C$ denotes constants depending only on $Q$
+and $\Lambda$, and $\Lambda'$ is fixed with $\Lambda'\ge\Lambda+1$ and, when
+\eqref{S} is assumed, $\Lambda'\ge\lambda_{N+1}+1$; then every eigenvalue
+$\lambda$ with $|\lambda-\lambda_k|\le g_k/2$ for some $k\le N$, where $g_k$
+is the distance from $\lambda_k$ to the rest of $\sigma(-\Delta)$, satisfies
+$\lambda<\lambda_{N+1}<\Lambda'$, so that \ref{T1} and the results of this
+section apply to it.
 
 \subsection{The residual}
 Let
@@ -254,9 +273,11 @@ The same holds for $\eta_p$.
 
 \begin{proof}
 Let $L=\ln|\xi|$. Then $h_p(\xi)=-\xi(e^{tL}-1)$, and
-$|e^x-1-x|\le\frac12x^2e^{|x|}$ gives
-$|h_p(\xi)+t\xi L|\le\frac12t^2|\xi|^{1-|t|}L^2\max\{1,|\xi|^{2|t|}\}\le Ct^2$,
-because $|t|\le\frac12$ on the part $|\xi|\le1$; (a) follows. For (b) write
+$|e^x-1-x|\le\frac12x^2\max\{1,e^x\}$ gives
+$|h_p(\xi)+t\xi L|\le\frac12t^2L^2|\xi|\max\{1,|\xi|^{t}\}\le Ct^2$,
+because $-\frac12\le t\le1$ and $|\xi|\le M_0$, so that
+$|\xi|\max\{1,|\xi|^t\}L^2\le\max\{|\xi|,|\xi|^{1/2}\}L^2$ for $|\xi|\le1$;
+(a) follows. For (b) write
 $h_p(\xi)=-\int_0^tk_\tau(\xi)\,d\tau$ with
 $k_\tau(\xi)=|\xi|^\tau\xi\ln|\xi|$, so that
 $|h_p(\xi)-h_p(\xi')|\le|t|\sup_\tau|k_\tau(\xi)-k_\tau(\xi')|$, the supremum
@@ -276,15 +297,18 @@ every $\psi\in H^1_0(Q)$,
 \int_Q\nabla u\cdot\nabla\psi-\lambda\int_Qu\psi=\rho_u(\psi):=\int_Qh_p(\nabla u)\cdot\nabla\psi-\lambda\int_Q\eta_p(u)\psi,
 \end{equation}
 and $|\rho_u(\psi)|\le C|t|\,\|\nabla\psi\|_2$. Moreover
-$\big|\|u\|_2^2-1\big|\le C|t|$.
+$\big|\|u\|_2^2-1\big|\le C|t|$, and $\int_Q|u|^s\ge c>0$ for every
+$s\in[\frac32,3]$.
 \end{lemma}
 
 \begin{proof}
 The eigenvalue equation is \eqref{eq:res} for $\psi\in W^{1,p}_0(Q)$. By
 \ref{T1} all the integrands are bounded multiples of $|\nabla\psi|$ and
 $|\psi|$, so by density \eqref{eq:res} holds for $\psi\in H^1_0(Q)$. The bound
-follows from Lemma~\ref{lem:h}(a) and Poincar\'e's inequality, and the last
-statement from $\int|u|^p=1$ and $|s^p-s^2|\le C|t|$ for $0\le s\le M_0$.
+follows from Lemma~\ref{lem:h}(a) and Poincar\'e's inequality, and the
+estimate of $\|u\|_2$ from $\int|u|^p=1$ and $|s^p-s^2|\le C|t|$ for
+$0\le s\le M_0$. Finally, $1=\int|u|^p\le M_0^{p-s}\int|u|^s$ if $s\le p$, and
+$1=\int|u|^p\le|Q|^{1-p/s}\big(\int|u|^s\big)^{p/s}$ if $s>p$.
 \end{proof}
 
 \subsection{Localization and structure}
@@ -399,12 +423,15 @@ First,
 $R_2(u)-\lambda_k=(\|\nabla r\|_2^2-\lambda_k\|r\|_2^2)/\|u\|_2^2=O(t^2)$.
 Second, by \ref{T1} the integrals of $|\nabla u|^s|\ln|\nabla u||^i$ and
 $|u|^s|\ln|u||^i$, $i\le2$, are bounded for $s\in[\frac32,3]$, and
-$\int|u|^s$ is bounded below (by H\"older's inequality and $\|u\|_p=1$);
+$\int|u|^s$ is bounded below (Lemma~\ref{lem:res});
 hence $|\partial_sR_s(u)-G(u)|\le C|s-2|$. Third, with
 $f(\rho)=\frac12\rho\ln\rho$ we have
 $G(u)=\big(\int f(|\nabla u|^2)-R_2(u)\int f(u^2)\big)/\int u^2$, and
 $|f(\rho)-f(\rho')|\le C\omega(|\rho-\rho'|)$ for
-$0\le\rho,\rho'\le M_0^2$. Since $\omega$ is concave and increasing, Jensen's
+$0\le\rho,\rho'\le M_0^2$ (we enlarge $M_0$ so that
+$\|\nabla e_k\|_\infty\le M_0$ for $k\le N$). Since $\omega$ is concave and
+increasing, $\omega(Cd)\le C\omega(d)$ for $C\ge1$, and
+$\big||\nabla u|^2-|\nabla e_k|^2\big|\le2M_0|\nabla(u-e_k)|$, Jensen's
 inequality and \eqref{eq:close} give
 \[
 \int\big|f(|\nabla u|^2)-f(|\nabla e_k|^2)\big|\le C\int\omega\big(|\nabla(u-e_k)|\big)\le C\,\omega\big(\|\nabla(u-e_k)\|_2\big)\le C|t|\big(1+|\ln|t||\big),
@@ -481,7 +508,7 @@ and $|u|$ can be. This is the content of \ref{N}.
 \end{remark}
 
 %=====================================================================
-\section{The missing estimate}\label{sec:N}
+\section{The estimate \ref{N}}\label{sec:N}
 %=====================================================================
 
 \subsection{What is used}
@@ -545,7 +572,9 @@ $L^q$ norms are bounded as before if $\tau q\le\gamma$.
 \begin{remark}[The hypothesis only concerns exponentially small scales]\label{rem:kappa}
 The proof of Theorem~\ref{thm:cond} uses \ref{Nq} for finitely many
 exponents $q$ depending on $n$ (inspection suggests that any $q>\max\{2,n/2\}$
-is enough; we have not tried to optimize). So \ref{N} can be replaced by the
+is enough, provided that for $p<2$ one takes $s=2$ in Step~3 of that proof,
+which is possible because then $m^{-1}$ is bounded; we have not tried to
+optimize). So \ref{N} can be replaced by the
 much weaker statement: \emph{for some $\kappa>\max\{2,n/2\}$,}
 \[
 \int_Q|\nabla u|^{-\kappa|p-2|}\,dx\le C_N\qquad
@@ -762,7 +791,7 @@ Let $H_0^*=H_0+D^2q(0)\in\mathcal S_0$. Then
 $\nabla w(y)-(H_0^*-\frac{g_0}2I)y=\nabla q(y)-D^2q(0)y$. Therefore, for $n$
 large,
 \[
-\sup_{B_\rho}\big|\nabla w_n(y)-\big(H_0^*-\tfrac{g_{0,n}}2I\big)y\big|\le\|\nabla w_n-\nabla w\|_{L^\infty(B_{3/4})}+\frac{\varepsilon_0\,\rho}8+\frac{|g_{0,n}-g_0|}2<\frac{\varepsilon_0\,\rho}4
+\sup_{B_\rho}\big|\nabla w_n(y)-\big(H_0^*-\tfrac{g_{0,n}}2I\big)y\big|\le\|\nabla w_n-\nabla w\|_{L^\infty(B_{3/4})}+\frac{\varepsilon_0\,\rho}8+\frac{\rho\,|g_{0,n}-g_0|}2<\frac{\varepsilon_0\,\rho}4
 \]
 and $|H_0^*-H_{0,n}|\le2C_2\varepsilon_0+|H_0-H_{0,n}|\le C_1\varepsilon_0$.
 So $H_0'=H_0^*$ is admissible for $w_n$, a contradiction.
@@ -789,9 +818,15 @@ then the set $\{\nabla W=0\}\cap B_{1/2}$ has measure zero and
 
 \begin{proof}
 Let $Z=\{y\in B_1:\nabla W(y)=0\}$, a relatively closed set. In $B_1\setminus Z$ the equation is
-uniformly elliptic on compact sets, with a Lipschitz right-hand side; by
-standard regularity theory $W\in C^2(B_1\setminus Z)$ (see
-\cite[Remark~2.1]{DS04} and the references given there). Let $W_i=\partial_iW$.
+uniformly elliptic on compact sets, with a Lipschitz right-hand side, and
+$W\in C^2(B_1\setminus Z)$ by standard regularity theory, as in
+\cite[Remark~2.1]{DS04}: near a point where $\nabla W\ne0$ the field
+$\xi\mapsto|\xi|^{p-2}\xi$ is smooth and uniformly monotone on the range of
+$\nabla W$, so the method of difference quotients gives $W\in W^{2,2}$ there,
+and each derivative $W_i$ is a weak solution of a linear equation in
+divergence form (\eqref{eq:linW} below) with H\"older continuous coefficients
+and bounded right-hand side, hence it is of class $C^{1}$. Let
+$W_i=\partial_iW$.
 As in \cite[Lemma~2.1]{DS04}, testing the equation with $\partial_i\psi$,
 $\psi\in C^\infty_c(B_1\setminus Z)$, and integrating by parts, one obtains
 the linearized equation
@@ -1092,13 +1127,16 @@ $g\ge(2d)^3\frac{\lambda_1}2c_0^2=:g_{\min}$, $|\nabla W|\le M_0$, and
 $|\nabla g|\le|f'(U)||\nabla U|\le2\Lambda'\max\{M_0,c_0^{-1}\}M_0$. By
 Lemma~\ref{lem:DS},
 $\int_{B_d(z_l)}|\nabla U|^{-1/4}\,dx=(2d)^{2+1/4}\int_{B_{1/2}}|\nabla W|^{-1/4}\,dy\le C$.
-\item On $B_{r_0/2}(x^*)$, $x^*\in\mathcal N\cap P$:
-Proposition~\ref{prop:nodal}, for $|t|<\delta_2$.
+\item On $B_{r_0/2}(x^*)$, for the finitely many $x^*\in\mathcal N$ whose
+disc meets $P$: Proposition~\ref{prop:nodal}, for $|t|<\delta_2$.
 \end{itemize}
 These sets cover $P\supset Q$, and their number depends only on $Q$ and
 $\Lambda$. Therefore $\int_Q|\nabla u|^{-1/4}\le C$ whenever
 $0<|p-2|<\delta_0$, for a suitable $\delta_0>0$; this is the gradient part of
-\ref{N} with exponent $\frac14$, for $p>2$ and for $p<2$. In particular
+\ref{N} with exponent $\frac14$, for $p>2$ and for $p<2$. (For $p=2$ the
+eigenfunctions with $\lambda<\Lambda$ are the multiples of $e_1,\dots,e_N$
+and \ref{N} holds by the computation for $p=2$ in
+Section~\ref{sec:N}.) In particular
 $\nabla u\ne0$ almost everywhere, and \eqref{eq:upart} with
 $\vartheta=\frac1{4p+1}$ and $\beta=\frac{4p+1}{20}\in(0,1)$, for which
 $\frac{p\vartheta}{1-\vartheta}=\frac14$ and $\beta\vartheta=\frac1{20}$,
@@ -1128,17 +1166,31 @@ crossing of nodal lines of $e_k$ the level $b$ need not vanish, and the
 proof does not decide whether the nodal lines of $u$ cross. (A posteriori
 they do, by Corollary~\ref{cor:refl}.)
 
-(iii) For $n\ge3$ the nodal critical set of $e_k$ is the union of the
-$(n-2)$-dimensional faces of the boxes $\prod_i(0,a_i/i_i)$ and of their
-reflections, and the Hessian of $e_k$ has rank $2$ on the open
-$(n-2)$-faces and vanishes on the lower dimensional ones. We expect the
-scheme to extend to the faces contained in the reflection hyperplanes
-(where $U$ has the same odd symmetries as $E_k$, so that its critical set
-contains them), with the blow-up profiles $y_1y_2$, $y_1y_2y_3$, \dots;
-this would cover the modes $(i,1,\dots,1)$, in particular the second
-eigenvalue. For the interior crossings in dimension $n\ge3$ one has to
-control the critical set of $u$ near an $(n-2)$-dimensional manifold on
-which the level of $u$ is small and variable. None of this has been done.
+(iii) \emph{Dimension $n\ge3$ (not done).} The nodal critical set of $E_k$
+is the union of the $(n-2)$-dimensional faces of the boxes
+$\prod_i(0,a_i/i_i)$ and of their reflections; the Hessian of $E_k$ has
+rank $2$ on the open $(n-2)$-faces and vanishes on the lower dimensional
+ones. Lemma~\ref{lem:DS} holds in any dimension with the same proof, so only
+this set matters. Three situations occur. (A) Faces contained in two or more
+of the hyperplanes of reflection: there $U$ has the same odd symmetries as
+$E_k$, its critical set contains the face, the level is $b=0$, and the
+symmetry fixes the form of the blow-up profiles ($y_1y_2$, $y_1y_2y_3$,
+\dots); we expect Lemma~\ref{lem:flat} and the iteration to go through, with
+the distance to the face in the place of $|x-x_c|$. (B) Faces contained in
+exactly one hyperplane of reflection (where an interior nodal hyperplane of
+$e_k$ meets $\partial Q$): $U$ is odd in one variable, its critical set near
+the face is the zero set, inside the hyperplane, of the normal derivative of
+$U$, and the profiles are again of the form $y_1\,(\nu\cdot y)$ with $b=0$; we
+expect the same scheme to work, with an additional covering argument because
+this critical set is only known to be close to an $(n-2)$-plane at every
+scale. (C) Interior crossings of nodal hyperplanes of $e_k$, which exist
+only if two of the indices $i_i$ are at least $2$: here the level of $u$ on
+the critical set is small and variable, and a traceless symmetric matrix of
+rank $2$ in dimension $n\ge3$ is degenerate, a property which is not stable
+from one scale to the next. We do not know how to treat this case. If (A)
+and (B) are confirmed, Conjecture~\ref{conj} follows in every dimension for
+$\Lambda$ below the first eigenvalue of a mode with two indices $\ge2$; this
+includes the second eigenvalue.
 
 (iv) The proof is by compactness and gives no estimate of $\delta$.
 \end{remark}
@@ -1163,7 +1215,7 @@ in $Q$ with $|\lambda-\lambda_k|\le g_k/2$ and $\int_Que_k\ge0$.
 \end{equation}
 Let us show that \eqref{U} implies the theorem. By \ref{T2}, for $|t|$ small
 and $k\le N$, $\lambda_k(p)$ is an eigenvalue with
-$|\lambda_k(p)-\lambda_k|<g_k/2$; in particular
+$|\lambda_k(p)-\lambda_k|<g_k/2$ and $\lambda_N(p)<\Lambda$; in particular
 $\lambda_1(p)<\dots<\lambda_N(p)<\Lambda$. Conversely, if
 $\lambda\in\sigma_p(Q)$ and $\lambda<\Lambda$ then, by
 Proposition~\ref{prop:struct}(a), $|\lambda-\lambda_k|<g_k/2$ for some
@@ -1276,9 +1328,9 @@ and Theorem~\ref{thm:cond}. \qed
 
 \begin{remark}
 (i) The argument is a compactness argument, so it gives no estimate of
-$\delta(\Lambda)$. Heuristically one expects
-$\delta(\Lambda)\approx\min_{k\le N}(\lambda_{k+1}-\lambda_k)/\Lambda$, the
-value of $|p-2|$ at which the lines $\lambda_k+(p-2)G(e_k)$ start to cross.
+$\delta(\Lambda)$. It cannot be bounded below independently of the gaps
+$\lambda_{k+1}-\lambda_k$, $k\le N$ (see the comparison with \cite{Bob26a}
+after Corollary~\ref{cor:refl}).
 (ii) The box is used through \ref{T1} (uniform Lipschitz bound), \ref{T2}
 and the fact that $e_k$ and $\nabla e_k$ vanish only on null sets. The same
 proofs work in any domain where \ref{T1} holds; \ref{T2} can then be replaced
