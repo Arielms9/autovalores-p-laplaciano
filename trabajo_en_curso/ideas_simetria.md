@@ -339,3 +339,23 @@ borde, sin reflexión).
   continuación única cuantitativa; en el plano, el apéndice da el modelo para
   la estimación interior, falta el borde); verificar (L) en dominios
   `C^{1,α}`; constantes no efectivas.
+
+**Actualización (18/12/2026, más tarde): (L) en dominios `C^{1,α}`.**
+El borrador (26 páginas) tiene un Apéndice B que prueba que todo dominio
+acotado `C^{1,α}` cumple (L); con eso los teoremas generales (pendientes,
+racimos delgados y el condicional bajo (S) y (N)) valen en esos dominios.
+
+- Lieberman 1991 da la estimación `C^{1,β}` **interior** con constantes que
+  no dependen de `p ∈ [3/2, 3]` (Teorema 1.7, dependencia de constantes
+  explícita). La versión hasta el borde está solo anunciada (p. 320), sin
+  enunciado; por eso no se la cita.
+- Como (L) pide solo una cota Lipschitz, se prueba directo: cota del supremo
+  por Moser; `|u(x)| ≤ C·dist(x, ∂Ω)` con una barrera explícita
+  `K(s − k s^{1+α})`, `s = x_n + 2L|x|^{1+α}`, constantes independientes de
+  `p`; y Lieberman interior aplicado al reescalado `u(x + ϱy)/ϱ`.
+- Lo leyó un árbitro automático (`revision_demostracion/informe_L.md`): sin
+  errores, cuatro huecos menores ya completados, barrera probada
+  numéricamente. No revisó la demostración del teorema de Lieberman. Ninguna
+  persona lo revisó todavía.
+- Sigue pendiente: (N) en dominios sin estructura de reflexión; constantes no
+  efectivas.

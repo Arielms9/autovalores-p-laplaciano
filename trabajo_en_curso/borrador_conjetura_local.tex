@@ -84,13 +84,11 @@ $p$-Laplacian in $\Omega$ with $p\in[\frac32,3]$ and $\lambda\le\Lambda'$
 satisfies $\|\nabla u\|_\infty\le M$.
 \end{enumerate}
 Boxes $Q=\prod_{i=1}^n(0,a_i)$ have property \ref{L}: this is \FBS,
-Lemma~2.2 (with $f=0$). We expect \ref{L} to hold in every bounded domain
-with boundary of class $C^{1,\alpha}$, by the boundary gradient estimates of
-Lieberman \cite{Lie88}, which according to \cite[p.~320]{Lie91} hold under
-structure conditions whose constants can be taken independent of
-$p\in[\frac32,3]$ (see \ref{T3} below); we have not checked this in detail,
-and this is why \ref{L} is stated as an assumption. It is a restriction on
-the domain: for $p=2$ it says that the eigenfunctions of the Laplacian are
+Lemma~2.2 (with $f=0$). Every bounded domain of class $C^{1,\alpha}$,
+$0<\alpha\le1$, has property \ref{L}: this is proved in
+Appendix~\ref{sec:appL}, from the interior estimate of Lieberman
+\cite{Lie91} (see \ref{T3} below) and a barrier at the boundary. Property
+\ref{L} is a restriction on the domain: for $p=2$ it says that the eigenfunctions of the Laplacian are
 Lipschitz, which fails, for instance, in polygons with a re-entrant corner.
 
 \begin{conjecture}[Local positive conjecture]\label{conj}
@@ -288,7 +286,8 @@ argument, the gradient bound for \emph{all} the eigenfunctions of a cluster
 of a rectangle; that argument does not use the symmetry at interior nodal
 crossings, and it is kept in Appendix~\ref{sec:app}, because it is the model
 for an interior estimate in planar domains which are not rectangles. It is
-not needed for Theorem~\ref{thm:box}.
+not needed for Theorem~\ref{thm:box}. Appendix~\ref{sec:appL} proves that
+bounded domains of class $C^{1,\alpha}$ have property \ref{L}.
 
 The proofs of Sections~\ref{sec:pert}--\ref{sec:weak}, of the third version
 of Section~\ref{sec:cond}, and of Appendix~\ref{sec:app} were read by two
@@ -302,8 +301,14 @@ proofs; the points which needed more justification have been completed. The
 second referee found that Conjecture~\ref{conj} was misstated in the previous
 versions (the level $\Lambda$ itself has to be included in the simplicity
 assumption); this has been corrected. Neither referee re-examined \ref{T1},
-\ref{T3} or the results quoted from the literature. Nothing has yet been
-checked by a human reader.
+\ref{T3} or the results quoted from the literature.
+Appendix~\ref{sec:appL}, which was added afterwards, was read by a fifth
+automatic referee (report \texttt{informe\_L.md}): it found no error, it
+tested the barrier of Lemma~\ref{lem:dist} numerically, and it compared
+\ref{T3} with the statement of \cite[Theorem~1.7]{Lie91} as printed; the
+points which needed one more line have been completed. It did not re-examine
+the proof of that theorem, which rests on earlier papers. Nothing has yet
+been checked by a human reader.
 
 
 %=====================================================================
@@ -313,7 +318,8 @@ checked by a human reader.
 \subsection{Tools}
 We use three facts.
 \begin{enumerate}[label=\textup{(T\arabic*)},leftmargin=*]
-\item\label{T1} (Property \ref{L}; in a box, \FBS, Lemma~2.2 with $f=0$.) For
+\item\label{T1} (Property \ref{L}; in a box, \FBS, Lemma~2.2 with $f=0$; in
+a domain of class $C^{1,\alpha}$, Proposition~\ref{prop:L}.) For
 every $\Lambda'>0$ there is $M$ such that every normalized eigenpair
 $(\lambda,u)$ of the $p$-Laplacian in $\Omega$ with $p\in[\frac32,3]$ and
 $\lambda\le\Lambda'$ satisfies $\|\nabla u\|_\infty\le M$. Since $\Omega$ is
@@ -328,8 +334,9 @@ bounded Lipschitz domain the LS eigenvalues are continuous functions of $p$
 is also contained in \FBS, Theorem~1.4.
 \item\label{T3} (Interior $C^{1,\beta}$ estimate, uniform in $p$.) There is
 $\beta\in(0,1)$ and, for every $M$, a constant $C_M$ such that, if
-$p\in[\frac32,3]$ and $w$ is a weak solution of $-\Delta_pw=g$ in a ball
-$B_1\subset\R^n$ with $|w|\le M$ and $|g|\le M$ in $B_1$, then
+$p\in[\frac32,3]$ and $w\in W^{1,p}(B_1)$ is a weak solution of
+$-\Delta_pw=g$ in a ball $B_1\subset\R^n$ with $|w|\le M$ and $|g|\le M$ in
+$B_1$, then
 $\|w\|_{C^{1,\beta}(\overline B_{3/4})}\le C_M$. This is the theorem of
 Lieberman \cite[Theorem~1.7]{Lie91} which is used in the proof of \FBS,
 Lemma~2.2 (see also \cite{DiB83,Tol84}). Its H\"older exponent and its
@@ -337,10 +344,9 @@ constant depend on $p$ only through the constants of the structure
 conditions, which are recalled in that proof; for $A(\xi)=|\xi|^{p-2}\xi$,
 $|B|\le M$ and $p\in[\frac32,3]$ they hold with the function
 $\frac12t^{p-1}$ in the place of Lieberman's $g$ and with the constants
-$\delta=\frac12$, $g_0=2$, $L=4\sqrt n$, $\Lambda_1=M$ and $g(1)=\frac12$,
-none of which depends on $p$. A bounded measurable right-hand side is
-allowed. It is used only in Section~\ref{sec:box} and in
-Appendix~\ref{sec:app}.
+$\delta=\frac12$, $g_0=2$, $\Lambda_1=M$, $g(1)=\frac12$, and $4\sqrt n$ for
+the constant which Lieberman calls $\Lambda$, none of which depends on $p$. A bounded measurable right-hand side is
+allowed. It is used only in Section~\ref{sec:box} and in the appendices.
 \end{enumerate}
 From now on $p\in[\frac32,3]$, $C$ denotes constants depending only on
 $\Omega$ and $\Lambda$, and $\Lambda'$ is fixed with $\Lambda'\ge\Lambda+1$
@@ -1936,6 +1942,202 @@ whether the nodal lines of $u$ cross. (A posteriori they do, by
 Corollary~\ref{cor:refl}.)
 \end{remark}
 
+
+%=====================================================================
+\section{Property \ref{L} in domains of class $C^{1,\alpha}$}\label{sec:appL}
+%=====================================================================
+
+In this appendix $\Omega\subset\R^n$, $n\ge2$, is a bounded domain of class
+$C^{1,\alpha}$, $0<\alpha\le1$. By the compactness of $\partial\Omega$ there
+are $r\in(0,1]$ and $L\ge1$ such that, for every $x_0\in\partial\Omega$, in
+coordinates $x=(x',x_n)$ with origin at $x_0$ and $e_n$ the inner unit
+normal at $x_0$,
+\begin{equation}\label{eq:ext}
+\Omega\cap B_r\subset\big\{x:\ x_n>-L|x'|^{1+\alpha}\big\},\qquad\text{and we may assume}\qquad r^\alpha\le\frac1{8L}.
+\end{equation}
+Indeed, cover $\partial\Omega$ by finitely many cylinders in each of which
+$\Omega$ is the region $y_n>\varphi(y')$ above the graph of a function
+$\varphi$ of class $C^{1,\alpha}$, and let $r$ be smaller than a Lebesgue
+number of this cover. If $x_0=(y_0',\varphi(y_0'))$ and $y\in\Omega$ lies in
+the same cylinder, then
+$y_n>\varphi(y_0')+\nabla\varphi(y_0')\cdot(y'-y_0')-C|y'-y_0'|^{1+\alpha}$,
+that is, $(y-x_0)\cdot e_n>-C|y-x_0|^{1+\alpha}$; in the coordinates above,
+$x_n>-C|x|^{1+\alpha}$. If $x_n<0$ and $Cr^\alpha\le\frac14$ this gives
+$|x_n|\le\frac14|x|$, hence $|x|\le\frac43|x'|$ and
+$x_n>-2C|x'|^{1+\alpha}$. Decreasing $r$ and increasing $L$ does not affect
+\eqref{eq:ext}. We write $d(x)=\operatorname{dist}(x,\partial\Omega)$. In
+this appendix $M_0$ denotes the constant of Lemma~\ref{lem:sup} below, and
+$L$ the constant of \eqref{eq:ext}.
+
+\begin{proposition}\label{prop:L}
+Every bounded domain of class $C^{1,\alpha}$, $0<\alpha\le1$, has property
+\ref{L}. Consequently Theorems~\ref{thm:slopes}, \ref{thm:weak}
+and~\ref{thm:cond} hold in such domains.
+\end{proposition}
+
+The boundary gradient estimates of Lieberman \cite{Lie88} give more, namely
+bounds in $C^{1,\beta}(\overline\Omega)$; but in \cite{Lie91} the version of
+those estimates under structure conditions with constants independent of
+$p$ is only announced (p.~320: ``Theorems~1 and~2 of [15] remain valid with
+our conditions (1.10a--d) replacing (0.3a--d) of that work''), without a
+statement of what the constants depend on. For \ref{L} only a Lipschitz bound is needed, and it follows from
+the interior estimate \ref{T3}, whose constants are explicit in
+\cite[Theorem~1.7]{Lie91}, together with a bound of the eigenfunctions by
+the distance to the boundary, which we prove with a barrier. The proof
+consists of the three lemmas below; in all of them $p\in[\frac32,3]$,
+$0\le\lambda\le\Lambda'$, with $\Lambda'\ge1$, and $(\lambda,u)$ is a
+normalized eigenpair of the $p$-Laplacian in $\Omega$.
+
+\begin{lemma}[Uniform bound]\label{lem:sup}
+$\|u\|_\infty\le M_0$, with $M_0\ge1$ depending only on $n$, $|\Omega|$ and
+$\Lambda'$. This holds in every bounded open set $\Omega$.
+\end{lemma}
+
+\begin{proof}
+Let $\kappa=\frac n{n-1}$ and $p_0=\frac{np}{n-1+p}$, so that $1\le p_0\le p$,
+$p_0<n$ and $\frac{np_0}{n-p_0}=\kappa p$. By the Sobolev inequality in
+$W^{1,p_0}_0(\Omega)$, whose constant is at most
+$c_n\,p_0(n-1)/(n-p_0)=c_n\,p\le3c_n$, and H\"older's inequality, there is
+$S=S(n,|\Omega|)\ge1$ such that
+\[
+\|w\|_{\kappa p}\le S\,\|\nabla w\|_p\qquad\text{for all }w\in W^{1,p}_0(\Omega),\ p\in[\tfrac32,3].
+\]
+Let $\beta\ge0$ and $T>0$, $u_T=\min\{|u|,T\}$ and $w=u\,u_T^{\beta}$. The
+function $\psi=u\,u_T^{\beta p}$ belongs to $W^{1,p}_0(\Omega)$, and
+$\nabla u\cdot\nabla\psi\ge u_T^{\beta p}|\nabla u|^2$, while
+$|\nabla w|\le(1+\beta)u_T^{\beta}|\nabla u|$. Testing the equation with
+$\psi$,
+\[
+\int_\Omega|\nabla w|^p\le(1+\beta)^p\int_\Omega u_T^{\beta p}|\nabla u|^p\le(1+\beta)^p\lambda\int_\Omega|u|^p u_T^{\beta p}=(1+\beta)^p\lambda\int_\Omega|w|^p .
+\]
+Hence $\|w\|_{\kappa p}\le S(1+\beta)\Lambda'^{2/3}\|w\|_p$ and, letting
+$T\to\infty$,
+\[
+\|u\|_{(1+\beta)\kappa p}\le\big(S\Lambda'^{2/3}(1+\beta)\big)^{1/(1+\beta)}\|u\|_{(1+\beta)p}
+\]
+whenever the right-hand side is finite. Taking $1+\beta=\kappa^i$,
+$i=0,1,2,\dots$, and starting from $\|u\|_p=1$,
+$\|u\|_\infty\le\prod_{i\ge0}\big(S\Lambda'^{2/3}\kappa^i\big)^{\kappa^{-i}}<\infty$.
+\end{proof}
+
+\begin{lemma}[Bound by the distance to the boundary]\label{lem:dist}
+There is $C_b$, depending only on $n$, $\alpha$, $L$, $r$, $\Lambda'$ and
+$M_0$, such that $|u(x)|\le C_b\,d(x)$ for all $x\in\Omega$.
+\end{lemma}
+
+\begin{proof}
+Let $F=\Lambda'M_0^2$, so that $|\lambda|u|^{p-2}u|\le F$. Fix
+$x_0\in\partial\Omega$ and use the coordinates of \eqref{eq:ext}. Let
+\[
+s(x)=x_n+2L|x|^{1+\alpha}.
+\]
+In $\overline{\Omega\cap B_r}$ we have, by \eqref{eq:ext},
+\begin{equation}\label{eq:sprop}
+L|x|^{1+\alpha}\le s\le\tfrac54|x|,\qquad\tfrac12\le|\nabla s|\le\tfrac32,\qquad
+0\le D^2s\le4L|x|^{\alpha-1}I\le8L\,s^{\alpha-1}I\quad(x\ne0).
+\end{equation}
+Indeed $x_n\ge-L|x'|^{1+\alpha}\ge-L|x|^{1+\alpha}$ and
+$2L|x|^{1+\alpha}\le2Lr^\alpha|x|\le\frac14|x|$;
+$\nabla s=e_n+2L(1+\alpha)|x|^{\alpha-1}x$ with
+$2L(1+\alpha)|x|^\alpha\le4Lr^\alpha\le\frac12$; and
+$D^2s=2L(1+\alpha)|x|^{\alpha-1}\big(I+(\alpha-1)x\otimes x/|x|^2\big)$ has
+eigenvalues between $0$ and $4L|x|^{\alpha-1}$, while $|x|\ge\frac45s$ gives
+$|x|^{\alpha-1}\le2s^{\alpha-1}$. So $s$ plays the role of a regularized
+distance to the boundary near $x_0$. Let
+\[
+k=\frac{8\big(8(n+1)L+1\big)}\alpha,\quad
+\sigma_0=\min\Big\{(4k)^{-1/\alpha},\ \frac{Lr^{1+\alpha}}2\Big\}\le1,\quad
+K=\max\Big\{4,\ 2F^2,\ \frac{8M_0}{\sigma_0}\Big\},
+\]
+\[
+\psi(\sigma)=K\big(\sigma-k\sigma^{1+\alpha}\big),\qquad v=\psi(s),\qquad
+D=\{x\in\Omega\cap B_r:\ s(x)<\sigma_0\}.
+\]
+For $0<\sigma\le\sigma_0$ we have $k(1+\alpha)\sigma^\alpha\le\frac12$,
+hence $\frac K2\le\psi'(\sigma)\le K$, $\psi(\sigma)\ge\frac K2\sigma$ and
+$\psi''(\sigma)=-Kk\alpha(1+\alpha)\sigma^{\alpha-1}$. By the first
+inequality in \eqref{eq:sprop}, $s>0$ in $D$, and a point of
+$\overline{\Omega\cap B_r}$ with $|x|=r$ has
+$s\ge Lr^{1+\alpha}\ge2\sigma_0$; so $\overline D\subset B_r$, the origin
+does not belong to $D$, and
+\[
+\partial D\subset(\partial\Omega\cap B_r)\cup\{x\in\overline\Omega\cap B_r:\ s(x)=\sigma_0\}.
+\]
+The function $v$ belongs to $C^1(\overline D)\cap C^2(D)$, and
+$\nabla v=\psi'(s)\nabla s$ with $\frac K4\le|\nabla v|\le\frac32K$. With
+$\nu=\nabla s/|\nabla s|$,
+\[
+\Delta_pv=|\nabla v|^{p-2}\Big[(p-1)\psi''(s)|\nabla s|^2+\psi'(s)\big(\Delta s+(p-2)D^2s\,\nu\cdot\nu\big)\Big].
+\]
+By \eqref{eq:sprop}, $|\Delta s+(p-2)D^2s\,\nu\cdot\nu|\le8(n+1)L\,s^{\alpha-1}$,
+and $(p-1)|\nabla s|^2\ge\frac18$. Hence, in $D$,
+\[
+\Delta_pv\le-|\nabla v|^{p-2}K s^{\alpha-1}\Big[\frac{k\alpha(1+\alpha)}8-8(n+1)L\Big]\le-|\nabla v|^{p-2}K s^{\alpha-1}\le-\sqrt{K/2}\le-F,
+\]
+where we used $s^{\alpha-1}\ge1$ and
+$|\nabla v|^{p-2}\ge\min\{(\frac K4)^{p-2},(\frac32K)^{p-2}\}\ge(\frac32K)^{-1/2}$,
+valid for $p\in[\frac32,3]$ and $K\ge4$. Since $\nabla v\ne0$, the field
+$|\nabla v|^{p-2}\nabla v$ is of class $C^1$ in $D$, and an integration by
+parts gives
+$\int_D|\nabla v|^{p-2}\nabla v\cdot\nabla\zeta\ge F\int_D\zeta$ for every
+nonnegative $\zeta\in C^\infty_c(D)$. Since $|\nabla v|^{p-1}$ is bounded in
+$D$, the same inequality holds, by density, for every nonnegative
+$\zeta\in W^{1,p}_0(D)$.
+
+Let $\zeta=(u-v)_+$ in $D$. Since $v\ge0$ in $D$, we have
+$0\le\zeta\le u_+$; and since $v=\psi(\sigma_0)\ge\frac K2\sigma_0\ge4M_0$
+where $s=\sigma_0$, by continuity $v>M_0\ge u$ and $\zeta=0$ in
+$D\cap\{s>\sigma_1\}$ for some $\sigma_1<\sigma_0$. So the extension of
+$\zeta$ by zero belongs to $W^{1,p}(\Omega)$ and lies between $0$ and
+$u_+\in W^{1,p}_0(\Omega)$; therefore it belongs to $W^{1,p}_0(\Omega)$.
+Let $\varphi_i\in C^\infty_c(\Omega)$ converge to it in $W^{1,p}(\Omega)$,
+let $\sigma_2\in(\sigma_1,\sigma_0)$, and let $\chi$ be a smooth function on
+$\R$ with $\chi=1$ in $(-\infty,\sigma_1]$ and $\chi=0$ in
+$[\sigma_2,\infty)$. The functions equal to $\chi(s)\varphi_i$ in $B_r$ and
+to $0$ outside $B_r$ have compact support in $D$, because in
+$\Omega\cap B_r$ the inequality $s\le\sigma_2$ forces
+$L|x|^{1+\alpha}<\sigma_0\le\frac12Lr^{1+\alpha}$; they are of class $C^1$,
+and they converge to $\zeta$ in $W^{1,p}(D)$. Hence
+$\zeta\in W^{1,p}_0(D)$. Testing
+the equations of $u$ and of $v$ with $\zeta$,
+\[
+\int_D\big(|\nabla u|^{p-2}\nabla u-|\nabla v|^{p-2}\nabla v\big)\cdot\nabla(u-v)_+\le\int_D\big(\lambda|u|^{p-2}u-F\big)(u-v)_+\le0 .
+\]
+By the strict monotonicity of $\xi\mapsto|\xi|^{p-2}\xi$, $\nabla(u-v)_+=0$
+almost everywhere in $D$, so $(u-v)_+=0$ and, $u$ being continuous,
+$u\le v$ in $D$. The same argument applies to $-u$. Thus
+$|u|\le v\le Ks$ in $D$.
+
+Finally let $x\in\Omega$. If $d(x)<\sigma_0/2$, let $x_0\in\partial\Omega$
+be a nearest point; in the coordinates at $x_0$, $x=d(x)e_n$, so that
+$|x|=d(x)<\frac12\sigma_0\le\frac14Lr^{1+\alpha}\le\frac1{32}r$ and
+$s(x)\le\frac54d(x)<\sigma_0$. Thus $x\in D$ and
+$|u(x)|\le Ks(x)\le2Kd(x)$. If $d(x)\ge\sigma_0/2$ then
+$|u(x)|\le M_0\le Kd(x)$. So the lemma holds with $C_b=2K$.
+\end{proof}
+
+\begin{lemma}[Gradient bound]\label{lem:gradL}
+$\|\nabla u\|_\infty\le M$, with $M$ depending only on $\Omega$ and
+$\Lambda'$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in\Omega$, $\varrho=\frac12\min\{d(x),1\}$ and
+$w(y)=u(x+\varrho y)/\varrho$ for $y\in B_1$. If $d(x)\le1$, every point
+$z\in B_\varrho(x)$ has $d(z)\le3\varrho$, so $|w|\le3C_b$ by
+Lemma~\ref{lem:dist}; if $d(x)>1$ then $|w|\le2M_0$. Moreover
+$-\Delta_pw=\varrho\,\lambda|u|^{p-2}u(x+\varrho y)$, which is bounded by
+$\Lambda'M_0^2$. By \ref{T3}, $|\nabla u(x)|=|\nabla w(0)|\le C_{M'}$ with
+$M'=\max\{3C_b,2M_0,\Lambda'M_0^2\}$.
+\end{proof}
+
+Lemma~\ref{lem:gradL} is property \ref{L}; and \ref{T2} holds in $\Omega$
+because a domain of class $C^{1,\alpha}$ is a Lipschitz domain. This proves
+Proposition~\ref{prop:L}. Note that for property \ref{L} itself only the
+one-sided condition \eqref{eq:ext} was used, together with the fact that the
+segment from a point to a nearest boundary point is normal to the boundary;
+the Lipschitz regularity of the domain is used for \ref{T2} and in
+\ref{T1}.
 
 \begin{thebibliography}{99}
 
