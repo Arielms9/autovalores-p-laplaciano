@@ -292,3 +292,15 @@ en `λ*` serían los valores críticos de `G|_{S_V}`. En el caso A son tres:
 el máximo (`v_1`), un máximo local (`v_2`, la rama no LS) y el mínimo.
 Sugiere la versión general de la conjetura: todo es LS cerca de `λ*` si y
 solo si los valores críticos de `G` en `S_V` son los minimax.
+
+**Actualización (18/12/2026).** Todo lo de esta sección quedó escrito con
+demostraciones en `borrador_conjetura_local.tex` (9 páginas, en inglés):
+pendientes = valores críticos de `G` (teorema), racimos exponencialmente
+delgados (teorema), hipótesis faltante (N) con su versión débil (N'), y el
+teorema condicional (S)+(N) ⇒ todo autovalor `< Λ` es LS y simple. Corrección
+a lo dicho arriba: la continuación única **en el plano** ya no está abierta
+(Mercuri, arXiv:2609.34204 y arXiv:2611.06694, 2026, sin referato): su
+representación cuasiconforme del campo de tensiones modificado da una cota
+`|∇u|^{p-1} ≥ c|z - z_0|^{nK}` en los puntos críticos nodales, que es del
+tipo (N) pero sin uniformidad en `p`. El caso más accesible de la conjetura
+parece ser `n = 2`, `p > 2`, `Λ` por debajo del modo `(2,2)`.

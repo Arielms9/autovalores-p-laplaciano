@@ -28,7 +28,7 @@ Archivos:
   rectángulos con degeneraciones accidentales, cajas en toda dimensión y validación con aritmética de
   intervalos. Es la versión más actualizada de los resultados; las notas largas solo resumen la mejora en una
   actualización al final de la sección de problemas abiertos.
-- `trabajo_en_curso/` — nota de ideas sin verificar (dominios con simetría, dominios genéricos) y el script
+- `trabajo_en_curso/` — material sin verificar: nota de ideas (dominios con simetría, dominios genéricos), borrador `borrador_conjetura_local.tex` (conjetura local positiva: resultados parciales, hipótesis faltante y teorema condicional) y el script
   del barrido numérico.
 - `autovalores_p_laplaciano.tex` — fuente LaTeX (compila con `pdflatex`, dos pasadas).
 - `autovalores_p_laplaciano.pdf` — versión compilada.

@@ -1,0 +1,825 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{enumitem}
+\emergencystretch=1.5em
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=ForestGreen,urlcolor=MidnightBlue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\step}[1]{\par\smallskip\noindent\emph{#1.}\ }
+\newcommand{\FBS}{\textup{[FBS]}}
+
+\title[The spectrum of the $p$-Laplacian near $p=2$]{The spectrum of the Dirichlet $p$-Laplacian near $p=2$:\\ a local positive conjecture}
+\date{Working draft, 18 December 2026. Nothing here has been checked by a second reader.}
+
+\begin{document}
+
+\begin{abstract}
+This is a working draft. It complements the article \FBS{} (``Non-Ljusternik--Schnirelmann
+eigenvalues of the Dirichlet $p$-Laplacian in $n$ space dimensions''), whose
+notation it uses. In a box $Q$, for $p$ close to $2$, we treat the
+$p$-Laplacian as a perturbation of size $|p-2|$ of the Laplacian in $H^{-1}$.
+We prove: (1) every eigenvalue branch through an eigenvalue $\lambda^*$ of the
+Laplacian has, at $p=2$, a slope which is a critical value of the functional
+$G$ on the unit sphere of the eigenspace; (2) if the eigenvalues of the
+Laplacian below a level $\Lambda$ are simple, then for $p$ close to $2$ every
+eigenvalue of the $p$-Laplacian below $\Lambda$ is within
+$O(|p-2|^2|\ln|p-2||)$ of an LS eigenvalue, and in fact within
+$\exp(-c/|p-2|)$ of any other eigenvalue of the same cluster. We then state
+exactly the estimate which is missing to conclude that all of them \emph{are}
+LS eigenvalues, a uniform integrability of small negative powers of $|\nabla u|$ and
+$|u|$ for eigenfunctions, and we prove the conjecture assuming it.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================
+\section{Statements}
+%=====================================================================
+
+Throughout, $Q=\prod_{i=1}^n(0,a_i)$ is a box, $(e_j)_{j\ge1}$ is an
+$L^2$-orthonormal basis of Dirichlet eigenfunctions of the Laplacian in $Q$
+with eigenvalues $\lambda_1<\lambda_2\le\dots$ (so $\lambda_j=\lambda_j(2;Q)$),
+$\sigma(-\Delta)$ is the set of these eigenvalues, $\sigma_p(Q)$ is the set of
+eigenvalues of the Dirichlet $p$-Laplacian, and $\lambda_j(p)=\lambda_j(p;Q)$
+are the LS eigenvalues. We write $t=p-2$, $t_-=\max\{2-p,0\}$, and
+$\|\cdot\|_q$ for the norm of $L^q(Q)$. An \emph{eigenpair} is a pair
+$(\lambda,u)$ with $u\in W^{1,p}_0(Q)$ an eigenfunction with eigenvalue
+$\lambda$; it is \emph{normalized} if $\|u\|_p=1$. Recall
+\[
+G(u)=\frac{\int|\nabla u|^2\ln|\nabla u|-R_2(u)\int u^2\ln|u|}{\int u^2}.
+\]
+
+\begin{conjecture}[Local positive conjecture]\label{conj}
+Let $\Lambda>0$ be such that all the eigenvalues of the Dirichlet Laplacian
+in $Q$ which are smaller than $\Lambda$ are simple. Then there is
+$\delta=\delta(\Lambda)>0$ such that, if $|p-2|<\delta$, every eigenvalue
+$\lambda<\Lambda$ of the $p$-Laplacian in $Q$ is an LS eigenvalue.
+\end{conjecture}
+
+The simplicity assumption cannot be dropped: by \FBS, Theorem~1.2, the
+rectangle $(0,\sqrt{8/3})\times(0,1)$ has a non-LS eigenvalue near
+$\frac{35}{8}\pi^2$ for every $p\ne2$ close to $2$. It holds for every
+$\Lambda$ if the numbers $a_i^{-2}$ are linearly independent over the
+rationals. We shall assume, without loss of generality,
+\begin{equation}\label{S}\tag{S}
+\Lambda\notin\sigma(-\Delta),\qquad \lambda_1<\dots<\lambda_N<\Lambda<\lambda_{N+1},\qquad
+\lambda_1,\dots,\lambda_N\ \text{simple}.
+\end{equation}
+
+What we can prove is the following.
+
+\begin{theorem}[Slopes are critical values of $G$]\label{thm:slopes}
+Let $\lambda^*$ be an eigenvalue of the Dirichlet Laplacian in $Q$, of any
+multiplicity, with eigenspace $V$ and $S_V=\{v\in V:\|v\|_2=1\}$. Let
+$p_n\to2$, $p_n\ne2$, and let $(\lambda_n,u_n)$ be normalized eigenpairs of the
+$p_n$-Laplacian with $\lambda_n\to\lambda^*$. Then a subsequence of $(u_n)$
+converges in $H^1_0(Q)$ to some $v\in S_V$ which is a critical point of the
+restriction of $G$ to $S_V$, and along it
+\[
+\lambda_n=\lambda^*+(p_n-2)\,G(v)+o(|p_n-2|).
+\]
+\end{theorem}
+
+\begin{theorem}[Clusters are thin]\label{thm:weak}
+Assume \eqref{S}. There are $\delta,C,c>0$ such that, for $0<|p-2|<\delta$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item every $\lambda\in\sigma_p(Q)$ with $\lambda<\Lambda$ satisfies
+$|\lambda-\lambda_k|\le C|p-2|$ for exactly one $k\le N$, and then
+\[
+\big|\lambda-\lambda_k-(p-2)\,G(e_k)\big|\le C\,|p-2|^2\big(1+|\ln|p-2||\big);
+\]
+in particular $|\lambda-\lambda_k(p)|\le2C|p-2|^2(1+|\ln|p-2||)$;
+\item if $(\lambda,u)$ and $(\lambda',u')$ are normalized eigenpairs with
+$\lambda,\lambda'$ as in \textup{(i)} for the same $k$, and
+$\int ue_k\ge0$, $\int u'e_k\ge0$, then
+\[
+|\lambda-\lambda'|+\|\nabla(u-u')\|_2\le\exp\big(-c/|p-2|\big).
+\]
+\end{enumerate}
+\end{theorem}
+
+Thus, below $\Lambda$ and for $p$ close to $2$, the spectrum consists of the
+LS eigenvalues $\lambda_1(p),\dots,\lambda_N(p)$ and, possibly, of
+``satellites'' at an exponentially small distance from them. What is missing
+is the following.
+
+\begin{enumerate}[label=\textup{(N)},leftmargin=*]
+\item\label{N} \emph{Non-degeneracy of eigenfunctions, uniformly in $p$.}
+There are $\gamma>0$, $\delta_0>0$ and $C_N$ such that every normalized
+eigenpair $(\lambda,u)$ of the $p$-Laplacian in $Q$ with $|p-2|<\delta_0$ and
+$\lambda<\Lambda$ satisfies
+\[
+\int_Q|\nabla u|^{-\gamma}\,dx\le C_N\quad\text{if }p>2,\qquad
+\int_Q\big(|\nabla u|^{-\gamma}+|u|^{-\gamma}\big)\,dx\le C_N\quad\text{if }p<2.
+\]
+\end{enumerate}
+
+\begin{theorem}[Conditional]\label{thm:cond}
+Assume \eqref{S} and \ref{N}. Then there is $\delta>0$ such that, for
+$0<|p-2|<\delta$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\sigma_p(Q)\cap(0,\Lambda)=\{\lambda_1(p),\dots,\lambda_N(p)\}$; in
+particular every eigenvalue below $\Lambda$ is an LS eigenvalue, and
+Conjecture~\ref{conj} holds;
+\item $\lambda_1(p)<\dots<\lambda_N(p)$, and each of these eigenvalues is
+simple: its normalized eigenfunction is unique up to sign;
+\item $\lambda_k(p)=\lambda_k+(p-2)\,G(e_k)+O\big(|p-2|^2|\ln|p-2||\big)$ for
+$k\le N$.
+\end{enumerate}
+\end{theorem}
+
+Hypothesis \ref{N} is discussed in Section~\ref{sec:N}. It holds for $p=2$
+(for any $\gamma<1$), and it fails if some eigenfunction vanishes on a set of
+positive measure or has a critical set of positive measure; so it is a
+quantitative form of unique continuation, a property which for the
+$p$-Laplacian is open in dimension $n\ge3$ and has been proved in the plane
+only very recently \cite{Mer26a,Mer26b}. We use \ref{N} only through the
+weaker consequence \ref{Nq} below, which concerns scales of size
+$e^{-c/|p-2|}$ (Remark~\ref{rem:kappa}).
+
+%=====================================================================
+\section{The $p$-Laplacian as a perturbation of the Laplacian}
+%=====================================================================
+
+\subsection{Tools from \FBS}
+We use two facts.
+\begin{enumerate}[label=\textup{(T\arabic*)},leftmargin=*]
+\item\label{T1} (\FBS, Lemma~2.2 with $f=0$.) For every $\Lambda'>0$ there is
+$M$ such that every normalized eigenpair $(\lambda,u)$ of the $p$-Laplacian in
+$Q$ with $p\in[\frac32,3]$ and $\lambda\le\Lambda'$ satisfies
+$\|\nabla u\|_\infty\le M$. In particular $u$ is Lipschitz, vanishes on
+$\partial Q$, belongs to $H^1_0(Q)$, and $\|u\|_\infty\le M_0$ for some $M_0$;
+we take $M_0\ge M$.
+\item\label{T2} (\FBS, Theorem~1.4.) If $\lambda_k$ is simple, then
+$\lambda_k(p)\to\lambda_k$ as $p\to2$.
+\end{enumerate}
+From now on $\Lambda'=\Lambda+1$, $p\in[\frac32,3]$, and $C$ denotes constants
+depending only on $Q$ and $\Lambda$.
+
+\subsection{The residual}
+Let
+\[
+h_p(\xi)=\xi-|\xi|^{p-2}\xi\quad(\xi\in\R^n),\qquad\eta_p(s)=s-|s|^{p-2}s\quad(s\in\R).
+\]
+Let $K=4e^2(1+M_0)^2$ and
+\[
+\theta_t(d)=d^{\,1-t_-}\big(1+\ln(K/d)\big)\quad(0<d\le K),\qquad\theta_t(0)=0.
+\]
+For $p\ge2$ this is $\omega(d):=d(1+\ln(K/d))$.
+
+\begin{lemma}\label{lem:h}
+For $|\xi|,|\xi'|\le M_0$ and $p\in[\frac32,3]$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $|h_p(\xi)|\le C|t|$ and $\big|h_p(\xi)+t\,\xi\ln|\xi|\big|\le Ct^2$;
+\item $|h_p(\xi)-h_p(\xi')|\le C|t|\,\theta_t(|\xi-\xi'|)$.
+\end{enumerate}
+The same holds for $\eta_p$.
+\end{lemma}
+
+\begin{proof}
+Let $L=\ln|\xi|$. Then $h_p(\xi)=-\xi(e^{tL}-1)$, and
+$|e^x-1-x|\le\frac12x^2e^{|x|}$ gives
+$|h_p(\xi)+t\xi L|\le\frac12t^2|\xi|^{1-|t|}L^2\max\{1,|\xi|^{2|t|}\}\le Ct^2$,
+because $|t|\le\frac12$ on the part $|\xi|\le1$; (a) follows. For (b) write
+$h_p(\xi)=-\int_0^tk_\tau(\xi)\,d\tau$ with
+$k_\tau(\xi)=|\xi|^\tau\xi\ln|\xi|$, so that
+$|h_p(\xi)-h_p(\xi')|\le|t|\sup_\tau|k_\tau(\xi)-k_\tau(\xi')|$, the supremum
+being over $\tau$ between $0$ and $t$. Let $d=|\xi-\xi'|$. We have
+$|k_\tau(\zeta)|\le|\zeta|^{1+\tau}|\ln|\zeta||$ and
+$|Dk_\tau(\zeta)|\le C|\zeta|^\tau(1+|\ln|\zeta||)$. If
+$|\xi|,|\xi'|\le2d$, then $|k_\tau(\xi)|+|k_\tau(\xi')|\le C\theta_t(d)$. Otherwise
+every point $\zeta$ of the segment $[\xi,\xi']$ has $|\zeta|\ge d$, hence
+$|Dk_\tau(\zeta)|\le Cd^{-t_-}(1+\ln(K/d))$, and integrating along the segment
+gives the same bound.
+\end{proof}
+
+\begin{lemma}[Residual identity]\label{lem:res}
+Let $(\lambda,u)$ be a normalized eigenpair with $\lambda\le\Lambda'$. Then, for
+every $\psi\in H^1_0(Q)$,
+\begin{equation}\label{eq:res}
+\int_Q\nabla u\cdot\nabla\psi-\lambda\int_Qu\psi=\rho_u(\psi):=\int_Qh_p(\nabla u)\cdot\nabla\psi-\lambda\int_Q\eta_p(u)\psi,
+\end{equation}
+and $|\rho_u(\psi)|\le C|t|\,\|\nabla\psi\|_2$. Moreover
+$\big|\|u\|_2^2-1\big|\le C|t|$.
+\end{lemma}
+
+\begin{proof}
+The eigenvalue equation is \eqref{eq:res} for $\psi\in W^{1,p}_0(Q)$. By
+\ref{T1} all the integrands are bounded multiples of $|\nabla\psi|$ and
+$|\psi|$, so by density \eqref{eq:res} holds for $\psi\in H^1_0(Q)$. The bound
+follows from Lemma~\ref{lem:h}(a) and Poincar\'e's inequality, and the last
+statement from $\int|u|^p=1$ and $|s^p-s^2|\le C|t|$ for $0\le s\le M_0$.
+\end{proof}
+
+\subsection{Localization and structure}
+\begin{proposition}\label{prop:struct}
+Let $(\lambda,u)$ be a normalized eigenpair with $\lambda\le\Lambda'$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\operatorname{dist}(\lambda,\sigma(-\Delta))\le C|t|$.
+\item Let $\lambda^*\in\sigma(-\Delta)$ with eigenspace $V$,
+$g=\operatorname{dist}(\lambda^*,\sigma(-\Delta)\setminus\{\lambda^*\})$, and
+assume $|\lambda-\lambda^*|\le g/2$. Write $u=v+r$ with $v\in V$ and
+$r\perp V$ in $L^2$. Then, with $C$ depending also on $\lambda^*$,
+\[
+\|\nabla r\|_2\le C|t|,\qquad\big|\|v\|_2-1\big|\le C|t|,\qquad|\lambda-\lambda^*|\le C|t|.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $u=\sum_jc_je_j$. For $\psi=\sum_j\psi_je_j\in H^1_0(Q)$ the left-hand
+side of \eqref{eq:res} is $\sum_j(\lambda_j-\lambda)c_j\psi_j$.
+
+(a) Take $\psi=\sum_j\operatorname{sgn}(\lambda_j-\lambda)c_je_j$, so that
+$\|\nabla\psi\|_2=\|\nabla u\|_2\le C$. Then
+$\operatorname{dist}(\lambda,\sigma(-\Delta))\|u\|_2^2\le\sum_j|\lambda_j-\lambda|c_j^2=\rho_u(\psi)\le C|t|$.
+
+(b) For $\lambda_j\ne\lambda^*$ we have
+$|\lambda_j-\lambda|\ge c_0\lambda_j$ with
+$c_0=\min\{\frac12,g/(4\lambda^*+2g)\}$: if $\lambda_j\ge2\lambda$ then
+$\lambda_j-\lambda\ge\lambda_j/2$, and otherwise
+$|\lambda_j-\lambda|\ge g/2$ and $\lambda_j<2\lambda^*+g$. Taking
+$\psi=\sum_{\lambda_j\ne\lambda^*}\operatorname{sgn}(\lambda_j-\lambda)c_je_j$,
+for which $\|\nabla\psi\|_2=\|\nabla r\|_2$, we get
+$c_0\|\nabla r\|_2^2\le\rho_u(\psi)\le C|t|\|\nabla r\|_2$. The second
+inequality follows from $\|v\|_2^2=\|u\|_2^2-\|r\|_2^2$ and
+Lemma~\ref{lem:res}. Finally, with $\psi=v$ the left-hand side of
+\eqref{eq:res} is $(\lambda^*-\lambda)\|v\|_2^2$, and
+$|\rho_u(v)|\le C|t|\|\nabla v\|_2$.
+\end{proof}
+
+%=====================================================================
+\section{Proof of Theorem~\ref{thm:slopes}}
+%=====================================================================
+
+For $v\in V$ we have $R_2(v)=\lambda^*$, so $G(v)=\mathcal N(v)/\|v\|_2^2$ with
+\[
+\mathcal N(v)=\int|\nabla v|^2\ln|\nabla v|-\lambda^*\int v^2\ln|v| .
+\]
+$\mathcal N$ is of class $C^1$ on the finite-dimensional space $V$ and
+homogeneous of degree $2$ there, and, since
+$\int\nabla v\cdot\nabla\psi=\lambda^*\int v\psi$ for $v,\psi\in V$,
+\begin{equation}\label{eq:dN}
+\tfrac12\,\mathcal N'(v)[\psi]=\int\ln|\nabla v|\,\nabla v\cdot\nabla\psi-\lambda^*\int v\ln|v|\,\psi\qquad(v,\psi\in V).
+\end{equation}
+Hence $v\in S_V$ is a critical point of $G|_{S_V}$ if and only if
+$\frac12\mathcal N'(v)[\psi]=G(v)\int v\psi$ for all $\psi\in V$.
+
+Let $(\lambda_n,u_n)$ be as in the statement, $t_n=p_n-2$, and
+$u_n=v_n+r_n$ as in Proposition~\ref{prop:struct}(b). Then $r_n\to0$ in
+$H^1_0$, $\|v_n\|_2\to1$ and $(\lambda_n-\lambda^*)/t_n$ is bounded. Passing
+to a subsequence, $v_n\to v\in S_V$ (in any norm, $V$ being finite-dimensional),
+$u_n\to v$ in $H^1_0$, $\nabla u_n\to\nabla v$ almost everywhere, and
+$(\lambda_n-\lambda^*)/t_n\to\sigma$. Let $\psi\in V$. By \eqref{eq:res}, whose
+left-hand side is $(\lambda^*-\lambda_n)\int v_n\psi$,
+\[
+\frac{\lambda^*-\lambda_n}{t_n}\int v_n\psi=\int\frac{h_{p_n}(\nabla u_n)}{t_n}\cdot\nabla\psi-\lambda_n\int\frac{\eta_{p_n}(u_n)}{t_n}\,\psi .
+\]
+By Lemma~\ref{lem:h}(a), $h_{p_n}(\nabla u_n)/t_n=-\nabla u_n\ln|\nabla u_n|+O(|t_n|)$
+uniformly, and $\xi\mapsto\xi\ln|\xi|$ is continuous and bounded on bounded
+sets; by dominated convergence the right-hand side tends to
+$-\int\ln|\nabla v|\nabla v\cdot\nabla\psi+\lambda^*\int v\ln|v|\psi$. By
+\eqref{eq:dN}, $\frac12\mathcal N'(v)[\psi]=\sigma\int v\psi$ for all
+$\psi\in V$. Taking $\psi=v$ and using the homogeneity,
+$\sigma=\mathcal N(v)=G(v)$. So $v$ is a critical point of $G|_{S_V}$ and
+$\lambda_n=\lambda^*+t_nG(v)+o(|t_n|)$. \qed
+
+\begin{remark}
+(i) The products of sines in $V$ are critical points of $G|_{S_V}$, as they
+must be, being limits of reflection eigenfunctions. (ii) If $G|_{S_V}$ has
+finitely many critical values $c^1<\dots<c^J$, then for $p$ close to $2$ all
+the eigenvalues of the $p$-Laplacian near $\lambda^*$ lie in the $J$ bands
+$\lambda^*+(p-2)c^i+o(|p-2|)$. By \FBS, Theorem~1.4, the lowest and the
+highest LS eigenvalue of the cluster lie in the bands of $\min G$ and
+$\max G$ (exchanged for $p<2$). In case A of \FBS{} there are, numerically,
+three critical values (this count is a numerical observation, not a certified
+one): the maximum, the minimum, and a local maximum at the mode $(3,1)$,
+which gives the non-LS eigenvalue. (iii) This suggests the general
+form of Conjecture~\ref{conj}: near $\lambda^*$, for $p$ close to $2$, all the
+eigenvalues are LS if and only if the critical values of $G|_{S_V}$ are
+minimax values.
+\end{remark}
+
+%=====================================================================
+\section{Proof of Theorem~\ref{thm:weak}}
+%=====================================================================
+
+Assume \eqref{S} and let $g_k$ be the gap of $\lambda_k$, $k\le N$. By
+Proposition~\ref{prop:struct}(a), for $|t|$ small every eigenvalue
+$\lambda<\Lambda$ of the $p$-Laplacian is within $C|t|<\min_kg_k/2$ of exactly
+one $\lambda_k$, $k\le N$.
+
+\subsection{Part (i)}
+Let $(\lambda,u)$ be a normalized eigenpair with $|\lambda-\lambda_k|\le g_k/2$
+and $\alpha:=\int ue_k\ge0$, and $u=\alpha e_k+r$. By
+Proposition~\ref{prop:struct}(b), $\|\nabla r\|_2\le C|t|$ and
+$|\alpha-1|\le C|t|$, so
+\begin{equation}\label{eq:close}
+\|\nabla(u-e_k)\|_2\le C|t|.
+\end{equation}
+Now $\lambda=R_p(u)$, and we estimate
+$R_p(u)-\lambda_k=\big(R_2(u)-\lambda_k\big)+\int_2^p\partial_sR_s(u)\,ds$.
+First,
+$R_2(u)-\lambda_k=(\|\nabla r\|_2^2-\lambda_k\|r\|_2^2)/\|u\|_2^2=O(t^2)$.
+Second, by \ref{T1} the integrals of $|\nabla u|^s|\ln|\nabla u||^i$ and
+$|u|^s|\ln|u||^i$, $i\le2$, are bounded for $s\in[\frac32,3]$, and
+$\int|u|^s$ is bounded below (by H\"older's inequality and $\|u\|_p=1$);
+hence $|\partial_sR_s(u)-G(u)|\le C|s-2|$. Third, with
+$f(\rho)=\frac12\rho\ln\rho$ we have
+$G(u)=\big(\int f(|\nabla u|^2)-R_2(u)\int f(u^2)\big)/\int u^2$, and
+$|f(\rho)-f(\rho')|\le C\omega(|\rho-\rho'|)$ for
+$0\le\rho,\rho'\le M_0^2$. Since $\omega$ is concave and increasing, Jensen's
+inequality and \eqref{eq:close} give
+\[
+\int\big|f(|\nabla u|^2)-f(|\nabla e_k|^2)\big|\le C\int\omega\big(|\nabla(u-e_k)|\big)\le C\,\omega\big(\|\nabla(u-e_k)\|_2\big)\le C|t|\big(1+|\ln|t||\big),
+\]
+and similarly for the other terms; thus
+$|G(u)-G(e_k)|\le C|t|(1+|\ln|t||)$. Altogether
+\[
+\lambda=\lambda_k+(p-2)\,G(e_k)+O\big(t^2(1+|\ln|t||)\big).
+\]
+By \ref{T2}, $\lambda_k(p)$ is itself an eigenvalue within $g_k/2$ of
+$\lambda_k$ for $|t|$ small, so it has the same expansion. This proves (i).
+
+\subsection{Part (ii)}
+Let $(\lambda,u)$, $(\lambda',u')$ be as in (ii), $u=\alpha e_k+r$,
+$u'=\alpha'e_k+r'$, and
+\[
+v=u-u'=\beta e_k+w,\qquad\beta=\alpha-\alpha',\quad w=r-r',\qquad D=\|\nabla v\|_2 .
+\]
+By \eqref{eq:close}, $D\le C|t|$. Subtracting the identities \eqref{eq:res}
+of $u$ and $u'$, for $\psi\in H^1_0(Q)$,
+\begin{multline}\label{eq:diff}
+\int\nabla v\cdot\nabla\psi-\lambda\int v\psi=(\lambda-\lambda')\int|u'|^{p-2}u'\psi\\
++\int\big(h_p(\nabla u)-h_p(\nabla u')\big)\cdot\nabla\psi-\lambda\int\big(\eta_p(u)-\eta_p(u')\big)\psi .
+\end{multline}
+The function $s\mapsto\theta_t(\sqrt s)^2$ is concave and increasing on
+$(0,K^2e^{-4}]$, an interval which contains the values of $|\nabla v|^2$ and
+$v^2$ (this is where the size of $K$ is used). By Lemma~\ref{lem:h}(b),
+Jensen's and Poincar\'e's inequalities,
+\begin{equation}\label{eq:theta}
+\|h_p(\nabla u)-h_p(\nabla u')\|_2+\|\eta_p(u)-\eta_p(u')\|_2\le C|t|\,\theta_t(D).
+\end{equation}
+
+\step{Step 1} Take
+$\psi=\sum_{j\ne k}\operatorname{sgn}(\lambda_j-\lambda)w_je_j$ in
+\eqref{eq:diff}, where $w=\sum_{j\ne k}w_je_j$; then
+$\|\nabla\psi\|_2=\|\nabla w\|_2$ and, as in
+Proposition~\ref{prop:struct}(b), the left-hand side is at least
+$c_0\|\nabla w\|_2^2$. Since $\psi\perp e_k$ and
+$\big\||u'|^{p-2}u'-\alpha'e_k\big\|_2\le\|\eta_p(u')\|_2+\|r'\|_2\le C|t|$, we
+obtain from \eqref{eq:theta}
+\[
+\|\nabla w\|_2\le C|t|\big(|\lambda-\lambda'|+\theta_t(D)\big).
+\]
+\step{Step 2} Take $\psi=e_k$ in \eqref{eq:diff}. The left-hand side is
+$(\lambda_k-\lambda)\beta$, and
+$\int|u'|^{p-2}u'e_k=\alpha'-\int\eta_p(u')e_k\ge\frac12$. As
+$|\lambda_k-\lambda|\le C|t|$,
+\[
+|\lambda-\lambda'|\le C|t|\big(|\beta|+\theta_t(D)\big).
+\]
+\step{Step 3} The function $\zeta(s)=|s|^p-s^2$ is Lipschitz on
+$[-M_0,M_0]$ with constant $C|t|$, and $\int|u|^p=\int|u'|^p$. Hence
+$\big|\int u^2-\int u'^2\big|\le C|t|\|v\|_1$. On the other hand
+$\int u^2-\int u'^2=\beta(\alpha+\alpha')+\int w(r+r')$ and
+$\|r+r'\|_2\le C|t|$. Therefore $|\beta|\le C|t|D$.
+\step{Step 4} From $D\le\sqrt{\lambda_k}|\beta|+\|\nabla w\|_2$ and Steps
+1--3, for $|t|$ small,
+\[
+D\le C|t|\,\theta_t(D),\qquad|\lambda-\lambda'|\le C|t|\,\theta_t(D).
+\]
+Suppose $D>0$ and write $D=e^{-y}$; as $D\le C|t|\le1$ we have $y\ge0$ and
+$D^{t_-}\ge D^{|t|}$, so $e^{-|t|y}\le C|t|(1+\ln K+y)$. If $y\le1/|t|$ this
+gives $y\ge1/(eC|t|)-1-\ln K$. In any case $y\ge c/|t|$ for $|t|$ small, that
+is, $D\le e^{-c/|t|}$, and then
+$|\lambda-\lambda'|\le C|t|\theta_t(D)\le e^{-c'/|t|}$. \qed
+
+\begin{remark}[Why the argument does not close]\label{rem:log}
+If $\theta_t(D)$ could be replaced by $D$ in \eqref{eq:theta}, Step~4 would
+give $D\le C|t|D$, hence $D=0$. The obstruction is that
+$D h_p(\xi)=(1-|\xi|^{p-2})I-(p-2)|\xi|^{p-2}\,\xi\otimes\xi/|\xi|^2$ is of
+size $|p-2|\,|\ln|\xi||$, unbounded at $\xi=0$: the nonlinear part of the
+operator is only log-Lipschitz, and what matters is how small $|\nabla u|$
+and $|u|$ can be. This is the content of \ref{N}.
+\end{remark}
+
+%=====================================================================
+\section{The missing estimate}\label{sec:N}
+%=====================================================================
+
+\subsection{What is used}
+Let $\varphi(\xi)=|\xi|^{p-2}\xi$. For two normalized eigenfunctions $u,u'$ of
+the $p$-Laplacian let $u_s=u'+s(u-u')$, $0\le s\le1$, and
+\[
+m=\int_0^1|\nabla u_s|^{p-2}\,ds,\qquad c=(p-1)\int_0^1|u_s|^{p-2}\,ds,\qquad
+A=\int_0^1D\varphi(\nabla u_s)\,ds .
+\]
+Since $D\varphi(\xi)=|\xi|^{p-2}\big(I+(p-2)\,\xi\otimes\xi/|\xi|^2\big)$ has
+eigenvalues $|\xi|^{p-2}$ and $(p-1)|\xi|^{p-2}$, wherever $m<\infty$ the
+matrix $A$ is symmetric and
+\begin{equation}\label{eq:A}
+\min\{1,p-1\}\,m\,I\le A\le\max\{1,p-1\}\,m\,I,\qquad
+\varphi(\nabla u)-\varphi(\nabla u')=A\,\nabla(u-u'),
+\end{equation}
+and $|u|^{p-2}u-|u'|^{p-2}u'=c\,(u-u')$ wherever $c<\infty$. (For $p<2$ the
+integrands are singular where $\nabla u_s=0$ or $u_s=0$, but they are
+integrable in $s$ unless the segment is reduced to the point $0$.) The proof
+of Theorem~\ref{thm:cond} uses \ref{N} only through the following
+consequence.
+\begin{enumerate}[label=\textup{(N$'$)},leftmargin=*]
+\item\label{Nq} For every $q<\infty$ there are $\delta_q>0$ and $C_q$ such
+that, if $0<|p-2|<\delta_q$ and $u,u'$ are normalized eigenfunctions of the
+$p$-Laplacian in $Q$ with eigenvalues smaller than $\Lambda$, then
+$m$ and $c$ are finite almost everywhere and
+\[
+\|m\|_q+\|m^{-1}\|_q+\|c\|_q\le C_q .
+\]
+\end{enumerate}
+
+\begin{lemma}\label{lem:NNq}
+\ref{N} implies \ref{Nq}, with $\delta_q=\min\{\delta_0,\gamma/q,\frac12\}$.
+\end{lemma}
+
+\begin{proof}
+Let $\xi=\nabla u(x)$, $\xi'=\nabla u'(x)$, $\xi_s=\xi'+s(\xi-\xi')$,
+$a=\max\{|\xi|,|\xi'|\}$ and $\tau=|t|\le\frac12$. Recall
+$|\xi_s|\le M_0$ and $M_0\ge1$ (enlarging $M_0$).
+
+\emph{Case $p>2$.} Clearly $m\le M_0^{\tau}$ and $c\le2M_0^{\tau}$. If, say,
+$|\xi|=a$, then $|\xi_s|\ge s|\xi|-(1-s)|\xi'|\ge a/2$ for
+$s\in[\frac34,1]$, so $m\ge\frac14(a/2)^\tau\ge\frac18a^\tau$. Hence
+$m^{-1}\le8|\nabla u|^{-\tau}$ and, if $\tau q\le\gamma$, by H\"older's
+inequality
+$\int m^{-q}\le8^q\int|\nabla u|^{-\tau q}\le8^q|Q|^{1-\tau q/\gamma}C_N^{\tau q/\gamma}$.
+
+\emph{Case $p<2$.} Now $m\ge M_0^{-\tau}\ge M_0^{-1/2}$. For the upper
+bound let $\ell=|\xi-\xi'|$. If $\ell\le a/2$ then $|\xi_s|\ge a/2$ for all
+$s$ and $m\le2a^{-\tau}$. If $\ell>a/2$, let $s_0$ be the parameter of the
+point of the line $\{\xi_s\}$ closest to the origin; then
+$|\xi_s|\ge|s-s_0|\ell\ge|s-s_0|a/2$ and
+\[
+m\le(a/2)^{-\tau}\int_0^1|s-s_0|^{-\tau}ds\le(a/2)^{-\tau}\,\frac{2^\tau}{1-\tau}\le4a^{-\tau}.
+\]
+Thus $m\le4|\nabla u|^{-\tau}$ and, by the same argument in one variable,
+$c\le4|u|^{-\tau}$. Both are finite almost everywhere by \ref{N}, and their
+$L^q$ norms are bounded as before if $\tau q\le\gamma$.
+\end{proof}
+
+\begin{remark}[The hypothesis only concerns exponentially small scales]\label{rem:kappa}
+The proof of Theorem~\ref{thm:cond} uses \ref{Nq} for finitely many
+exponents $q$ depending on $n$ (inspection suggests that any $q>\max\{2,n/2\}$
+is enough; we have not tried to optimize). So \ref{N} can be replaced by the
+much weaker statement: \emph{for some $\kappa>\max\{2,n/2\}$,}
+\[
+\int_Q|\nabla u|^{-\kappa|p-2|}\,dx\le C_N\qquad
+\Big(\text{and }\int_Q|u|^{-\kappa|p-2|}\,dx\le C_N\text{ if }p<2\Big),
+\]
+which follows from
+$\big|\{|\nabla u|<e^{-L/|p-2|}\}\big|\le Ce^{-\kappa'L}$ for all $L\ge0$ and
+some $\kappa'>\kappa$. In other words, what has to be excluded is that the
+gradient of an eigenfunction (and, for $p<2$, the eigenfunction itself) be
+smaller than $e^{-L/|p-2|}$ on a set whose measure does not decay like
+$e^{-\kappa L}$. The scale $e^{-c/|p-2|}$ is the same as in
+Theorem~\ref{thm:weak}(ii), and this is not a coincidence: both come from
+$|\xi|^{p-2}=e^{(p-2)\ln|\xi|}$, which differs from $1$ by a fixed factor only
+where $|\xi|\le e^{-c/|p-2|}$.
+\end{remark}
+
+\subsection{What is known about \ref{N}}
+\emph{Status of the references.} The two preprints of Mercuri
+\cite{Mer26a,Mer26b} were read for this draft (main theorem, Lemmas~2.3
+and~2.4 and Section~4 of \cite{Mer26b}); they are recent and, as far as we
+know, not yet refereed. The statement taken from \cite{DS04} is quoted from
+memory and has to be checked.
+
+\step{The case $p=2$} For a product of sines $e$ in a box one has
+$\int|\nabla e|^{-\gamma}<\infty$ and $\int|e|^{-\gamma}<\infty$ for every
+$\gamma<1$: near a point where $j\ge2$ of the sine factors vanish,
+$e\approx x_1\cdots x_j$ up to a factor, and $|\nabla e|^{-\gamma}$ is
+integrable there if $\gamma<j/(j-1)$; near nondegenerate maxima and minima
+$|\nabla e|\approx|x|$.
+
+\step{Why it is not soft} \ref{N} implies that no eigenfunction (with
+$\lambda<\Lambda$, $p$ close to $2$) has a critical set of positive measure
+and, for $p<2$, that none vanishes on a set of positive measure. So \ref{N}
+is a quantitative unique continuation property, uniform as $p\to2$. In
+dimension $n\ge3$ unique continuation is open even for $p$-harmonic
+functions \cite{GM14}. In the plane, the complex gradient of a $p$-harmonic
+function is quasiregular \cite{Man88}, and Mercuri \cite{Mer26a,Mer26b} has
+recently proved, for every $p>1$, that a nontrivial solution of
+$-\Delta_pu=f(x,u,\nabla u)$ with $|f|\le C(|u|^{p-1}+|\nabla u|^{p-1})$ in a
+planar domain (in particular, an eigenfunction of the $p$-Laplacian) vanishes
+neither on an open set nor to infinite order at a point, and that every point
+of $\Sigma_0=\{u=0,\ \nabla u=0\}$ is an isolated critical point, of index
+$-n$ for some integer $n\ge1$.
+
+\step{The planar mechanism} We describe it for $p\ge2$. Let
+$h=\partial_zu$, $h_p=|h|^{p-2}h$ (the complex stress field) and
+$u_p=|u|^{p-2}u$. On small discs there is a function $v$, $|v|\le1$,
+solution of a Riccati-type equation, such that $R=h_p-v\,u_p$ solves a
+homogeneous Beltrami-type system with bounded coefficients; hence
+$R=F\circ\chi$ with $\chi$ a $K$-quasiconformal homeomorphism, $K=p-1$, and
+$F(\zeta)=(\zeta-\zeta_0)^n\Theta(\zeta)$ near a zero, $\Theta$ continuous
+and nonvanishing \cite[Lemmas~2.3, 2.4]{Mer26b}. At a point
+$z_0\in\Sigma_0$ this gives $|R(z)|\ge c|z-z_0|^{nK}$ and, by a Gronwall
+argument on rays, $|h_p-R|\le\varepsilon(r)C_*|R|$ on $\partial B_r(z_0)$ with
+$\varepsilon(r)\to0$ \cite[Section~4]{Mer26b}. Although it is not stated
+there, the consequence
+\[
+|\nabla u(z)|^{p-1}\ge c\,|z-z_0|^{nK}\quad\text{in }B_{r_0}(z_0),\qquad\text{hence}\qquad
+\int_{B_{r_0}(z_0)}|\nabla u|^{-\gamma}<\infty\ \text{ for }\gamma<\frac{2(p-1)}{nK},
+\]
+is immediate. This is an estimate of the type \ref{N}, at one point of
+$\Sigma_0$ and for one solution; note that $K\to1$ as $p\to2$.
+
+\step{Where the difficulty is located} Assume that the $C^{1,\alpha}$
+estimates of \cite{DiB83,Tol84} hold with constants uniform for $p$ close to
+$2$ (we expect this; after the reflection of \FBS, Lemma~2.1, only interior
+estimates are needed). Then the eigenfunctions $u$ of the cluster of
+$\lambda_k$ converge to $\pm e_k$ in $C^1(\overline Q)$ as $p\to2$, and:
+\begin{itemize}[leftmargin=*]
+\item away from the critical set of $e_k$ there is nothing to prove:
+$|\nabla u|\ge\rho/2$ where $|\nabla e_k|\ge\rho$; in the same way, near the
+part of the nodal set of $e_k$ where $\nabla e_k\ne0$, the estimate for
+$|u|^{-\gamma}$ follows from $|\nabla u|\ge\rho/2$;
+\item near the maxima and minima of $e_k$ the right-hand side
+$\lambda|u|^{p-2}u$ has a sign and is bounded away from zero. This is the
+situation of Damascelli and Sciunzi \cite{DS04}, who prove, for solutions of
+$-\Delta_pu=f(u)$ with $f(u)>0$, that $|\nabla u|^{-(p-1)r}$ is locally
+integrable for every $r<1$ (and use it, as we do, to obtain weighted Sobolev
+inequalities with weight $|\nabla u|^{p-2}$ for the linearized operator). One
+has to check that their constants are uniform as $p\to2$;
+\item what remains is a neighbourhood of the \emph{nodal critical set}
+$\{e_k=0,\ \nabla e_k=0\}$: the points where two or more of the sine factors
+vanish. There the right-hand side degenerates together with the gradient.
+\end{itemize}
+So, modulo checks which look routine, the missing estimate is local:
+
+\begin{quote}
+\emph{Let $e=x_1x_2\,g$ near the origin, with $g$ smooth and $g(0)\ne0$, be a
+solution of $-\Delta e=\lambda e$. Let $u_j\to e$ in $C^1(B_1)$ be solutions
+of $-\Delta_{p_j}u_j=\lambda_j|u_j|^{p_j-2}u_j$ in $B_1$ with $p_j\to2$,
+$\lambda_j\to\lambda$. Show that
+$\int_{B_{1/2}}|\nabla u_j|^{-\kappa|p_j-2|}\,dx$ is bounded for some
+$\kappa>\max\{2,n/2\}$ (and the same for $|u_j|$ if $p_j<2$).}
+\end{quote}
+
+\step{The plane} Let $n=2$ and let $e_k$ be the mode $(i_1,i_2)$. The nodal
+critical set of $e_k$ in $\overline Q$ consists of the corners of $Q$, of the
+feet on $\partial Q$ of the interior nodal lines, and of the crossings of
+interior nodal lines, which exist only if $i_1\ge2$ and $i_2\ge2$.
+\begin{itemize}[leftmargin=*]
+\item[(a)] \emph{Points of $\partial Q$.} After the odd reflection, $u$
+vanishes on the lines containing the sides of $Q$. So each corner is a point
+of $\Sigma_0$ for $u$ itself, and near each foot there is a point of
+$\Sigma_0$, because the normal derivative of $u$ changes sign along the side.
+What is needed is the estimate of the previous paragraph with constants $c$,
+$r_0$ and $n$ which do not depend on $p$ close to $2$ nor on the
+eigenfunction. This looks feasible: $K\to1$, the contraction which produces
+$v$ has uniform constants, and $n=1$ should follow from the stability of the
+index under $C^1$ convergence. It requires a quantitative form of the
+Bers--Nirenberg representation (bounds for $\Theta$ in terms of the bounds of
+the coefficients). \emph{Not checked.}
+\item[(b)] \emph{Interior crossings.} Here the saddle point of $u$ near the
+crossing may sit at a small nonzero level. Then $\Sigma_0$ may be empty near
+the crossing, $R$ vanishes at a point which is not a critical point of $u$,
+and the comparison between $h_p$ and $R$ breaks down at the scales where
+$|u|^{p-1}$ dominates $|R|$. One needs an estimate which is uniform with
+respect to the level of the saddle. We do not know how to do this.
+\end{itemize}
+Consequently, the most accessible case of Conjecture~\ref{conj} seems to be:
+\emph{$n=2$, $p>2$, and $\Lambda\le4\pi^2(a_1^{-2}+a_2^{-2})$}, the eigenvalue
+of the mode $(2,2)$, so that all the modes below $\Lambda$ are of the form
+$(i,1)$ or $(1,i)$ and only (a) occurs. This includes the first open case
+$N=3$ (see below) in every rectangle in which $\lambda_2$ and $\lambda_3$ are
+simple. For $p<2$ one needs in addition the estimate for $|u|^{-\gamma}$ near
+the points of $\Sigma_0$, which does not follow directly from the lower bound
+for the gradient. In dimension $n\ge3$ we know of no technique.
+
+\begin{remark}[What is known unconditionally]
+For $N\le2$, part (i) of Theorem~\ref{thm:cond} holds for every $p$ and every
+domain: $\lambda_1(p)$ is simple and isolated \cite{Ana87,Lin90} and there is
+no eigenvalue between $\lambda_1(p)$ and $\lambda_2(p)$ \cite{AT96}. The
+first open case of Conjecture~\ref{conj} is therefore $N=3$: are all the
+eigenvalues of the $p$-Laplacian close to $\lambda_3$ equal to
+$\lambda_3(p)$? The simplicity of $\lambda_2(p)$ in (ii) is also open.
+\end{remark}
+
+%=====================================================================
+\section{Proof of Theorem~\ref{thm:cond}}
+%=====================================================================
+
+We assume \eqref{S} and \ref{Nq}, and $n\ge2$.
+
+\subsection{Reduction to a uniqueness statement}
+We claim that there is $\delta>0$ such that, for $0<|p-2|<\delta$ and
+$k\le N$,
+\begin{equation}\label{U}\tag{U}
+\begin{minipage}{0.86\textwidth}
+there is exactly one normalized eigenpair $(\lambda,u)$ of the $p$-Laplacian
+in $Q$ with $|\lambda-\lambda_k|\le g_k/2$ and $\int_Que_k\ge0$.
+\end{minipage}
+\end{equation}
+Let us show that \eqref{U} implies the theorem. By \ref{T2}, for $|t|$ small
+and $k\le N$, $\lambda_k(p)$ is an eigenvalue with
+$|\lambda_k(p)-\lambda_k|<g_k/2$; in particular
+$\lambda_1(p)<\dots<\lambda_N(p)<\Lambda$. Conversely, if
+$\lambda\in\sigma_p(Q)$ and $\lambda<\Lambda$ then, by
+Proposition~\ref{prop:struct}(a), $|\lambda-\lambda_k|<g_k/2$ for some
+$k\le N$; choosing normalized eigenfunctions of $\lambda$ and of
+$\lambda_k(p)$ with nonnegative component along $e_k$, \eqref{U} gives
+$\lambda=\lambda_k(p)$. This is (i). If $u$ is a normalized eigenfunction of
+$\lambda_k(p)$, then $|\int ue_k|\ge1-C|t|>0$ by
+Proposition~\ref{prop:struct}(b), and \eqref{U} applied to $\pm u$ gives (ii).
+Finally (iii) is Theorem~\ref{thm:weak}(i).
+
+\subsection{Proof of \eqref{U}}
+The existence was just shown. Suppose that uniqueness fails for a sequence
+$p_n\to2$, $p_n\ne2$. Passing to a subsequence, there are $k\le N$ and, for
+each $n$, normalized eigenpairs $(\lambda_n,u_n)$ and $(\lambda_n',u_n')$ of
+the $p_n$-Laplacian with $|\lambda_n-\lambda_k|,|\lambda_n'-\lambda_k|\le g_k/2$,
+$\int u_ne_k\ge0$, $\int u_n'e_k\ge0$, and
+\[
+v_n:=u_n-u_n'\ne0
+\]
+(if $u_n=u_n'$ then $\lambda_n=\lambda_n'$). We write $t_n=p_n-2$ and
+$m_n,c_n,A_n$ for the functions of Section~\ref{sec:N} associated with
+$u_n,u_n'$.
+
+\step{Step 1: convergence of the coefficients} By \eqref{eq:close},
+$u_n,u_n'\to e_k$ in $H^1_0(Q)$ and
+$\lambda_n,\lambda_n'\to\lambda_k$; by \ref{T1} and the Arzel\`a--Ascoli
+theorem the convergence is also uniform in $\overline Q$. Passing to a
+subsequence, $\nabla u_n,\nabla u_n'\to\nabla e_k$ almost everywhere. The
+sets $\{e_k=0\}$ and $\{\nabla e_k=0\}$ have measure zero. At a point $x$
+where $\nabla u_n(x),\nabla u_n'(x)\to\nabla e_k(x)\ne0$, for $n$ large all
+the points of the segment between $\nabla u_n(x)$ and $\nabla u_n'(x)$ have
+norm between $\frac12|\nabla e_k(x)|$ and $2|\nabla e_k(x)|$, hence
+$m_n(x)\to1$; in the same way $c_n\to1$ wherever $e_k\ne0$. Together with
+\ref{Nq} (applied with $2q$ in place of $q$) and Vitali's theorem this gives,
+for every $q<\infty$,
+\begin{equation}\label{eq:coef}
+m_n\to1,\qquad m_n^{-1}\to1,\qquad c_n\to1\qquad\text{in }L^q(Q),
+\end{equation}
+and by \eqref{eq:A} also $|A_n-I|\le|m_n-1|+|t_n|m_n\to0$ in $L^q(Q)$.
+Moreover, by Lemma~\ref{lem:h}(a) applied to $\eta_p$,
+\begin{equation}\label{eq:unif}
+|u_n'|^{p_n-2}u_n'\to e_k,\qquad
+b_n:=p_n\int_0^1|u_{n,s}|^{p_n-2}u_{n,s}\,ds\to2e_k\qquad\text{uniformly in }\overline Q,
+\end{equation}
+where $u_{n,s}=u_n'+s(u_n-u_n')$.
+
+\step{Step 2: the linearized equation} Subtracting the equations of $u_n$
+and $u_n'$ and using \eqref{eq:A}, for every Lipschitz function $\psi$ in
+$\overline Q$ vanishing on $\partial Q$,
+\begin{equation}\label{eq:lin}
+\int_QA_n\nabla v_n\cdot\nabla\psi=\lambda_n\int_Qc_nv_n\psi+(\lambda_n-\lambda_n')\int_Q|u_n'|^{p_n-2}u_n'\,\psi .
+\end{equation}
+(The eigenvalue equations hold for such $\psi$ because
+$|\nabla u_n|^{p_n-2}\nabla u_n$ is bounded.) Let
+\[
+E_n^2=\int_QA_n\nabla v_n\cdot\nabla v_n+\int_Qv_n^2,\qquad z_n=\frac{v_n}{E_n},\qquad\mu_n=\frac{\lambda_n-\lambda_n'}{E_n}.
+\]
+Here $0<E_n<\infty$, since $v_n\ne0$ and
+$A_n\nabla v_n\cdot\nabla v_n=(\varphi(\nabla u_n)-\varphi(\nabla u_n'))\cdot\nabla v_n$
+is bounded and nonnegative. Thus
+\begin{equation}\label{eq:norm}
+\int_QA_n\nabla z_n\cdot\nabla z_n+\int_Qz_n^2=1 .
+\end{equation}
+
+\step{Step 3: compactness} Fix $s$ with $\frac{2n}{n+2}<s<2$, so that
+$W^{1,s}_0(Q)$ is compactly embedded in $L^r(Q)$ for every
+$r<s^*=\frac{ns}{n-s}$, and $s^*>2$. By \eqref{eq:A} and \eqref{eq:norm},
+$\int m_n|\nabla z_n|^2\le2$, and by H\"older's inequality
+\[
+\int_Q|\nabla z_n|^s\le\Big(\int_Qm_n|\nabla z_n|^2\Big)^{s/2}\Big(\int_Qm_n^{-s/(2-s)}\Big)^{(2-s)/2}\le C
+\]
+by \ref{Nq}. Passing to a subsequence, $z_n\rightharpoonup z$ weakly in
+$W^{1,s}_0(Q)$ and $z_n\to z$ in $L^r(Q)$ for every $r<s^*$, in particular in
+$L^2(Q)$.
+
+\step{Step 4: the limit equation} Take $\psi=e_j$ in \eqref{eq:lin} and
+divide by $E_n$:
+\begin{equation}\label{eq:linz}
+\int_Q\nabla z_n\cdot\nabla e_j+\int_Q(A_n-I)\nabla z_n\cdot\nabla e_j=\lambda_n\int_Qc_nz_ne_j+\mu_n\int_Q|u_n'|^{p_n-2}u_n'\,e_j .
+\end{equation}
+The second term is bounded by
+$\|\nabla e_j\|_\infty\|A_n-I\|_{s'}\|\nabla z_n\|_s\to0$, and
+$c_nz_n\to z$ in $L^1(Q)$ by \eqref{eq:coef}. For $j=k$ the last integral
+tends to $\int e_k^2=1$ by \eqref{eq:unif}, and all the other terms are
+bounded; hence $(\mu_n)$ is bounded and, passing to a subsequence,
+$\mu_n\to\mu$. Since $e_j$ is smooth in $\overline Q$ and vanishes on
+$\partial Q$, $\int\nabla z\cdot\nabla e_j=\lambda_j\int ze_j$. Letting
+$n\to\infty$ in \eqref{eq:linz},
+\[
+(\lambda_j-\lambda_k)\int_Qze_j=\mu\,\delta_{jk}\qquad\text{for all }j\ge1 .
+\]
+Therefore $\mu=0$, and $z\in L^2(Q)$ is orthogonal to every $e_j$ with
+$j\ne k$: $z=\beta e_k$.
+
+\step{Step 5: $z=0$} Since $\int|u_n|^{p_n}=\int|u_n'|^{p_n}=1$ and
+$|a|^p-|a'|^p=p\int_0^1|a_s|^{p-2}a_s\,ds\,(a-a')$ with $a_s=a'+s(a-a')$, we
+have $\int b_nv_n=0$, that is, $\int b_nz_n=0$. By \eqref{eq:unif},
+$0=2\int e_kz=2\beta$. Hence $z_n\to0$ in $L^r(Q)$ for every $r<s^*$.
+
+\step{Step 6: contradiction} Take $\psi=v_n$ in \eqref{eq:lin} and divide by
+$E_n^2$:
+\[
+\int_QA_n\nabla z_n\cdot\nabla z_n=\lambda_n\int_Qc_nz_n^2+\mu_n\int_Q|u_n'|^{p_n-2}u_n'\,z_n .
+\]
+The last term tends to $0$ because $(\mu_n)$ is bounded and $z_n\to0$ in
+$L^2$. For the first, choose $r\in(2,s^*)$ and $q=r/(r-2)$; then
+$\int c_nz_n^2\le\|c_n\|_q\|z_n\|_r^2\to0$. So both terms of the left-hand
+side of \eqref{eq:norm} tend to $0$, a contradiction. This proves \eqref{U}
+and Theorem~\ref{thm:cond}. \qed
+
+\begin{remark}
+(i) The argument is a compactness argument, so it gives no estimate of
+$\delta(\Lambda)$. Heuristically one expects
+$\delta(\Lambda)\approx\min_{k\le N}(\lambda_{k+1}-\lambda_k)/\Lambda$, the
+value of $|p-2|$ at which the lines $\lambda_k+(p-2)G(e_k)$ start to cross.
+(ii) The box is used through \ref{T1} (uniform Lipschitz bound), \ref{T2}
+and the fact that $e_k$ and $\nabla e_k$ vanish only on null sets. The same
+proofs work in any domain where \ref{T1} holds; \ref{T2} can then be replaced
+by the continuity of $p\mapsto\lambda_k(p)$ \cite{Par11,DM15}. (iii) For a
+multiple eigenvalue $\lambda^*$ the same linearization, around a nondegenerate
+critical point $v$ of $G|_{S_V}$, should give, under \ref{N}, local
+uniqueness of the branch of eigenpairs through $(\lambda^*,v)$. This would
+turn Theorem~\ref{thm:slopes} into a complete description of the spectrum
+near $\lambda^*$ when $G|_{S_V}$ is a Morse function. We have not worked this
+out.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem[FBS]{FBS} J.~Fern\'andez Bonder, A.~Salort,
+\emph{Non-Ljusternik--Schnirelmann eigenvalues of the Dirichlet $p$-Laplacian
+in $n$ space dimensions}, draft (\texttt{articulo.tex} in this repository).
+
+\bibitem{Ana87} A.~Anane, \emph{Simplicit\'e et isolation de la premi\`ere
+valeur propre du $p$-laplacien avec poids}, C.~R. Acad. Sci. Paris S\'er.~I
+Math. \textbf{305} (1987), 725--728.
+
+\bibitem{AT96} A.~Anane, N.~Tsouli, \emph{On the second eigenvalue of the
+$p$-Laplacian}, in: Nonlinear Partial Differential Equations (F\`es, 1994),
+Pitman Res. Notes Math. Ser. \textbf{343}, Longman, 1996, 1--9.
+
+\bibitem{DS04} L.~Damascelli, B.~Sciunzi, \emph{Regularity, monotonicity and
+symmetry of positive solutions of $m$-Laplace equations}, J. Differential
+Equations \textbf{206} (2004), 483--515. \emph{(Quoted from memory.)}
+
+\bibitem{DM15} M.~Degiovanni, M.~Marzocchi, \emph{On the dependence on $p$ of
+the variational eigenvalues of the $p$-Laplace operator}, Potential Anal.
+\textbf{43} (2015), 593--609.
+
+\bibitem{DiB83} E.~DiBenedetto, \emph{$C^{1+\alpha}$ local regularity of weak
+solutions of degenerate elliptic equations}, Nonlinear Anal. \textbf{7}
+(1983), 827--850.
+
+\bibitem{GM14} S.~Granlund, N.~Marola, \emph{On the problem of unique
+continuation for the $p$-Laplace equation}, Nonlinear Anal. \textbf{101}
+(2014), 89--97. \href{https://arxiv.org/abs/1105.1241}{arXiv:1105.1241}.
+
+\bibitem{Lin90} P.~Lindqvist, \emph{On the equation
+$\operatorname{div}(|\nabla u|^{p-2}\nabla u)+\lambda|u|^{p-2}u=0$}, Proc.
+Amer. Math. Soc. \textbf{109} (1990), 157--164; Addendum, ibid. \textbf{116}
+(1992), 583--584.
+
+\bibitem{Man88} J.~J.~Manfredi, \emph{$p$-harmonic functions in the plane},
+Proc. Amer. Math. Soc. \textbf{103} (1988), 473--479.
+
+\bibitem{Mer26a} C.~Mercuri, \emph{Unique continuation, nonexistence and
+bubbling for the critical $p$-Laplace equation in the plane}, preprint (2026).
+\href{https://arxiv.org/abs/2609.34204}{arXiv:2609.34204}.
+
+\bibitem{Mer26b} C.~Mercuri, \emph{Unique continuation, nonexistence and
+bubbling for the critical $p$-Laplace equation II: the degenerate elliptic
+case and higher dimensions}, preprint (2026).
+\href{https://arxiv.org/abs/2611.06694}{arXiv:2611.06694}.
+
+\bibitem{Par11} E.~Parini, \emph{Continuity of the variational eigenvalues of
+the $p$-Laplacian with respect to $p$}, Bull. Aust. Math. Soc. \textbf{83}
+(2011), 376--381.
+
+\bibitem{Tol84} P.~Tolksdorf, \emph{Regularity for a more general class of
+quasilinear elliptic equations}, J. Differential Equations \textbf{51} (1984),
+126--150.
+
+\end{thebibliography}
+
+\end{document}
