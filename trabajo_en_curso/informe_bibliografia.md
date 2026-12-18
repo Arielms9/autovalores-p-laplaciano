@@ -264,3 +264,35 @@ individual. Los PDF no se guardan en el repositorio.
   cruzadas coincidentes, no del original.
 - El rastreo de "trabajos que citan" se hizo sin índice de citas (búsqueda web
   y arXiv): puede haber omisiones.
+
+---
+
+## 8. Addenda (18/12/2026, tarde): lectura de los cinco PDF subidos
+
+Leídos por mí directamente (los PDF no se copian al repositorio).
+
+| PDF | Qué se confirmó | Consecuencia |
+|---|---|---|
+| Damascelli–Sciunzi, JDE 206 (2004) 483–515 | **[verificado, pp. 1–22]** Enunciados: Teorema 1.1 / 2.2 (estimación con peso de las derivadas segundas, `∫ |Du|^{m-2-β} |D²u|² |x-y|^{-γ} < C`, `β < 1`, para soluciones positivas con `f` localmente Lipschitz en `(0,∞)`; las constantes dependen de la solución) y Teorema 2.3 (`∫ |Du|^{-(m-1)r} |x-y|^{-γ} ≤ C`, `r < 1`, si además `f(s) > 0`). La demostración son dos funciones test: `G_ε(u_i)|u_i|^{-β}φ` en la ecuación linealizada y `φ/(|Du|^{m-1}+ε)^r` en la ecuación. | La cita "de memoria" del borrador era correcta. El argumento es local y sus constantes **son uniformes en `p ∈ [3/2,3]`** si se sigue la cuenta: es el Lema `lem:DS` del borrador nuevo (con `γ = 0`, sin el núcleo `|x-y|^{-γ}`). No usa la positividad de `u`, solo que el lado derecho sea Lipschitz y esté lejos de cero. |
+| Sciunzi, CCM 16 (2014) 1450013 | Teoremas 1.1, 2.1, 3.1: versión con fuente que se anula (`−Δ_p u = f(x)`, condición `(I_μ)`), local, con constantes que dependen de `u` y del punto crítico. | No da uniformidad en `p`; no se usa. |
+| Serrin, Acta Math. 111 (1964) 247–302 | **[verificado, pp. 247–251 y Teorema 1]** El Teorema 1 es la acotación local de soluciones débiles de `div A(x,u,u_x) = B(x,u,u_x)` bajo (6)–(7) (`α < n`) u (8) (`α = n`). | La cita de `articulo.tex` (prueba del Lema 2.2, caso `p ≤ n`) es correcta; se puede precisar "Theorem 1". |
+| Bojarski, Report 118 (Jyväskylä, 2009) | Teorema 4.4: toda solución generalizada de la ecuación (4.6) se escribe `w = f(χ(z)) e^{φ(z)}` con `f` analítica, `χ` homeomorfismo solución de la Beltrami, y `φ` Hölder con `‖φ_z‖_{L^p}`, `‖φ_{\bar z}‖_{L^p}` acotadas **independientemente de la solución**. | Es la forma cuantitativa del principio de similitud que pedía la Ruta I. Ya no hace falta: la Ruta I quedó reemplazada (ver abajo). |
+| Archivo `804823.pdf` | **No es** Anane–Tsouli 1996 (Pitman 343), sino Anane–Tsouli, *On a nonresonance condition between the first and the second eigenvalues for the p-Laplacian*, IJMMS 26:10 (2001) 625–634. Cita al de 1996 como referencia [4] para "a variational characterization of λ₂". | El enunciado exacto del trabajo de 1996 sigue sin verse (lo citamos en el artículo y en el borrador para "no hay autovalores entre λ₁(p) y λ₂(p)"). Prioridad baja. |
+
+### Qué cambió con esta lectura
+
+Al seguir la demostración de Damascelli–Sciunzi se ve que, lejos del conjunto
+nodal, su estimación es todo lo que hace falta y es uniforme en `p`. Lo que
+quedaba, los puntos críticos nodales de `e_k`, se resuelve **en dimensión 2**
+con la Ruta II llevada hasta el final (mejora de aproximación por compacidad,
+iterada en escalas, con una regla de parada cuando el lado derecho
+`λ|u(x_c)|^{p-2}u(x_c)` pasa a dominar; debajo de esa escala vuelve a valer
+Damascelli–Sciunzi). No se usa continuación única ni los preprints de
+Mercuri. Está escrito en la sección "Proof of (N) in the plane" de
+`borrador_conjetura_local.tex`: **(N) vale en el plano, para los dos signos
+de `p − 2`, y con eso la conjetura local positiva queda demostrada en
+rectángulos** (módulo la revisión de la demostración). En `n ≥ 3` (N) sigue
+abierta (Observación `rem:n3` del borrador).
+
+Las secciones 3 y 4 de este informe (Ruta I, Ruta II, orden de trabajo)
+quedan como registro histórico.
