@@ -30,10 +30,11 @@ Archivos:
   actualización al final de la sección de problemas abiertos.
 - `trabajo_en_curso/` — material no revisado por los autores: nota de ideas (dominios con simetría, dominios
   genéricos); borrador `borrador_conjetura_local.tex` (conjetura local positiva: pendientes = valores críticos de G,
-  racimos exponencialmente delgados, teorema condicional bajo la hipótesis (N) en toda dimensión, y **demostración
-  de (N) en dimensión 2**, con lo cual la conjetura queda demostrada en rectángulos; en dimensión ≥ 3 sigue
-  abierta); informe de la revisión bibliográfica (`informe_bibliografia.md`, con los informes individuales en
-  `revision_bibliografica/`); informes de dos revisores automáticos sobre las demostraciones del borrador
+  racimos exponencialmente delgados, teorema condicional en dominios generales de dimensión `n` bajo (S) y la
+  hipótesis (N) —no degeneración de *una* autofunción por racimo—, y **demostración de (N) en cajas de cualquier
+  dimensión**, con lo cual la conjetura queda demostrada en cajas; apéndice con el argumento plano sin simetría);
+  informe de la revisión bibliográfica (`informe_bibliografia.md`, con los informes individuales en
+  `revision_bibliografica/`); informes de revisores automáticos sobre las demostraciones del borrador
   (`revision_demostracion/`); y el script del barrido numérico.
 - `autovalores_p_laplaciano.tex` — fuente LaTeX (compila con `pdflatex`, dos pasadas).
 - `autovalores_p_laplaciano.pdf` — versión compilada.

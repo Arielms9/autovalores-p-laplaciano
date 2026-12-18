@@ -1,0 +1,13 @@
+/tmp/claude-0/s/479549381670/scratchpad/v4/refB/check_NNq.py:14: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  val, err = integrate.quad(f, 0, 1, points=pts, limit=400)
+sup of (1/m) a^tau  for p>2 (claimed <= 8): 1.6750380246272567
+sup of m a^tau      for p<2 (claimed <= 4): 2.4112811295912486
+sup of c a^tau, n=1 for p<2 (claimed <= 4): 1.2066283954148755
+tau 0.1  m a^tau at xi'=-xi: 1.1111111111111112   bound used in text 4^tau/(1-tau) = 1.2763315055522613
+tau 0.3  m a^tau at xi'=-xi: 1.4285714285714286   bound used in text 4^tau/(1-tau) = 2.16530938072914
+tau 0.5  m a^tau at xi'=-xi: 2.0   bound used in text 4^tau/(1-tau) = 4.0
+upart exponents OK: p*theta/(1-theta)=gamma and beta*theta>=gamma/8 on p in [3/2,3], gamma in (0,1]
+theta_t(sqrt s)^2 increasing & concave on (0,K^2 e^-4]: OK; and 4 M0^2 <= K^2 e^-4: True

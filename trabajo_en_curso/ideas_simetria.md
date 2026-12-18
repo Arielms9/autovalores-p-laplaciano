@@ -316,3 +316,26 @@ de "caso más accesible: `p > 2`, por debajo del modo `(2,2)`" quedó superado.
 Pendiente: dimensión `n ≥ 3` (cruces interiores de hiperplanos nodales) y
 otros dominios planos (hace falta la versión del lema de iteración hasta el
 borde, sin reflexión).
+
+**Actualización (18/12/2026, noche).** Cuarta versión del borrador (24 páginas):
+
+- El teorema condicional está ahora en un dominio Lipschitz acotado de `R^n`
+  con cota Lipschitz uniforme de las autofunciones (propiedad (L); vale en
+  cajas), bajo (S) y (N).
+- (N) quedó debilitada: alcanza con que **una** autofunción de cada racimo
+  cumpla `∫|∇u|^{-γ} ≤ C` uniforme en `p` (la demostración compara cualquier
+  otra con esa, y los coeficientes del linealizado se controlan con el máximo
+  de los dos gradientes); la parte sobre `|u|` sale de la del gradiente.
+- En **cajas de cualquier dimensión** (N) está demostrada tomando la
+  reflejada impar de la primera autofunción de la subcaja: la imparidad fija
+  el perfil `y_1⋯y_j` en todas las escalas y el nivel crítico es cero, así
+  que no hay regla de parada; inducción en `j` para las caras de codimensión
+  menor. La conjetura local vale entonces en cajas, en toda dimensión, y las
+  autofunciones tienen el mismo conjunto nodal que las del laplaciano.
+- Corrección al enunciado de la conjetura: hay que pedir que sean simples los
+  autovalores del laplaciano **menores o iguales** que `Λ` (contraejemplo con
+  `Λ = 35π²/8` en el rectángulo del artículo, para `p < 2`).
+- Pendiente: dominios sin estructura de reflexión (ahí (N) vuelve a ser
+  continuación única cuantitativa; en el plano, el apéndice da el modelo para
+  la estimación interior, falta el borde); verificar (L) en dominios
+  `C^{1,α}`; constantes no efectivas.

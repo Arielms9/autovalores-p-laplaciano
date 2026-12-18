@@ -1,0 +1,18 @@
+=== dimension 2: G_Q(mode) vs G_{Q'}(1,1) ===
+sides=[1.3 1. ], mode=(2, 1): G_Q=51.41442  G_Q'=51.41439  diff=+2.16e-05  lam/pi^2=3.36686 (R2 check 3.36686)
+sides=[1.3 1. ], mode=(1, 2): G_Q=80.76359  G_Q'=80.76351  diff=+7.99e-05  lam/pi^2=4.59172 (R2 check 4.59172)
+sides=[1.633 1.   ], mode=(3, 1): G_Q=73.56208  G_Q'=73.56215  diff=-7.44e-05  lam/pi^2=4.37500 (R2 check 4.37500)
+sides=[1.633 1.   ], mode=(1, 2): G_Q=77.28261  G_Q'=77.28253  diff=+7.73e-05  lam/pi^2=4.37500 (R2 check 4.37500)
+sides=[1.7 0.9], mode=(3, 2): G_Q=155.92315  G_Q'=155.92315  diff=-2.35e-06  lam/pi^2=8.05246 (R2 check 8.05246)
+=== dimension 3 ===
+sides=(1.3, 1.0, 0.8), mode=(2, 1, 1): G_Q=78.27788  G_Q'=78.27744  diff=+4.40e-04
+sides=(1.3, 1.0, 0.8), mode=(2, 2, 1): G_Q=144.88612  G_Q'=144.88349  diff=+2.63e-03
+sides=(1.5, 1.1, 0.7), mode=(3, 2, 2): G_Q=334.17078  G_Q'=334.16197  diff=+8.81e-03
+=== FBS case A: a^2=8/3, values of G (compare Table: 77.28253, 73.56215) ===
+mode (1, 2): G = 77.28253, lambda/pi^2 = 4.37500
+mode (3, 1): G = 73.56215, lambda/pi^2 = 4.37500
+=> G(mode (3,1)) > 0: for p<2 the non-LS reflection eigenvalue mu(p)=35pi^2/8+(p-2)G+o lies BELOW 35pi^2/8.
+=== 1D: d/dp lambda_k(p) at p=2 vs G(sin k pi x) on (0,1) ===
+k=1: d lambda_k/dp = 11.298031, G = 11.298027
+k=2: d lambda_k/dp = 72.556478, G = 72.556461
+k=3: d lambda_k/dp = 199.268098, G = 199.268060
