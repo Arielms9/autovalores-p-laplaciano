@@ -239,3 +239,56 @@ Consecuencias, si esto aguanta:
   dimensión finita rigurosa (no hay Lyapunov–Schmidt para el `p`-Laplaciano).
 - En un dominio genérico fijo y un autovalor fijo, cabría esperar que el
   fenómeno **no** llegue hasta `p = 2`.
+
+## 7. Conjetura local positiva (18/12/2026; esquema, sin escribir en detalle)
+
+Conjetura. Sea `Q` una caja (o un dominio regular) y `Λ` tal que todos los
+autovalores del Laplaciano por debajo de `Λ` son **simples**. Entonces existe
+`δ(Λ) > 0` tal que, si `|p-2| < δ`, todo autovalor `λ < Λ` del `p`-Laplaciano
+es LS.
+
+- La hipótesis de simplicidad es necesaria: en `R_a` con `a² = 8/3` el
+  Teorema 1.2 da un autovalor no LS cerca de `35π²/8` para todo `p ≠ 2`
+  cercano a 2.
+
+Versión débil, que parece salir con lo que ya está en el artículo. Sea
+`(λ, u)` un autopar con `λ < Λ`, `‖u‖_p = 1`. Por el Lema 2.2 (con `f = 0`),
+`‖∇u‖_∞ ≤ M` uniforme en `p`. Como `|s^{p-1} - s| ≤ C|p-2|` para `s ∈ [0, M]`,
+
+`|⟨(-Δ - λ)u, ψ⟩| ≤ C |p-2| ‖ψ‖_{H^1}` para toda `ψ`.
+
+1. Localización: descomponiendo `u` en la base de autofunciones y probando
+   con `ψ = u_+ - u_-` (partes por encima y por debajo de `λ`), sale que `λ`
+   está a distancia `O(|p-2|)` del espectro lineal.
+2. Cerca de `λ*` simple con autofunción `e`: `u = αe + r`, `r ⊥ e`. La misma
+   prueba con `ψ = r_+ - r_-` da `‖r‖_{H^1} ≤ C|p-2|`; con `ψ = e`,
+   `|λ - λ*| ≤ C|p-2|`.
+3. Desarrollo: `λ = R_p(u) = R_2(u) + ∫_2^p ∂_r R_r(u) dr`, con
+   `R_2(u) - λ* = O(‖r‖²)` y `|G(u) - G(e)| ≤ C ω(‖u - e‖_{H^1})`
+   (log-Lipschitz y Jensen). Resultado:
+   `λ = λ* + (p-2) G(e) + O((p-2)² |ln|p-2||)`.
+
+Conclusión de la versión débil: por debajo de `Λ` y para `|p-2| < δ`, todo
+autovalor está a distancia `O((p-2)² |ln|p-2||)` de algún `λ_k(p)`.
+
+Refinamiento esperado: para dos autopares cercanos al mismo `(λ*, e)`, la
+diferencia `D = ‖u - u'‖_{H^1}` cumple `D ≤ C|p-2| ω(D)`, con
+`ω(s) = s(1 + |ln s|)`, lo que da `D ≤ exp(-c/|p-2|)` y lo mismo para
+`|λ - λ'|`. No da `D = 0`.
+
+Qué falta para la unicidad exacta: una linealización Lipschitz. La derivada
+de `ξ ↦ |ξ|^{p-2} ξ - ξ` es `(p-2)(ln|ξ| + …)`, no acotada en `ξ = 0`, así
+que hay que controlar los puntos críticos de las autofunciones del
+`p`-Laplaciano (integrabilidad de `|∇u|^{-γ}` con `γ` chico, uniforme en
+`p`). Lejos del conjunto nodal hay estimaciones tipo Damascelli–Sciunzi;
+cerca de los cruces nodales no conozco nada, y el tema toca la continuación
+única para el `p`-Laplaciano, que está abierta. **Referencias sin verificar.**
+
+Subproducto para autovalores múltiples (heurístico): proyectando la misma
+identidad sobre `V`, la parte principal `v ∈ V` de cualquier autofunción
+cercana es, a primer orden, un punto crítico de `G` en la esfera de `V`, y la
+pendiente de la rama es el valor crítico. Es decir: las pendientes posibles
+en `λ*` serían los valores críticos de `G|_{S_V}`. En el caso A son tres:
+el máximo (`v_1`), un máximo local (`v_2`, la rama no LS) y el mínimo.
+Sugiere la versión general de la conjetura: todo es LS cerca de `λ*` si y
+solo si los valores críticos de `G` en `S_V` son los minimax.
