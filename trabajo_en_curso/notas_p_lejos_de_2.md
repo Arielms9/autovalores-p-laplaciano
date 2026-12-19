@@ -303,6 +303,39 @@ de 2 (puede haber bifurcaciones secundarias antes), ni si la cota por
 restricciones lineales es lo bastante fina lejos de 2 (cerca de 2 lo es a
 primer orden). Lo primero es una exploración numérica, sin certificar nada.
 
+### Exploración numérica en el rectángulo (A), `2 < p ≤ 4` (19/12/2026)
+
+Punto flotante, Galerkin con base de senos, **nada certificado**. Scripts en
+`exploracion_p4/`. Rectángulo `(0, √(8/3)) × (0, 1)`; `μ_31` y `μ_12` son los
+primeros autovalores de las celdas de los modos `(3,1)` y `(1,2)`.
+
+| `p` | cota sup. de `λ_3` | `μ_31` | estimación de la cota inf. de `λ_4` | `μ_12` |
+|---|---|---|---|---|
+| 2,2 | 60,12 | 60,45 | 61,53 | 61,53 |
+| 2,5 | 97,59 | 98,84 | 103,5 | 103,4 |
+| 3 | 212,2 | 218,8 | 240,9 | 240,3 |
+| 4 | 940,1 | 1010,5 | ≈ 1212–1220 | 1224,7 |
+
+- Columna 2: máximo del cociente de Rayleigh en la esfera de un subespacio
+  de dimensión 3 (`cotas.py` para 2,2 y 2,5; subespacio optimizado con
+  `subespacio.py` para 3 y 4). Es una cota superior genuina de `λ_3`, salvo
+  redondeo y salvo que el máximo en la esfera esté bien localizado.
+- Columna 4: mínimo numérico del cociente con tres restricciones lineales
+  (dualidad con las dos primeras autofunciones y ortogonalidad `L²` con la
+  reflejada `(3,1)`). **No es una cota**: es un mínimo local hallado desde
+  varios arranques en una base truncada. Baja al refinar la base (1274,
+  1238, 1227, 1220 para bases de 96 a 704 funciones, `estabilidad_c4.py`) y
+  parece estabilizarse unos 12 por debajo de `μ_12`.
+- Entre las ramas reflejadas no hay cruces en `(2, 4]` cerca de estos
+  niveles (`ramas.py`): en `p = 4` valen 95, 284, 1011, 1226, 1521, …
+- Con el subespacio ingenuo `span{Φ_11, Φ_21, modo mixto}` la cota superior
+  de `λ_3` falla para `p ≥ 3,5`; hay que optimizar el subespacio.
+
+Lectura: en `p = 4` el orden `λ_3 < μ_31 < λ_4` se mantiene numéricamente,
+con margen de un 7 % por abajo y un 20 % por arriba. La parte que parecía
+difícil (cota inferior de `λ_4`) es la que tiene más margen. El programa de
+demostración asistida en `p = 4` parece viable.
+
 Para "todo es LS bajo `Λ`" cerca de `2k` haría falta el espectro completo en
 `2k`, y ahí la estructura polinomial solo ofrece una esperanza (reducción de
 Lyapunov–Schmidt con el desarrollo finito), no un camino claro.
