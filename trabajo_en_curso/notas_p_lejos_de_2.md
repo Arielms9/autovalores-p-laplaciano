@@ -17,13 +17,22 @@ memoria, ver la lista al final), **[heurístico]** o **[conjetura]**.
 
 ## 1. Existencia de no LS
 
-- **[demostrado]** Bobkov (Teorema 1.1): para `p > 2` cerca de 2 y
-  rectángulos `R_a`, `1 < a < a*(p)`, uno de los dos autovalores reflejados
-  `λ_v`, `λ_h` no es LS. En esos rectángulos el espectro bajo del laplaciano
-  es simple.
-- **[demostrado]** Nuestro artículo: dominios fijos (dos rectángulos con
-  degeneración accidental, cajas en toda dimensión) con un autovalor no LS
-  identificado para todo `p ≠ 2` en `(2 − δ, 2 + δ)`.
+- **[demostrado]** Bobkov (Teorema 1.1), **solo en `n = 2`**: para `p > 2`
+  cerca de 2 y rectángulos `R_a`, `1 < a < a*(p)`, uno de los dos
+  autovalores reflejados `λ_v`, `λ_h` no es LS (no dice cuál). En esos
+  rectángulos el espectro bajo del laplaciano es simple.
+- **[demostrado]** Nuestro artículo, **en toda dimensión `n ≥ 2`**: dominios
+  fijos (dos rectángulos con degeneración accidental, y cajas en cada
+  dimensión) con un autovalor no LS identificado, para todo `p ≠ 2` en
+  `(2 − δ, 2 + δ)`, a ambos lados de 2.
+
+Diferencias con Bobkov, para la introducción del paper: dimensión (`n = 2`
+contra `n ≥ 2`); dominio fijo contra dominio que depende de `p`; ambos lados
+de 2 contra solo `p > 2`; autovalor no LS identificado contra "uno de dos".
+Lo que Bobkov tiene y nosotros no: un no LS en un dominio cuyo espectro bajo
+del laplaciano es simple. Eso hoy existe solo en el plano; la versión con
+dos parámetros de la sección 4 lo daría con nuestra técnica, y habría que
+ver si pasa a `n ≥ 3`.
 - **[conjetura]** Para todo `p ≠ 2` hay autovalores no LS (al menos en
   cajas). No está demostrado para ningún `p` lejos de 2, ni se espera que el
   autovalor no LS sea siempre la misma rama.
