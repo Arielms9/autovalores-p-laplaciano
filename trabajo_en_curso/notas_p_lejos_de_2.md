@@ -336,6 +336,24 @@ con margen de un 7 % por abajo y un 20 % por arriba. La parte que parecía
 difícil (cota inferior de `λ_4`) es la que tiene más margen. El programa de
 demostración asistida en `p = 4` parece viable.
 
+**Actualización (19/12/2026, más tarde): estado de la demostración asistida.**
+Detalle completo, lemas y bitácora de intentos en `demostracion_p4/NOTAS.md`.
+
+- **Certificado** (aritmética racional exacta): `λ_3(4) < (1907/200)π⁴ ≈ 928.80`
+  (subespacio de dimensión 3 de polinomios de senos con coeficientes enteros) y
+  `μ_31 ≥ 934.12` (campo dual separable, lema tipo Barta). Luego
+  `λ_3(4) < μ_31` en `p = 4`: el tercer autovalor LS queda estrictamente debajo
+  de las dos ramas puras, y `μ_31` es no LS si y solo si `λ_4(4) > μ_31`.
+- **Abierto**: `λ_4(4) > μ_31`. La frase de arriba ("tiene más margen, parece
+  viable") era optimista: margen numérico hay, pero no hay todavía un método
+  riguroso. Reducción nueva ("bracketing balanceado"): `λ_4(4) ≥ min ν_i`, con
+  `ν_i` el ínfimo del cociente en cada una de tres franjas entre funciones cuyas
+  partes positiva y negativa tienen igual masa `L⁴` (un problema de dos fases /
+  Fučík por franja). Numéricamente `min ν_i ≈ 16K = 1168.9 > μ_31 ≈ 1010.5`
+  con franja central de ancho 0.25–0.35. Falta la cota inferior rigurosa de
+  esos dos problemas de dos fases; la relajación anisotrópica por rebanadas no
+  alcanza (pierde el término cruzado `2u_x²u_y²`).
+
 Para "todo es LS bajo `Λ`" cerca de `2k` haría falta el espectro completo en
 `2k`, y ahí la estructura polinomial solo ofrece una esperanza (reducción de
 Lyapunov–Schmidt con el desarrollo finito), no un camino claro.

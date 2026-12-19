@@ -1,0 +1,209 @@
+# Demostración asistida en `p = 4` — estado y bitácora
+
+*Notas de trabajo (19/12/2026). Nada de esto fue revisado por una persona.
+"Certificado" quiere decir: un lema demostrado en papel (más abajo) más una
+verificación finita hecha en aritmética racional exacta por los scripts de
+esta carpeta. "Numérico" quiere decir punto flotante, sin control de error.*
+
+Rectángulo (A): `R = (0,a) × (0,1)`, `a = √(8/3)` (o sea `1/a² = 3/8`).
+`λ_k(4)` = autovalores LS del 4-laplaciano Dirichlet en `R`.
+`μ_31 = λ_1(4; (0,a/3)×(0,1))`: autovalor de `R` por reflexión (rama pura (3,1)).
+`K = 3π⁴/4 ≈ 73.06` es el primer autovalor 1D del 4-laplaciano en `(0,1)`.
+
+**Objetivo.** `λ_3(4) < μ_31 < λ_4(4)`, que da un autovalor no LS en `p = 4`
+(lejos de 2) y, por continuidad de `λ_k(p)` y de `μ_31(p)` en `p`, en un
+entorno de `p = 4`.
+
+## Estado en una tabla
+
+| pieza | enunciado | estado |
+|---|---|---|
+| (I) | `λ_3(4) < (1907/200) π⁴ ≈ 928.80` | **certificado** |
+| (II) | `μ_31 ≥ 934.123974 > (1907/200) π⁴` | **certificado** |
+| (I)+(II) | `λ_3(4) < μ_31` | **certificado** |
+| (III) | `λ_4(4) > μ_31` | abierto; reducción nueva + evidencia numérica (abajo) |
+
+Valores numéricos de referencia: `μ_31 ≈ 1010.5`, `μ_12 ≈ 1225`,
+`λ_4(4) ≈ 1212–1225` (estimado), mejor cota superior de `λ_3(4)` ≈ 928.4.
+
+Consecuencia ya certificada: en `p = 4` el tercer autovalor LS está
+estrictamente por debajo de las dos ramas puras `μ_31 < μ_12` que nacen del
+autovalor doble de `p = 2`; su autofunción no es ninguna de las dos
+autofunciones reflejadas. Además `μ_31` es no LS **si y solo si**
+`λ_4(4) > μ_31` (porque ya sabemos `μ_31 > λ_3(4)`).
+
+## Pieza (I): cota superior de `λ_3(4)`
+
+*Lema.* Si `V ⊂ W_0^{1,4}(R)` es un subespacio de dimensión 3, entonces
+`λ_3(4) ≤ sup_{V∖0} R_4`. (La esfera de `V` tiene género 3.)
+
+Para polinomios de senos `u = Σ c_{mn} sin(mπx/a) sin(nπy)` con `c_{mn}`
+enteros y `1/a²` racional, `R_4(u)/π⁴` es un número **racional** calculable
+exactamente (productos de senos = polinomios de cosenos, ortogonalidad):
+`exacto.py`. Para `V = span{u_1,u_2,u_3}`, `c·D(s) − N(s)` es una forma
+cuártica en `s ∈ R³` con coeficientes racionales; `certifica.py` prueba que
+es `> 0` en la superficie del cubo `max|s_i| = 1` por subdivisión adaptativa
+con cotas de Taylor exactas (fracciones, sin redondeo).
+
+- Subespacio: `subespacio_16x10.json` (tres funciones, modos `m ≤ 16`,
+  `n ≤ 10`, coeficientes enteros = redondeo ×10⁵ de un subespacio optimizado
+  numéricamente con `../exploracion_p4/subespacio.py`).
+- `python3 certificado_I.py 1907/200` → `certified: True` (539 cajas, 0.1 s).
+  También pasa con `c = 2383/250 = 9.532`; el supremo numérico es 9.53088.
+- Bases más chicas dan cotas peores (12×8: ≈ 940.1); tres arranques
+  distintos en 16×10 convergen al mismo 928.41–928.43.
+
+## Pieza (II): cota inferior de `μ_31`
+
+*Lema dual (tipo Barta).* Sea `D` abierto acotado y `τ` un campo Lipschitz en
+`D` con `div τ − 3|τ|^{4/3} ≥ m` c.t.p. Entonces `λ_1(4; D) ≥ m`.
+*Dem.* Para `u ∈ C_c^∞(D)`: `∫ div τ · u⁴ = −4∫ u³ τ·∇u ≤ ∫|∇u|⁴ + 3∫|τ|^{4/3}u⁴`
+(Young: `4ab ≤ a⁴ + 3b^{4/3}`). ∎ (La igualdad se alcanza con
+`τ = −|∇φ|²∇φ/φ³`, `φ` primera autofunción; ese campo explota en el borde,
+pero para cotas inferiores alcanza con campos acotados.)
+
+*Campos separables.* En la celda `(0,L_1)×(0,1)`, `L_1 = a/3`, tomar
+`τ = (α(x), β(y))` con `α' = Φ_1(α)`, `β' = Φ_2(β)`, `α(L_1/2) = 0`,
+`β(1/2) = 0`, `Φ_i > 0` pares. Entonces `div τ = Φ_1(α)+Φ_2(β)` y alcanza con
+
+ (a) `Φ_1(s) + Φ_2(t) − m ≥ 3(s²+t²)^{2/3}` para `0 ≤ s,t ≤ G`;
+ (b) `∫_0^G ds/Φ_1 ≥ L_1/2` y `∫_0^G dt/Φ_2 ≥ 1/2` (el campo queda definido
+     y acotado por `G` en toda la celda).
+
+Con `Φ_i` lineales a trozos sobre nodos `0 = g_0 < … < g_n = G`, el lado
+izquierdo de (a) menos el derecho es **cóncavo** en cada celda de la grilla
+(afín menos convexa), así que (a) se reduce a los pares de nodos, y ahí es la
+desigualdad entre racionales `D³ ≥ 27(g_i²+g_j²)²`, `D = P_i+Q_j−m ≥ 0`.
+Para (b), en cada celda `∫ = Δ·ln(1+x)/(lo·x) ≥ Δ(6+3x)/(lo(6+6x+x²))`
+(el aproximante de Padé [2/2] de `ln(1+x)` es cota inferior para `x ≥ 0`:
+la derivada de la diferencia es `x⁴/((1+x)(6+6x+x²)²)`), y `L_1/2 = √(2/27)`.
+
+- Datos: `campo_separable.json` (641 nodos hasta `G = 10^18`, valores
+  racionales). Generación (flotante, no es parte de la prueba):
+  `genera_campo.py` (ascenso por subgradiente; `sep_r.npy`, `sep_grid.npy`
+  son el punto de arranque guardado).
+- `python3 certificado_II.py 1907/200` verifica (a) en 410 881 pares, (b), y
+  `m ≥ c·(355/113)⁴ > c·π⁴`. Resultado: `μ_31 ≥ 934.123974 = 9.5897 π⁴`.
+- Pruebas negativas del verificador: subir `m` en 0.01 hace fallar (a);
+  subir `Φ_2` y `m` en 0.01 hace fallar (b).
+
+Cotas más débiles que quedaron en el camino (útiles como referencia):
+
+- *Anisotrópica, a mano:* `|∇u|⁴ ≥ u_x⁴+u_y⁴` y Poincaré 1D dan
+  `μ_31 ≥ K(1 + 81·9/64) = (2379/256)π⁴ ≈ 905.2`. No alcanza (hace falta
+  `> 928.4`). Es el caso `Φ_1 = m_1+3s^{4/3}`, `Φ_2 = m_2+3t^{4/3}` de la
+  familia separable.
+- El óptimo de la familia separable es ≈ 934.13 (el verdadero `μ_31` es
+  ≈ 1010.5): la familia separable pierde 7.5 %, pero sobra para (I)+(II).
+- Campos tipo producto con `A = −f'/f`, `B = −g'/g` y un parámetro constante
+  de acople fallan (la cota se va a `−∞` cerca de los bordes).
+
+## Pieza (III): cota inferior de `λ_4(4)` — lo que hay
+
+### Reducción nueva: "bracketing balanceado"
+
+*Lema.* Sea `Ω = Ω_1 ∪ … ∪ Ω_{k−1}` (salvo medida nula), `Ω_i` abiertos
+Lipschitz disjuntos, y
+`ν_i = inf { ∫_{Ω_i}|∇v|^p / ∫_{Ω_i}|v|^p : v ∈ W^{1,p}(Ω_i), v = 0 en ∂Ω_i∩∂Ω, ∫_{Ω_i}|v|^{p−1}v = 0 }`.
+Entonces `λ_k(p; Ω) ≥ min_i ν_i`.
+*Dem.* Si `A` tiene género `≥ k`, la aplicación impar continua
+`u ↦ (∫_{Ω_i}|u|^{p−1}u)_i ∈ R^{k−1}` se anula en algún `u ∈ A` (Borsuk–Ulam);
+para ese `u`, `∫_Ω|∇u|^p = Σ_i ∫_{Ω_i}|∇u|^p ≥ Σ_i ν_i ∫_{Ω_i}|u|^p`. ∎
+
+La restricción dice que en cada pieza las partes positiva y negativa tienen
+la misma masa `L^p`. Por homogeneidad,
+`ν_i = inf` sobre 2-particiones `(D⁺,D⁻)` de `Ω_i` de
+`[λ_1(D⁺)+λ_1(D⁻)]/2` (Dirichlet en la interfase y en `∂Ω`, Neumann en los
+cortes entre piezas). Euler–Lagrange: `−Δ_p v = (ν+κ)(v⁺)^{p−1} − (ν−κ)(v⁻)^{p−1}`,
+un punto de la primera curva de Fučík del problema mixto. Es un problema de
+"segundo autovalor" en una pieza simple, con **una** sola restricción.
+
+*Aplicación.* `k = 4`, tres franjas verticales de anchos `ℓ, w, ℓ`,
+`2ℓ + w = a`: central (Neumann en los dos lados) y laterales (Dirichlet en el
+lado exterior). El modo puro (3,1) queda excluido automáticamente (tiene
+signo constante en cada tercio), y por eso hay que tomar `w < a/3`.
+
+Numérico (`exploracion_III/franja.py`, Galerkin 12×14, lagrangiano
+aumentado, varios arranques; son cotas superiores de `ν`, sub-resueltas ~1–2 %):
+
+| `w` | `ν_central` | minimizante | `ℓ` | `ν_lateral` |
+|---|---|---|---|---|
+| 0.20 | 16K = 1168.9 | corte horizontal (1D, exacto) | 0.7165 | ≈ 1153 |
+| 0.25 | 16K | corte horizontal | 0.6915 | ≈ 1208 |
+| 0.30 | 16K | corte horizontal | 0.6665 | ≈ 1256 |
+| 0.35 | 16K | corte horizontal | 0.6415 | ≈ 1288 |
+| 0.40 | ≈ 1156 | interfase inclinada | 0.6165 | ≈ 1299 |
+| 0.45 | ≈ 1065 | interfase inclinada | 0.5915 | ≈ 1312 |
+| 0.50 | ≈ 946 | interfase inclinada | 0.5665 | ≈ 1327 |
+
+Con `w ≈ 0.25–0.35` saldría `λ_4(4) ≥ ≈ 1169 > μ_31 ≈ 1010.5` (margen 15 %),
+compatible con el estimado `λ_4(4) ≈ 1212–1225`. **Lo que falta es una cota
+inferior rigurosa de `ν_central(w)` y `ν_lateral(ℓ)` por encima de `μ_31`**
+(o de su cota superior certificable): dos problemas de dos fases en franjas.
+
+### Intentos de probar la cota de `ν` que no alcanzan
+
+- *Rebanado anisotrópico.* `|∇v|⁴ ≥ v_x⁴+v_y⁴`, Faber–Krahn 1D en cada
+  línea horizontal (tasa `K/(2s)⁴` si la fase ocupa longitud `s` y hay un
+  cero) y en cada vertical, da la relajación 1D rigurosa
+  `ν ≥ ½ inf { ∫g₊'⁴ + ∫g₋'⁴ + ∫ c(g₊⁴,g₋⁴) }` con
+  `c(A,B) = Q[(A^{1/5}+B^{1/5})⁵ − A − B]`, `Q = K/(2w)⁴` (franja central).
+  Numérico (`exploracion_III/dis1d.py`): 14.45K (w=0.05), 13.1K (0.1),
+  11.9K (0.15), 10.9K (0.2), 9.1K (0.3); laterales ≈ 5.6–6.8K. Hace falta
+  `> 13.83K`: **no alcanza**. Causa: al tirar el término cruzado
+  `2v_x²v_y²` la rigidez en `x` pasa a ser cuártica y una interfase ondulada
+  de amplitud ~`w` ya no se paga. El término cruzado es esencial.
+- *Dualidad lagrangiana* (`∫|∇v|⁴ ≥ a∫(v⁺)⁴ + b∫(v⁻)⁴` para todo `v`) es
+  falsa si `a` o `b` supera `λ_1`: el problema es de punto silla.
+- *Dos campos duales, uno por fase,* dan a lo sumo el promedio de los ínfimos
+  de los potenciales, que no supera `λ_1` de la pieza: los campos no ven que
+  los soportes son disjuntos.
+- *Relajación convexa en densidades* `ρ_± = (v^±)⁴`: la energía es convexa en
+  `ρ`, pero "soportes disjuntos" no, y al relajarla el ínfimo cae a `λ_1`.
+
+### Otros caminos para (III) ya descartados (sesiones anteriores)
+
+- Neumann puro por piezas: hacen falta ~8 restricciones, hay 3.
+- Evaluaciones puntuales (válidas porque `p = 4 > n = 2`):
+  `λ_k ≥ λ_1(Ω ∖ {k−1 puntos})`, certificable pero muy débil.
+- Comparación con `p = 2` (Hölder + Ladyzhenskaya): `λ_4(4) ≳ 53`.
+  Monotonía de `p λ_k(p)^{1/p}`: `λ_4(4) ≥ λ_4(2)²/16 ≈ 116`.
+- Conteo/palomar: falla asintóticamente. Separación par/impar: el término
+  cruzado `6s²t²` no se controla.
+- Reducción a dimensión finita con cola: ~4000 modos con cotas crudas;
+  el truco de contracción con núcleos positivos (Fejér/Jackson) da un factor
+  limpio `(1+δ_N c^{1/4})^{−4}` pero pide grado de cientos.
+- Índice de Morse: no distingue. Cerca de `p = 2` (`p > 2`) las autofunciones
+  de `μ_31` y de `μ_12` tienen las dos índice 3, el que correspondería a `λ_4`.
+- Restricciones lineales duales (`c_4` de `../exploracion_p4/cotas.py`,
+  ≈ 1212–1220): buena cota numérica, pero ínfimo no convexo con 3
+  restricciones globales; la reducción a franjas lo parte en tres problemas
+  con una restricción cada uno.
+
+### Ideas para cerrar `ν`
+
+1. *Faber–Krahn en la franja.* Si `Φ(A) = inf{λ_1(D): D ⊂ franja, |D| = A}`
+   (Neumann en los lados) fuera convexa con `Φ(w/2) = 16K`, entonces
+   `λ_1(D⁺)+λ_1(D⁻) ≥ 2Φ(w/2) = 32K`. Simetrización de Steiner en `y` y
+   reordenamiento monótono en `x` reducen a `D = {|y−½| < h(x)/2}`, `h`
+   monótona. Competidor a descartar: semidisco apoyado en el lado Neumann
+   (con `λ_1(4; B_1) ≈ 14–17`, para `w = 0.3` da ≈ 1500–1800 > 16K).
+2. *Demostración asistida de la cota de dos fases* en cada franja, reteniendo
+   el término cruzado (por ejemplo, campos duales que dependan de la
+   interfase parametrizada como gráfico tras el reordenamiento monótono).
+3. Elegir otras piezas u otras aplicaciones impares `W_0^{1,4} → R³` cuyo
+   conjunto de ceros sea más manejable.
+
+## Cómo reproducir
+
+```bash
+python3 certificado_I.py 1907/200
+```
+
+```bash
+python3 certificado_II.py 1907/200
+```
+
+Solo usan la biblioteca estándar (salvo una evaluación flotante informativa
+en `certificado_I.py`, que usa numpy). `prueba_exacto.py` y
+`prueba_certifica.py` comparan la aritmética exacta con cuadratura flotante.

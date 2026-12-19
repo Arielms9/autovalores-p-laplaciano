@@ -54,7 +54,7 @@ for it in range(its):
     if it % 1000 == 0: print(it, round(v, 4), round(best[0], 4), flush=True)
 r = best[1]; v, grad, m1, m2, s = evaluate(r)
 print("float optimum of the discretised family:", v, " = %.5f pi^4" % (v / np.pi**4))
-np.save("/tmp/claude-0/s/479549381670/scratchpad/p4/sep_r.npy", r); np.save("/tmp/claude-0/s/479549381670/scratchpad/p4/sep_grid2.npy", g)
+np.save("sep_r.npy", r); np.save("sep_grid.npy", g)
 # ---- rational data with safety margins: 3 g^(4/3) to 1e-12 absolute with 70-digit decimals
 eps = 2e-3
 gD = [Decimal(x) for x in gs]

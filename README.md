@@ -44,3 +44,5 @@ Archivos:
 - `validacion_G.py` — validación rigurosa de esos valores con aritmética de bolas (Arb, vía `python-flint`);
   encierra las integrales en intervalos garantizados y certifica las desigualdades que usan los teoremas.
 - `validacion_G.log` — salida de `validacion_G.py` con las tolerancias por defecto.
+
+- `trabajo_en_curso/demostracion_p4/`: demostración asistida en `p = 4` (rectángulo `a = √(8/3)`). Certificado en aritmética exacta: `λ_3(4) < μ_31`. Abierto: `λ_4(4) > μ_31`. Ver `NOTAS.md` ahí.
