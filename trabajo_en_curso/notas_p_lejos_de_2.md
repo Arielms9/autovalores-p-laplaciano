@@ -130,6 +130,34 @@ minimax de orden alto.
 - Cota explícita de continuidad en `p` de los niveles LS, para hacer `δ`
   efectivo.
 
+## 5. Pregunta abierta: ¿un ejemplo con espectro no discreto?
+
+Encontrar un dominio y un `p` con espectro no discreto sería un resultado
+mayor (la discretitud para `p ≠ 2`, `n ≥ 2`, es un problema abierto
+clásico). No cerraría la dicotomía LS/no LS, que es otra pregunta: los LS son
+una sucesión que tiende a infinito, así que un punto de acumulación finito
+daría infinitos no LS, pero puede haber no LS con espectro discreto (es lo
+que tenemos).
+
+Lo que se sabe **[literatura, de memoria salvo lo del borrador]**: el
+espectro es cerrado; `λ_1` es simple y aislado; `λ_2` es el ínfimo del
+espectro por encima de `λ_1` (Anane–Tsouli); no se sabe en general si `λ_2`
+es aislado por arriba; en `n = 1` el espectro es discreto.
+
+En contra de que exista el ejemplo (opinión):
+
+- Cerca de 2 todo apunta a discretitud: racimos exponencialmente delgados,
+  pendientes iguales a valores críticos de `G` en la esfera del autoespacio,
+  y en cajas con espectro simple solo los LS por debajo de `Λ` (borrador).
+- Un intervalo de autovalores es difícil de producir: a lo largo de una curva
+  diferenciable de puntos críticos el valor crítico es constante. Las
+  simetrías continuas (bola) dan un continuo de autofunciones con el mismo
+  autovalor.
+- Lo menos implausible sería una sucesión de autovalores que se acumula en un
+  valor finito (que también sería autovalor, por ser cerrado el espectro),
+  por ejemplo una cascada infinita de bifurcaciones secundarias en un
+  intervalo acotado de niveles. No conocemos ningún mecanismo que la fuerce.
+
 ## A verificar antes de citar
 
 Datos bibliográficos confirmados en Crossref; el **contenido** de los
