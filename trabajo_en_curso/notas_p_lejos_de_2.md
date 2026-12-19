@@ -167,6 +167,42 @@ En contra de que exista el ejemplo (opinión):
   por ejemplo una cascada infinita de bifurcaciones secundarias en un
   intervalo acotado de niveles. No conocemos ningún mecanismo que la fuerce.
 
+### Cómo se podría atacar (19/12/2026, ideas sin verificar)
+
+- **Caso general: fuera de alcance, creo.** Toda vía conocida para aislar un
+  autovalor pasa por linealizar en la autofunción, y el linealizado tiene
+  peso `|∇u|^{p−2}`. Hace falta controlar el conjunto crítico de `u`, es
+  decir, una forma cuantitativa de continuación única, que para el
+  `p`-laplaciano está abierta incluso en su forma cualitativa en `n ≥ 3`. Es
+  la misma dificultad que (N).
+- **Lo que ya tenemos es un resultado de discretitud.** En cajas con espectro
+  simple hasta `Λ`, para `|p − 2| < δ` el espectro por debajo de `Λ` es un
+  conjunto finito (borrador). No conozco otro resultado de discretitud más
+  allá de `λ_2` en dimensión `≥ 2`; habría que confirmarlo en la literatura.
+- **Modelos donde la pregunta se decide.**
+  - Grafos finitos (`p`-laplaciano discreto): el funcional es definible en
+    una estructura o-minimal (`|x|^p = exp(p log|x|)`), y una función `C^1`
+    definible tiene finitos valores críticos. El espectro es finito para
+    todo `p`.
+  - Grafos métricos compactos: en cada arista las soluciones son
+    `A sin_p(c(x − x_0))`, así que la condición de autovalor es un sistema
+    finito en `(λ, A_e, x_e)`. Si `sin_p` es definible en una estructura
+    o-minimal (clausura pfaffiana), el espectro bajo `Λ` es unión finita de
+    puntos e intervalos; los intervalos se excluyen porque el cociente de
+    Rayleigh es constante a lo largo de una curva `C^1` de puntos críticos.
+    Daría discretitud en grafos métricos para todo `p`. Es un esbozo; no sé
+    si está en la literatura.
+  - Moraleja: la no analiticidad de `|ξ|^p` es "mansa" y no produce por sí
+    sola oscilaciones del tipo `e^{−1/x²} sin(1/x)`. Una acumulación de
+    autovalores tendría que venir de la dimensión infinita.
+- **`p` par.** Para `p = 4, 6, …` el cociente de Rayleigh es un cociente de
+  polinomios. La finitud local de valores críticos saldría de una reducción
+  de Lyapunov–Schmidt analítica, pero falla la propiedad de Fredholm del
+  linealizado por la misma degeneración. Es el caso especial más natural
+  para intentar algo.
+- **Contraejemplo.** Un punto de acumulación exige una autofunción no aislada
+  con infinitas ramas a niveles distintos. No tenemos ningún mecanismo.
+
 ## A verificar antes de citar
 
 Datos bibliográficos confirmados en Crossref; el **contenido** de los
