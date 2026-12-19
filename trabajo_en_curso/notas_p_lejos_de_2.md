@@ -252,6 +252,66 @@ Otros puntos de apoyo con información completa para todo `p`: `n = 1` y el
 caso radial. Se podría perturbar desde ahí en un parámetro geométrico en
 lugar de en `p`; no lo exploramos.
 
+## 7. `p` entero par como punto de apoyo
+
+Idea (19/12/2026): usar `p_0 = 2k` como base y perturbar alrededor. Opinión,
+sin verificar.
+
+Qué **no** mejora por ser `p_0` par:
+
+- El paso perturbativo. El residuo
+  `|ξ|^{p−2}ξ − |ξ|^{p_0−2}ξ = O(|p − p_0|)` y la fórmula de la pendiente
+  valen igual en cualquier `p_0`.
+- La regularidad y (N). Las autofunciones siguen siendo solo `C^{1,β}` en los
+  puntos críticos, con exponentes de homogeneidad no enteros.
+- La bifurcación analítica global en `p`: para `p` cerca de `2k` no par el
+  operador no es analítico en `u` donde `∇u = 0`, y `∇u` siempre se anula en
+  algún punto.
+
+Qué **sí** mejora: conseguir la información en la base. Para `p = 2k` el
+cociente de Rayleigh es un cociente de polinomios homogéneos, y entonces:
+
+- En cajas, con base de senos, las integrales de Galerkin son exactas
+  (racionales por potencias de `π`).
+- El desarrollo de Taylor de `∫|∇(u_0 + v)|^{2k}` es finito y exacto; los
+  términos intermedios se interpolan entre la forma cuadrática con peso
+  `|∇u_0|^{2k−2}` y `∫|∇v|^{2k}`.
+- Las desigualdades a probar son polinomiales, certificables por computadora
+  (sumas de cuadrados, aritmética de intervalos).
+
+Programa concreto: **un autovalor no LS en `p = 4`, en un rectángulo fijo,
+con demostración asistida por computadora**. Por ejemplo, en el rectángulo
+(A) del artículo, probar `λ_3(4) < μ(4) < λ_4(4)` con `μ` el primer autovalor
+de la celda:
+
+- `λ_3(4) < μ(4)`: cota superior con un subespacio explícito de dimensión 3
+  (optimización polinomial en una esfera).
+- Encierro de `μ(4)`: función de prueba por arriba; por abajo, desigualdad de
+  tipo Barta/Picone con una supersolución positiva explícita.
+- `μ(4) < λ_4(4)`: es la parte difícil. Vale para todo `p` la cota
+  `λ_k(p) ≥ inf{R_p(u) : ℓ_1(u) = … = ℓ_{k−1}(u) = 0}` para funcionales
+  lineales cualesquiera (todo conjunto de género `≥ k` corta al subespacio;
+  es el mismo recurso de restricciones lineales del artículo). Habría que
+  probar una desigualdad polinomial integral sobre un subespacio de
+  codimensión 3: reducción a dimensión finita más cota de la cola.
+
+Como ser no LS es abierto en `p`, eso daría no LS para `p` cerca de 4: sería
+el primer resultado lejos de 2.
+
+Riesgos: no se sabe si en `p = 4` el orden de las ramas es el mismo que cerca
+de 2 (puede haber bifurcaciones secundarias antes), ni si la cota por
+restricciones lineales es lo bastante fina lejos de 2 (cerca de 2 lo es a
+primer orden). Lo primero es una exploración numérica, sin certificar nada.
+
+Para "todo es LS bajo `Λ`" cerca de `2k` haría falta el espectro completo en
+`2k`, y ahí la estructura polinomial solo ofrece una esperanza (reducción de
+Lyapunov–Schmidt con el desarrollo finito), no un camino claro.
+
+En dimensión finita (grafos, o truncamientos de Galerkin) `p = 2k` es el
+problema de autovalores de tensores simétricos, con cotas de tipo Bézout
+para la cantidad de autovalores (Cartwright–Sturmfels; citado de memoria):
+finita pero exponencial en la dimensión, contra solo `N` niveles LS.
+
 ## A verificar antes de citar
 
 Datos bibliográficos confirmados en Crossref; el **contenido** de los
