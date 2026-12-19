@@ -203,6 +203,55 @@ En contra de que exista el ejemplo (opinión):
 - **Contraejemplo.** Un punto de acumulación exige una autofunción no aislada
   con infinitas ramas a niveles distintos. No tenemos ningún mecanismo.
 
+## 6. ¿Se puede perturbar alrededor de un `p_0 ≠ 2`?
+
+En principio sí: la estructura de la demostración no es específica de 2
+(opinión, 19/12/2026; nada de esto está escrito ni verificado).
+
+Qué pasa de `p_0` a `p` cercano sin trabajo:
+
+- **Localización.** Por compacidad (cota Lipschitz uniforme), si
+  `λ_n ∈ σ_{p_n}`, `p_n → p_0` y `λ_n → λ`, entonces `λ ∈ σ_{p_0}`. Si el
+  espectro en `p_0` es discreto bajo `Λ`, el de `p` cercano vive en racimos
+  alrededor de él.
+- **Ser no LS es una condición abierta en `p`** cuando la rama existe para
+  todo `p` (ramas reflejadas en cajas): los niveles LS y la rama son
+  continuos en `p`. No hace falta linealizar.
+
+Qué es gratis en `p = 2` y pasa a ser hipótesis en `p_0`:
+
+1. **Conocer todo el espectro bajo `Λ` en `p_0`.** En 2 lo da la teoría
+   lineal. En `p_0 ≠ 2` solo lo tenemos donde ya lo probamos (cajas con
+   espectro simple, `|p_0 − 2| < δ`), en `n = 1` y, para `λ_1`, siempre.
+2. **No degeneración del linealizado** `−div(A_0 ∇z) − λ_0 c_0 z`, con
+   `A_0 ∼ |∇u_0|^{p_0−2}`: que su núcleo sea solo `u_0`. En 2 equivale a que
+   el autovalor sea simple. En `p_0` es una hipótesis aparte, y falla justo
+   en las bifurcaciones secundarias.
+3. **(N) alrededor de `u_0`.** En cajas, cerca de la grilla el perfil ya no
+   es `y_1⋯y_j` sino la función `p_0`-armónica homogénea del ortante, de
+   exponente `k(p_0)`; habría que rehacer la mejora de planitud con ese
+   perfil.
+
+Con 1–3, el argumento de unicidad por linealización y compacidad se repite, y
+se obtendría un teorema de continuación: la propiedad "bajo `Λ` solo están
+las ramas reflejadas, cada una única salvo signo" vale en un intervalo
+abierto maximal alrededor de 2, y en su extremo ocurre una degeneración
+(bifurcación desde una rama reflejada, nacimiento de un par de ramas nuevas,
+o cruce del nivel `Λ`). Conjetura natural: para `λ_2` en un rectángulo ese
+extremo es el umbral de Horák. Sigue sin ser cuantitativo.
+
+Por qué 2 es especial, más allá de que ahí hay información: es el único `p`
+donde los conjuntos críticos son esferas enteras (las de los autoespacios
+múltiples). Los no LS cerca de 2 nacen del despliegue de esa degeneración.
+En `p_0 ≠ 2`, dos ramas no degeneradas que se cruzan dan solo cuatro puntos
+críticos `±u_a`, `±u_b`: se cruzan sin crear nada, y los niveles LS
+intercambian etiquetas. Lejos de 2 los no LS nuevos nacen en bifurcaciones
+secundarias.
+
+Otros puntos de apoyo con información completa para todo `p`: `n = 1` y el
+caso radial. Se podría perturbar desde ahí en un parámetro geométrico en
+lugar de en `p`; no lo exploramos.
+
 ## A verificar antes de citar
 
 Datos bibliográficos confirmados en Crossref; el **contenido** de los
