@@ -1,0 +1,151 @@
+# El papel de "p cerca de 2": qué es técnico y qué no
+
+Nota del 19/12/2026, para la discusión del paper. Material no revisado por
+los autores. Cada afirmación lleva su estado: **[demostrado]**,
+**[literatura]** (citado; el contenido de algunos teoremas está tomado de
+memoria, ver la lista al final), **[heurístico]** o **[conjetura]**.
+
+## Resumen en dos frases
+
+1. **Existencia de autovalores no LS.** Se espera para todo `p ≠ 2` en
+   dimensión `n ≥ 2`; la restricción a `p` cerca de 2 es de la técnica
+   **[conjetura]**. Demostrado solo cerca de 2.
+2. **"Todo autovalor menor que `Λ` es LS"** (dominios con espectro del
+   laplaciano simple hasta `Λ`). Vale solo en un entorno `|p − 2| < δ`, con
+   `δ` que depende de `Λ` y del dominio (de las brechas entre autovalores),
+   y la localidad es genuina: no se puede tomar `δ = ∞`.
+
+## 1. Existencia de no LS
+
+- **[demostrado]** Bobkov (Teorema 1.1): para `p > 2` cerca de 2 y
+  rectángulos `R_a`, `1 < a < a*(p)`, uno de los dos autovalores reflejados
+  `λ_v`, `λ_h` no es LS. En esos rectángulos el espectro bajo del laplaciano
+  es simple.
+- **[demostrado]** Nuestro artículo: dominios fijos (dos rectángulos con
+  degeneración accidental, cajas en toda dimensión) con un autovalor no LS
+  identificado para todo `p ≠ 2` en `(2 − δ, 2 + δ)`.
+- **[conjetura]** Para todo `p ≠ 2` hay autovalores no LS (al menos en
+  cajas). No está demostrado para ningún `p` lejos de 2, ni se espera que el
+  autovalor no LS sea siempre la misma rama.
+
+Por qué creemos que es técnico:
+
+- En cajas la rama candidata ya es global: la reflejada impar de la primera
+  autofunción de una subcaja es autofunción para **todo** `p`
+  **[demostrado]**. No hay que prolongar ninguna curva.
+- Lo que falta lejos de 2 es ubicar los niveles LS. Cerca de 2 se cuentan
+  por continuidad en `p`. Lejos de 2 harían falta cotas inferiores para los
+  minimax `λ_k`, `k ≥ 3`, y no hay herramienta; solo `λ_2` tiene una
+  caracterización global (particiones en dos subdominios).
+- Indicio en el cuadrado **[literatura + cuenta propia]**: el orden entre el
+  modo paralelo (medio rectángulo) y el diagonal (triángulo) en los extremos
+  coincide con el de las pendientes en `p = 2` (conjetura de Kawohl,
+  cálculos de Horák):
+  - `p → 1`: constantes de Cheeger 5,699 (medio rectángulo) < 5,921
+    (triángulo). Fórmulas: rectángulo `a × b`,
+    `h = (4 − π)/(a + b − √((a − b)² + πab))`; triángulo,
+    `h = (P + √(4πA))/(2A)`.
+  - `p → ∞`: inversos del inradio, 4 (medio rectángulo) > 3,414 (triángulo).
+  - `p = 2`: `G(paralelo) ∈ [88.019, 88.022]`, `G(diagonal) ∈ [85.927, 85.930]`
+    (artículo).
+
+## 2. "Todo es LS": la localidad es real
+
+- **[demostrado, en el borrador, sin revisión humana]** Teorema condicional
+  bajo (S) y (N) en dominios `C^{1,α}`, y sin (N) en cajas de toda
+  dimensión: para `|p − 2| < δ(Λ, Ω)` todo autovalor menor que `Λ` es LS, y
+  en cajas `λ_k(p; Q) = λ_1(p; Q'_k)`.
+- **[demostrado]** `δ → 0` cuando el rectángulo tiende al cuadrado: lo fuerza
+  el teorema de Bobkov (para `p > 2`).
+- **[literatura + cuenta propia]** `δ` es finito aun con brechas grandes. En
+  `R_a = (0, a) × (0, 1)` con `1 < a < 2`:
+  - `λ_2(p)^{1/p} → 1/r_2`, con `r_2` el radio máximo de dos discos
+    disjuntos en `R_a` (Juutinen–Lindqvist 2005). Los discos óptimos van en
+    esquinas opuestas: `r_2 = (a + 1 − √(2a))/2`.
+  - `λ_1(p; (0, a/2) × (0, 1))^{1/p} → 4/a` (inverso del inradio;
+    Juutinen–Lindqvist–Manfredi 1999).
+  - `r_2 > a/4` si y solo si `a < 2`. Entonces, para `p` grande,
+    `λ_2(p; R_a) < λ_1(p; medio rectángulo)`: la segunda autofunción no es
+    la reflejada.
+  - Esto prueba que la conclusión del corolario (mismos dominios nodales que
+    el laplaciano) falla para `p` grande. No prueba por sí solo que haya un
+    autovalor no LS para `p` grande.
+- **[literatura, numérico]** Horák: umbrales `p_0` observados 2,44–2,48,
+  3,6–3,7 y 5,6–6,0 para razones de lados 2/1,9, 2/1,75 y 2/1,6; por debajo
+  de `p_0` (incluido `p < 2`) la segunda autofunción es la reflejada.
+- **[heurístico]** Modelo a primer orden con dos parámetros cerca del
+  cuadrado, lado `1 + ε`, `p = 2 + t`, en el círculo
+  `v = cos θ e_{21} + sin θ e_{12}`:
+
+  `F(θ) = cte − 3π² ε cos 2θ + t G(θ)`,
+
+  con `G` de período `π/2` (simetría del cuadrado). Los modos puros `θ = 0`
+  (inferior) y `θ = π/2` (superior) son críticos siempre.
+  - Bifurcación de horquilla cuando `12π² ε + t G''(0) = 0` (desde el modo
+    inferior) o `−12π² ε + t G''(0) = 0` (desde el superior). Como
+    `G(paralelo) > G(diagonal)`, `G''(0) < 0`: para `t > 0` la rama mixta
+    nace del modo **inferior**, para `t < 0` del **superior**.
+  - Si `G` se aproxima por `g_0 + g_1 cos 4θ` (`2 g_1 ≈ 2,09`), el umbral es
+    `|t| ≈ 3π² ε/(4 g_1) ≈ 7,1 ε`, es decir, `0,12 ×` brecha en el cuadrado
+    unitario (`0,48 ×` brecha en lado 2). El modelo de Galerkin de dos modos
+    de `revision_demostracion/informe_condicional.md` (B5) da `0,51 ×`
+    brecha en lado 2 y reproduce los umbrales de Horák.
+  - Pasado el umbral: para `p > 2`, `λ_2` es la rama mixta, `λ_3` el modo
+    superior, y el modo inferior reflejado queda como máximo local no
+    global: **no LS**. Para `p < 2`, `λ_2` sigue siendo el modo inferior
+    (coincide con Horák), `λ_3` es la rama mixta y el modo superior queda
+    como mínimo local no global: **no LS**.
+  - El lado `p > 2` es, en esencia, el teorema de Bobkov, que además no
+    necesita conocer la rama mixta. El lado `p < 2` sería nuevo: hace falta
+    la cota inferior de `λ_3`, que saldría de la versión con dos parámetros
+    del teorema de expansión del artículo.
+
+Conclusión para el paper: en dominios con espectro simple también aparecen
+autovalores no LS, por bifurcación secundaria (ruptura de simetría de la rama
+reflejada) cuando `|p − 2|` supera un umbral comparable a la brecha. Un
+"todo es LS para todo `p`" solo se espera en casos rígidos (`n = 1`,
+radial).
+
+## 3. ¿Se puede prolongar la rama en p?
+
+No alcanza con continuación (función implícita o grado), por tres motivos:
+
+1. Para `p ≠ 2` y `n ≥ 2` no se sabe si el espectro es discreto: no hay una
+   curva aislada que seguir.
+2. El linealizado degenera donde se anula el gradiente; haría falta (N) a lo
+   largo de toda la rama, sin `e_k` como referencia.
+3. Ser LS no se conserva al continuar: en las bifurcaciones secundarias el
+   nivel minimax cambia de rama, y esas bifurcaciones ocurren (sección 2).
+
+Haría falta una idea distinta: cotas inferiores, lejos de 2, para los
+minimax de orden alto.
+
+## 4. Problemas concretos que quedan planteados
+
+- Versión con dos parámetros `(a, p)` del teorema de expansión cerca del
+  cuadrado: identificaría el autovalor no LS de Bobkov, daría el lado
+  `p < 2` y la ley del umbral `|p − 2| ∼ c ·` brecha.
+- En el cuadrado, comparar para todo `p` los primeros autovalores del
+  triángulo y del medio rectángulo (conjetura de Kawohl).
+- Cota explícita de continuidad en `p` de los niveles LS, para hacer `δ`
+  efectivo.
+
+## A verificar antes de citar
+
+Datos bibliográficos confirmados en Crossref; el **contenido** de los
+teoremas está citado de memoria y hay que cotejarlo con los artículos:
+
+- P. Juutinen, P. Lindqvist, *On the higher eigenvalues for the
+  ∞-eigenvalue problem*, Calc. Var. PDE 23 (2005), 169–192
+  (`λ_2(p)^{1/p} → 1/r_2`).
+- P. Juutinen, P. Lindqvist, J. Manfredi, *The ∞-eigenvalue problem*, Arch.
+  Ration. Mech. Anal. 148 (1999), 89–105 (`λ_1(p)^{1/p} → 1/`inradio).
+- Límite `λ_1(p) → h(Ω)` cuando `p → 1` (Kawohl–Fridman 2003; datos
+  bibliográficos sin confirmar) y fórmula de la constante de Cheeger de
+  polígonos convexos (Kawohl–Lachand-Robert 2006; ídem).
+- E. Parini, *The second eigenvalue of the p-Laplacian as p goes to 1*,
+  Int. J. Differ. Equ. 2010 (`λ_2(p) → h_2`), por si se quiere el extremo
+  `p → 1` para `λ_2`.
+
+Las cuentas propias de esta nota (`r_2`, constantes de Cheeger, modelo de dos
+parámetros) están hechas a mano y no fueron revisadas.
