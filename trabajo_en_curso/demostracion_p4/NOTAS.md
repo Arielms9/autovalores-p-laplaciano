@@ -275,6 +275,29 @@ lateral de ancho ≈ 0.72. Para cerrar (III) hay dos configuraciones posibles:
   (numéricamente `ν ≈ 1168`, margen 15 %). El hueco a cubrir es pasar de
   ancho 0.2–0.25 a 0.364 en la cota de dos fases de la franja Neumann.
 
+**Dos observaciones más que acotan lo que falta.**
+
+- *Reordenamientos que conservan la complementariedad.* En la franja Neumann
+  se puede simetrizar Steiner en `y` cada fase y después reordenar en `x` la
+  fase `+` de modo decreciente y la fase `−` de modo creciente (los dos lados
+  son Neumann, así que las dos direcciones son legítimas). Como el
+  reordenamiento creciente de `1−a` es `1` menos el decreciente de `a`, la
+  relación `a₊(x)+a₋(x) ≤ 1` se conserva. Resultado riguroso:
+  `ν(w) ≥ inf_a [Λ(a) + Λ(ã)]/2`, con `a:(0,w)→[0,1]` decreciente,
+  `ã(x) = 1−a(w−x)`, y `Λ(h) = λ_1` del tubo `{|y| < h(x)/2}` (Dirichlet arriba
+  y abajo, Neumann en los extremos). Queda una optimización de forma sobre
+  **una** función monótona.
+- *Discos contra bandas.* `λ_1(4; B_1) ≈ 14.68` (`exploracion_III/disco.py`,
+  radial). Para `w = 0.3643` el semidisco de área `w/2` tiene
+  `λ_1 ≈ 1092 = 14.94K` y la banda `16K`: los dos por encima de `13.84K`.
+  Es decir, si en el cilindro plano de circunferencia `2w` valiera un
+  Faber–Krahn con perfil `min(disco, banda)` (o cualquier cota a menos de 7 %
+  de eso), la configuración de cinco piezas cerraría (III) con
+  `λ_4(4) ≥ ≈ 1092`. La cota por perfil isoperimétrico da solo `10.2K` ahí: la
+  pérdida es del método (mezcla discos para los niveles altos con bandas para
+  los bajos), no del problema. **El lema que falta es, entonces, un
+  Faber–Krahn afinado en el cilindro plano para el 4-laplaciano.**
+
 ### Ideas para cerrar `ν`
 
 1. *Faber–Krahn en la franja.* Si `Φ(A) = inf{λ_1(D): D ⊂ franja, |D| = A}`
