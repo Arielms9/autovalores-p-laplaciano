@@ -1,0 +1,50 @@
+caso                                                                               verific.  oraculo   detalle
+datos originales                                                                   ACEPTA    valido    ok (holguras (b): 1.61e-7, 2.79e-6) | CERTIFIED:  mu_31 = lambda_1(4; (0,a/3) x (0,1)) >= 934.123974 > 9.5350 pi^4
+datos originales, sin argumento c                                                  ACEPTA    valido    ok (holguras (b): 1.61e-7, 2.79e-6) | CERTIFIED:  mu_31 = lambda_1(4; (0,a/3) x (0,1)) >= 934.123974 > 9.5350 pi^4
+m + 0.01  (NOTAS: debe fallar (a))                                                 rechaza   invalido  (a) en (0,178) | AssertionError: ('constraint (a) fails', 0, 178)
+m + 0.0041  (apenas por encima de la holgura minima 0.0040013)                     rechaza   invalido  (a) en (0,178) | AssertionError: ('constraint (a) fails', 0, 178)
+m + 0.0039  (por debajo de la holgura: sigue siendo valido)                        ACEPTA    valido    ok (holguras (b): 1.61e-7, 2.79e-6) | CERTIFIED:  mu_31 = lambda_1(4; (0,a/3) x (0,1)) >= 934.127874 > 9.5350 pi^4
+m + 1                                                                              rechaza   invalido  (a) en (0,165) | AssertionError: ('constraint (a) fails', 0, 165)
+m = 1010.6 (por encima del autovalor verdadero ~1010.5)                            rechaza   invalido  (a) en (0,142) | AssertionError: ('constraint (a) fails', 0, 142)
+Phi2 + 0.01 y m + 0.01  (NOTAS: debe fallar (b))                                   rechaza   invalido  (b): T1-L1/2 = 1.61e-7, T2-1/2 = -1.11e-5 | AssertionError
+Phi1 - 0.01 en todos los nodos                                                     rechaza   invalido  (a) en (0,178) | AssertionError: ('constraint (a) fails', 0, 178)
+Phi2 - 0.01 en todos los nodos                                                     rechaza   invalido  (a) en (0,178) | AssertionError: ('constraint (a) fails', 0, 178)
+Phi1 - 0.0041 solo en el nodo 389 (par critico (389,70))                           rechaza   invalido  (a) en (389,70) | AssertionError: ('constraint (a) fails', 389, 70)
+Phi1 - 0.0039 solo en el nodo 389 (sigue siendo valido)                            ACEPTA    valido    ok (holguras (b): 1.61e-7, 2.79e-6) | CERTIFIED:  mu_31 = lambda_1(4; (0,a/3) x (0,1)) >= 934.123974 > 9.5350 pi^4
+Phi2 - 0.0041 solo en el nodo 70                                                   rechaza   invalido  (a) en (198,70) | AssertionError: ('constraint (a) fails', 198, 70)
+Phi1 + 0.002 en todos los nodos (rompe (b) de verdad)                              rechaza   invalido  (b): T1-L1/2 = -8.06e-11, T2-1/2 = 2.79e-6 | AssertionError
+Phi1 + 0.0005 en todos los nodos ((b) sigue valiendo)                              ACEPTA    valido    ok (holguras (b): 1.21e-7, 2.79e-6) | CERTIFIED:  mu_31 = lambda_1(4; (0,a/3) x (0,1)) >= 934.123974 > 9.5350 pi^4
+Phi1 + 0.001 en todos los nodos ((b) verdadera por 8e-8; Pade no alcanza)          rechaza   valido    ok (holguras (b): 8.05e-8, 2.79e-6) | AssertionError  (conservador)
+Phi2 + 0.001 en todos los nodos ((b) sigue valiendo)                               ACEPTA    valido    ok (holguras (b): 1.61e-7, 1.39e-6) | CERTIFIED:  mu_31 = lambda_1(4; (0,a/3) x (0,1)) >= 934.123974 > 9.5350 pi^4
+Phi2 + 0.003 en todos los nodos (rompe (b) de verdad)                              rechaza   invalido  (b): T1-L1/2 = 1.61e-7, T2-1/2 = -1.39e-6 | AssertionError
+Phi1[600] * 0.999                                                                  rechaza   invalido  (a) en (600,0) | AssertionError: ('constraint (a) fails', 600, 0)
+Phi2[640] * 0.5                                                                    rechaza   invalido  (a) en (0,640) | AssertionError: ('constraint (a) fails', 0, 640)
+Phi1[0] * 0.9                                                                      rechaza   invalido  (a) en (0,136) | AssertionError: ('constraint (a) fails', 0, 136)
+Phi1[300] * 100 (un pico: (a) vale, (b) pierde masa)                               rechaza   invalido  (b): T1-L1/2 = -0.000401, T2-1/2 = 2.79e-6 | AssertionError
+Phi1[200] = -Phi1[200] (signo)                                                     rechaza   invalido  positividad | AssertionError
+Phi2[5] = 0                                                                        rechaza   invalido  positividad | AssertionError
+nodos 100 y 101 intercambiados                                                     rechaza   invalido  nodos | AssertionError
+nodo duplicado g[100] = g[101]                                                     rechaza   invalido  nodos | AssertionError
+g[0] = 1/100000 (no es 0)                                                          rechaza   invalido  nodos | AssertionError
+g[0] = -1/100000                                                                   rechaza   invalido  nodos | AssertionError
+g[640] = 1e17 (desordenado al final)                                               rechaza   invalido  nodos | AssertionError
+truncado a 600 nodos (G = 3.88e+16)                                                rechaza   invalido  (b): T1-L1/2 = -1.79e-6, T2-1/2 = 8.32e-7 | AssertionError
+truncado a 640 nodos (G = 9.238e+17)                                               ACEPTA    valido    ok (holguras (b): 1.34e-7, 2.76e-6) | CERTIFIED:  mu_31 = lambda_1(4; (0,a/3) x (0,1)) >= 934.123974 > 9.5350 pi^4
+truncado a 1 nodo                                                                  rechaza   invalido  longitudes | AssertionError
+sin el nodo 70 (interpolacion mas gruesa)                                          ACEPTA    valido    ok (holguras (b): 1.61e-7, 2.75e-6) | CERTIFIED:  mu_31 = lambda_1(4; (0,a/3) x (0,1)) >= 934.123974 > 9.5350 pi^4
+sin el nodo 1 (primera celda [0, 1.083e-4])                                        ACEPTA    valido    ok (holguras (b): 1.61e-7, 2.79e-6) | CERTIFIED:  mu_31 = lambda_1(4; (0,a/3) x (0,1)) >= 934.123974 > 9.5350 pi^4
+Phi1 con un valor menos (longitudes)                                               rechaza   invalido  longitudes | AssertionError
+Phi1 y Phi2 intercambiadas                                                         rechaza   invalido  (b): T1-L1/2 = 0.228, T2-1/2 = -0.228 | AssertionError
+m como float JSON 934.123974                                                       ACEPTA    valido    ok (holguras (b): 1.61e-7, 2.79e-6) | CERTIFIED:  mu_31 = lambda_1(4; (0,a/3) x (0,1)) >= 934.123974 > 9.5350 pi^4
+c = 9.59 (demasiado grande)                                                        rechaza   invalido  (c) | AssertionError
+c = 9.5896 (cabe)                                                                  ACEPTA    valido    ok (holguras (b): 1.61e-7, 2.79e-6) | CERTIFIED:  mu_31 = lambda_1(4; (0,a/3) x (0,1)) >= 934.123974 > 9.5896 pi^4
+c = 9.5897 (m/pi^4 = 9.589700, pero (355/113)^4 > pi^4)                            rechaza   invalido  (c) indeciso | AssertionError
+c = -1 (la cadena c(355/113)^4 > c pi^4 es falsa para c < 0; conclusion trivial)   ACEPTA    valido    ok (holguras (b): 1.61e-7, 2.79e-6) | CERTIFIED:  mu_31 = lambda_1(4; (0,a/3) x (0,1)) >= 934.123974 > -1.0000 pi^4
+c = -1 y m = -97.4091 (rebuscado: -97.409124 <= m < -pi^4 = -97.409091)            ACEPTA    invalido  (c): m <= c pi^4 con c < 0 | CERTIFIED:  mu_31 = lambda_1(4; (0,a/3) x (0,1)) >= -97.409100 > -1.0000 pi^4  <== ERROR DE SOLIDEZ
+c = 0                                                                              ACEPTA    valido    ok (holguras (b): 1.61e-7, 2.79e-6) | CERTIFIED:  mu_31 = lambda_1(4; (0,a/3) x (0,1)) >= 934.123974 > 0.0000 pi^4
+
+Modo optimizado de Python (los assert se eliminan):
+  m + 50 (falso: 984.12 no esta certificado por estos datos) con python3 -O         -> codigo 0, ultima linea: CERTIFIED:  mu_31 = lambda_1(4; (0,a/3) x (0,1)) >= 984.123974 > 9.5350 pi^4
+  m + 50 (falso: 984.12 no esta certificado por estos datos) con PYTHONOPTIMIZE=1   -> codigo 0, ultima linea: CERTIFIED:  mu_31 = lambda_1(4; (0,a/3) x (0,1)) >= 984.123974 > 9.5350 pi^4
+
+casos con ACEPTA e hipotesis falsas (ejecucion normal): 1

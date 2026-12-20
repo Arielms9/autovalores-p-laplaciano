@@ -1,0 +1,118 @@
+== 1. formas exactas del revisor (Laurent) ==
+monomios N: 15  D: 15
+R_4(u_1)/pi^4 = 5.285908773776078
+R_4(u_2)/pi^4 = 5.319136095296161
+R_4(u_3)/pi^4 = 3.923427865438426
+== 2. formas de los autores y comparacion exacta ==
+ok 15 15
+N : monomios 15  diferencias exactas: 0
+D : monomios 15  diferencias exactas: 0
+IDENTICOS
+== 3. pruebas cruzadas (formas cerradas, subespacios aleatorios) ==
+(a) R(e11)/pi^4 = 235/192  esperado 235/192 True
+(b) modos puros: True
+(c) 60 subespacios aleatorios, coincidencia exacta con exacto.py: True
+== 4. cuadratura fisica Gauss-Legendre ==
+a = 1.632993161855452  nodos GL: 260 x 180 (control con 320 x 220 )
+s = [1. 0. 0.]  cuadratura: 5.2859087737760  forma exacta: 5.2859087737761  dif.rel: 1.13e-14
+s = [0. 1. 0.]  cuadratura: 5.3191360952961  forma exacta: 5.3191360952962  dif.rel: 1.29e-14
+s = [0. 0. 1.]  cuadratura: 3.9234278654384  forma exacta: 3.9234278654384  dif.rel: 1.47e-15
+s = [ 0.2224  0.4797 -0.7584]  cuadratura: 3.3731587402989  forma exacta: 3.3731587402989  dif.rel: 0.00e+00
+s = [-1.3861  0.9118 -0.4836]  cuadratura: 8.1755454829804  forma exacta: 8.1755454829805  dif.rel: 4.56e-15
+s = [-0.0184  1.447   0.3228]  cuadratura: 6.0649097194886  forma exacta: 6.0649097194887  dif.rel: 1.42e-14
+max dif. relativa cuadratura vs forma exacta en 303 direcciones: 1.968e-14
+max dif. relativa entre las dos cuadraturas: 6.099e-14
+== 5. supremo numerico ==
+muestreo (4e6 puntos en la esfera): max = 9.531037560127   min = 3.148743495541
+malla esferica 2001x2001: max = 9.531039576448
+maximos locales encontrados (valor, direccion unitaria):
+   9.531047404848   s = [ 0.514756809,  0.635602264,  0.575356576]   s/max|s| = [0.809873 1.       0.905215]
+   8.390207008468   s = [ 0.749706372, -0.659491645,  0.054873730]   s/max|s| = [ 1.       -0.879667  0.073194]
+SUP numerico estimado de R_4/pi^4 en V: 9.531047404848   (x pi^4 = 928.410664)
+cota afirmada 1907/200 = 9.535; margen = 0.003953 (relativo 4.15e-04)
+punto racional s = ['191157/371354', '121503/191162', '419485/729087']
+N/D exacto en s = 9.531047404847829
+   N/D > 95310/10000 ? True
+   N/D > 953104/100000 ? True
+   N/D > 9531047/1000000 ? True
+   N/D > 953105/100000 ? False
+   N/D > 1907/200 ? False
+cuadratura GL 300x200 en s: 9.531047404847728
+== 6. certificado SOS independiente (c = 1907/200 y c = 9.531048) ==
+busqueda flotante: mejor autovalor minimo de Q = 2.822202e-03 (norma de Q ~ 5.612e+00)
+c = 1907/200 = 9.535
+identidad exacta z^T Q z == P: True
+pivotes exactos (float): [4.2149701848705945, 1.3585249972460964, 1.5283337522649674, 1.8905893571439056, 0.7286323593601589, 0.014035371027110558]
+Q definida positiva (exacto): True
+CERTIFICADO SOS: True
+busqueda flotante: mejor autovalor minimo de Q = 4.249481e-07 (norma de Q ~ 5.608e+00)
+c = 1191381/125000 = 9.531048
+identidad exacta z^T Q z == P: True
+pivotes exactos (float): [4.211049920210752, 1.3162074288695764, 1.2836758480685742, 1.6057235505974603, 0.5915679241462962, 2.1337185616519883e-06]
+Q definida positiva (exacto): True
+CERTIFICADO SOS: True
+alpha = 3/8  c = 1907/200 = 9.535
+identidad polinomial exacta: True
+pivotes (aprox.): ['4.215', '1.359', '1.528', '1.891', '0.7286', '0.01404']
+Q definida positiva (exacto): True
+VERIFICADO: sup_V R_4/pi^4 < 1907/200 : True
+alpha = 3/8  c = 1191381/125000 = 9.531048
+identidad polinomial exacta: True
+pivotes (aprox.): ['4.211', '1.316', '1.284', '1.606', '0.5916', '2.134e-06']
+Q definida positiva (exacto): True
+VERIFICADO: sup_V R_4/pi^4 < 1191381/125000 : True
+== 7. pruebas adversarias del certificador de los autores ==
+A. P = K|w|^4|s|^4 - (K+delta)(w.s)^4   (positiva sii delta<0)
+   w=(1, 0, 0) K=1e6 delta=-1 -> certified=True (esperado True) cajas=847 0.07s ok 
+   w=(1, 0, 0) K=1e6 delta=+0 -> certified=False (esperado False) cajas=1 0.00s ok 
+   w=(1, 0, 0) K=1e6 delta=+1 -> certified=False (esperado False) cajas=1 0.00s ok 
+   w=(1, 0, 0) K=1e3 delta=+1 -> certified=False (esperado False) cajas=1 0.00s ok 
+   w=(1, 0, 0) K=1e9 delta=+1 -> certified=False (esperado False) cajas=1 0.00s ok 
+   w=(1, 0, 0) K=1e9 delta=-1 -> certified=True (esperado True) cajas=1167 0.06s ok 
+   w=(0, 0, 1) K=1e6 delta=-1 -> certified=True (esperado True) cajas=847 0.05s ok 
+   w=(0, 0, 1) K=1e6 delta=+0 -> certified=False (esperado False) cajas=139 0.01s ok 
+   w=(0, 0, 1) K=1e6 delta=+1 -> certified=False (esperado False) cajas=139 0.01s ok 
+   w=(0, 0, 1) K=1e3 delta=+1 -> certified=False (esperado False) cajas=139 0.01s ok 
+   w=(0, 0, 1) K=1e9 delta=+1 -> certified=False (esperado False) cajas=139 0.01s ok 
+   w=(0, 0, 1) K=1e9 delta=-1 -> certified=True (esperado True) cajas=1167 0.06s ok 
+   w=(1, 1, 1) K=1e6 delta=-1 -> certified=True (esperado True) cajas=903 0.12s ok 
+   w=(1, 1, 1) K=1e6 delta=+0 -> certified=False (esperado False) cajas=41 0.01s ok 
+   w=(1, 1, 1) K=1e6 delta=+1 -> certified=False (esperado False) cajas=11 0.00s ok 
+   w=(1, 1, 1) K=1e3 delta=+1 -> certified=False (esperado False) cajas=6 0.00s ok 
+   w=(1, 1, 1) K=1e9 delta=+1 -> certified=False (esperado False) cajas=16 0.00s ok 
+   w=(1, 1, 1) K=1e9 delta=-1 -> certified=True (esperado True) cajas=1263 0.17s ok 
+   casos A ejecutados: 248
+B. cota inferior en cajas: low <= min muestreado de P en la caja (formas cuarticas aleatorias, n=2,3,4)
+   cajas probadas: 400   violaciones: 0   holgura minima (min muestreado - low): 0.00215  ok 
+C. formas cuarticas aleatorias cerca del umbral de positividad (n=3)
+   True: 150  False: 150  certificaciones falsas: 0  ok 
+D. certify_sup_below en subespacios con supremo conocido
+   span{e11}, c = 235/192 +0e+00 -> False (esperado False) ok 
+   span{e11}, c = 235/192 +1e-09 -> True (esperado True) ok 
+   span{e11}, c = 235/192 -1e-09 -> False (esperado False) ok 
+   span[(1, 1), (2, 1), (3, 1)]: c = max R(modo) = 841/64 -> False ; c*(1-1e-6) -> False  ok  ok 
+   span[(1, 1), (1, 2), (3, 1)]: c = max R(modo) = 3163/192 -> False ; c*(1-1e-6) -> False  ok  ok 
+   span[(2, 1), (1, 2)]: c = max R(modo) = 3163/192 -> False ; c*(1-1e-6) -> False  ok  ok 
+   span[(1, 1), (2, 2), (3, 3)]: c = max R(modo) = 6345/64 -> False ; c*(1-1e-6) -> False  ok  ok 
+   tres funciones dependientes, c = 10 -> False (esperado False) ok 
+   tres funciones dependientes, c = 1000000 -> False (esperado False) ok 
+   span{e11,e21,e31}, c = 0 -> False (esperado False) ok 
+   span{e11,e21,e31}, c = -5 -> False (esperado False) ok 
+   span{e11,e21,e31}, c = 1 -> False (esperado False) ok 
+
+RESUMEN: fallos = ninguno
+== 8. certificado de los autores ==
+float sampled sup of R_4/pi^4 on V: 9.530877862001947
+c = 1907/200 = 9.535  certified: True  boxes: 539  max depth: 7  0.1 s
+float sampled sup of R_4/pi^4 on V: 9.530877862001947
+c = 2383/250 = 9.532  certified: True  boxes: 603  max depth: 8  0.1 s
+float sampled sup of R_4/pi^4 on V: 9.530877862001947
+c = 1191381/125000 = 9.531048  certified: True  boxes: 963  max depth: 14  0.1 s
+FAILED at s = [0.8101806640625, 1.0, 0.9053955078125] P = -2.49345972160567e+20
+c = 9531047/1000000 = 9.531047  certified: False  boxes: 459  max depth: 16  0.1 s
+FAILED at s = [0.8111353122376386, 1.0, 0.9062500000009095] P = 8632817035701.559
+c = 59569/6250 = 9.53104  certified: False  boxes: 433  max depth: 40  0.1 s
+
+real	1m38.688s
+user	1m35.105s
+sys	0m0.875s

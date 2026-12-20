@@ -1,0 +1,12 @@
+T1 = int_0^G ds/Phi1 = 0.27216568804313133   (L1/2 = 0.272165526975908678,  T1 - L1/2 = 1.61067e-7)
+T2 = int_0^G dt/Phi2 = 0.500002786464333486   (T2 - 1/2 = 2.78646e-6)
+alpha(L1) = 6.388300108e+17, beta(1) = 1.841092707e+16  (deben ser <= G = 1e18)
+A. RK4 vs cuadratura+inversion (alpha): 22 puntos de control, x final = 0.267526945362, s final = 10004955.0, error relativo max en s = 2.72e-8, error max en x = 4.21e-11
+A. RK4 vs cuadratura+inversion (beta): 22 puntos de control, x final = 0.495364035278, s final = 10004901.0, error relativo max en s = 2.97e-8, error max en x = 5.51e-11
+B. grilla 491 x 491;  max|alpha| = 6.3883001e+17, max|beta| = 1.8410927e+16
+   error relativo max de alpha' - Phi1(alpha), beta' - Phi2(beta) por diferencias centradas: 2.7e-9
+   min de div tau - 3|tau|^(4/3) - m sobre 241081 puntos = 0.0138401172  en x/L1 = 0.4975, y = 0.2 (alpha = -1.2495833, beta = -124.06151)   (4 s)
+   => inf estimado de div tau - 3|tau|^(4/3) en la celda = 934.137814117  (m = 934.123974)
+C. min de F en 150000 puntos aleatorios dentro de las celdas = 0.00400129346  en (celda i, celda j, u, v) = (399, 69, 0.0, 1.0)   (9 s)
+   concavidad (F(centro) >= promedio de esquinas) violada en 0 de 20000 celdas
+SANIDAD NUMERICA: OK

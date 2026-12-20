@@ -35,7 +35,13 @@ autofunciones reflejadas. Además `μ_31` es no LS **si y solo si**
 ## Pieza (I): cota superior de `λ_3(4)`
 
 *Lema.* Si `V ⊂ W_0^{1,4}(R)` es un subespacio de dimensión 3, entonces
-`λ_3(4) ≤ sup_{V∖0} R_4`. (La esfera de `V` tiene género 3.)
+`λ_3(4) ≤ sup_{V∖0} R_4`. *Dem.* `A = {u ∈ V : ∫u⁴ = 1}` es compacto, simétrico
+y homeomorfo por una aplicación impar a `S²`, así que tiene género 3 y es
+admisible en el ínfimo que define `λ_3`. ∎ Los polinomios de senos están en
+`W_0^{1,4}(R)`. La independencia lineal de las tres funciones no se supone: sale
+del certificado, porque una combinación nula con `s ≠ 0` daría `N = D = 0` y
+entonces `cD − N = 0`. La desigualdad estricta `λ_3(4) < cπ⁴` viene de que el
+supremo sobre el compacto `A` se alcanza y la forma es `> 0` en todo `s ≠ 0`.
 
 Para polinomios de senos `u = Σ c_{mn} sin(mπx/a) sin(nπy)` con `c_{mn}`
 enteros y `1/a²` racional, `R_4(u)/π⁴` es un número **racional** calculable
@@ -49,7 +55,10 @@ con cotas de Taylor exactas (fracciones, sin redondeo).
   `n ≤ 10`, coeficientes enteros = redondeo ×10⁵ de un subespacio optimizado
   numéricamente con `../exploracion_p4/subespacio.py`).
 - `python3 certificado_I.py 1907/200` → `certified: True` (539 cajas, 0.1 s).
-  También pasa con `c = 2383/250 = 9.532`; el supremo numérico es 9.53088.
+  También pasa con `c = 2383/250 = 9.532`. El supremo es `9.531047…` (el revisor
+  lo encerró exactamente: `9.531047 < sup < 9.531048`); el `9.53088` que figuraba
+  antes venía de un muestreo y lo subestimaba. Margen real con 9.535: `4.1·10⁻⁴`
+  relativo.
 - Bases más chicas dan cotas peores (12×8: ≈ 940.1); tres arranques
   distintos en 16×10 convergen al mismo 928.41–928.43.
 
@@ -58,13 +67,17 @@ con cotas de Taylor exactas (fracciones, sin redondeo).
 *Lema dual (tipo Barta).* Sea `D` abierto acotado y `τ` un campo Lipschitz en
 `D` con `div τ − 3|τ|^{4/3} ≥ m` c.t.p. Entonces `λ_1(4; D) ≥ m`.
 *Dem.* Para `u ∈ C_c^∞(D)`: `∫ div τ · u⁴ = −4∫ u³ τ·∇u ≤ ∫|∇u|⁴ + 3∫|τ|^{4/3}u⁴`
-(Young: `4ab ≤ a⁴ + 3b^{4/3}`). ∎ (La igualdad se alcanza con
+(Young: `4ab ≤ a⁴ + 3b^{4/3}`), y se pasa a `W_0^{1,4}(D)` por densidad (los dos
+lados del cociente son continuos en `W^{1,4}`). ∎ (La igualdad se alcanza con
 `τ = −|∇φ|²∇φ/φ³`, `φ` primera autofunción; ese campo explota en el borde,
 pero para cotas inferiores alcanza con campos acotados.)
 
 *Campos separables.* En la celda `(0,L_1)×(0,1)`, `L_1 = a/3`, tomar
 `τ = (α(x), β(y))` con `α' = Φ_1(α)`, `β' = Φ_2(β)`, `α(L_1/2) = 0`,
-`β(1/2) = 0`, `Φ_i > 0` pares. Entonces `div τ = Φ_1(α)+Φ_2(β)` y alcanza con
+`β(1/2) = 0`, `Φ_i > 0` pares y Lipschitz en `[−G,G]`. Como `Φ_1 > 0`, `α` es
+creciente, impar respecto de `L_1/2`, y tarda `∫_0^G ds/Φ_1` en llegar a `G`;
+por (b) eso es al menos `L_1/2`, así que `|α| ≤ G` en toda la celda y `τ` es
+`C¹` ahí (lo mismo para `β`). Entonces `div τ = Φ_1(α)+Φ_2(β)` y alcanza con
 
  (a) `Φ_1(s) + Φ_2(t) − m ≥ 3(s²+t²)^{2/3}` para `0 ≤ s,t ≤ G`;
  (b) `∫_0^G ds/Φ_1 ≥ L_1/2` y `∫_0^G dt/Φ_2 ≥ 1/2` (el campo queda definido
@@ -97,6 +110,26 @@ Cotas más débiles que quedaron en el camino (útiles como referencia):
   ≈ 1010.5): la familia separable pierde 7.5 %, pero sobra para (I)+(II).
 - Campos tipo producto con `A = −f'/f`, `B = −g'/g` y un parámetro constante
   de acople fallan (la cota se va a `−∞` cerca de los bordes).
+
+## Revisión automática de (I) y (II) (20/12/2026)
+
+Dos revisores automáticos independientes (informes en `revision/informe_I.md`
+y `revision/informe_II.md`, con sus scripts). Veredicto en los dos casos: **se
+sostiene**, sin errores críticos ni mayores. Lo más relevante:
+
+- (I): reimplementación exacta por otro método (polinomios de Laurent), mismos
+  30 coeficientes racionales; certificado alternativo de positividad por una
+  matriz racional 6×6 definida positiva (suma de cuadrados); pruebas adversarias
+  del certificador sin falsos positivos.
+- (II): (a) y (b) reverificados con otra implementación y por intervalos;
+  holgura mínima de (a) 0.0040; holgura de (b) para `Φ_1` solo `5·10⁻⁸`
+  (comparación exacta); mínimo de `div τ − 3|τ|^{4/3}` en una grilla de la celda
+  934.1378; estimación independiente `μ_31 ≈ 1010.6`.
+- Correcciones aplicadas: el supremo numérico de (I); el verificador de (II) ya
+  no usa `assert` (con `python3 -O` antes imprimía `CERTIFIED` para cualquier
+  dato) y exige `c > 0`; lemas escritos con más detalle.
+- Sigue sin verificar: nada fue revisado por una persona ni formalizado; la
+  confianza descansa en la aritmética entera y de fracciones de CPython.
 
 ## Pieza (III): cota inferior de `λ_4(4)` — lo que hay
 
@@ -179,6 +212,68 @@ inferior rigurosa de `ν_central(w)` y `ν_lateral(ℓ)` por encima de `μ_31`**
   ≈ 1212–1220): buena cota numérica, pero ínfimo no convexo con 3
   restricciones globales; la reducción a franjas lo parte en tres problemas
   con una restricción cada uno.
+
+### Ataque a la franja Neumann (20/12/2026)
+
+`S_w = (0,w)×(0,1)`, Neumann en `x = 0, w`, Dirichlet en `y = 0, 1`;
+`ν(w)` = ínfimo balanceado. Numéricamente `ν(w) = 16K` para `w ≤ 0.35`
+(`w = 0.3643`: ≈ 1168; `w = 0.38`: algo menos).
+
+**Dos reducciones rigurosas** (los lemas están completos salvo la cota del
+problema 1D final, que por ahora es numérica):
+
+1. *Faber–Krahn en el cilindro.* Reflejando par en `x`, cada fase es una
+   función en el cilindro de circunferencia `L = 2w`, con soporte de área
+   `2|D|`. La desigualdad isoperimétrica del cilindro plano es
+   `P(E) ≥ I(|E|)`, `I(s) = min(2√(πs), 2L)` (si `E` corta casi toda vertical,
+   cada rebanada aporta al menos 2 puntos de borde y `P ≥ 2L`; si no, se corta
+   el cilindro por una vertical que no toca a `E` y vale la isoperimétrica
+   plana). Coárea + reordenamiento (tipo Talenti) dan
+   `λ_1(D) ≥ μ(2|D|)`, `μ(B) = inf ∫_0^B I⁴φ'⁴ / ∫_0^B φ⁴`, `φ(B) = 0`. Luego
+   `ν(w) ≥ min_A [μ(2A) + μ(2(w−A))]/2`, y el mínimo está en `A = w/2`
+   (`exploracion_III/fk.py`):
+
+   | `w` | 0.05 | 0.10 | 0.20 | 0.25 | 0.30 | 0.35 |
+   |---|---|---|---|---|---|---|
+   | `μ(w)/K` | 15.91 | 15.56 | 13.93 | 12.77 | 11.50 | 10.22 |
+
+   Hace falta `> 13.84`: alcanza para `w ≲ 0.19`. La pérdida viene del régimen
+   de discos del perfil isoperimétrico, y es intrínseca a usar solo áreas: para
+   `w = 0.35` un semidisco de área `w/2` apoyado en el lado Neumann ya tiene
+   `λ_1` comparable a `16K`; lo que lo descarta en el problema verdadero es que
+   su complemento es malo, y Faber–Krahn fase por fase no lo ve.
+   El problema modelo 1D es certificable con un campo dual lineal a trozos
+   (`τ' − 3I^{−4/3}τ^{4/3} ≥ m`, con `τ²/s` convexa en cada celda), no hecho aún.
+2. *Reducción en `x` con término cruzado.* Tras simetrizar Steiner en `y` cada
+   fase, con `P(x)⁴ = ∫(v⁺)⁴dy`, `a(x)` = longitud de la rebanada,
+   `∫(v_x²+v_y²)²dy ≥ P⁴a^{−4} e(aP'/P)`, donde
+   `e(θ) = inf{∫_0^1(θ²G²+F'²)² : ∫F⁴ = 1, ∫F³G = 1}`. Numéricamente
+   (`etheta.py`) `e(θ) ≈ K + 5.5θ² + θ⁴` por abajo: **hay rigidez cuadrática**
+   (la versión anisotrópica `e ≥ K + θ⁴` no la tiene). El problema reducido en
+   `x` (`pn.py`, `pn2.py`):
+
+   | `w` | 0.10 | 0.20 | 0.30 | 0.36 |
+   |---|---|---|---|---|
+   | anisotrópico (`inf J/K`) | 15.85 | 14.01 | 10.06 | 7.72 |
+   | con término cruzado | — | 15.84 | 12.71 | 10.01 |
+
+   Mejora, pero para `w ≥ 0.3` no alcanza: el minimizante del problema reducido
+   es una interfase inclinada (`a(x)` de 0.27 a 0.73), y la reducción por
+   rebanadas no cobra la inclinación.
+
+**Conclusión.** Con las herramientas actuales se prueba la cota de dos fases
+en franjas Neumann de ancho hasta ≈ 0.2 (quizá 0.25), y nada para la franja
+lateral de ancho ≈ 0.72. Para cerrar (III) hay dos configuraciones posibles:
+
+- *Tres piezas* (`ℓ, w, ℓ`): central angosta (probable) y dos laterales
+  Dirichlet–Neumann de ancho ≈ 0.72–0.74, `ν_lateral ≈ 1130–1150` numérico,
+  sin método.
+- *Cinco piezas*: dos piezas de borde `(0,e)×(0,1)` **sin restricción**, con
+  `e < a/6` (su primer autovalor mixto es `λ_1((0,2e)×(0,1)) > μ_31` por
+  monotonía de dominios), y tres franjas Neumann iguales de ancho
+  `(a−2e)/3 ≈ 0.364`. Queda **un solo lema**: `ν(0.364) > μ_31`
+  (numéricamente `ν ≈ 1168`, margen 15 %). El hueco a cubrir es pasar de
+  ancho 0.2–0.25 a 0.364 en la cota de dos fases de la franja Neumann.
 
 ### Ideas para cerrar `ν`
 

@@ -1,0 +1,11 @@
+1. producto de senos: 1280.0163  (= 13.140625 pi^4)
+   referencia: cota inferior anisotropica (2379/256) pi^4 = 905.2196;  cota certificada = 934.123974
+2. producto de autofunciones 1D sin_4: 1069.5982
+3. Galerkin senos impares  4 x  4: R = 1021.44861  (= 10.48617 pi^4), |grad| = 2.0e-04
+3. Galerkin senos impares  8 x  8: R = 1012.64634  (= 10.39581 pi^4), |grad| = 8.6e-04
+3. Galerkin senos impares 12 x 12: R = 1011.35273  (= 10.38253 pi^4), |grad| = 2.8e-04
+3. Galerkin senos impares 16 x 16: R = 1010.96563  (= 10.37856 pi^4), |grad| = 6.6e-04
+4. elementos Q1  16 x  16 (cuarto de celda): R = 1012.99221, |grad| = 5.9e-05
+4. elementos Q1  32 x  32 (cuarto de celda): R = 1011.22521, |grad| = 1.1e-04
+4. elementos Q1  64 x  64 (cuarto de celda): R = 1010.75785, |grad| = 3.6e-05
+   (Q1 converge desde arriba con error O(h^2): la extrapolacion de Richardson de las dos ultimas da el valor estimado)

@@ -1,0 +1,16 @@
+claves del json: ['Phi1', 'Phi2', 'g', 'm']
+tipos: {'m': ('str', None), 'g': ('list', 'str'), 'Phi1': ('list', 'str'), 'Phi2': ('list', 'str')}
+n = 641  G = 1000000000000000000  m = 467061987/500000 = 934.123974
+min Phi1 = 918.210563 (nodo 0), min Phi2 = 125.769321 (nodo 70)
+Phi1 monotona creciente: False   Phi2 monotona creciente: False
+(a) [Fractions]  pares verificados: 410881, fallas: 0   (2.5 s)
+(a) [intervalos]  fallas: 0;  holgura minima (cota inferior) = 0.00400129319361 en (i,j) = (389, 70), g_i = 2282000000.0, g_j = 0.02375   (21.6 s)
+     holgura relativa minima = 1.33376e-27 en (640, 70)
+(b) [Pade, Fractions]   S1 = 0.272165581039913  (L1/2 = 0.272165526975909, holgura 5.4064e-8);  S2 = 0.500002562950532 (holgura 2.563e-6)
+(b) [intervalos, formula exacta con log]  T1 en [0.27216568804313133, 0.27216568804313133], T1 - L1/2 >= 1.61067e-7;   T2 - 1/2 >= 2.78646e-6
+     perdida de la cota de Pade:  T1 - S1 <= 1.07e-7,  T2 - S2 <= 2.235e-7
+(b) [punto medio racional, K = 60 subceldas, sin Pade]  M1 - L1/2 = 1.1456e-7,  M2 - 1/2 = 2.6962e-6   (43.0 s)
+(c) Machin racional:  3.141592653589793 < pi < 3.141592653589793  <  355/113 = 3.141592920353983 :  True
+    m - c (355/113)^4 = 5.327976;  m - c*pi_sup^4 = 5.328291;   m/pi_sup^4 = 9.589700, m/pi_inf^4 = 9.589700
+    (L1/2)^2 = (8/3)/36 = 2/27
+RESULTADO GLOBAL: TODO VERIFICADO
