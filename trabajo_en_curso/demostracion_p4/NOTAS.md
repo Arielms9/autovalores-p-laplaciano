@@ -237,7 +237,7 @@ problema 1D final, que por ahora es numérica):
    |---|---|---|---|---|---|---|
    | `μ(w)/K` | 15.91 | 15.56 | 13.93 | 12.77 | 11.50 | 10.22 |
 
-   Hace falta `> 13.84`: alcanza para `w ≲ 0.19`. La pérdida viene del régimen
+   Hace falta `> 13.83`: alcanza para `w ≲ 0.19`. La pérdida viene del régimen
    de discos del perfil isoperimétrico, y es intrínseca a usar solo áreas: para
    `w = 0.35` un semidisco de área `w/2` apoyado en el lado Neumann ya tiene
    `λ_1` comparable a `16K`; lo que lo descarta en el problema verdadero es que
@@ -289,7 +289,7 @@ lateral de ancho ≈ 0.72. Para cerrar (III) hay dos configuraciones posibles:
   **una** función monótona.
 - *Discos contra bandas.* `λ_1(4; B_1) ≈ 14.68` (`exploracion_III/disco.py`,
   radial). Para `w = 0.3643` el semidisco de área `w/2` tiene
-  `λ_1 ≈ 1092 = 14.94K` y la banda `16K`: los dos por encima de `13.84K`.
+  `λ_1 ≈ 1092 = 14.94K` y la banda `16K`: los dos por encima de `13.83K`.
   Es decir, si en el cilindro plano de circunferencia `2w` valiera un
   Faber–Krahn con perfil `min(disco, banda)` (o cualquier cota a menos de 7 %
   de eso), la configuración de cinco piezas cerraría (III) con

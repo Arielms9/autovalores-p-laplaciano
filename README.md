@@ -32,7 +32,7 @@ Archivos:
   genéricos); borrador `borrador_conjetura_local.tex` (conjetura local positiva: pendientes = valores críticos de G,
   racimos exponencialmente delgados, teorema condicional en dominios generales de dimensión `n` bajo (S) y la
   hipótesis (N) —no degeneración de *una* autofunción por racimo—, y **demostración de (N) en cajas de cualquier
-  dimensión**, con lo cual la conjetura queda demostrada en cajas; apéndice con el argumento plano sin simetría, y apéndice que prueba la cota Lipschitz uniforme (L) en
+  dimensión**, con lo cual la conjetura queda demostrada en cajas (en borrador: ninguna persona revisó esas demostraciones); apéndice con el argumento plano sin simetría, y apéndice que prueba la cota Lipschitz uniforme (L) en
   dominios `C^{1,α}`, de modo que el teorema condicional vale ahí);
   nota `notas_p_lejos_de_2.md` (qué parte de la hipótesis «p cerca de 2» es técnica y cuál no);
   informe de la revisión bibliográfica (`informe_bibliografia.md`, con los informes individuales en

@@ -1,0 +1,989 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+% babel en castellano a partir del archivo .ini (no requiere spanish.ldf).
+\usepackage[spanish,provide=*]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,hmargin=2.2cm,vmargin=2.1cm]{geometry}
+\usepackage{enumitem}
+\setlist[itemize,1]{label=$\bullet$}  % (\textbullet usa una fuente TS1 en mapa de bits aquí)
+\usepackage{booktabs,array}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=green!35!black,urlcolor=blue!45!black]{hyperref}
+
+% En la instalación usada para compilar no hay patrones de silabeo del
+% castellano (babel usa los del inglés); se evita cortar palabras.
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\tolerance=2500 \emergencystretch=3em
+\setlocalecaption{spanish}{table}{Tabla}
+
+% Solo los resultados del artículo (articulo.tex) llevan el nombre "Teorema".
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{enunciado}[teorema]{Enunciado}
+\newtheorem{conjetura}[teorema]{Conjetura}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\lv}{\lambda_{\mathrm{v}}}
+\newcommand{\lh}{\lambda_{\mathrm{h}}}
+\newcommand{\ld}{\lambda_{\mathrm{d}}}
+\newcommand{\sect}{\ensuremath{\mathsection}}  % (\S de texto usa una fuente TS1 en mapa de bits aquí)
+\newcommand{\fte}[1]{\textup{\textsf{[#1]}}}   % código de fuente interna
+
+% Las seis categorías de estado (texto fijo).
+\newcommand{\EDem}{Demostrado (con validación por aritmética de intervalos)}
+\newcommand{\EBor}{Demostrado en borrador (no revisado por una persona)}
+\newcommand{\ECond}[1]{Condicional (hipótesis #1)}
+\newcommand{\ECert}{Certificado por computadora (no revisado por una persona)}
+\newcommand{\ENum}{Evidencia numérica}
+\newcommand{\EAb}{Conjetura / abierto}
+% Etiqueta visible: \estado{categoría}{fuente y precisiones}
+\newcommand{\estado}[2]{\par\nopagebreak\vspace{1pt}\noindent
+  \fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\footnotesize
+  \textbf{Estado: #1.} #2}}\par\vspace{4pt}}
+% Etiqueta corta, para listas.
+\newcommand{\etq}[1]{\textup{\footnotesize\textsf{[#1]}}}
+
+\title{\vspace{-1.2cm}Autovalores no Ljusternik--Schnirelmann del $p$-laplaciano de Dirichlet:\\
+recopilación de los resultados obtenidos y de su estado}
+\author{}
+\date{\vspace{-1.1cm}Documento de trabajo del proyecto (recopilación; no es un texto para publicar) --- 20 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}\noindent
+Se reúne, sin demostraciones, lo que hay hasta hoy en el repositorio sobre
+autovalores no Ljusternik--Schnirelmann (no LS) del $p$-laplaciano de
+Dirichlet: la generalización del teorema de Bobkov para $p$ cercano a $2$
+(\sect\ref{sec:bobkov}); los dominios con simetría axial (\sect\ref{sec:sim}); el
+resultado \emph{positivo} cerca de $p=2$ (\sect\ref{sec:pos}); el programa de
+perturbar alrededor de un $p_0\ne2$ y el estado en $p=4$ (\sect\ref{sec:p0});
+y qué es local en $p$, con los problemas abiertos (\sect\ref{sec:local}). Cada
+enunciado lleva una etiqueta con su estado, tomada de los archivos del
+repositorio; la Sección~\ref{sec:incons} lista las inconsistencias
+detectadas entre archivos.
+\end{abstract}
+
+%=====================================================================
+\section*{Alcance, notación, fuentes y convención de estados}
+%=====================================================================
+
+\paragraph{Problema y notación.} Sea $\Omega\subset\R^n$ abierto acotado y
+$1<p<\infty$. Se estudia, en sentido débil,
+\[
+-\operatorname{div}\big(|\nabla u|^{p-2}\nabla u\big)=\lambda|u|^{p-2}u\ \text{ en }\Omega,
+\qquad u=0\ \text{ en }\partial\Omega .
+\]
+$\sigma_p(\Omega)$ es el conjunto de autovalores, que son los valores
+críticos de $R_p(u)=\int_\Omega|\nabla u|^p/\int_\Omega|u|^p$ en
+$W^{1,p}_0(\Omega)\setminus\{0\}$. Los \emph{autovalores LS} son
+$\lambda_k(p;\Omega)=\inf_{A\in\Sigma_k}\max_AR_p$, con $\Sigma_k$ la
+familia de los compactos simétricos de género de Krasnoselskii $\ge k$;
+forman una sucesión no decreciente y no acotada de autovalores, y
+$\lambda_k(2;\Omega)$ es el $k$-ésimo autovalor del laplaciano contado con
+multiplicidad. Un autovalor $\mu$ con $\lambda_j(p)<\mu<\lambda_{j+1}(p)$ no
+es LS; la pregunta de fondo es si todo autovalor es LS. Para $u\ne0$
+lipschitziana y nula en el borde,
+\[
+G(u)=\frac{d}{dp}R_p(u)\Big|_{p=2}
+=\frac{\int_\Omega|\nabla u|^2\ln|\nabla u|-R_2(u)\int_\Omega u^2\ln|u|}{\int_\Omega u^2},
+\]
+par y homogéneo de grado $0$. Una \emph{caja} es $Q=\prod_{i=1}^n(0,a_i)$;
+si $j\in\N^n$, la caja $T=\prod_i(0,a_i/j_i)$ es la \emph{celda} del modo
+$\prod_i\sin(j_i\pi x_i/a_i)$, y $\lambda_1(p;T)$ es autovalor de $Q$ para
+\emph{todo} $p$ (por reflexiones impares de la primera autofunción de $T$):
+es un \emph{autovalor de reflexión} de $Q$. Escribimos
+$R_a=(0,a)\times(0,1)$.
+
+\paragraph{Fuentes.} Todo sale de los archivos del repositorio:
+\fte{A}~=~\texttt{articulo.tex} (artículo en inglés, 17 páginas; según el
+\texttt{README}, ``la versión más actualizada de los resultados'');
+\fte{N}~=~\texttt{autovalores\_p\_laplaciano.tex} (nota larga) y
+\texttt{validacion\_G.log}; y, en \texttt{trabajo\_en\_curso/}, que el
+\texttt{README} describe como ``material no revisado por los autores'':
+\fte{B}~=~\texttt{borrador\_conjetura\_local.tex} (cuarta versión, 26
+páginas); \fte{S}~=~\texttt{ideas\_simetria.md};
+\fte{L}~=~\texttt{notas\_p\_lejos\_de\_2.md};
+\fte{P4}~=~\texttt{demostracion\_p4/NOTAS.md}; \fte{R}~=~los cinco informes
+de árbitros automáticos de \texttt{revision\_demostracion/}. Los trabajos
+ajenos se citan solo entre los que ya cita el repositorio, y no llevan
+etiqueta de estado: se atribuyen.
+
+\paragraph{Estados.} Cada enunciado lleva exactamente una de estas
+etiquetas:
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=3pt]
+\item \textbf{\EDem}: resultado de \fte{A}, con demostración completa allí.
+La única parte hecha por computadora son las desigualdades entre valores de
+$G$ (doce integrales, encerradas con la aritmética de bolas de Arb
+\cite{Joh17}; salida en \texttt{validacion\_G.log}); cuando un resultado de
+\fte{A} no depende de ese cómputo, la etiqueta lo dice. Como advierte
+\fte{A}, la conclusión presupone la corrección del programa y de la
+biblioteca.
+\item \textbf{\EBor}: demostración escrita en \fte{B} o en \fte{P4}, leída a
+lo sumo por árbitros automáticos.
+\item \textbf{Condicional (hipótesis \dots)}: vale bajo hipótesis no
+demostradas en la generalidad del enunciado.
+\item \textbf{\ECert}: según \fte{P4}, ``un lema demostrado en papel más una
+verificación finita hecha en aritmética racional exacta'' por los scripts de
+\texttt{demostracion\_p4/}.
+\item \textbf{\ENum}: punto flotante, sin control de error.
+\item \textbf{\EAb}: incluye lo que el repositorio trata como idea,
+heurística, programa u opinión.
+\end{itemize}
+
+%=====================================================================
+\section{La generalización del teorema de Bobkov para \texorpdfstring{$p$}{p} cercano a 2}\label{sec:bobkov}
+%=====================================================================
+
+\subsection{El punto de partida (resultado ajeno)}
+Reflejando la primera autofunción de medio rectángulo se obtienen los
+autovalores $\lv(p;R_a)=\lambda_1(p;(0,\frac a2)\times(0,1))$ y
+$\lh(p;R_a)=\lambda_1(p;(0,a)\times(0,\frac12))$ de $R_a$.
+
+\smallskip\noindent\textbf{Teorema de Bobkov} (\cite[Teorema~1.1]{Bob26a},
+tal como lo enuncia \fte{A}, Teorema~1.1). \emph{Para todo $p>2$
+suficientemente cercano a $2$ existe $a^*>1$ tal que, para todo
+$a\in(1,a^*)$, al menos uno de $\lv(p;R_a)$, $\lh(p;R_a)$ es un autovalor no
+LS de $R_a$.}
+
+\smallskip
+El mecanismo: en el cuadrado, $5\pi^2=\lambda_2(2)=\lambda_3(2)$ es doble y
+por él pasan tres ramas, $\lv=\lh$ (iguales por simetría) y $\ld$ (primer
+autovalor del triángulo mitad), con $\partial_p\ld<\partial_p\lv$ en $p=2$;
+luego $\lambda_2\le\ld<\lv=\lh$ para $p>2$ cercano a $2$. Estirando apenas
+el cuadrado (cuánto depende de $p$) queda $\lambda_2<\lv<\lh$, y solo
+$\lambda_3$ está disponible para dos autovalores distintos. El teorema no da
+un dominio fijo con autovalores no LS para todo $p$ de un intervalo, ni casos
+con $p<2$ o $n\ge3$, ni dice cuál de los dos es el no LS. Su paso numérico
+(dos valores de $G$, por cuadratura en punto flotante sin validar) queda
+certificado en \fte{A}, Observación~4.6: $G\in[88.019,88.022]$ en la
+dirección de los semicuadrados y $G\in[85.927,85.930]$ en la diagonal.
+
+\subsection{Los extremos de un racimo, a primer orden}
+
+\begin{teorema}[\fte{A}, Teorema~1.4]\label{t:exp}
+Sea $Q\subset\R^n$ una caja y $\lambda^*$ un autovalor del laplaciano de
+Dirichlet en $Q$ de multiplicidad $m\ge1$, con autoespacio $V$, de modo que
+$\lambda_{k-1}(2)<\lambda^*=\lambda_k(2)=\dots=\lambda_{k+m-1}(2)<\lambda_{k+m}(2)$
+para algún $k$ \textup{(}con $\lambda_0:=-\infty$\textup{)}. Entonces,
+cuando $p\to2$,
+\begin{align*}
+\lambda_k(p;Q)&=\lambda^*+\min_{v\in V\setminus\{0\}}(p-2)\,G(v)+o(|p-2|),\\
+\lambda_{k+m-1}(p;Q)&=\lambda^*+\max_{v\in V\setminus\{0\}}(p-2)\,G(v)+o(|p-2|).
+\end{align*}
+\end{teorema}
+\estado{\EDem}{Fuente: \fte{A}, Teorema~1.4 y Secciones~3--4. Este enunciado
+\emph{no} depende del cómputo: su demostración es analítica (lo dice \fte{A}
+en la Introducción). En particular (\fte{A}, Corolario~4.1): si
+$\lambda_k(2;Q)$ es simple, con autofunción $e_k$, entonces
+$p\mapsto\lambda_k(p;Q)$ es derivable en $p=2$ con derivada $G(e_k)$.}
+
+Es decir: si $G_{\min}\le G_{\max}$ son los extremos de $G$ en
+$V\setminus\{0\}$, el valor LS más bajo del racimo sale de $\lambda^*$ con
+pendiente $G_{\min}$ a la derecha de $2$ y $G_{\max}$ a la izquierda, y el
+más alto hace lo contrario. Por otro lado, un autovalor de reflexión que
+pasa por $\lambda^*$ es el primer autovalor de una celda, derivable en
+$p=2$ con derivada $G(v)$, donde $v\in V$ es el modo correspondiente
+(\fte{A}, Corolario~3.4). De ahí el criterio.
+
+\begin{teorema}[Criterio; \fte{A}, Teorema~4.2]\label{t:crit}
+Sea $Q\subset\R^n$ una caja y
+$\lambda^*=\lambda_k(2)=\dots=\lambda_{k+m-1}(2)$ un autovalor del laplaciano
+en $Q$ de multiplicidad $m\ge2$, con autoespacio $V$. Sea $v\in V$ un
+producto de senos, $T$ su celda y $\mu(p)=\lambda_1(p;T)$, y sean $G_{\min}$,
+$G_{\max}$ el mínimo y el máximo de $G$ en $V\setminus\{0\}$. Si
+$G_{\min}<G(v)<G_{\max}$, existe $\delta>0$ tal que
+\[
+\lambda_k(p;Q)<\mu(p)<\lambda_{k+m-1}(p;Q)\qquad\text{para }0<|p-2|<\delta .
+\]
+En particular, si $m=2$, $\mu(p)$ es un autovalor no LS de $Q$ para todo
+$p\ne2$ con $|p-2|<\delta$.
+\end{teorema}
+\estado{\EDem}{Fuente: \fte{A}, Teorema~4.2. Tampoco depende del cómputo. Para
+verificar la hipótesis alcanza con exhibir $v',v''\in V$ con
+$G(v')<G(v)<G(v'')$.}
+
+\subsection{Rectángulos con degeneraciones accidentales y cajas en dimensión \texorpdfstring{$n$}{n}}
+En $R_a$ los modos $(j,k)\ne(j',k')$ tienen el mismo autovalor si
+$a^2=(j'^2-j^2)/(k^2-k'^2)$, y sus celdas no son congruentes: no hay
+simetría que iguale los dos valores de $G$. Los dos casos elegidos son
+\emph{A}: $a^2=8/3$, $\lambda^*=\frac{35}{8}\pi^2=\lambda_3(2)=\lambda_4(2)$,
+modos $v_1=(1,2)$, $v_2=(3,1)$; y \emph{B}: $a^2=7/5$,
+$\lambda^*=\frac{108}{7}\pi^2=\lambda_{10}(2)=\lambda_{11}(2)$, modos
+$v_1=(3,3)$, $v_2=(4,2)$. Con $v^*=\cos\theta^*v_1+\sin\theta^*v_2$,
+$\theta^*=1.00094$ (A) y $\theta^*=0.92875$ (B), \fte{A} (Proposición~5.1)
+encierra:
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Caso & $G(v_1)$ & $G(v_2)$ & $G(v^*)$\\
+\midrule
+A & $[77.281,\,77.284]$ & $[73.561,\,73.563]$ & $[72.448,\,72.451]$\\
+B & $[347.597,\,347.600]$ & $[353.478,\,353.480]$ & $[357.027,\,357.030]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+de donde $G(v^*)<G(v_2)<G(v_1)$ en A y $G(v_1)<G(v_2)<G(v^*)$ en B: en los
+dos casos $G(v_2)$ es estrictamente intermedio.
+
+\begin{teorema}[\fte{A}, Teorema~1.2]\label{t:rect}
+\textup{(A)} Si $a=\sqrt{8/3}$, existe $\delta>0$ tal que, para todo
+$p\in(2-\delta,2+\delta)$ con $p\ne2$,
+\[
+\lambda_3(p;R_a)\;<\;\lambda_1\big(p;(0,\tfrac a3)\times(0,1)\big)\;<\;\lambda_4(p;R_a).
+\]
+\textup{(B)} Si $a=\sqrt{7/5}$, existe $\delta>0$ tal que, para todo
+$p\in(2-\delta,2+\delta)$ con $p\ne2$,
+\[
+\lambda_{10}(p;R_a)\;<\;\lambda_1\big(p;(0,\tfrac a4)\times(0,\tfrac12)\big)\;<\;\lambda_{11}(p;R_a).
+\]
+En ambos casos el autovalor de reflexión del medio es un autovalor no LS de
+$R_a$ para todo tal $p$.
+\end{teorema}
+
+\begin{teorema}[\fte{A}, Teorema~1.3]\label{t:dim}
+Para todo $n\ge2$ existen una caja $Q_n\subset\R^n$ y $\delta_n>0$ tales que
+$Q_n$ tiene un autovalor no LS para todo $p\in(2-\delta_n,2+\delta_n)$ con
+$p\ne2$. Se puede tomar $Q_n=R_a\times(0,c)^{n-2}$ con $a^2=8/3$ o $a^2=7/5$
+y cualquier $c$ suficientemente grande con $c^2\notin\Q$; el autovalor no LS
+es $\lambda_1\big(p;T\times(0,c)^{n-2}\big)$, donde $T$ es la celda del
+Teorema~\ref{t:rect}.
+\end{teorema}
+\estado{\EDem}{Fuente: \fte{A}, Teoremas~1.2 y~1.3; ambos \emph{sí} dependen
+de las desigualdades de la tabla (\texttt{validacion\_G.log}: ``todas las
+desigualdades certificadas''). Los intervalos no son efectivos: $\delta$ y
+$\delta_n$ salen de un argumento de compacidad y no son explícitos; tampoco
+es explícito cuán grande debe ser $c$ (\fte{A}, Observación~6.2).}
+
+\subsection{Ideas principales}
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt]
+\item \emph{Cotas superiores: competidores lineales.} La esfera unidad de
+$\operatorname{span}\{e_1,\dots,e_{k-1},v\}$, con $v\in V$ cualquiera, tiene
+género $k$ para todo $p$; sobre ella $R_2\le\lambda^*$ con caída cuadrática
+lejos de $\pm v$, y $R_p=R_2+(p-2)G+O(|p-2|^2)$. Sale
+$\lambda_k(p)\le\lambda^*+(p-2)G(v)+o(|p-2|)$ ($G$ es solo
+log-lipschitziano, lo que cuesta un error $O(t^2\ln^2t)$, $t=|p-2|$). La
+función $v$ es solo una función de prueba: no hace falta una tercera rama
+de autovalores.
+\item \emph{Cotas inferiores: restricciones lineales.} Todo conjunto de
+género $\ge k$ corta al subespacio $Y$ de las funciones $L^2$-ortogonales a
+$e_1,\dots,e_{k-1}$, así que $\lambda_k(p)\ge\inf_YR_p$. El minimizante
+$u_p$ no es autofunción (aparecen multiplicadores de Lagrange), pero en una
+caja su reflexión impar resuelve la misma ecuación en $\R^n$ y la estimación
+interior del gradiente \cite{Lie91} da una cota Lipschitz uniforme en $p$;
+como $R_2(u_p)\ge\lambda^*$, queda
+$\lambda_k(p)-\lambda^*\ge R_p(u_p)-R_2(u_p)=(p-2)(G(u)+o(1))$ con $u\in V$
+un límite de $u_p$. Para $p>2$ la cota inferior sale sin regularidad, por
+convexidad (\fte{A}, Observación~3.5).
+\item \emph{Degeneraciones accidentales} en lugar de simetría (el dominio
+queda fijo, sin el segundo parámetro $a$) y \emph{levantamiento}
+(\fte{A}, Lema~6.1): las desigualdades entre valores de $G$ pasan de $R$ a
+$R\times(0,c)^{d}$ con $c$ grande; $c^2\notin\Q$ solo sirve para que el
+autoespacio siga teniendo dimensión $2$.
+\end{itemize}
+
+\subsection{Complementos, con su estado}
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt]
+\item \emph{Varios no LS a la vez} (\fte{A}, Obs.~5.3): por escala, para
+$p\ne2$ suficientemente cerca de $2$, $R_{\sqrt{8/3}}$ tiene al menos ocho
+autovalores no LS y $R_{\sqrt{7/5}}$ al menos siete. \etq{\EDem}
+\item \emph{Estabilidad en el lado} (\fte{A}, Obs.~4.5): el conjunto de pares
+$(p,a)$ para los que un autovalor de reflexión de $R_a$ queda estrictamente
+entre dos LS consecutivos es abierto. Luego hay autovalores no LS también en
+rectángulos con $a^2\notin\Q$, cuyo laplaciano tiene todos los autovalores
+simples, para un rango de $p$ que no llega a $2$. \etq{\EDem}
+\item \emph{Multiplicidad $m\ge3$ y otras sucesiones minimax} (\fte{A},
+Obs.~4.3 y~4.4): si los $G(v_i)$ de los productos de senos son distintos y
+$G_{\min}<\min_iG(v_i)$ o $G_{\max}>\max_iG(v_i)$, alguno de los autovalores
+de reflexión no es LS para $p\ne2$ cercano a $2$. Los
+Teoremas~\ref{t:exp} y~\ref{t:crit} valen también para la sucesión definida
+con imágenes impares de esferas y para la del índice cohomológico.
+\etq{\EDem; no usa el cómputo}
+\item \emph{El cuadrado y el disco.} En el cuadrado las ramas de reflexión
+caen, numéricamente, en los extremos de $G$ y el primer orden no decide
+\etq{\ENum}. En el disco $G$ es constante en cada autoespacio, porque las
+rotaciones actúan transitivamente en su esfera (\fte{A}, \sect8.4)
+\etq{\EDem; no usa el cómputo}; en consecuencia el primer orden no separa
+los valores LS del autovalor de sector
+\etq{\ECond{cota uniforme del gradiente en sectores, que \fte{N} admite sin
+demostrar; ver la Sección~\ref{sec:incons}}}.
+\item \emph{Exploración} (\fte{A}, \sect8.1; \fte{S}, \sect4): la condición
+``los dos productos de senos son extremos globales de $G$'', necesaria para
+que todo sea LS, falla en 17 de los 47 autovalores dobles explorados
+($1\le a^2\le6$, índices $\le5$); con
+índices $\le9$ (barrido interrumpido en $a^2\approx5.4$), el criterio se
+cumple en 143 (para $p>2$) y 96 (para $p<2$) de 516 racimos. Solo A y B
+están certificados. \etq{\ENum}
+\item \emph{Índices intermedios} (\fte{A}, Conjetura~8.1): para
+$1\le i\le m$, $\lambda_{k-1+i}(p)=\lambda^*+(p-2)c_i+o(p-2)$ cuando
+$p\downarrow2$, con $c_i$ el $i$-ésimo valor minimax (de género) de $G$ en
+la esfera de $V$, y lo análogo para $p\uparrow2$. El Teorema~\ref{t:exp} es
+el caso $i=1$, $i=m$. \etq{\EAb\ para $1<i<m$}
+\end{itemize}
+
+\subsection{Comparación con el teorema de Bobkov}
+La Tabla~\ref{tab:comp} resume la comparación. Ninguno de los dos
+resultados da un intervalo efectivo de valores de $p$.
+\begin{table}[tb]
+\centering\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+\toprule
+ & Bobkov \cite[Teo.~1.1]{Bob26a} & \fte{A}, Teoremas~\ref{t:exp}--\ref{t:dim} de aquí\\
+\midrule
+Dimensión & $n=2$ & todo $n\ge2$\\
+Lado de $p=2$ & $p>2$, cercano a $2$ & ambos: $0<|p-2|<\delta$\\
+Dominio & rectángulos $R_a$ con $1<a<a^*(p)$: cercanos al cuadrado, en un rango que depende de $p$ & fijo: $R_a$ con $a^2=8/3$ o $7/5$; $R_a\times(0,c)^{n-2}$\\
+Degeneración en $p=2$ & por simetría (cuadrado, $\lambda_2=\lambda_3$) & accidental: $\lambda_3=\lambda_4$ (A), $\lambda_{10}=\lambda_{11}$ (B)\\
+Conclusión & ``uno de dos'': $\lv$ o $\lh$ no es LS, sin decir cuál & autovalor identificado, estrictamente entre dos LS consecutivos\\
+Control de los valores LS & tercera rama ($\lambda_2\le\ld$) y caracterización de $\lambda_2$, propias de $k=2$ & competidores y restricciones lineales; cualquier índice ($k=3$ y $k=10$)\\
+Intervalo de $p$ & no explícito & no explícito ($\delta$ por compacidad)\\
+Paso numérico & $2$ valores de $G$, cuadratura sin validar & $6$ valores de $G$ ($12$ integrales) con aritmética de intervalos; además certifica los $2$ de Bobkov\\
+Laplaciano en el dominio & espectro bajo simple & autovalor doble en $\lambda^*$ (y, por estabilidad, rectángulos de espectro simple para $p$ en un rango que no llega a $2$)\\
+\bottomrule
+\end{tabular}
+\caption{Comparación (de \fte{A}, \sect1.4; \fte{N}, tabla de métodos; \fte{L}, \sect1).}\label{tab:comp}
+\end{table}
+
+%=====================================================================
+\section{Extensión a dominios con simetría axial}\label{sec:sim}
+%=====================================================================
+
+Todo lo específico de esta sección viene de \fte{S}, \sect3, que el propio
+archivo declara ``sin verificar ni escribir''. Sea $\Omega$ acotado,
+regular, invariante por una reflexión $\sigma$, y $\lambda^*$ un autovalor
+doble del laplaciano con $V=\operatorname{span}\{e,o\}$, $e$ par y $o$
+impar. Sea $\mu(p)$ el autovalor LS de la clase impar (el problema de
+Dirichlet en la mitad de $\Omega$) que pasa por $\lambda^*$; es autovalor de
+$\Omega$ por criticidad simétrica.
+
+\begin{conjetura}[Enunciado esperado; \fte{S}, \sect3]\label{c:sim}
+Si $\min_VG<G(o)<\max_VG$, entonces $\mu(p)$ es no LS para todo
+$p\in(2-\delta,2+\delta)$, $p\ne2$. Lo mismo con $e$ y la clase par, y, más
+en general, con cualquier grupo finito de isometrías y cualquier clase
+definida por un carácter $\pm1$.
+\end{conjetura}
+\estado{\EAb}{No hay demostración escrita ni caso certificado fuera de las
+cajas. La idea es repetir el argumento de dos lados \emph{dentro} de la clase
+de simetría, donde el autovalor es simple, para obtener que la pendiente de
+$\mu$ es exactamente $G(o)$; ya no hacen falta celdas ni que $o$ sea primera
+autofunción de un subdominio.}
+
+\paragraph{Qué está demostrado.}
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt]
+\item El caso de las cajas (Teorema~\ref{t:crit}). Los rectángulos A y B son
+instancias del enunciado simétrico: sus dos modos tienen paridades distintas
+(\fte{S}). Ninguno de los dos marcos contiene al otro: el simétrico no cubre
+degeneraciones entre modos de igual paridad, donde el rectángulo conserva
+las celdas. \etq{\EDem, solo para cajas}
+\item La cota Lipschitz uniforme en $p$ de las \emph{autofunciones} en
+dominios $C^{1,\alpha}$ (propiedad (L), Enunciado~\ref{e:L}). \etq{\EBor}
+No cubre a los minimizantes con restricciones, que es lo que usa el
+argumento de dos lados.
+\end{itemize}
+
+\paragraph{Qué está señalado pero no escrito en esta generalidad.}
+\etq{\EAb}
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt]
+\item Dos ingredientes que \fte{A} indica como válidos fuera de las cajas:
+la cota superior (\fte{A}, Proposición~3.2) ``solo usa que las autofunciones
+del laplaciano involucradas son lipschitzianas hasta el borde''; y, para
+$p>2$, la cota inferior de la Observación~3.5 no usa regularidad de los
+minimizantes.
+\item Por la simetría, $G(\cos\theta\,e+\sin\theta\,o)$ es par respecto de
+$\theta=0$ y de $\theta=\pi/2$: $e$ y $o$ serían siempre puntos críticos de
+$G$ en el círculo, y la pregunta es si son extremos globales (\fte{S}). Es
+coherente con el Enunciado~\ref{e:pend}.
+\end{itemize}
+
+\paragraph{Qué falta.}
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=3pt]
+\item Escribir y verificar el argumento de dos lados en la clase de
+simetría.
+\item \emph{Regularidad para $p<2$:} una cota uniforme en $p$ para los
+minimizantes con restricciones (gradiente acotado hasta el borde o, según
+\fte{S}, \sect5~bis, solo integrabilidad superior uniforme del gradiente);
+\fte{S} marca las referencias como ``falta verificar''. Para $p>2$
+alcanzaría con que $G$ sea finito y continuo en las esferas de los
+autoespacios (afirmación ``sin escribir en detalle'').
+\item \emph{Un ejemplo:} hace falta una degeneración accidental par/impar,
+que no es genérica ni entre dominios simétricos. En las elipses el cruce
+existiría por valor intermedio pero no es explícito, y después hay que
+verificar la desigualdad estricta de $G$ en el cruce (autofunciones de
+Mathieu: ``explorar es fácil, certificar es pesado''). No hay todavía
+evidencia numérica. Otras familias candidatas: cilindros disco $\times$
+intervalo, sectores y anillos.
+\item \emph{Degeneraciones forzadas por la simetría} (cuadrado;
+presumiblemente simetría diedral y la bola): se espera que las ramas
+simétricas caigan en los extremos de $G$ y no se separen a primer orden;
+\fte{S} lo declara ``una expectativa, no un cálculo''. En bolas de dimensión
+$n\ge3$ $G$ puede variar en los autoespacios (sin explorar; \fte{A},
+\sect8.4).
+\item \emph{Sin simetría:} para un abierto de dominios alrededor de un
+rectángulo habría que fabricar la rama extra con un minimax local; \fte{S}
+no lo ve cerrado y lo identifica con una pregunta abierta de \cite{Bob26a}.
+\end{itemize}
+
+%=====================================================================
+\section{El resultado positivo: por debajo de \texorpdfstring{$\Lambda$}{Lambda} y cerca de \texorpdfstring{$p=2$}{p=2}, todo es LS}\label{sec:pos}
+%=====================================================================
+
+Todo lo de esta sección es de \fte{B}, cuya frase final sobre su propio estado
+es: ``Nothing has yet been checked by a human reader''. Marco: $n\ge2$,
+$\Omega\subset\R^n$ dominio acotado con borde Lipschitz;
+$\lambda_1<\lambda_2\le\dots$ son los autovalores del laplaciano, con base
+ortonormal $(e_j)$; un \emph{autopar normalizado} es $(\lambda,u)$ con $u$
+autofunción y $\|u\|_p=1$. Se supone:
+\begin{enumerate}[label=\textup{(L)},leftmargin=*,topsep=3pt]
+\item \emph{Cota Lipschitz uniforme.} Para todo $\Lambda'>0$ existe $M$ tal
+que todo autopar normalizado $(\lambda,u)$ del $p$-laplaciano en $\Omega$ con
+$p\in[\frac32,3]$ y $\lambda\le\Lambda'$ cumple $\|\nabla u\|_\infty\le M$.
+\end{enumerate}
+Las cajas cumplen (L) (\fte{A}, Lema~2.2); los polígonos con un vértice
+entrante, no.
+
+\begin{enunciado}[\fte{B}, Proposición~B.1]\label{e:L}
+Todo dominio acotado de clase $C^{1,\alpha}$, $0<\alpha\le1$, tiene la
+propiedad \textup{(L)}.
+\end{enunciado}
+\estado{\EBor}{Se apoya en la estimación interior de \cite[Teorema~1.7]{Lie91}
+con constantes independientes de $p\in[\frac32,3]$, más una barrera en el
+borde. El árbitro automático (\fte{R}, \texttt{informe\_L.md}) no encontró
+errores, probó la barrera numéricamente y cotejó el enunciado de Lieberman
+``tal como está impreso''; no revisó la demostración de ese teorema.}
+
+\begin{conjetura}[Conjetura local positiva; \fte{B}, Conjetura~1.1]\label{c:local}
+Sea $\Lambda>0$ tal que todos los autovalores del laplaciano de Dirichlet en
+$\Omega$ \textbf{menores o iguales} que $\Lambda$ son simples. Entonces
+existe $\delta=\delta(\Lambda)>0$ tal que, si $|p-2|<\delta$, todo autovalor
+$\lambda<\Lambda$ del $p$-laplaciano en $\Omega$ es un autovalor LS.
+\end{conjetura}
+\estado{\EAb}{Abierta en dominios generales; en cajas, ver el
+Enunciado~\ref{e:cajas}. La simplicidad no se puede quitar
+(Teorema~\ref{t:rect}), y el nivel $\Lambda$ debe estar incluido en la
+hipótesis: con $\Lambda=\frac{35}{8}\pi^2$ en $R_{\sqrt{8/3}}$ los
+autovalores menores que $\Lambda$ son simples, pero el no LS tiene pendiente
+positiva en $p=2$ y queda debajo de $\Lambda$ para $p<2$. En una caja la
+hipótesis vale para todo $\Lambda$ si los $a_i^{-2}$ son linealmente
+independientes sobre $\Q$.}
+
+Subiendo apenas $\Lambda$, la hipótesis equivale a
+\[
+\textup{(S)}\qquad \Lambda\notin\sigma(-\Delta),\qquad
+\lambda_1<\dots<\lambda_N<\Lambda<\lambda_{N+1},\qquad
+\lambda_1,\dots,\lambda_N\ \text{simples},
+\]
+y se llama $g_k$ a la distancia de $\lambda_k$ al resto del espectro del
+laplaciano.
+
+\begin{enunciado}[Las pendientes son valores críticos de $G$; \fte{B}, Teorema~1.2]\label{e:pend}
+Sea $\lambda^*$ un autovalor del laplaciano en $\Omega$, de cualquier
+multiplicidad, con autoespacio $V$ y $S_V=\{v\in V:\|v\|_2=1\}$. Sean
+$p_n\to2$, $p_n\ne2$, y $(\lambda_n,u_n)$ autopares normalizados del
+$p_n$-laplaciano con $\lambda_n\to\lambda^*$. Entonces una subsucesión de
+$(u_n)$ converge en $H^1_0(\Omega)$ a algún $v\in S_V$ que es punto crítico
+de $G|_{S_V}$, y a lo largo de ella
+$\lambda_n=\lambda^*+(p_n-2)\,G(v)+o(|p_n-2|)$.
+\end{enunciado}
+
+\begin{enunciado}[Los racimos son delgados; \fte{B}, Teorema~1.3]\label{e:delg}
+Supongamos \textup{(S)}. Existen $\delta,C,c>0$ tales que, para
+$0<|p-2|<\delta$:
+\begin{enumerate}[label=\textup{(\roman*)},topsep=2pt,itemsep=1pt]
+\item todo $\lambda\in\sigma_p(\Omega)$ con $\lambda<\Lambda$ cumple
+$|\lambda-\lambda_k|\le C|p-2|$ para exactamente un $k\le N$, y entonces
+$\big|\lambda-\lambda_k-(p-2)G(e_k)\big|\le C|p-2|^2\big(1+|\ln|p-2||\big)$;
+en particular $|\lambda-\lambda_k(p)|\le2C|p-2|^2(1+|\ln|p-2||)$;
+\item si $(\lambda,u)$, $(\lambda',u')$ son autopares normalizados con
+$\lambda,\lambda'$ como en \textup{(i)} para el mismo $k$, y $\int ue_k\ge0$,
+$\int u'e_k\ge0$, entonces
+$|\lambda-\lambda'|+\|\nabla(u-u')\|_2\le\exp\big(-c/|p-2|\big)$.
+\end{enumerate}
+\end{enunciado}
+\estado{\EBor}{Enunciados~\ref{e:pend} y~\ref{e:delg}: valen en dominios
+Lipschitz con (L) (cajas; dominios $C^{1,\alpha}$ vía el
+Enunciado~\ref{e:L}). Leídos por dos árbitros automáticos, sin errores
+(\fte{R}). Usan además la continuidad en $p$ de los valores LS
+\cite{Par11}.}
+
+Así, bajo (S) y para $p$ cerca de $2$, el espectro por debajo de $\Lambda$
+consiste en $\lambda_1(p),\dots,\lambda_N(p)$ y, a lo sumo, ``satélites'' a
+distancia exponencialmente pequeña. El \emph{racimo de $\lambda_k$} es el
+conjunto de autopares normalizados con $|\lambda-\lambda_k|\le g_k/2$. Para
+excluir los satélites alcanza con:
+\begin{enumerate}[label=\textup{(N)},leftmargin=*,topsep=3pt]
+\item \emph{No degeneración de una autofunción por racimo, uniforme en $p$.}
+Existen $\gamma\in(0,1]$, $\delta_0>0$ y $C_N$ tales que, para
+$0<|p-2|<\delta_0$ y todo $k\le N$, hay un autopar normalizado $(\lambda,u)$
+del $p$-laplaciano en $\Omega$ con $|\lambda-\lambda_k|\le g_k/2$ y
+$\int_\Omega|\nabla u|^{-\gamma}\,dx\le C_N$.
+\end{enumerate}
+
+\begin{enunciado}[Condicional; \fte{B}, Teorema~1.4]\label{e:cond}
+Supongamos \textup{(S)} y \textup{(N)} \textup{(}en un dominio con
+\textup{(L)}\textup{)}. Entonces existe $\delta>0$ tal que, para
+$0<|p-2|<\delta$:
+\begin{enumerate}[label=\textup{(\roman*)},topsep=2pt,itemsep=1pt]
+\item $\sigma_p(\Omega)\cap(0,\Lambda)=\{\lambda_1(p),\dots,\lambda_N(p)\}$;
+en particular todo autovalor menor que $\Lambda$ es LS, y vale la
+Conjetura~\ref{c:local};
+\item $\lambda_1(p)<\dots<\lambda_N(p)$, y cada uno es simple: su
+autofunción normalizada es única salvo signo \textup{(}y es, salvo signo, la
+de \textup{(N))};
+\item $\lambda_k(p)=\lambda_k+(p-2)\,G(e_k)+O\big(|p-2|^2|\ln|p-2||\big)$ para
+$k\le N$.
+\end{enumerate}
+\end{enunciado}
+\estado{\ECond{(S), (N) y (L)}}{La implicación está demostrada en \fte{B}
+(sin revisión humana; dos árbitros automáticos, sin errores en las
+demostraciones). (L) vale en cajas y, por el Enunciado~\ref{e:L}, en dominios
+$C^{1,\alpha}$. (N) \textbf{no} está demostrada en dominios generales: allí
+es una forma cuantitativa de continuación única, uniforme cuando $p\to2$; la
+continuación única para el $p$-laplaciano está abierta si $n\ge3$
+\cite{GM14} y en el plano solo hay resultados cualitativos recientes, sin
+referato \cite{Mer26a,Mer26b}.}
+
+\begin{enunciado}[Cajas; \fte{B}, Teorema~1.5 y Corolario~1.6]\label{e:cajas}
+Sea $Q=\prod_{i=1}^n(0,a_i)$, $n\ge2$, y supongamos \textup{(S)} en
+$\Omega=Q$. Para $k\le N$ sea $e_k$ el modo $(i_1,\dots,i_n)$,
+$Q'_k=\prod_l(0,a_l/i_l)$, y $\Phi_{k,p}$ la extensión a $Q$, por
+reflexiones impares, de la primera autofunción positiva del $p$-laplaciano
+en $Q'_k$, con $\|\Phi_{k,p}\|_{L^p(Q)}=1$. Existen $\delta_0>0$ y $C$ tales
+que, para $0<|p-2|<\delta_0$ y $k\le N$, $\Phi_{k,p}$ es autofunción de $Q$
+con autovalor $\lambda_1(p;Q'_k)$, $|\lambda_1(p;Q'_k)-\lambda_k|\le g_k/2$ y
+\[
+\int_Q|\nabla\Phi_{k,p}|^{-1/4}\,dx\le C .
+\]
+Luego vale \textup{(N)} con $\gamma=\frac14$ y las conclusiones del
+Enunciado~\ref{e:cond} valen sin más hipótesis: la Conjetura~\ref{c:local}
+es cierta en cajas, en toda dimensión. Además existe $\delta>0$ tal que, para
+$0<|p-2|<\delta$ y $k\le N$,
+\[
+\lambda_k(p;Q)=\lambda_1(p;Q'_k),
+\]
+las autofunciones de $\lambda_k(p;Q)$ son los múltiplos de $\Phi_{k,p}$, y
+toda autofunción con autovalor menor que $\Lambda$ tiene el mismo conjunto
+nodal y los mismos dominios nodales que una autofunción del laplaciano
+\textup{(}las $i_1\cdots i_n$ cajas congruentes a $Q'_k$\textup{)}.
+\end{enunciado}
+\estado{\EBor}{Leído por un árbitro automático (\fte{R},
+\texttt{informe\_cajas.md}): sin errores, tomando como dadas la cota
+Lipschitz uniforme, la estimación de \cite{Lie91} y los lemas de \fte{A}. Las
+constantes no son efectivas (compacidad): no hay estimación de
+$\delta(\Lambda)$.}
+
+\paragraph{Ideas principales.}
+(a) Con (L), el $p$-laplaciano es una perturbación de tamaño $|p-2|$ del
+laplaciano en $H^{-1}$: el residuo $\xi-|\xi|^{p-2}\xi$ es $O(|p-2|)$ sobre
+gradientes acotados. De la identidad del residuo sale que todo autovalor
+acotado está a distancia $O(|p-2|)$ del espectro lineal y la autofunción a
+distancia $O(|p-2|)$ del autoespacio; proyectando sobre $V$ sale el
+Enunciado~\ref{e:pend}.
+(b) La parte no lineal es solo log-lipschitziana (la derivada del residuo es
+de tamaño $|p-2|\,|\ln|\xi||$, no acotada en $\xi=0$): comparar dos
+autofunciones del mismo racimo da $D\le C|p-2|\,D(1+|\ln D|)$, es decir
+$D\le e^{-c/|p-2|}$, pero no $D=0$. Para cerrar hay que controlar cuán
+chico puede ser el gradiente: eso es (N), y alcanza con pedirlo para
+\emph{una} autofunción por racimo, porque los coeficientes del linealizado
+entre dos autofunciones se controlan con el máximo de los dos gradientes.
+(c) En una caja se elige como esa autofunción la
+reflejada $\Phi_{k,p}$: es impar respecto de la grilla de hiperplanos
+nodales, y cerca de los puntos donde se cortan varios hiperplanos su
+conjunto crítico y sus perfiles ($y_1\cdots y_j$ en todas las escalas)
+quedan fijados por la simetría (mejora de planitud por compacidad,
+inducción en $j$); lejos de la grilla se usa una versión local de la
+estimación de Damascelli--Sciunzi \cite{DS04}. No se usa continuación única.
+
+\paragraph{Lo que agrega y cómo convive con la literatura} (según \fte{B} y
+\fte{R}). Ya para $N=2$ el resultado es nuevo: en cajas cuyo lado mayor se
+alcanza una sola vez, $\lambda_2(p)$ es simple y aislado para $p$ cerca de
+$2$ (en general no se sabe si $\lambda_2(p)$ es aislado por arriba). El
+corolario es la parte local de una conjetura de Horák \cite{Hor11} sobre los
+dominios nodales de la segunda autofunción de un rectángulo. No contradice a
+\cite{Bob26a}: los cuantificadores van en orden opuesto (allí $p$ fijo y el
+rectángulo tiende al cuadrado; aquí el rectángulo fijo y $p\to2$), y el
+teorema de Bobkov obliga a que $\delta\to0$ cuando el rectángulo tiende al
+cuadrado. El Apéndice~A de \fte{B} conserva una demostración sin simetría,
+solo en el plano, de $\int_Q|\nabla u|^{-1/4}\le C$ para \emph{todas} las
+autofunciones de un racimo de un rectángulo (Proposición~A.1; \etq{\EBor}),
+como modelo para dominios planos sin reflexiones.
+
+\paragraph{Lo que queda abierto de este tema.} (N) en dominios sin
+estructura de reflexión (en el plano falta la versión hasta el borde; en
+$n\ge3$ no se sabe tratar sin simetría los cruces interiores de hiperplanos
+nodales); constantes efectivas; y los autovalores múltiples, donde \fte{B}
+sugiere, sin demostrar, que cerca de $\lambda^*$ todo es LS si y solo si los
+valores críticos de $G|_{S_V}$ son valores minimax (en el caso A habría,
+numéricamente, tres: el máximo, el mínimo y un máximo local en el modo
+$(3,1)$, que da el no LS).
+
+%=====================================================================
+\section{Programa: perturbar alrededor de un \texorpdfstring{$p_0\ne2$}{p0 distinto de 2}}\label{sec:p0}
+%=====================================================================
+
+\textbf{Esto hoy no es un teorema.} Las fuentes son \fte{L}, \sect6--7 (que se
+presenta como ``opinión; nada de esto está escrito ni verificado'') y
+\fte{P4}.
+
+\subsection{Qué se traslada y qué pasa a ser hipótesis}
+Según \fte{L}, la estructura de la demostración de la
+Sección~\ref{sec:pos} no es específica de $2$. Pasarían de $p_0$ a $p$
+cercano sin trabajo: (i) la \emph{localización} (por compacidad, si
+$\lambda_n\in\sigma_{p_n}$, $p_n\to p_0$ y $\lambda_n\to\lambda$, entonces
+$\lambda\in\sigma_{p_0}$: si el espectro en $p_0$ es discreto bajo
+$\Lambda$, el de $p$ cercano vive en racimos alrededor de él); (ii)
+\emph{ser no LS es una condición abierta en $p$} cuando la rama existe para
+todo $p$, como las reflejadas en cajas, porque los niveles LS y la rama son
+continuos en $p$. En cambio, lo que en $p=2$ es gratis pasa a ser hipótesis
+en $p_0$:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=3pt]
+\item \emph{Conocer todo el espectro bajo $\Lambda$ en $p_0$.} En $2$ lo da
+la teoría lineal; en $p_0\ne2$ solo se tiene donde ya se probó (cajas con
+espectro simple y $|p_0-2|<\delta$), en $n=1$ y, para $\lambda_1$, siempre.
+\item \emph{No degeneración del linealizado}
+$-\operatorname{div}(A_0\nabla z)-\lambda_0c_0z$, con
+$A_0\sim|\nabla u_0|^{p_0-2}$: que su núcleo sea solo $u_0$. En $2$ equivale
+a que el autovalor sea simple; en $p_0$ falla justo en las bifurcaciones
+secundarias.
+\item \emph{\textup{(N)} alrededor de $u_0$.} En cajas, cerca de la grilla
+el perfil ya no es $y_1\cdots y_j$ sino la función $p_0$-armónica homogénea
+del ortante; habría que rehacer la mejora de planitud con ese perfil.
+\end{enumerate}
+
+\begin{conjetura}[Teorema de continuación esperado; \fte{L}, \sect6]\label{c:cont}
+Con 1--3, el argumento de unicidad por linealización y compacidad se repite:
+la propiedad ``bajo $\Lambda$ solo están las ramas reflejadas, cada una
+única salvo signo'' vale en un intervalo abierto maximal alrededor de $2$, y
+en su extremo ocurre una degeneración (bifurcación desde una rama reflejada,
+nacimiento de un par de ramas nuevas, o cruce del nivel $\Lambda$). Para
+$\lambda_2$ en un rectángulo, ese extremo sería el umbral observado por
+Horák.
+\end{conjetura}
+\estado{\EAb}{Programa. No está escrito ni verificado, y ``sigue sin ser
+cuantitativo'' (\fte{L}).}
+
+\fte{L} agrega por qué $2$ es especial: es el único $p$ donde los conjuntos
+críticos son esferas enteras (las de los autoespacios múltiples), y los no
+LS cerca de $2$ nacen del despliegue de esa degeneración; en $p_0\ne2$ dos
+ramas no degeneradas ``se cruzan sin crear nada'', y los no LS nuevos
+nacerían en bifurcaciones secundarias.
+
+\subsection{Por qué \texorpdfstring{$p$}{p} par es un punto de apoyo natural}
+Según \fte{L}, \sect7, que $p_0=2k$ sea par \emph{no} mejora el paso
+perturbativo, ni la regularidad ni (N), ni da analiticidad en $p$. Lo que
+mejora es \emph{conseguir la información en la base}: para $p=2k$ el
+cociente de Rayleigh es un cociente de polinomios homogéneos; en cajas, con
+base de senos, las integrales de Galerkin son exactas (racionales por
+potencias de $\pi$); y las desigualdades a probar son polinomiales,
+certificables por computadora. De ahí el programa concreto: \emph{un
+autovalor no LS en $p=4$, en un rectángulo fijo, con demostración
+asistida}; como ser no LS es abierto en $p$, daría no LS para $p$ cerca de
+$4$, que sería el primer resultado lejos de $2$. Para un ``todo es LS bajo
+$\Lambda$'' cerca de $2k$ haría falta el espectro completo en $2k$, y ahí
+\fte{L} solo ve ``una esperanza, no un camino claro''.
+
+\subsection{Estado en \texorpdfstring{$p=4$}{p=4}}
+Rectángulo A: $R=(0,a)\times(0,1)$, $a=\sqrt{8/3}$;
+$\mu_{31}=\lambda_1(4;(0,\frac a3)\times(0,1))$ es el autovalor de reflexión
+del modo $(3,1)$ y $\mu_{12}$ el del modo $(1,2)$; $K=3\pi^4/4\approx73.06$
+es el primer autovalor del $4$-laplaciano en $(0,1)$. \textbf{Objetivo:}
+$\lambda_3(4)<\mu_{31}<\lambda_4(4)$.
+
+\begin{enunciado}[\fte{P4}, piezas (I) y (II)]\label{e:p4}
+\textup{(I)} $\lambda_3(4;R)<\frac{1907}{200}\pi^4\approx928.80$.\quad
+\textup{(II)} $\mu_{31}\ge934.123974>\frac{1907}{200}\pi^4$.\quad
+En consecuencia $\lambda_3(4;R)<\mu_{31}$, y $\mu_{31}$ es no LS \emph{si y
+solo si} $\lambda_4(4;R)>\mu_{31}$.
+\end{enunciado}
+\estado{\ECert}{(I): la esfera de un subespacio de dimensión $3$ tiene género
+$3$; para polinomios de senos con coeficientes enteros, $R_4/\pi^4$ es
+racional, y la positividad de una forma cuártica en $\R^3$ se prueba por
+subdivisión con cotas de Taylor exactas (modos $m\le16$, $n\le10$). (II):
+lema dual de tipo Barta (si $\tau$ es un campo lipschitziano en $D$ con
+$\operatorname{div}\tau-3|\tau|^{4/3}\ge m$ c.t.p., entonces
+$\lambda_1(4;D)\ge m$), con un campo separable lineal a trozos y una
+verificación racional en $410\,881$ pares de nodos. Dos revisores
+automáticos independientes (\texttt{revision/informe\_I.md} e
+\texttt{informe\_II.md}, 20/12/2026) rehicieron (I) y (II) por otros métodos y
+concluyen que ``se sostienen'', sin errores críticos ni mayores; \fte{P4}
+incorporó sus correcciones menores. Ninguna persona revisó el certificado ni
+los informes.}
+
+\begin{conjetura}[\fte{P4}, pieza (III)]\label{c:p4}
+$\lambda_4(4;R)>\mu_{31}$; por lo tanto $\mu_{31}$ es un autovalor no LS de
+$R$ en $p=4$ y, por continuidad en $p$ de $\lambda_k(p)$ y de
+$\mu_{31}(p)$, en un entorno de $p=4$.
+\end{conjetura}
+\estado{\EAb}{\fte{P4}: ``abierto; reducción nueva + evidencia numérica''. No
+hay todavía un método riguroso para la cota inferior de $\lambda_4(4)$.}
+
+\paragraph{Evidencia numérica del orden} (\fte{L}, \sect7, exploración sin
+certificar con Galerkin en base de senos; \fte{P4}). \etq{\ENum}
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$p$ & cota sup.\ de $\lambda_3$ & $\mu_{31}$ & estimación de la cota inf.\ de $\lambda_4$ & $\mu_{12}$\\
+\midrule
+$2.2$ & $60.12$ & $60.45$ & $61.53$ & $61.53$\\
+$2.5$ & $97.59$ & $98.84$ & $103.5$ & $103.4$\\
+$3$ & $212.2$ & $218.8$ & $240.9$ & $240.3$\\
+$4$ & $940.1$ & $1010.5$ & $\approx1212$--$1220$ & $1224.7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+La cuarta columna \emph{no es una cota}: es un mínimo local numérico con tres
+restricciones lineales en una base truncada, que baja al refinar. Entre las
+ramas reflejadas no se observan cruces en $(2,4]$ cerca de estos niveles.
+Según \fte{P4}, en $p=4$: $\lambda_4(4)\approx1212$--$1225$ (estimado) y
+mejor cota superior numérica de $\lambda_3(4)\approx928.4$.
+
+\paragraph{La reducción a problemas de dos fases en franjas.}
+\begin{enunciado}[``Bracketing balanceado''; \fte{P4}]\label{e:brack}
+Sea $\Omega=\Omega_1\cup\dots\cup\Omega_{k-1}$ salvo medida nula, con
+$\Omega_i$ abiertos Lipschitz disjuntos, y
+\[
+\nu_i=\inf\Big\{\frac{\int_{\Omega_i}|\nabla v|^p}{\int_{\Omega_i}|v|^p}:\
+v\in W^{1,p}(\Omega_i),\ v=0\ \text{en }\partial\Omega_i\cap\partial\Omega,\
+\int_{\Omega_i}|v|^{p-1}v=0\Big\}.
+\]
+Entonces $\lambda_k(p;\Omega)\ge\min_i\nu_i$.
+\end{enunciado}
+\estado{\EBor}{Demostración de tres líneas en \fte{P4} (la aplicación impar
+$u\mapsto(\int_{\Omega_i}|u|^{p-1}u)_i\in\R^{k-1}$ se anula en algún punto de
+todo conjunto de género $\ge k$). Ninguna persona la revisó.}
+
+La restricción dice que en cada pieza las partes positiva y negativa tienen
+la misma masa $L^p$: $\nu_i$ es un problema de dos fases (un punto de la
+primera curva de Fu\v{c}\'ik del problema mixto), con \emph{una} sola
+restricción por pieza. Para $k=4$ se toman tres franjas verticales de anchos
+$\ell,w,\ell$, $2\ell+w=a$, $w<a/3$ (la central con Neumann en los dos
+cortes; las laterales con Dirichlet en el lado exterior). Valores numéricos
+(Galerkin $12\times14$; son \emph{cotas superiores} de $\nu$, sub-resueltas
+en $\sim1$--$2\,\%$): \etq{\ENum}
+\begin{center}\small
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$w$ & $0.20$ & $0.25$ & $0.30$ & $0.35$ & $0.40$ & $0.45$ & $0.50$\\
+\midrule
+$\nu_{\text{central}}$ & $16K$ & $16K$ & $16K$ & $16K$ & $\approx1156$ & $\approx1065$ & $\approx946$\\
+$\nu_{\text{lateral}}$ & $\approx1153$ & $\approx1208$ & $\approx1256$ & $\approx1288$ & $\approx1299$ & $\approx1312$ & $\approx1327$\\
+\bottomrule
+\end{tabular}
+\end{center}
+con $16K=1168.9$ (minimizante: corte horizontal, unidimensional y exacto;
+para $w\ge0.40$ la interfase se inclina). Con $w\approx0.25$--$0.35$ saldría
+$\lambda_4(4)\gtrsim1169>\mu_{31}\approx1010.5$ (margen del $15\,\%$).
+\textbf{Lo que falta} es una cota inferior \emph{rigurosa} de las $\nu$ por
+encima de $\mu_{31}$ (hace falta $>13.83K$). Según \fte{P4} no alcanzan el
+rebanado anisotrópico ($|\nabla v|^4\ge v_x^4+v_y^4$: el término cruzado
+$2v_x^2v_y^2$ es esencial), la dualidad lagrangiana, dos campos duales (uno
+por fase) ni la relajación convexa en densidades. El ``ataque a la franja
+Neumann'' del 20/12/2026 agrega dos reducciones (Faber--Krahn en el cilindro
+plano por perfil isoperimétrico; reducción en $x$ que retiene el término
+cruzado), ``completas salvo la cota del problema 1D final, que por ahora es
+numérica'': alcanzarían para franjas Neumann de ancho $w\lesssim0.2$ (quizá
+$0.25$) y no dan nada para la lateral, de ancho $\approx0.72$. \etq{\ENum}
+Con cinco piezas (dos de borde sin restricción, de ancho $e<a/6$, y tres
+franjas Neumann iguales de ancho $\approx0.364$) quedaría \emph{un solo
+lema}, $\nu(0.364)>\mu_{31}$ (numéricamente $\nu\approx1168$), que \fte{P4}
+formula como un Faber--Krahn afinado en el cilindro plano para el
+$4$-laplaciano. \etq{\EAb}
+
+%=====================================================================
+\section{Qué es local en \texorpdfstring{$p$}{p} y qué no; problemas abiertos}\label{sec:local}
+%=====================================================================
+
+Resumen de \fte{L}; sus marcas de estado propias van entre comillas.
+
+\paragraph{Existencia de autovalores no LS: la restricción a $p$ cerca de
+$2$ sería técnica.} Se espera para todo $p\ne2$ en dimensión $n\ge2$, al
+menos en cajas \etq{\EAb}; está demostrada solo cerca de $2$, y no se espera
+que el no LS sea siempre la misma rama. Razones: en cajas la rama candidata
+ya es global (la reflejada es autofunción para todo $p$; \fte{A}, Lema~2.1);
+lo que falta lejos de $2$ es ubicar los niveles LS, y no hay cotas inferiores
+para los minimax $\lambda_k$, $k\ge3$ (solo $\lambda_2$ tiene una
+caracterización global). Indicio en el cuadrado (``literatura + cuenta
+propia'', no revisada): el orden entre el modo paralelo y el diagonal en los
+límites $p\to1$ (constantes de Cheeger) y $p\to\infty$ (inradios) coincide
+con el de las pendientes en $p=2$.
+
+\paragraph{``Todo autovalor menor que $\Lambda$ es LS'': la localidad es
+genuina.} Vale solo para $|p-2|<\delta(\Lambda,\Omega)$ y no se puede tomar
+$\delta=\infty$:
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=3pt]
+\item $\delta\to0$ cuando el rectángulo tiende al cuadrado: lo fuerza el
+teorema de Bobkov, para $p>2$ (\fte{L}: ``demostrado''; presupone el
+Enunciado~\ref{e:cajas}).
+\item $\delta$ es finito aun con brechas grandes (``literatura + cuenta
+propia''; \fte{L} cita de memoria, ``a verificar'', dos trabajos de
+Juutinen, Lindqvist y Manfredi sobre el límite $p\to\infty$): en $R_a$ con $1<a<2$, para $p$ grande,
+$\lambda_2(p;R_a)<\lambda_1(p;\text{medio rectángulo})$, porque
+$\lambda_2(p)^{1/p}\to1/r_2$ con $r_2=(a+1-\sqrt{2a})/2>a/4$. Entonces la
+conclusión del Enunciado~\ref{e:cajas} sobre los dominios nodales falla para
+$p$ grande (esto no prueba por sí solo que haya un no LS).
+\item Horák \cite{Hor11} observa umbrales $p_0\approx2.44$--$2.48$,
+$3.6$--$3.7$ y $5.6$--$6.0$ para razones de lados $2/1.9$, $2/1.75$ y
+$2/1.6$; por debajo de $p_0$ la segunda autofunción es la reflejada.
+\etq{\ENum}
+\item Modelo heurístico de dos parámetros cerca del cuadrado (lado
+$1+\varepsilon$, $p=2+t$): en el círculo de los modos $(2,1)$, $(1,2)$,
+$F(\theta)=\text{cte}-3\pi^2\varepsilon\cos2\theta+t\,G(\theta)$, con una
+bifurcación de horquilla a $|t|\approx7.1\,\varepsilon$. Pasado el umbral, para $p>2$ el modo inferior reflejado sería no
+LS (en esencia, el teorema de Bobkov) y para $p<2$ lo sería el modo
+superior, lo cual sería nuevo. \etq{\EAb}
+\end{itemize}
+Conclusión de \fte{L}: en dominios con espectro simple también aparecerían
+no LS, por bifurcación secundaria, cuando $|p-2|$ supera un umbral
+comparable a la brecha; ``todo es LS para todo $p$'' solo se espera en casos
+rígidos ($n=1$, radial).
+
+\paragraph{Por qué no alcanza con prolongar en $p$.} (1) Para $p\ne2$ y
+$n\ge2$ no se sabe si el espectro es discreto: no hay una curva aislada que
+seguir. (2) El linealizado degenera donde se anula el gradiente: haría falta
+(N) a lo largo de toda la rama. (3) Ser LS no se conserva al continuar: en
+las bifurcaciones secundarias el nivel minimax cambia de rama. Harían falta
+cotas inferiores, lejos de $2$, para los minimax de orden alto.
+
+\paragraph{Problemas abiertos} (de \fte{A}, \sect8.5; \fte{N}; \fte{S};
+\fte{B}; \fte{L}; \fte{P4}).
+\begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=3pt]
+\item Un $\delta$ explícito en el Teorema~\ref{t:rect} (la cota inferior
+hoy sale por compacidad), un $c$ explícito en el Teorema~\ref{t:dim} y un
+$\delta(\Lambda)$ explícito en el Enunciado~\ref{e:cajas}.
+\item Los índices intermedios de un racimo con $m\ge3$ (\fte{A},
+Conjetura~8.1).
+\item ¿Tiene $R_{\sqrt{8/3}}$ autovalores no LS para todo $p\ne2$? ¿Sigue el
+autovalor del Teorema~\ref{t:rect} estrictamente entre dos LS consecutivos
+para todo $p\ne2$? En $p=4$ es la Conjetura~\ref{c:p4}.
+\item El otro autovalor de reflexión (modo $(1,2)$ en A, $(3,3)$ en B),
+donde $G$ es numéricamente extremo: ¿coincide con un LS?
+\item ¿Es no acotado el número de no LS de un rectángulo fijo cuando
+$p\to2$? ¿Es finito el conjunto de autovalores entre $\lambda_k(p)$ y
+$\lambda_{k+m-1}(p)$?
+\item Extender el Teorema~\ref{t:exp} a otros dominios: la
+Conjetura~\ref{c:sim} y un ejemplo (elipses); todo $a^2$ racional
+(asintótica de $G$ en modos altos); dominios sin simetría y genéricos, para
+los que \fte{S} no ve camino.
+\item (N) en dominios sin estructura de reflexión y la
+Conjetura~\ref{c:local} en general; el espectro cerca de un autovalor
+múltiple cuando $G|_{S_V}$ es de Morse.
+\item Versión con dos parámetros $(a,p)$ del Teorema~\ref{t:exp} cerca del
+cuadrado: identificaría el no LS de Bobkov y daría el lado $p<2$ y la ley
+del umbral. Conjetura de Kawohl \cite{Kaw11} en el cuadrado para todo $p$.
+\item No LS para $p$ lejos de $2$; la Conjetura~\ref{c:cont}; la bola de
+$\R^n$, $n\ge3$.
+\item ¿Es discreto $\sigma_p(\Omega)$? \fte{L} opina que no habría ejemplos
+de lo contrario: cerca de $2$ ``todo apunta a discretitud''.
+\end{enumerate}
+
+%=====================================================================
+\section{Inconsistencias detectadas}\label{sec:incons}
+%=====================================================================
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt,topsep=3pt]
+\item \textbf{\fte{N} contra \fte{A}: el teorema de los rectángulos.} El
+cuerpo de \fte{N} enuncia la versión vieja: ``uno de dos'' autovalores de
+reflexión no es LS, el caso A solo para $p\in(2,2+\delta)$ y el B solo para
+$p\in(2-\delta,2)$, con cajas distintas $Q_n^\pm$ en dimensión $n$; lo
+repiten su tabla, su teorema de síntesis y su problema abierto (2). \fte{A}
+da el autovalor identificado y ambos lados en un mismo dominio. Una
+``Actualización'' de \fte{N} declara reemplazado lo anterior, y el
+\texttt{README} dice que \fte{A} es la versión vigente, pero los pasajes
+viejos siguen en el texto. Aquí se siguió a \fte{A}.
+\item \textbf{Enunciado de la conjetura local.} \fte{S}, \sect7, la formula con
+los autovalores ``por debajo de $\Lambda$'' simples; así es falsa
+(contraejemplo: $\Lambda=\frac{35}{8}\pi^2$ en $R_{\sqrt{8/3}}$, $p<2$,
+hallado por el árbitro automático, \fte{R}, \texttt{informe\_general.md}). La
+versión correcta, la de \fte{B} y la de una actualización posterior del mismo
+\fte{S}, pide ``menores o iguales que $\Lambda$''. La frase resumen de \fte{L}
+(``espectro del laplaciano simple hasta $\Lambda$'') es ambigua.
+\item \textbf{\fte{L}, \sect1, contra \fte{A}, Obs.~4.5.} \fte{L} dice que
+Bobkov tiene ``y nosotros no'' un no LS en un dominio cuyo espectro bajo del
+laplaciano es simple. Pero \fte{A}, Obs.~4.5 (y \fte{S}, \sect6) da no LS en
+rectángulos $R_a$ con $a^2\notin\Q$ cerca de $\sqrt{8/3}$, de espectro
+simple, para $p$ en un rango que no llega a $2$.
+\item \textbf{\fte{L}, \sect7, consigo mismo y con \fte{P4}.} La ``lectura''
+de la exploración dice que la cota inferior de $\lambda_4(4)$ ``es la que
+tiene más margen'' y que el programa ``parece viable''; la actualización del
+mismo archivo y \fte{P4} la corrigen (``era optimista''). Diferencias
+numéricas menores: $\mu_{12}(4)$ figura como $1224.7$ y como $1226$ (ambas
+en \fte{L}) y como $\approx1225$ (\fte{P4}); la estimación de
+$\lambda_4(4)$, como $1212$--$1220$ (\fte{L}) y $1212$--$1225$ (\fte{P4});
+la cota superior numérica de $\lambda_3(4)$, como $940.1$ (\fte{L}) y
+$928.4$ (\fte{P4}: bases $12\times8$ y $16\times10$); el umbral, como
+$13.83K$ y $13.84K$ (ambas en \fte{P4}).
+\item \textbf{\fte{S}: pasajes superados y referencias cruzadas viejas.} El
+encabezado dice que la cota $L^\infty$ de los minimizantes ``se resolvió'',
+pero el paso~3 de su \sect1 sigue diciendo ``Falta''; y que la \sect5~bis
+está en \fte{A} como Observación~3.5, mientras la \sect5~bis se declara
+``sin escribir en detalle''. Cita además a \fte{A} con numeración vieja:
+``Lema~2.3'' (hoy 2.2), ``Observación~4.3'' para la estabilidad (hoy 4.5),
+``preguntas abiertas (2) y (5)''.
+\item \textbf{El disco: \fte{N} contra \fte{A}.} \fte{N} enuncia que el
+primer orden no separa los valores LS del autovalor de sector
+\emph{admitiendo} una cota uniforme del gradiente en sectores, que no
+demuestra; \fte{A}, \sect8.4, afirma lo mismo sin esa salvedad.
+\item \textbf{Alcance de ``demostrado''.} El \texttt{README} dice que ``la
+conjetura queda demostrada en cajas'', y \fte{L} marca ``demostrado'' que
+$\delta\to0$ cerca del cuadrado; \fte{B} y el propio \fte{L} precisan que
+nada de eso fue revisado por una persona.
+\item \textbf{Dato bibliográfico no verificado.} \fte{A} y \fte{B} citan
+\cite{Bob26a} como ``to appear in Algebra i Analiz''; el árbitro automático
+(\fte{R}) no pudo verificarlo; aquí se lo cita como preprint.
+\item \textbf{Informes sobre versiones anteriores.} Los informes
+\texttt{informe\_condicional.md} e \texttt{informe\_plano.md} de \fte{R}
+corresponden a la tercera versión de \fte{B}; su numeración no coincide con
+la actual.
+\end{enumerate}
+
+\begin{multicols}{2}
+\begin{thebibliography}{99}\footnotesize\raggedright
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+
+\bibitem{Bob26a} V.~Bobkov, \emph{Non-Ljusternik--Schnirelman eigenvalues of
+the pure $p$-Laplacian exist}, preprint (2026), arXiv:2604.01138v2.
+
+\bibitem{DS04} L.~Damascelli, B.~Sciunzi, \emph{Regularity, monotonicity and
+symmetry of positive solutions of $m$-Laplace equations}, J. Differential
+Equations \textbf{206} (2004), 483--515.
+
+\bibitem{GM14} S.~Granlund, N.~Marola, \emph{On the problem of unique
+continuation for the $p$-Laplace equation}, Nonlinear Anal. \textbf{101}
+(2014), 89--97.
+
+\bibitem{Hor11} J.~Hor\'ak, \emph{Numerical investigation of the smallest
+eigenvalues of the $p$-Laplace operator on planar domains}, Electron. J.
+Differential Equations \textbf{2011}, No.~132, 1--30.
+
+\bibitem{Joh17} F.~Johansson, \emph{Arb: efficient arbitrary-precision
+midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017),
+1281--1292.
+
+\bibitem{Kaw11} B.~Kawohl, \emph{Variations on the $p$-Laplacian}, in:
+Nonlinear Elliptic Partial Differential Equations, Contemp. Math.
+\textbf{540}, Amer. Math. Soc., 2011, 35--46.
+
+\bibitem{Lie91} G.~M.~Lieberman, \emph{The natural generalization of the
+natural conditions of Ladyzhenskaya and Ural'tseva for elliptic equations},
+Comm. Partial Differential Equations \textbf{16} (1991), 311--361.
+
+\bibitem{Mer26a} C.~Mercuri, \emph{Unique continuation, nonexistence and
+bubbling for the critical $p$-Laplace equation in the plane}, preprint (2026),
+arXiv:2609.34204.
+
+\bibitem{Mer26b} C.~Mercuri, \emph{Unique continuation, nonexistence and
+bubbling for the critical $p$-Laplace equation II: the degenerate elliptic
+case and higher dimensions}, preprint (2026), arXiv:2611.06694.
+
+\bibitem{Par11} E.~Parini, \emph{Continuity of the variational eigenvalues of
+the $p$-Laplacian with respect to $p$}, Bull. Aust. Math. Soc. \textbf{83}
+(2011), 376--381.
+
+\end{thebibliography}
+\end{multicols}
+
+\end{document}

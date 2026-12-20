@@ -10,7 +10,7 @@ memoria, ver la lista al final), **[heurístico]** o **[conjetura]**.
 1. **Existencia de autovalores no LS.** Se espera para todo `p ≠ 2` en
    dimensión `n ≥ 2`; la restricción a `p` cerca de 2 es de la técnica
    **[conjetura]**. Demostrado solo cerca de 2.
-2. **"Todo autovalor menor que `Λ` es LS"** (dominios con espectro del
+2. **"Todo autovalor menor o igual que `Λ` es LS"** (dominios con espectro del
    laplaciano simple hasta `Λ`). Vale solo en un entorno `|p − 2| < δ`, con
    `δ` que depende de `Λ` y del dominio (de las brechas entre autovalores),
    y la localidad es genuina: no se puede tomar `δ = ∞`.
@@ -29,10 +29,14 @@ memoria, ver la lista al final), **[heurístico]** o **[conjetura]**.
 Diferencias con Bobkov, para la introducción del paper: dimensión (`n = 2`
 contra `n ≥ 2`); dominio fijo contra dominio que depende de `p`; ambos lados
 de 2 contra solo `p > 2`; autovalor no LS identificado contra "uno de dos".
-Lo que Bobkov tiene y nosotros no: un no LS en un dominio cuyo espectro bajo
-del laplaciano es simple. Eso hoy existe solo en el plano; la versión con
-dos parámetros de la sección 4 lo daría con nuestra técnica, y habría que
-ver si pasa a `n ≥ 3`.
+Dominios cuyo espectro bajo del laplaciano es simple (corregido el
+20/12/2026; antes decía "Bobkov lo tiene y nosotros no", y eso contradecía al
+artículo): Bobkov los tiene (rectángulos casi cuadrados, con `a` según `p`) y
+nosotros también, por estabilidad en el lado (artículo, observación
+"Stability"): rectángulos con `a²` irracional cerca de `√(8/3)` o `√(7/5)`,
+para un rango de `p` que no llega a 2. En los dos casos solo en el plano; la
+versión con dos parámetros de la sección 4 daría la ley del umbral, y habría
+que ver si pasa a `n ≥ 3`.
 - **[conjetura]** Para todo `p ≠ 2` hay autovalores no LS (al menos en
   cajas). No está demostrado para ningún `p` lejos de 2, ni se espera que el
   autovalor no LS sea siempre la misma rama.
