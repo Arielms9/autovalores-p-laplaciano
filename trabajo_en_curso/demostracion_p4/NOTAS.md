@@ -29,8 +29,11 @@ Valores numéricos de referencia: `μ_31 ≈ 1010.5`, `μ_12 ≈ 1225`,
 Consecuencia ya certificada: en `p = 4` el tercer autovalor LS está
 estrictamente por debajo de las dos ramas puras `μ_31 < μ_12` que nacen del
 autovalor doble de `p = 2`; su autofunción no es ninguna de las dos
-autofunciones reflejadas. Además `μ_31` es no LS **si y solo si**
-`λ_4(4) > μ_31` (porque ya sabemos `μ_31 > λ_3(4)`).
+autofunciones reflejadas. Además el objetivo `λ_3(4) < μ_31 < λ_4(4)` equivale
+ahora a `λ_4(4) > μ_31`, y esa desigualdad implica que `μ_31` es no LS. (Una
+versión anterior de esta nota decía "si y solo si"; la recíproca no sale de
+(I) y (II): si fuera `λ_4(4) < μ_31`, `μ_31` todavía podría caer estrictamente
+entre dos autovalores LS consecutivos más altos.)
 
 ## Pieza (I): cota superior de `λ_3(4)`
 

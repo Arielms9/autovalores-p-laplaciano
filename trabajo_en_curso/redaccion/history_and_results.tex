@@ -1,0 +1,2730 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=2.7cm,vmargin=2.6cm,marginparwidth=1.9cm,marginparsep=2mm]{geometry}
+\usepackage{enumitem}
+\setlist[itemize,1]{label=$\bullet$}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=ForestGreen,urlcolor=MidnightBlue]{hyperref}
+\emergencystretch=2em
+
+% =====================================================================
+% SKELETON OF THE PAPER.  All the statements are in place; the proofs are
+% still to be inserted in the part "Proofs" (Sections 8-11), where every
+% placeholder says where the material currently lives in the repository.
+%
+% Three kinds of editorial marks are printed.  ALL OF THEM MUST BE REMOVED
+% (or switched off) BEFORE SUBMISSION:
+%
+%  (1) \status{category}{details}: verification status of a statement,
+%      placed right after it.  \stag{category}: the same, inline.
+%      \statusnote{...}: a free note on the status or on the sources.
+%      Switch off with \showstatusfalse.
+%  (2) \unverified{...} (the \sinverificar of historia.tex): a claim about
+%      the literature which was NOT checked against a source that was read
+%      (levels (b) and (c), see Appendix A).  \discrepancy{...}: a point on
+%      which the source files of this paper disagree.  \nv{a|b|c}:
+%      verification level of each bibliography entry.  \ind: bibliographic
+%      data checked only against reference lists.
+%      Switch off with \showveriffalse.
+%  (3) \todoproof{...}: placeholder of a proof.
+% =====================================================================
+\newif\ifshowstatus \showstatustrue
+\newif\ifshowverif  \showveriftrue
+
+% --- (1) status of the statements ------------------------------------
+\definecolor{stcol}{rgb}{0.05,0.33,0.45}
+\newcommand{\SProved}{Proved (validated with interval arithmetic)}
+\newcommand{\SDraft}{Proved in a draft (not checked by a person)}
+\newcommand{\SCond}[1]{Conditional (hypotheses #1)}
+\newcommand{\SCert}{Computer-certified (not checked by a person)}
+\newcommand{\SNum}{Numerical evidence}
+\newcommand{\SOpen}{Conjecture / open}
+\newcommand{\status}[2]{\ifshowstatus\par\nopagebreak\vspace{1pt}%
+  {\leftskip=1.2em\rightskip=1.2em\noindent\footnotesize\color{stcol}%
+  $\blacktriangleright$~\textsf{\textbf{Status: #1.}} #2\par}\vspace{5pt}\fi}
+\newcommand{\stag}[1]{\ifshowstatus\textup{\footnotesize\sffamily\color{stcol}[#1]}\fi}
+% a free note on the status or on the sources (not attached to a statement)
+\newcommand{\statusnote}[1]{\ifshowstatus\par\nopagebreak\vspace{1pt}%
+  {\leftskip=1.2em\rightskip=1.2em\noindent\footnotesize\color{stcol}%
+  $\blacktriangleright$~#1\par}\vspace{5pt}\fi}
+\newcommand{\fte}[1]{\textup{\textsf{[#1]}}}   % code of a file of the repository
+
+% --- (2) verification of the citations --------------------------------
+\definecolor{sv}{rgb}{0.75,0.05,0.05}
+\definecolor{dc}{rgb}{0.70,0.35,0.00}
+\newcommand{\unverified}[1]{\ifshowverif{\color{sv}\,[\textsc{unverified}~#1]}%
+  \marginpar{\raggedright\color{sv}\scriptsize$\blacktriangleleft$\,unverified}\fi}
+\let\sinverificar\unverified
+\newcommand{\discrepancy}[1]{\ifshowverif{\color{dc}\,[\textsc{discrepancy between the sources:} #1]}%
+  \marginpar{\raggedright\color{dc}\scriptsize$\blacktriangleleft$\,discrepancy}\fi}
+\newcommand{\discrepancynote}[1]{\ifshowverif{\color{dc}\,[\textsc{discrepancy between the sources:} #1]}\fi}
+\newcommand{\nv}[1]{\ifshowverif\hfill\mbox{\color{MidnightBlue}\textbf{[#1]}}\fi}
+\newcommand{\ind}{\ifshowverif$^{\dagger}$\fi}
+
+% --- (3) proofs to be written ------------------------------------------
+\newcommand{\todoproof}[1]{\leavevmode{\color{sv}\textbf{[Proof to be written.]}}\par
+  \noindent{\small\emph{Where the material currently is:} #1\par}\medskip}
+\newcommand{\pfhead}[3]{\subsection{Proof of \texorpdfstring{#1~\ref{#2}}{#1 (#3)}}}
+\newcommand{\repo}[1]{\nolinkurl{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\gen}{\gamma}
+\newcommand{\lv}{\lambda_{\mathrm{v}}}
+\newcommand{\lh}{\lambda_{\mathrm{h}}}
+\newcommand{\ld}{\lambda_{\mathrm{d}}}
+\newcommand{\murad}{\mu^{\mathrm{rad}}}
+
+% ---------------------------------------------------------------------
+% TODO (authors): final title (the one below is a working title);
+% acknowledgements / funding, and the declaration on the use of AI tools
+% that the target journal requires.
+% ---------------------------------------------------------------------
+\title[Eigenvalues of the $p$-Laplacian beyond the LS sequence]{Eigenvalues of the Dirichlet $p$-Laplacian beyond the Ljusternik--Schnirelmann sequence}
+\author[J. Fern\'andez Bonder]{Juli\'an Fern\'andez Bonder}
+\address{Departamento de Matem\'atica, Facultad de Ciencias Exactas y Naturales, Universidad de Buenos Aires, Buenos Aires, Argentina, and Instituto de C\'alculo UBA-CONICET, Buenos Aires, Argentina}
+\email{jfbonder@dm.uba.ar}
+
+\author[A. Salort]{Ariel Salort}
+\address{Departamento de Matem\'aticas Aplicadas y Ciencia de Datos, Universidad San Pablo-CEU, CEU Universities, Juli\'an Romea 2, 28003 Madrid, Spain}
+\email{ariel.salort@ceu.es}
+
+\date{December 2026}
+\subjclass[2020]{35J92, 35P30, 47J10, 58E05, 65G30}
+\keywords{$p$-Laplacian, nonlinear eigenvalues, Ljusternik--Schnirelmann theory, variational eigenvalues, computer-assisted proof}
+
+\begin{document}
+
+\begin{abstract}
+The Ljusternik--Schnirelmann (LS) minimax scheme produces a sequence of
+eigenvalues of the Dirichlet $p$-Laplacian, and whether this sequence is the
+whole spectrum was an open question until 2026, when Bobkov showed that for
+$p>2$ close to $2$, in planar rectangles close to the square (depending on
+$p$), one of two explicit eigenvalues is not LS. We first review the
+eigenvalue problem, from the linear theory to Bobkov's theorem. Then we study
+the question on both sides. In the negative direction, a first-order analysis
+at $p=2$ of the lowest and of the highest LS eigenvalue emanating from an
+eigenvalue of the Laplacian in a box gives \emph{identified} non-LS
+eigenvalues in two \emph{fixed} rectangles for every $p\ne2$ close to $2$,
+and in boxes of every dimension $n\ge2$; the hypotheses are verified by
+enclosing twelve explicit integrals with interval arithmetic. In the positive
+direction, in a box and below any level $\Lambda$ up to which the eigenvalues
+of the Laplacian are simple, for $p$ close to $2$ every eigenvalue of the
+$p$-Laplacian is an LS eigenvalue, it is simple, and its eigenfunctions have
+the nodal set of an eigenfunction of the Laplacian; in general domains we
+obtain the same conclusion under a non-degeneracy hypothesis on one
+eigenfunction per cluster, which is open. Away from $p=2$ we describe a
+program and a first computer-assisted step at $p=4$: in the rectangle
+$(0,\sqrt{8/3})\times(0,1)$ the third LS eigenvalue lies strictly below a
+reflection eigenvalue, which reduces the existence of a non-LS eigenvalue
+near $p=4$ to a lower bound for the fourth LS eigenvalue, left as a
+conjecture. We also discuss domains with a reflection symmetry, which of
+these phenomena are genuinely local in $p$, and open problems.
+\end{abstract}
+
+\maketitle
+
+\newif\ifshowcodes \showcodesfalse
+\ifshowstatus\showcodestrue\fi
+\ifshowverif\showcodestrue\fi
+\ifshowstatus
+{\footnotesize\color{stcol}
+\noindent\textsf{\textbf{Editorial note (printed only while the status notes
+are on; to be removed before submission).}} This file is the skeleton of the
+paper. All the statements are in place; the proofs are to be inserted in
+Sections~\ref{sec:pf-prelim}--\ref{sec:pf-p4}, where each placeholder says
+where the material currently is in the repository. After each statement, a
+note gives its verification status, which is exactly one of the following.
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=2pt]
+\item \textbf{\SProved}: result of \fte{A}, with a complete proof there. The
+only part done by computer is the set of inequalities between values of $G$
+(twelve integrals, enclosed with the ball arithmetic of Arb \cite{Joh17};
+output in \repo{validacion_G.log}); when a result of \fte{A} does not depend
+on that computation, the note says so. The conclusion presupposes the
+correctness of the program and of the library.
+\item \textbf{\SDraft}: proof written in \fte{B} or in \fte{P4}, read at most
+by automatic referees.
+\item \textbf{Conditional (hypotheses \dots)}: holds under hypotheses which
+are not proved in the generality of the statement.
+\item \textbf{\SCert}: according to \fte{P4}, ``a lemma proved on paper plus
+a finite verification done in exact rational arithmetic'' by the scripts of
+\repo{demostracion_p4/}.
+\item \textbf{\SNum}: floating point, without error control.
+\item \textbf{\SOpen}: includes what the repository treats as an idea, a
+heuristic, a program or an opinion.
+\end{itemize}
+Results of other authors carry no status note: they are attributed. The
+abstract and Section~\ref{ss:contrib} describe the results in the form
+intended for the paper; they do not change the status of any statement. In
+particular, the results of Section~\ref{sec:pos} and Lemma~\ref{lem:brack}
+are so far proved only in a draft which no person has checked,
+Theorem~\ref{thm:cond} is conditional, and the inequalities at $p=4$ are
+computer-certified and have not been checked by a person.\par}
+\fi
+\ifshowcodes
+{\footnotesize\color{stcol}
+\noindent\textsf{\textbf{Codes of the files of the repository (editorial;
+to be removed before submission).}} \fte{A}~=~\repo{articulo.tex};
+\fte{N}~=~\repo{autovalores_p_laplaciano.tex} and \repo{validacion_G.log};
+and, in \repo{trabajo_en_curso/}, which the \texttt{README} describes as
+``material not reviewed by the authors'':
+\fte{B}~=~\repo{borrador_conjetura_local.tex} (fourth version);
+\fte{S}~=~\repo{ideas_simetria.md}; \fte{L}~=~\repo{notas_p_lejos_de_2.md};
+\fte{P4}~=~\repo{demostracion_p4/NOTAS.md}; \fte{R}~=~the reports of the
+automatic referees in \repo{revision_demostracion/}. The notes in blue-green
+give the status of the statements. The marks in red and
+orange in Section~\ref{sec:intro} and the levels \textbf{[a]}, \textbf{[b]},
+\textbf{[c]} in the bibliography concern the verification of the citations;
+see Appendix~\ref{sec:verif}. Both kinds of marks are switched off in the
+preamble (\texttt{\char`\\showstatusfalse},
+\texttt{\char`\\showveriffalse}).\par}
+\medskip
+\fi
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+%=====================================================================
+\section{Introduction}\label{sec:intro}
+%=====================================================================
+
+\subsection{The linear problem}\label{ss:lineal}
+The starting point is the problem of the vibrating membrane,
+\begin{equation}\label{eq:lap}
+-\Delta u=\mu u\quad\text{in }\Omega,\qquad u=0\quad\text{on }\partial\Omega,
+\end{equation}
+with $\Omega\subset\R^n$ open and bounded. The numbers $\mu$ for which there
+is a nontrivial solution are the squares of the eigenfrequencies, and
+Rayleigh~\cite{Ray77} studied them as stationary values of the quotient which
+now bears his name\unverified{(b)},
+\[
+R_2(u)=\frac{\int_\Omega|\nabla u|^2}{\int_\Omega u^2}.
+\]
+The spectral theory of compact self-adjoint operators gives a sequence
+$0<\mu_1\le\mu_2\le\cdots\to\infty$ and an orthonormal basis of
+eigenfunctions (see~\cite{CH24}). Three classical results on this sequence
+are the terms of comparison for everything that follows.
+
+\begin{itemize}[leftmargin=*]
+\item \emph{The minimax principle.} Fischer formulated it for quadratic
+forms~\cite{Fis05} and Courant carried it over to the problems of
+mathematical physics~\cite{Cou20}\unverified{(b)}:
+\begin{equation}\label{eq:CF}
+\mu_k=\min_{\substack{X\subset W^{1,2}_0(\Omega)\\ \dim X=k}}\ \max_{u\in X\setminus\{0\}}R_2(u).
+\end{equation}
+Formula~\eqref{eq:CF} describes the \emph{whole} spectrum, with
+multiplicities.
+\item \emph{Weyl's law}~\cite{Wey12}\unverified{(b)}: if $N(\mu)$ is the
+number of eigenvalues smaller than $\mu$ and $\omega_n$ is the volume of the
+unit ball,
+\[
+N(\mu)\sim\frac{\omega_n|\Omega|}{(2\pi)^n}\,\mu^{n/2}\quad(\mu\to\infty),
+\qquad\text{that is,}\qquad
+\mu_k\sim\frac{(2\pi)^2}{\omega_n^{2/n}}\Big(\frac{k}{|\Omega|}\Big)^{2/n}.
+\]
+\item \emph{Courant's nodal theorem}~\cite{Cou23,CH24}\unverified{(b)}: an
+eigenfunction of $\mu_k$ has at most $k$ nodal domains. Pleijel showed in
+the plane that the bound is not asymptotically sharp:
+$\limsup_k\nu(\varphi_k)/k<1$, where $\nu$ is the number of nodal
+domains~\cite{Ple56}; B\'erard and Meyer extended this to every dimension
+(see~\cite{Bob26b}).
+\end{itemize}
+
+\subsection{From the Laplacian to the \texorpdfstring{$p$}{p}-Laplacian: the LS sequence}\label{ss:LS}
+For $1<p<\infty$, replacing the quadratic energy by $\int|\nabla u|^p$ one
+is led to
+\begin{equation}\label{eq:P}
+-\Delta_pu:=-\operatorname{div}\big(|\nabla u|^{p-2}\nabla u\big)=\lambda|u|^{p-2}u\quad\text{in }\Omega,
+\qquad u=0\quad\text{on }\partial\Omega,
+\end{equation}
+understood in the weak sense in $W^{1,p}_0(\Omega)$: $\lambda\in\R$ is an
+\emph{eigenvalue} if there is $u\in W^{1,p}_0(\Omega)\setminus\{0\}$ with
+$\int_\Omega|\nabla u|^{p-2}\nabla u\cdot\nabla\varphi=\lambda\int_\Omega|u|^{p-2}u\varphi$
+for all $\varphi\in W^{1,p}_0(\Omega)$. The operator is not linear, but both
+sides have the same homogeneity, so that the eigenvalues are the critical
+values of the Rayleigh quotient
+\[
+R_p(u)=R_p(u;\Omega)=\frac{\int_\Omega|\nabla u|^p}{\int_\Omega|u|^p},\qquad u\in W^{1,p}_0(\Omega)\setminus\{0\},
+\]
+or of the energy $\int|\nabla u|^p$ on the unit sphere of $L^p$. We write
+$\sigma_p(\Omega)$ for the set of eigenvalues. Eigenfunctions are bounded and
+of class $C^{1,\alpha}$ in the interior~\cite{DiB83,Tol84}, and up to the
+boundary if the boundary is regular~\cite{Lie88}\unverified{(b)}; in general
+they are not of class $C^2$.
+
+When $p\ne2$ the $k$-dimensional subspaces of~\eqref{eq:CF} do not produce
+critical values~\cite{Bob26a}, and there is no spectral theorem. What
+survives is the symmetry $u\mapsto-u$ of the quotient.
+
+\subsubsection*{The theory of Ljusternik and Schnirelmann}
+Ljusternik and Schnirelmann showed that an even function on a sphere has at
+least as many pairs of critical points as the dimension of the space, and
+that they are obtained by a minimax scheme over families of symmetric sets
+ordered by a topological index~\cite{LS34}. The most used index is the
+\emph{genus} of Krasnosel'ski\u{\i}~\cite{Kra64}: $\gen(A)$ is the least $m$
+such that there is a continuous odd map $A\to\R^m\setminus\{0\}$. In the
+sixties and seventies the theory was extended to functionals on Banach
+spaces and to nonlinear elliptic eigenvalue problems, with the works of
+Browder~\cite{Bro65}, Coffman~\cite{Cof69}, Amann~\cite{Ama72} and Fučík and
+Nečas~\cite{FN72}, and with the monograph of Fučík, Nečas, Souček and
+Souček~\cite{FNSS73}; a much quoted later exposition is that of
+Rabinowitz~\cite{Rab86}\unverified{(b): the whole paragraph, including the
+attribution of the contributions among these works, is written from memory}.
+
+For problem~\eqref{eq:P} the construction was established at the end of the
+eighties. Garc\'ia Azorero and Peral~\cite{GAP87} and the thesis of
+Anane~\cite{Ana88} are the usual references for the existence of the
+sequence; since the functionals involved are only of class $C^1$ when $p<2$,
+it is convenient to have the theory on manifolds of class $C^1$, which was
+given by Szulkin~\cite{Szu88} with an application precisely to this problem.
+If $\Sigma_k$ is the family of the compact symmetric sets
+$A\subset W^{1,p}_0(\Omega)\setminus\{0\}$ with $\gen(A)\ge k$, one defines
+\begin{equation}\label{eq:LS}
+\lambda_k(p;\Omega)=\inf_{A\in\Sigma_k}\ \max_{u\in A}R_p(u),\qquad k\in\N .
+\end{equation}
+It is known that each $\lambda_k$ is an eigenvalue, that
+$0<\lambda_1<\lambda_2\le\lambda_3\le\cdots\to\infty$ (for $\Omega$
+connected), and that if $\lambda_k=\dots=\lambda_{k+l}$ then the set of
+normalized eigenfunctions of that level has genus at least
+$l+1$~\cite{GAP87,Ana88,Cue00,Bob26a}. For $p=2$ the
+sequence~\eqref{eq:LS} coincides with~\eqref{eq:CF}~\cite{Cue00,AC00,BPS16},
+that is, $\lambda_k(2;\Omega)=\mu_k$. We call the numbers~\eqref{eq:LS}
+\emph{LS eigenvalues}, and we write $\lambda_k(p)$ when the domain is clear.
+In the literature they are also called ``variational'', an ambiguous term,
+because every eigenvalue is a critical value and some eigenvalues which are
+not LS admit minimax characterizations of their own~\cite{Dra12,Bob26a}.
+
+\subsubsection*{General properties of the spectrum}
+The set $\sigma_p(\Omega)$ is closed, it is unbounded above, and its minimum
+is $\lambda_1>0$~\cite{Lin08,BG25}. Beyond this very little is known
+(Section~\ref{ss:pregunta}).
+
+\subsubsection*{Other minimax sequences}
+The genus is not the only possible index. With the cohomological index of
+Fadell and Rabinowitz~\cite{FR77} one obtains another sequence
+$\lambda_k^{P}$, introduced by Perera~\cite{Per03,PAO10}; and Dr\'abek and
+Robinson~\cite{DR99} used only the odd continuous images of spheres
+$S^{k-1}$, which amounts to using the \emph{cogenus}~\cite{Bob26b} and gives
+a sequence $\lambda_k^{DR}$. The three of them are sequences of eigenvalues
+tending to infinity, and
+\begin{equation}\label{eq:otras}
+\lambda_k\ \le\ \lambda_k^{P}\ \le\ \lambda_k^{DR}\qquad\text{for every }k
+\end{equation}
+\cite{PAO10,Bob26b}. They coincide for $k=1,2$, and for every $k$ if
+$p=2$~\cite{Bob26a,Bob26b}. For $p\ne2$ and $k\ge3$ \emph{it is not known
+whether they coincide}~\cite{BD17,CDV18}.
+
+\subsection{The bottom of the spectrum: \texorpdfstring{$\lambda_1$ and $\lambda_2$}{the first two eigenvalues}}\label{ss:bajo}
+The number $\lambda_1(p;\Omega)=\min R_p$ is the analogue of the fundamental
+frequency. If $\Omega$ is connected, $\lambda_1$ is \emph{simple} (the
+eigenfunctions are the multiples of a single one, which does not change
+sign), it is the only eigenvalue with an eigenfunction of constant sign, and
+it is \emph{isolated} in $\sigma_p(\Omega)$. Simplicity and isolation are due
+to Anane~\cite{Ana87}, for regular domains\unverified{(b): exact hypotheses
+on the boundary}, and to Lindqvist~\cite{Lin90,Lin92} for an arbitrary
+bounded domain~\cite{HL26}. There were partial or alternative proofs in the
+same years, among them those of Barles~\cite{Bar88} and
+Bhattacharya~\cite{Bha89}\unverified{(b)}, and simplicity also follows from
+the inequality of D\'iaz and Sa\'a~\cite{DS87} or from the Picone identity of
+Allegretto and Huang~\cite{AH98}\unverified{(b)}. The shortest proofs
+available are those of Belloni and Kawohl~\cite{BK02} and of Kawohl and
+Lindqvist~\cite{KL06}; the latter also gives that every eigenfunction of an
+eigenvalue larger than $\lambda_1$ changes sign~\cite{ABP18}.
+
+Since $\lambda_1$ is isolated and the spectrum is closed,
+$\min\big(\sigma_p(\Omega)\setminus\{\lambda_1\}\big)$ exists. The central
+fact is that this minimum is the second LS eigenvalue:
+\begin{equation}\label{eq:l2}
+\sigma_p(\Omega)\cap(\lambda_1,\lambda_2)=\emptyset .
+\end{equation}
+It is attributed to Anane and Tsouli~\cite{AT96}\unverified{(b): we could not
+read the original statement; the attributions in the literature differ, see
+Appendix~\ref{sec:verif}}. In particular
+$\sigma_p(\Omega)\cap(-\infty,\lambda_2]=\{\lambda_1,\lambda_2\}$ consists of
+LS eigenvalues. The second eigenvalue has other variational
+characterizations as well~\cite{BG25}: as a mountain-pass value, in the work
+of Cuesta, de Figueiredo and Gossez on the Fučík spectrum~\cite{CdFG99}
+(Section~\ref{ss:otros})\unverified{(b)}; as the second term of the sequence
+of Dr\'abek and Robinson~\cite{DR99}; and by partitions,
+\[
+\lambda_2(p;\Omega)=\inf\big\{\max\{R_p(u^+),R_p(u^-)\}:\ u\in W^{1,p}_0(\Omega),\ u^\pm\not\equiv0\big\}
+\]
+\cite{BF13,BG25}. Every eigenfunction of $\lambda_2$ has exactly two nodal
+domains~\cite{CdFG00,DR02}.
+
+This is where the general knowledge ends. \emph{It is not known whether
+$\lambda_2$ is isolated from above} when $p\ne2$ and
+$n\ge2$~\cite{BG25}.
+
+\subsection{Two solved cases: dimension one and the radial problem}\label{ss:1D}
+In an interval $(0,L)$ the problem
+$-(|u'|^{p-2}u')'=\lambda|u|^{p-2}u$, $u(0)=u(L)=0$, can be integrated
+explicitly. Let $\sin_p$ be the function defined on $[0,\pi_p/2]$ as the
+inverse of $x\mapsto\int_0^x(1-t^p)^{-1/p}\,dt$, where
+\[
+\pi_p=2\int_0^1\frac{dt}{(1-t^p)^{1/p}}=\frac{2\pi}{p\,\sin(\pi/p)},
+\]
+and extended to $\R$ like the classical sine. Then the eigenvalues are
+\[
+\lambda_k=(p-1)\Big(\frac{k\pi_p}{L}\Big)^p,\qquad k\in\N,
+\]
+all of them simple, with eigenfunctions $\sin_p(k\pi_px/L)$. These functions
+appear in Elbert~\cite{Elb81}\unverified{(c)} and in \^Otani~\cite{Ota84};
+the spectrum was described by del Pino, Elgueta and
+Man\'asevich~\cite{dPEM89}, and the functions are studied in detail in
+Lindqvist~\cite{Lin95}\unverified{(c)} and in Dr\'abek and
+Man\'asevich~\cite{DM99}, who also treat the Neumann and periodic
+conditions\unverified{(b): the formula and the attribution of credits
+between \cite{Ota84,dPEM89} are from memory; \cite{DM99} was checked}.
+
+The decisive point is that \emph{in dimension one every eigenvalue is LS}:
+$\sigma_p\big((0,L)\big)=\{\lambda_k(p)\}$~\cite{AC00,Cue00,DR00,Dra12}. The
+reason is the uniqueness for the initial value problem: every eigenfunction
+is a multiple of a rescaled $\sin_p$, each eigenvalue is simple, and the
+$k$-th eigenfunction has $k$ nodal domains, which identifies it with the
+$k$-th level~\cite{Dra12}. This is the only case with $p\ne2$ in which the
+whole spectrum is known.
+
+In a ball $B\subset\R^n$ the radial eigenfunctions solve the ordinary
+differential equation
+$-(r^{n-1}|u'|^{p-2}u')'=\mu r^{n-1}|u|^{p-2}u$, $u'(0)=0$, $u(1)=0$, and
+the situation is that of the interval: there is a sequence
+$\murad_1(p)<\murad_2(p)<\cdots\to\infty$ of radial eigenvalues, each with
+a radial eigenfunction which is unique up to multiples and has exactly $k$
+nodal domains~\cite{dPM91,BD17,ABP18}; the corresponding Sturm--Liouville
+theory is due to Walter~\cite{Wal98}\unverified{(b)}. Within the class of
+radial functions, then, nothing is left to decide.
+
+But the $\murad_k$ are only a part of the spectrum of the ball, and their
+relation with the LS sequence is unclear. The second eigenfunction is not
+radial: this was proved by Parini in the disk for $p$ close to
+$1$~\cite{Par10}, by Benedikt, Dr\'abek and Girg in the disk for every
+$p$~\cite{BDG12}, and by Anoop, Dr\'abek and Sasi in the ball of any
+dimension~\cite{ADS16}. Moreover, $\lambda_k(p;B)<\murad_k(p)$ for every
+$k\ge2$ and every $p$~\cite{BD17}, and
+$\lambda_2\le\dots\le\lambda_{n+1}\le\lambda_\ominus$, where $\lambda_\ominus$
+is the eigenvalue whose eigenfunction vanishes on an equatorial
+section~\cite{ABP18}. Bobkov and Dr\'abek also observed phenomena with no
+linear analogue: in the disk there are nonradial eigenfunctions associated
+with radial eigenvalues~\cite{BD17}. To our knowledge, it has not been
+decided whether the $\murad_k$ with $k\ge2$ are LS
+eigenvalues\unverified{(b): negative claim, without a source}.
+
+\subsection{Asymptotic behaviour of the LS eigenvalues}\label{ss:weyl}
+In dimension one the explicit formula gives $\lambda_k=c\,k^p$; for the
+weighted problem the asymptotics are known as
+well~\cite{FBP03}\unverified{(b)}. In dimension $n\ge2$, Garc\'ia Azorero and
+Peral~\cite{GAP88}\unverified{(c)} and Friedlander~\cite{Fri89} proved that
+the order of growth is the one suggested by the linear case: there are
+constants $C_1,C_2>0$, depending on $n$ and $p$, with
+\[
+C_1|\Omega|\,\lambda^{n/p}\ \le\ N(\lambda)\ \le\ C_2|\Omega|\,\lambda^{n/p},
+\qquad\text{that is,}\qquad c\,k^{p/n}\le\lambda_k\le C\,k^{p/n},
+\]
+where $N$ is the counting function of the minimax
+sequence~\cite{Maz25}. Friedlander conjectured that a Weyl law holds,
+$\lambda_k\sim C_W(n,p)\,(k/|\Omega|)^{p/n}$~\cite{Fri89,Maz25}.
+
+The conjecture was open for thirty years. Mazurowski~\cite{Maz25} proved it,
+with ideas of Gromov and of Liokumovich, Marques and Neves, for the sequence
+defined with the cohomological index, in closed Riemannian manifolds and in
+bounded domains with Lipschitz boundary. Bobkov~\cite{Bob26b} extended it to
+the cogenus sequence. For the genus sequence, which is the one of the
+original conjecture, the Weyl law \emph{is still open}: the argument needs
+the superadditivity of the counting function with respect to disjoint
+subdomains, which is not known for the genus~\cite{Bob26b}. The value of
+$C_W(n,p)$ is not known either if $p\ne2$: in the linear case it comes from
+the explicit structure of the spectrum of the cube, and that information
+does not exist for $p\ne2$~\cite{Bob26b}. In this connection Friedlander had
+formulated a second conjecture, on the shape of the eigenfunctions of the LS
+eigenvalues of a rectangle~\cite{Bob26a}; we come back to it in
+Section~\ref{ss:bobkov}.
+
+\subsection{Other aspects of the theory}\label{ss:otros}
+
+\subsubsection*{Nodal domains}
+The generalization of Courant's theorem is due to Dr\'abek and
+Robinson~\cite{DR02}: an eigenfunction associated with $\lambda_k^{DR}$ has
+at most $2k-2$ nodal domains ($k\ge2$), and at most $k$ if
+$\lambda_k<\lambda_{k+1}$ or if the unique continuation property holds (a
+somewhat weaker version was in~\cite{AT96}; for $k=2$ see
+also~\cite{CdFG00}). The bound $2k-2$ holds as well for the sequences of the
+genus and of the cohomological index~\cite{Bob26b}. Unique continuation for
+eigenfunctions of the $p$-Laplacian is not known, not even for the second
+one~\cite{Bob26b}\discrepancy{this sentence is the one of the history file,
+after \cite{Bob26b}. The results file says instead that unique continuation
+for the $p$-Laplacian is open if $n\ge3$ \cite{GM14} and that in the plane
+there are only recent qualitative results, not yet refereed
+\cite{Mer26a,Mer26b}; the draft \fte{B} says that it ``has been proved in
+the plane only very recently''. The scope of \cite{Mer26a,Mer26b} has to be
+checked; see also the status note of
+Theorem~\ref{thm:cond}}. There are also asymptotic bounds
+of Pleijel type: $\limsup_k\nu(\varphi_k)/k<1$ for $p$ in a neighbourhood of
+$2$, and $\le2\sqrt3/\pi\approx1.103$ for every $p$ in the
+plane~\cite{Bob26b}.
+
+\subsubsection*{The Fučík spectrum}
+The Fučík spectrum is the set of the pairs $(\alpha,\beta)$ for which
+$-\Delta_pu=\alpha(u^+)^{p-1}-\beta(u^-)^{p-1}$ has a nontrivial solution; it
+contains $\sigma_p$ on the diagonal. It was introduced for $p=2$ by
+Fučík~\cite{Fuc76} and Dancer~\cite{Dan77}. For the $p$-Laplacian, in
+dimension one it is completely known (see~\cite{Dra92}), and in higher
+dimension Cuesta, de Figueiredo and Gossez~\cite{CdFG99} constructed by a
+mountain-pass argument the first nontrivial curve, which passes through
+$(\lambda_2,\lambda_2)$; this is the origin of the characterization of
+$\lambda_2$ mentioned above\unverified{(b): the whole paragraph}. The notes
+of Cuesta~\cite{Cue00} collect this material together with the properties of
+the LS sequence.
+
+\subsubsection*{The limits \texorpdfstring{$p\to1$ and $p\to\infty$}{in p}}
+As $p\to1$, Kawohl and Fridman~\cite{KF03} proved that
+$\lambda_1(p;\Omega)\to h(\Omega)$, the Cheeger constant~\cite{Che70}
+($h(\Omega)=\inf|\partial A|/|A|$ over
+$A\subset\subset\Omega$)~\cite{BD17}. Parini~\cite{Par10} studied the limit
+of $\lambda_2$, which depends only on the geometry of the domain, and Littig
+and Schuricht~\cite{LS14} defined a sequence of variational eigenvalues of
+the $1$-Laplacian to which those of the $p$-Laplacian
+converge~\cite{ABP18}. At the other end, Juutinen, Lindqvist and
+Manfredi~\cite{JLM99} proved that $\lambda_1(p;\Omega)^{1/p}\to1/R_1$, with
+$R_1$ the inradius of $\Omega$~\cite{BD17}, and identified the limit
+equation (the ``eigenvalue problem for the $\infty$-Laplacian''; see
+also~\cite{FIN99}); Juutinen and Lindqvist~\cite{JL05} showed that
+$\lambda_2(p;\Omega)^{1/p}\to1/R_2$, where $R_2$ is the largest radius of two
+equal disjoint balls contained in $\Omega$~\cite{ABP18}. At both ends the
+first eigenvalues become geometric quantities, which allows one to compare
+branches of eigenvalues far from $p=2$~\cite{BD17,Bob26a}.
+
+\subsubsection*{Dependence on \texorpdfstring{$p$}{p}}
+Lindqvist~\cite{Lin93} studied $p\mapsto\lambda_1(p;\Omega)$: he proved that
+$p\,\lambda_1(p)^{1/p}$ is strictly increasing and that $\lambda_1$ is
+continuous from the right in every bounded open set, and he constructed a
+domain in which it is not continuous from the left. Huang~\cite{Hua97}
+treated $\lambda_1$ and $\lambda_2$\unverified{(b)}. For the higher
+eigenvalues, Parini~\cite{Par11} observed that a result of Champion and De
+Pascale~\cite{CDP07} implies the continuity in $p$ of all the $\lambda_k$,
+and Degiovanni and Marzocchi~\cite{DM15} gave the definitive description:
+the $\lambda_k$ are continuous in $p$ if and only if $\lambda_1$ is
+continuous from the left, which is the case under weak hypotheses on the
+boundary. Continuity also holds for the other sequences
+in~\eqref{eq:otras}~\cite{DM15,Bob26b}. As for the \emph{derivative} with
+respect to $p$, to our knowledge only the case of $\lambda_1$ in regular
+domains had been treated: Barbatis and Lamberti~\cite{BL16} give the
+formula, which is an ingredient of Bobkov's proof.
+
+\subsubsection*{The discrete analogue: graphs}
+For the $p$-Laplacian on finite graphs the question of
+Section~\ref{ss:pregunta} was posed in parallel and was settled earlier.
+Amghibech~\cite{Amg03} observed that in the complete graph there are more
+eigenvalues than vertices, so that not all of them are
+minimax~\cite{DPT23,Zha25}. Tudisco and Hein~\cite{TH18} proved a nodal
+theorem for the variational eigenvalues. Deidda, Putti and
+Tudisco~\cite{DPT23} showed that in trees and forests, the discrete analogue
+of the interval, the variational spectrum is the whole spectrum, and gave a
+graph with four vertices with nonvariational eigenvalues~\cite{Zha25};
+Zhang~\cite{Zha25} constructed a graph with six vertices with an eigenvalue
+which is not minimax for $p$ close to $1$. In these works the question in
+Euclidean domains appears as a major open problem~\cite{Zha25}.
+
+\subsection{The central question}\label{ss:pregunta}
+
+\begin{enumerate}[label=\textup{(P)},leftmargin=*]
+\item \emph{Is every eigenvalue of~\eqref{eq:P} an LS eigenvalue? That is,
+does $\sigma_p(\Omega)=\{\lambda_k(p;\Omega)\}_{k\in\N}$ hold?}
+\end{enumerate}
+
+According to the historical reconstruction of Bobkov~\cite{Bob26a}, the
+problem goes back at least to the works of Fučík, Nečas, Souček and Souček,
+who looked for \emph{upper} bounds for the number of critical levels of
+nonlinear functionals: under strong hypotheses they proved that the set of
+critical values is countable~\cite{FNSS72}, and in the
+monograph~\cite{FNSS73} they gave finite-dimensional examples in which the
+LS procedure does not describe all the critical values. Among the first
+explicit formulations of (P) for the $p$-Laplacian are the thesis of
+Anane~\cite{Ana88} and the article of Friedlander~\cite{Fri89}.
+
+The answer is affirmative in the cases already seen: $p=2$ (any $n$), $n=1$
+(any $p$), and the bottom of the spectrum
+$\sigma_p\cap(-\infty,\lambda_2]$. Outside them, until 2026 nothing was
+known, and the question appears as an open problem in the reference texts
+and in almost all the works on higher eigenvalues: in the notes and the
+survey article of Lindqvist~\cite{Lin19,Lin08}, in that of L\^e~\cite{Le06},
+in those of Dr\'abek~\cite{Dra07,Dra12}, in the list of open problems of
+Čepička, Dr\'abek and Girg~\cite{CDG04}\unverified{(c)}, in the monograph of
+Perera, Agarwal and O'Regan~\cite{PAO10} and in the report of the 2013
+Oberwolfach workshop~\cite{MFO13}\unverified{(b): that each of these texts
+states (P); only \cite{Dra12} and the quotation of \cite{MFO13} in
+\cite{Zha25} were checked}. Recent formulations: ``a long-standing open
+problem''~\cite{BD17}; ``it is not known if the sequence exhausts all
+possible eigenvalues''~\cite{ABP18}; ``a major open problem'', in February
+2026~\cite{BBP26}.
+
+The lack of knowledge goes deeper than (P). For $p\ne2$ and $n\ge2$:
+\begin{itemize}[leftmargin=*]
+\item it is not known whether $\sigma_p(\Omega)$ is discrete, not even
+whether it is countable~\cite{Bob26a}; in the words of Cingolani, Degiovanni
+and Vannella, ``nobody has so far excluded the possibility that
+$\sigma(-\Delta_p)=\{\lambda_1\}\cup[\lambda_2,+\infty)$''~\cite{CDV18};
+\item it is not known whether $\lambda_2$ is isolated~\cite{BG25}, and there
+are no multiplicity results for higher eigenvalues~\cite{ABP18};
+\item it is not known whether the sequences in~\eqref{eq:otras} coincide for
+$k\ge3$, nor whether any of them satisfies Courant's bound
+$\nu(\varphi_k)\le k$ for every $k$~\cite{Bob26b}.
+\end{itemize}
+The proofs of the three affirmative cases use, respectively, linearity, the
+uniqueness for the initial value problem, and the comparison with the first
+eigenfunction; none of them extends to $\lambda_3$ in dimension $n\ge2$.
+
+\subsection{Non-LS eigenvalues in neighbouring problems}\label{ss:vecinos}
+The first non-LS eigenvalues of a $p$-Laplacian appeared in a neighbouring
+problem~\cite{Bob26a}. Binding and Rynne, who had studied the spectrum of
+the one-dimensional periodic problem~\cite{BR07}\unverified{(b)}, considered
+in~\cite{BR08}
+\[
+-(|u'|^{p-2}u')'+q\,|u|^{p-2}u=\lambda\,|u|^{p-2}u\quad\text{in }(0,T),\qquad u\ \text{periodic}.
+\]
+With $q$ constant every eigenvalue is variational. But in that case the
+normalized eigenfunctions of each nonzero eigenvalue are the translates of a
+rescaled $\sin_p$, which form a circle; for $p\ne2$ this circle is not
+contained in a plane: it spans a space of infinite dimension. Under
+perturbation the degeneracy is broken in a way which has no linear analogue:
+for $p\ne2$, and for every $k$, every $N$ and every $\varepsilon>0$, there
+is a periodic potential $q$ of class $C^1$, arbitrarily small
+($|q|_1<\varepsilon$ in the notation of the authors), such that the problem
+has at least $N$ nonvariational eigenvalues at distance less than
+$\varepsilon$ from the $k$-th unperturbed eigenvalue, with eigenfunctions
+having $2k$ zeros. Moreover, the two variational eigenvalues associated with
+$2k$ zeros are the minimum and the maximum of the (compact) set of the
+eigenvalues with that number of zeros: the nonvariational ones lie
+\emph{between} them. The result also holds with a weight instead of the
+potential, and by reduction to this case the authors obtain the first
+example in dimension $n\ge2$: in an annulus or a solid torus, for $p\ne2$
+and every $N$, there is a weight $r\in C^1(\overline\Omega)$ for which the
+Neumann problem $-\Delta_pu=\lambda r|u|^{p-2}u$ has at least $N$ non-LS
+eigenvalues~\cite{BR08,Bob26a}.
+
+Dr\'abek and Tak\'a\v{c}~\cite{DT10} made the phenomenon precise in the same
+periodic setting: for a small potential there is an eigenvalue strictly
+between two consecutive LS eigenvalues, and they characterize it by a
+minimax over a restricted class of curves, thereby showing that ``non-LS''
+does not mean ``nonvariational''; see also~\cite{Dra12}.
+
+Brasco and Franzina~\cite{BF19} considered the subhomogeneous variant
+of~\eqref{eq:P}, in which one takes the critical values of
+$\int|\nabla u|^p$ on the sphere of $L^q$ with $q<p$: already in the union of
+two disjoint balls the first eigenvalue is not isolated, the spectrum is not
+discrete, and the LS construction does not exhaust it. To these one adds the
+examples on graphs of Section~\ref{ss:otros}. None of these examples is the
+pure problem~\eqref{eq:P}: they need a potential or a weight, another
+boundary condition and a domain which is not simply connected, or a
+disconnected set and a different homogeneity, or a discrete structure.
+Binding and Rynne point out that the case of constant coefficients remains
+open\unverified{(b): taken from the notes of the repository}, and Bobkov
+stresses that there was no answer for the pure problem~\cite{Bob26a}.
+
+\subsection{Bobkov's theorem}\label{ss:bobkov}
+The first answer to (P) for the pure problem is due to
+Bobkov~\cite{Bob26a} (arXiv, April 2026; revised version, with a
+strengthened statement, in November 2026)\discrepancy{the history file, the
+article \fte{A} and the draft \fte{B} describe \cite{Bob26a} as accepted in
+(``to appear in'') \emph{Algebra i Analiz}; the results file cites it only
+as a preprint, because the automatic referee of the repository could not
+verify the acceptance. We cite it as a preprint until this is confirmed}.
+Let $R_a=(0,a)\times(0,1)$. Reflecting oddly the first eigenfunction of a
+half of $R_a$ across the middle line one obtains an eigenfunction of $R_a$,
+so that
+\[
+\lv(p;R_a)=\lambda_1\big(p;(0,\tfrac a2)\times(0,1)\big),\qquad
+\lh(p;R_a)=\lambda_1\big(p;(0,a)\times(0,\tfrac12)\big)
+\]
+are eigenvalues of $R_a$ for every $p$.
+
+\begin{theorem}[Bobkov {\cite[Theorem~1.1]{Bob26a}}]\label{thm:bobkov}
+For any $p>2$ sufficiently close to $2$ there exists $a^*>1$ such that, for
+every $a\in(1,a^*)$, at least one of $\lv(p;R_a)$, $\lh(p;R_a)$ is a non-LS
+eigenvalue of the $p$-Laplacian in $R_a$.
+\end{theorem}
+
+The idea is to follow the branches of eigenvalues in a neighbourhood of
+$(p,a)=(2,1)$. In the square and for $p=2$ one has
+$\lambda_2=\lv=\lh=\lambda_3=5\pi^2<\lambda_4$, and through this value there
+passes a third branch, $\ld(p)$, the first eigenvalue of the triangle which
+is half of the square. Comparing the derivatives with respect to $p$ at
+$p=2$ of the first eigenvalues of the half-square and of the triangle
+(formula of~\cite{BL16}, evaluated numerically), Bobkov obtains
+$\ld<\lv=\lh$ in the square for $p>2$ close to $2$, and then
+$\lambda_2\le\ld<\lv$. Stretching the square slightly (how slightly depends
+on $p$) one gets
+\[
+\lambda_2(p;R_a)<\lv(p;R_a)<\lh(p;R_a)<\lambda_4(p;R_a).
+\]
+Since the LS eigenvalues are continuous in $p$ and for $p=2$ they exhaust
+the spectrum, between $\lambda_2$ and $\lambda_4$ there is room only for
+$\lambda_3$, and there are two distinct eigenvalues for that single place:
+one of the two is not LS. The last inequality comes from a uniform spectral
+gap, obtained by compactness: near $(2,1)$ there are no eigenvalues of the
+$p$-Laplacian in a compact interval free of eigenvalues of the Laplacian. In
+the words of the author, a \emph{simple} eigenvalue of the Laplacian can be
+a common point of several branches of eigenvalues of the $p$-Laplacian.
+
+The paper also contains~\cite{Bob26a}: (i) the stability of the conclusion
+under small perturbations of $(p,a)$; (ii) the observation that the proof
+works equally for the sequences of the cogenus and of the cohomological
+index, which therefore do not exhaust the spectrum either; (iii) the
+negative answer to the second conjecture of Friedlander
+(Section~\ref{ss:weyl}); (iv) the observation that the non-LS eigenvalue is
+variational all the same, being the minimum of $R_p$ over the functions
+which are antisymmetric with respect to the middle line; and (v) the proof
+that in the square $\lambda_3(p)<\lv(p)$ for $p$ large, using the limit
+$p\to\infty$ of~\cite{JLM99}. The inequality $\ld<\lv$ for $p>2$ is
+consistent with a conjecture of Kawohl~\cite{Kaw11}, supported by the
+computations of Hor\'ak~\cite{Hor11}: in the square, the second
+eigenfunction would have a nodal line parallel to a side if $p<2$ and a
+diagonal one if $p>2$.
+
+\subsection{The state of the question after Bobkov}\label{ss:estado}
+Bobkov's theorem settles (P) in its literal form: the answer is negative.
+Its precise scope is the following, and it is the starting point of this
+paper.
+\begin{itemize}[leftmargin=*]
+\item \emph{Dimension.} Only $n=2$.
+\item \emph{Range of $p$.} Only $p>2$ close to $2$. For $p<2$ the order of
+the derivatives is reversed and the argument gives nothing~\cite{Bob26a}.
+\item \emph{Domain.} The rectangle depends on $p$: $a\in(1,a^*(p))$. The
+theorem does not give a fixed domain with non-LS eigenvalues for all $p$ in
+an interval.
+\item \emph{Identification.} It does not tell which of the two eigenvalues,
+$\lv$ or $\lh$, is the one which is not LS.
+\item \emph{Mechanism.} The degeneracy which is exploited is that of the
+square, which comes from a symmetry; and the upper bound for $\lambda_2$
+uses the characterization of the second eigenvalue, specific to the index
+$k=2$.
+\end{itemize}
+Bobkov poses, among others, these questions~\cite{Bob26a}: whether the
+non-LS eigenvalue persists under nonsymmetric perturbations of the domain;
+and a conjecture of Hor\'ak~\cite{Hor11}, according to which for each $a>1$
+there is $p^*(a)>2$ such that $\lambda_2(p;R_a)=\lv(p;R_a)$ if
+$p\in[2,p^*(a)]$ and $\lambda_2<\lv$ if $p>p^*(a)$ (with $p^*(a)\to2$ as
+$a\to1$ and, Bobkov conjectures, $p^*(a)=+\infty$ if $a\ge2$). All the
+questions of Section~\ref{ss:pregunta} remain open as well: the discreteness
+of the spectrum, the isolation of $\lambda_2$, the coincidence of the
+different minimax sequences, the Weyl law for the genus, and whether there
+are non-LS eigenvalues for $p$ far from $2$, for $p<2$, or in dimension
+$n\ge3$. The result is already quoted as the reference for the state of the
+scalar problem~\cite{HL26}.
+
+\subsection{Contributions of this paper}\label{ss:contrib}
+We address several of these points. We call \emph{box} a set
+$Q=\prod_{i=1}^n(0,a_i)$; if $j\in\N^n$, the box $T=\prod_i(0,a_i/j_i)$ is a
+\emph{cell} of $Q$, and $\lambda_1(p;T)$ is an eigenvalue of $Q$ for every
+$p$, by odd reflections of the first eigenfunction of $T$; we call these
+numbers \emph{reflection eigenvalues} of $Q$. For a Lipschitz function
+$u\ne0$ vanishing on the boundary let
+\[
+G(u)=\frac{d}{dp}R_p(u)\Big|_{p=2}
+=\frac{\int_\Omega|\nabla u|^2\ln|\nabla u|-R_2(u)\int_\Omega u^2\ln|u|}{\int_\Omega u^2}.
+\]
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{Non-LS eigenvalues near $p=2$, in fixed domains, on both sides
+of $2$ and in every dimension} (Section~\ref{sec:noLS}). If $\lambda^*$ is
+an eigenvalue of the Laplacian in a box, of multiplicity $m$ and eigenspace
+$V$, the lowest and the highest LS eigenvalue emanating from $\lambda^*$ are
+$\lambda^*+\min_V(p-2)G+o(|p-2|)$ and $\lambda^*+\max_V(p-2)G+o(|p-2|)$
+(Theorem~\ref{thm:expansion}). Hence a reflection eigenvalue through a
+double eigenvalue whose slope is strictly between the extreme values of $G$
+on $V$ is not LS (Theorem~\ref{thm:criterion}). Using accidental
+degeneracies we obtain an identified non-LS eigenvalue for every $p\ne2$
+close to $2$ in the rectangles $R_a$ with $a^2=8/3$ and $a^2=7/5$
+(Theorem~\ref{thm:rect}), and in boxes of every dimension $n\ge2$
+(Theorem~\ref{thm:dim}). The verification of the hypotheses is
+computer-assisted (Proposition~\ref{prop:validation}).
+\stag{\SProved}
+\item \emph{Domains with a reflection symmetry} (Section~\ref{sec:sim}). We
+formulate the statement which should replace the criterion when the
+additional branch is an LS eigenvalue of a symmetry class
+(Conjecture~\ref{conj:sim}), and we say what is proved and what is missing.
+\stag{\SOpen}
+\item \emph{A positive result near $p=2$} (Section~\ref{sec:pos}). In a
+domain in which the eigenfunctions are Lipschitz uniformly in $p$, every
+eigenvalue branch through an eigenvalue $\lambda^*$ of the Laplacian has a
+slope which is a critical value of $G$ on the unit sphere of the eigenspace
+(Theorem~\ref{thm:slopes}); if the eigenvalues of the Laplacian up to a
+level $\Lambda$ are simple, then for $p$ close to $2$ every eigenvalue below
+$\Lambda$ is within $\exp(-c/|p-2|)$ of an LS eigenvalue
+(Theorem~\ref{thm:weak}); under a non-degeneracy hypothesis (N) on one
+eigenfunction per cluster, the spectrum below $\Lambda$ consists exactly of
+the LS eigenvalues, which are simple (Theorem~\ref{thm:cond}); and in boxes
+(N) holds, so that the conclusion is unconditional there
+(Theorem~\ref{thm:box}). \stag{\SDraft; Theorem~\ref{thm:cond} is
+conditional}
+\item \emph{Away from $p=2$} (Section~\ref{sec:p0}). We describe a program
+for perturbing around a base point $p_0\ne2$, explain why even integers are
+natural base points, and take a first step at $p=4$: in the rectangle
+$R=(0,\sqrt{8/3})\times(0,1)$, the third LS eigenvalue is strictly below the
+reflection eigenvalue of the mode $(3,1)$ (Theorem~\ref{thm:p4},
+computer-assisted \stag{\SCert}). That this reflection eigenvalue is below
+the fourth LS eigenvalue, and hence non-LS, is
+Conjecture~\ref{conj:p4} \stag{\SOpen}.
+\item \emph{Local versus global in $p$, and open problems}
+(Section~\ref{sec:local}).
+\end{enumerate}
+
+\subsection{Organization}
+Section~\ref{sec:prelim} fixes the notation and collects the preliminaries.
+Sections~\ref{sec:noLS}--\ref{sec:local} contain the statements of the
+results, each followed by the main ideas of its proof. The proofs are
+collected, in the same order, in
+Sections~\ref{sec:pf-prelim}--\ref{sec:pf-p4}.
+Appendix~\ref{sec:verif} records the verification status of the citations of
+this introduction.
+
+%=====================================================================
+\section{Notation and preliminaries}\label{sec:prelim}
+%=====================================================================
+
+\subsection{LS eigenvalues}
+Throughout, $\Omega\subset\R^n$ is a bounded open set, $1<p<\infty$,
+$\sigma_p(\Omega)$ is the set of eigenvalues of~\eqref{eq:P}, $R_p$ is the
+Rayleigh quotient, and $\lambda_k(p;\Omega)$ are the LS
+eigenvalues~\eqref{eq:LS}. We use the following facts.
+\begin{enumerate}[label=\textup{(F\arabic*)},leftmargin=*]
+\item\label{F1} $\lambda_k(2;\Omega)$ is the $k$-th eigenvalue of the
+Dirichlet Laplacian, counted with multiplicity; see
+e.g.~\cite{Cue00,Bob26a}.
+\item\label{F2} If $Z\subset W^{1,p}_0(\Omega)$ is a subspace of dimension
+$k$, then
+$\lambda_k(p;\Omega)\le\max\{R_p(u):u\in Z\setminus\{0\}\}$: a sphere of $Z$
+is compact, symmetric and of genus $k$, and $R_p$ is homogeneous of degree
+$0$.
+\item\label{F3} Let $w_1,\dots,w_N\in L^{p'}(\Omega)$, $p'=p/(p-1)$, and
+$Y=\{u\in W^{1,p}_0(\Omega):\int_\Omega uw_j=0,\ j=1,\dots,N\}$. Then
+$\lambda_{N+1}(p;\Omega)\ge\inf\{R_p(u):u\in Y\setminus\{0\}\}$: on a set of
+genus larger than $N$ the odd continuous map
+$u\mapsto(\int_\Omega uw_j)_{j\le N}$ vanishes somewhere.
+\item\label{F4} The sequence $j\mapsto\lambda_j(p;\Omega)$ is nondecreasing.
+Hence an eigenvalue $\mu$ with
+$\lambda_j(p;\Omega)<\mu<\lambda_{j+1}(p;\Omega)$ for some $j$ is not an LS
+eigenvalue.
+\end{enumerate}
+In a bounded Lipschitz domain the LS eigenvalues are continuous functions of
+$p$ \cite{Par11,DM15}; see Section~\ref{ss:otros}.
+
+\subsection{The functional \texorpdfstring{$G$}{G}}
+Let $u\ne0$ be a Lipschitz function on $\overline\Omega$ vanishing on
+$\partial\Omega$. Then $p\mapsto R_p(u)$ is smooth on $(1,\infty)$, and we
+set
+\begin{equation}\label{eq:G}
+G(u)=G_\Omega(u):=\partial_pR_p(u)\big|_{p=2}
+=\frac{\int_\Omega|\nabla u|^2\ln|\nabla u|-R_2(u)\int_\Omega u^2\ln|u|}{\int_\Omega u^2}
+\end{equation}
+(with $s^2\ln s=0$ at $s=0$). $G$ is even and homogeneous of degree $0$.
+Since $R_p(u(\cdot/t);t\Omega)=t^{-p}R_p(u;\Omega)$,
+\begin{equation}\label{eq:Gscale}
+G_{t\Omega}\big(u(\cdot/t)\big)=t^{-2}\big(G_\Omega(u)-R_2(u)\ln t\big),\qquad t>0.
+\end{equation}
+
+\subsection{Boxes, cells and reflections}
+A \emph{box} is a set $Q=\prod_{i=1}^n(0,a_i)$. For a box
+$T=\prod_{i=1}^n(0,b_i)$ and $l\in\N^n$ let
+$s_l(x)=\prod_i\sin(l_i\pi x_i/b_i)$, $x\in\R^n$; the functions $s_l$ are
+the Dirichlet eigenfunctions of the Laplacian in $T$ (the \emph{modes} of
+$T$), and each of them is odd with respect to the reflection across any face
+of $T$ or of a translate $T+(m_1b_1,\dots,m_nb_n)$, $m\in\mathbb Z^n$. If
+$j\in\N^n$ and $Q=\prod_i(0,a_i)$, the box $T=\prod_i(0,a_i/j_i)$ is the
+\emph{cell} of the mode $\prod_i\sin(j_i\pi x_i/a_i)$ of $Q$. We write
+$R_a=(0,a)\times(0,1)$; in $R_a$ the mode $(j,k)$, i.e.\ the eigenfunction
+$\sin(j\pi x/a)\sin(k\pi y)$, has eigenvalue $\pi^2(j^2/a^2+k^2)$ and cell
+$(0,a/j)\times(0,1/k)$.
+
+\begin{lemma}[Reflection]\label{lem:reflection}
+Let $T=\prod_i(0,b_i)$, $p\in(1,\infty)$, $\lambda\in\R$, let $f$ be a finite
+linear combination of the functions $s_l$, and let $u\in W^{1,p}_0(T)$ be a
+weak solution of $-\Delta_pu=\lambda|u|^{p-2}u+f$ in $T$. Let $U$ be the
+extension of $u$ to $\R^n$ by successive odd reflections across the faces of
+$T$ and of its translates. Then $U\in W^{1,p}_{\mathrm{loc}}(\R^n)$ is a weak
+solution of
+\[
+-\Delta_pU=\lambda|U|^{p-2}U+f\qquad\text{in }\R^n.
+\]
+In particular, if $j\in\N^n$, $Q=\prod_i(0,j_ib_i)$ and $\varphi$ is a first
+eigenfunction of $T$, then its extension is an eigenfunction of $Q$; thus
+$\lambda_1(p;T)\in\sigma_p(Q)$, and $R_q(U;Q)=R_q(\varphi;T)$ for every $q$
+for which the quotients are defined.
+\end{lemma}
+\status{\SProved}{Source: \fte{A}, Lemma~2.1. It does not depend on the computation.}
+
+Thus $\lambda_1(p;T)$ is an eigenvalue of $Q$ for \emph{every} $p$; for
+$p=2$ it is the eigenvalue of the corresponding mode. These numbers are the
+\emph{reflection eigenvalues} of $Q$. Moreover, if $u$ is the odd reflection
+to $Q$ of a function $\varphi$ defined on a cell $T$, then
+$G_Q(u)=G_T(\varphi)$.
+
+\begin{lemma}[A gradient bound uniform in $p$]\label{lem:gradient}
+Let $T\subset\R^n$ be a box and $\Lambda>0$. There is $M=M(T,\Lambda)$ with
+the following property. Let $p\in[\frac32,3]$, $0\le\lambda\le\Lambda$, let
+$f$ be a finite linear combination of the functions $s_l$ with
+$\|f\|_\infty\le\Lambda$, and let $u\in W^{1,p}_0(T)$ be a weak solution of
+\[
+-\Delta_pu=\lambda|u|^{p-2}u+f\quad\text{in }T,\qquad\|u\|_{L^p(T)}=1.
+\]
+Then $u$ is Lipschitz and $\|\nabla u\|_{L^\infty(T)}\le M$. In particular,
+this holds for the first eigenfunction $\varphi_p$ of $T$ normalized in
+$L^p(T)$, $p\in[\frac32,3]$.
+\end{lemma}
+\status{\SProved}{Source: \fte{A}, Lemma~2.2; for eigenfunctions in rectangles it is
+contained in {\cite[Lemma~2.1]{Bob26a}}. It rests on the interior gradient
+estimate in the form of {\cite[Theorem~1.7]{Lie91}}, whose constants do not
+depend on $p\in[\frac32,3]$. It does not depend on the
+computation.}
+
+%=====================================================================
+\section{Non-LS eigenvalues near \texorpdfstring{$p=2$}{p=2} in boxes}\label{sec:noLS}
+%=====================================================================
+
+\subsection{The two ends of a cluster, to first order}
+
+\begin{theorem}[First-order expansion]\label{thm:expansion}
+Let $Q\subset\R^n$ be a box and let $\lambda^*$ be an eigenvalue of the
+Dirichlet Laplacian in $Q$ of multiplicity $m\ge1$, with eigenspace $V$, so
+that
+$\lambda_{k-1}(2)<\lambda^*=\lambda_k(2)=\dots=\lambda_{k+m-1}(2)<\lambda_{k+m}(2)$
+for some $k$ \textup{(}with $\lambda_0:=-\infty$\textup{)}. Then, as $p\to2$,
+\begin{align*}
+\lambda_k(p;Q)&=\lambda^*+\min_{v\in V\setminus\{0\}}(p-2)\,G(v)+o(|p-2|),\\
+\lambda_{k+m-1}(p;Q)&=\lambda^*+\max_{v\in V\setminus\{0\}}(p-2)\,G(v)+o(|p-2|).
+\end{align*}
+\end{theorem}
+\status{\SProved}{Source: \fte{A}, Theorem~1.4 and Sections~3--4. This statement does
+\emph{not} depend on the computation: its proof is analytic.}
+
+In other words, if $G_{\min}\le G_{\max}$ denote the extreme values of $G$ on
+$V\setminus\{0\}$, the lowest LS eigenvalue of the cluster leaves $\lambda^*$
+with slope $G_{\min}$ to the right of $p=2$ and with slope $G_{\max}$ to the
+left, and the highest one does the opposite
+(Figure~\ref{fig:mechanism}). For $m=1$ this says that $\lambda_k(p)$ is
+differentiable at $p=2$; for $m=2$ it describes, to first order, both LS
+eigenvalues near $\lambda^*$.
+
+\begin{corollary}\label{cor:deriv}
+The following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\lambda_k(2;Q)$ is a simple eigenvalue of the Laplacian in a box
+$Q$, with eigenfunction $e_k$, then $p\mapsto\lambda_k(p;Q)$ is
+differentiable at $p=2$, with derivative $G(e_k)$.
+\item Let $T\subset\R^n$ be a box and $\varphi_2$ its first Dirichlet
+eigenfunction for $p=2$. Then $p\mapsto\lambda_1(p;T)$ is differentiable at
+$p=2$, with derivative $G_T(\varphi_2)$. Consequently, if $T$ is the cell
+of a mode $v$ of a box $Q$ with eigenvalue $\lambda^*$, the reflection
+eigenvalue $\mu(p)=\lambda_1(p;T)$ of $Q$ satisfies
+$\mu(p)=\lambda^*+(p-2)\,G_Q(v)+o(|p-2|)$.
+\end{enumerate}
+\end{corollary}
+\status{\SProved}{Source: \fte{A}, Corollaries~4.1 and~3.4. No computation involved.
+For $C^{1,\alpha}$ domains, the differentiability of $\lambda_1$ in $p$ and
+the formula for its derivative are due to Barbatis and Lamberti
+{\cite{BL16}}, and Bobkov extended them to rectangles and to the triangle
+{\cite{Bob26a}}.}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[xscale=2.2,yscale=1.45]
+\fill[MidnightBlue!12] (-1.3,-1.04)--(0,0)--(-1.3,0.26)--cycle;
+\fill[MidnightBlue!12] (1.3,-0.26)--(0,0)--(1.3,1.04)--cycle;
+\draw[->] (-1.5,-1.3)--(1.65,-1.3) node[right]{\small $p$};
+\draw (0,-1.35)--(0,-1.25); \node[below] at (0,-1.35) {\small $2$};
+\draw[dotted] (0,-1.25)--(0,1.2);
+\draw[very thick,MidnightBlue] (-1.3,-1.04)--(0,0)--(1.3,-0.26) node[right]{\small $\lambda_k(p)$, slope $G_{\min}$};
+\draw[very thick,MidnightBlue] (-1.3,0.26)--(0,0)--(1.3,1.04) node[right]{\small $\lambda_{k+1}(p)$, slope $G_{\max}$};
+\draw[very thick,red] (-1.3,-0.39)--(1.3,0.39) node[right]{\small $\mu(p)$, slope $G(v)$};
+\node[MidnightBlue,left] at (-1.3,0.26) {\small $\lambda_{k+1}(p)$, slope $G_{\min}$};
+\node[MidnightBlue,left] at (-1.3,-1.04) {\small $\lambda_k(p)$, slope $G_{\max}$};
+\fill (0,0) circle (1.3pt); \node[above] at (-0.12,0.08) {\small $\lambda^*$};
+\end{tikzpicture}
+\caption{The mechanism for a double eigenvalue $\lambda^*$ of the Laplacian
+(a common linear term has been subtracted). By Theorem~\ref{thm:expansion}
+the two LS eigenvalues near $\lambda^*$ are, to first order, the boundary of
+the shaded region. A reflection eigenvalue $\mu(p)$ whose slope $G(v)$ lies
+strictly between $G_{\min}$ and $G_{\max}$ stays inside the region for
+$p\ne2$, so it is not LS.}\label{fig:mechanism}
+\end{figure}
+
+\subsection{The criterion}
+
+\begin{theorem}[Criterion]\label{thm:criterion}
+Let $Q\subset\R^n$ be a box and
+$\lambda^*=\lambda_k(2)=\dots=\lambda_{k+m-1}(2)$ an eigenvalue of the
+Dirichlet Laplacian in $Q$ of multiplicity $m\ge2$, with eigenspace $V$. Let
+$v\in V$ be a product of sines, $T$ its cell and $\mu(p)=\lambda_1(p;T)$,
+and let $G_{\min}$, $G_{\max}$ be the minimum and the maximum of $G$ on
+$V\setminus\{0\}$. If
+\begin{equation}\label{eq:between}
+G_{\min}<G(v)<G_{\max},
+\end{equation}
+then there is $\delta>0$ such that
+\[
+\lambda_k(p;Q)<\mu(p)<\lambda_{k+m-1}(p;Q)\qquad\text{for }0<|p-2|<\delta.
+\]
+In particular, if $m=2$, then $\mu(p)$ is a non-LS eigenvalue of $Q$ for
+every $p\ne2$ with $|p-2|<\delta$.
+\end{theorem}
+\status{\SProved}{Source: \fte{A}, Theorem~4.2. It does not depend on the computation
+either. To verify \eqref{eq:between} it suffices to exhibit $v',v''\in V$
+with $G(v')<G(v)<G(v'')$.}
+
+\subsection{Rectangles with accidental degeneracies, and boxes in dimension \texorpdfstring{$n$}{n}}
+In $R_a$ two modes $(j,k)\ne(j',k')$ have the same eigenvalue when
+$a^2=(j'^2-j^2)/(k^2-k'^2)$, and their cells are not congruent: there is no
+symmetry forcing the two values of $G$ to coincide. We use two cases.
+\begin{itemize}[leftmargin=*]
+\item \emph{Case A}: $a^2=8/3$,
+$\lambda^*=\frac{35}{8}\pi^2=\lambda_3(2)=\lambda_4(2)$, with modes
+$v_1=(1,2)$ and $v_2=(3,1)$.
+\item \emph{Case B}: $a^2=7/5$,
+$\lambda^*=\frac{108}{7}\pi^2=\lambda_{10}(2)=\lambda_{11}(2)$, with modes
+$v_1=(3,3)$ and $v_2=(4,2)$.
+\end{itemize}
+
+\begin{proposition}[Enclosures of $G$; computer-assisted]\label{prop:validation}
+Let $v_1,v_2$ be the modes above, normalized as
+$\frac{2}{\sqrt a}\sin(j\pi x/a)\sin(k\pi y)$, and
+$v^*=\cos\theta^*v_1+\sin\theta^*v_2$, with $\theta^*=1.00094$ in case A and
+$\theta^*=0.92875$ in case B \textup{(}exact decimal numbers\textup{)}. Then
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Case & $G(v_1)$ & $G(v_2)$ & $G(v^*)$\\
+\midrule
+A & $[77.281,\,77.284]$ & $[73.561,\,73.563]$ & $[72.448,\,72.451]$\\
+B & $[347.597,\,347.600]$ & $[353.478,\,353.480]$ & $[357.027,\,357.030]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $G(v^*)<G(v_2)<G(v_1)$ in case A and $G(v_1)<G(v_2)<G(v^*)$
+in case B: in both cases $G(v_2)$ is strictly intermediate.
+\end{proposition}
+\status{\SProved}{Source: \fte{A}, Proposition~5.1 and Section~7. Each value of $G$ is
+a combination of two integrals of elementary functions; the twelve integrals
+are enclosed by an adaptive midpoint rule with a rigorous remainder, in the
+ball arithmetic of Arb {\cite{Joh17}} (output in \repo{validacion_G.log}:
+``all the inequalities certified''). As in every computer-assisted proof,
+the conclusion presupposes the correctness of the program and of the
+library.}
+
+\begin{theorem}[Two rectangles]\label{thm:rect}
+Let $R_a=(0,a)\times(0,1)$.
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item If $a=\sqrt{8/3}$, there is $\delta>0$ such that, for every
+$p\in(2-\delta,2+\delta)$ with $p\ne2$,
+\[
+\lambda_3(p;R_a)\;<\;\lambda_1\big(p;(0,\tfrac a3)\times(0,1)\big)\;<\;\lambda_4(p;R_a).
+\]
+\item If $a=\sqrt{7/5}$, there is $\delta>0$ such that, for every
+$p\in(2-\delta,2+\delta)$ with $p\ne2$,
+\[
+\lambda_{10}(p;R_a)\;<\;\lambda_1\big(p;(0,\tfrac a4)\times(0,\tfrac12)\big)\;<\;\lambda_{11}(p;R_a).
+\]
+\end{enumerate}
+In particular, in both cases the reflection eigenvalue in the middle is a
+non-LS eigenvalue of $R_a$ for every such $p$.
+\end{theorem}
+
+\begin{theorem}[Boxes in every dimension]\label{thm:dim}
+For every $n\ge2$ there are a box $Q_n\subset\R^n$ and $\delta_n>0$ such that
+$Q_n$ has a non-LS eigenvalue for every $p\in(2-\delta_n,2+\delta_n)$ with
+$p\ne2$. One can take $Q_n=R_a\times(0,c)^{n-2}$ with $a^2=8/3$ or $a^2=7/5$
+and any sufficiently large $c$ with $c^2\notin\Q$; the non-LS eigenvalue is
+$\lambda_1\big(p;T\times(0,c)^{n-2}\big)$, where $T$ is the cell of
+Theorem~\ref{thm:rect}.
+\end{theorem}
+\status{\SProved}{Theorems~\ref{thm:rect} and~\ref{thm:dim}. Source: \fte{A},
+Theorems~1.2 and~1.3; both \emph{do} depend on the inequalities of
+Proposition~\ref{prop:validation}. The intervals are not effective: $\delta$
+and $\delta_n$ come from a compactness argument and are not explicit, and
+neither is how large $c$ must be (\fte{A}, Remark~6.2).}
+
+In (A) the cell in the statement is the one of the mode $(3,1)$, and in (B)
+the one of the mode $(4,2)$. The value $a=\sqrt{8/3}$ is where the mode
+$(3,1)$ catches up with the mode $(1,2)$, whose reflection eigenvalue is
+$\lh(p;R_a)$; the non-LS eigenvalue of Theorem~\ref{thm:rect}(A) is neither
+$\lv$ nor $\lh$.
+
+\subsection{Main ideas}\label{ss:ideas-noLS}
+Let $\lambda^*$, $V$ and $k$ be as in Theorem~\ref{thm:expansion}, and let
+$e_1,\dots,e_{k-1}$ be the eigenfunctions of the Laplacian below
+$\lambda^*$.
+\begin{itemize}[leftmargin=*]
+\item \emph{Upper bounds: linear competitors.} In \eqref{eq:LS} we use the
+unit sphere of $\operatorname{span}\{e_1,\dots,e_{k-1},v\}$, where $v\in V$
+is arbitrary. This set has genus $k$ for every $p$; on it $R_2\le\lambda^*$,
+with a quadratic decay away from $\pm v$; and
+$R_p=R_2+(p-2)G+O(|p-2|^2)$ uniformly on it. This gives
+$\lambda_k(p)\le\lambda^*+(p-2)\,G(v)+o(|p-2|)$. The only delicate point is
+that $G$ is not Lipschitz but merely log-Lipschitz, which costs an error
+$O(t^2\ln^2t)$, $t=|p-2|$. The function $v$ is just a test function: no
+third branch of eigenvalues is needed. The sphere of
+$\operatorname{span}\{e_1,\dots,e_{k-1}\}\oplus V$ gives in the same way the
+upper bound for $\lambda_{k+m-1}(p)$.
+\item \emph{Lower bounds: linear constraints.} By \ref{F3},
+$\lambda_k(p)\ge\inf_YR_p$, where $Y$ is the subspace of the functions which
+are $L^2$-orthogonal to $e_1,\dots,e_{k-1}$. A minimizer $u_p$ is not an
+eigenfunction (Lagrange multipliers appear), but in a box its odd reflection
+solves the same equation in $\R^n$ (Lemma~\ref{lem:reflection}), and the
+interior gradient estimate gives a Lipschitz bound which is uniform in $p$
+(Lemma~\ref{lem:gradient}). Since $u_p$ is admissible in the linear problem
+with the same constraints, $R_2(u_p)\ge\lambda^*$, and therefore
+$\lambda_k(p)-\lambda^*\ge R_p(u_p)-R_2(u_p)=(p-2)\big(G(u)+o(1)\big)$, where
+$u\in V$ is a limit of $u_p$ as $p\to2$. Adding to the constraints $m-1$
+directions of $V$ one bounds $\lambda_{k+m-1}(p)$ from below in the same
+way. For $p>2$ the lower bound can be obtained without any regularity, by
+convexity in the exponent.
+\item \emph{Accidental degeneracies and lifting.} Using accidental
+degeneracies instead of a symmetry, the domain stays fixed and no second
+parameter is required. To pass to dimension $n\ge3$ one multiplies the
+rectangle by a large cube: the inequalities between values of $G$ pass from
+a rectangle $R$ to $R\times(0,c)^{d}$ for $c$ large; the condition
+$c^2\notin\Q$ only serves to keep the eigenspace two-dimensional.
+\end{itemize}
+
+\subsection{Complements}\label{ss:compl}
+
+\begin{proposition}[Several non-LS eigenvalues]\label{prop:many}
+For $p\ne2$ sufficiently close to $2$, the rectangle $R_{\sqrt{8/3}}$ has at
+least eight non-LS eigenvalues and the rectangle $R_{\sqrt{7/5}}$ at least
+seven.
+\end{proposition}
+\status{\SProved}{Source: \fte{A}, Remark~5.3. By scaling: if $v\in V$ and $s\in\N$,
+the function $v(s\,\cdot)$ belongs to the eigenspace of $s^2\lambda^*$, and
+by \eqref{eq:Gscale} the map $v\mapsto v(s\,\cdot)$ transforms $G$ by one
+and the same increasing affine function; when $s^2\lambda^*$ is still double
+($s\in\{1,2,3,4,6,8,9,12\}$ in case A, $s\in\{1,2,4,5,7,8,10\}$ in case B)
+the criterion applies again.}
+
+\begin{proposition}[Stability with respect to the side]\label{prop:stability}
+The set of pairs $(p,a)$ for which a reflection eigenvalue of $R_a$ lies
+strictly between two consecutive LS eigenvalues is open, and it contains the
+punctured segments
+$\big((2-\delta,2+\delta)\setminus\{2\}\big)\times\{a_0\}$ for
+$a_0=\sqrt{8/3}$ and $a_0=\sqrt{7/5}$. In particular, non-LS eigenvalues also
+occur in rectangles $R_a$ with $a^2\notin\Q$, in which all the eigenvalues
+of the Laplacian are simple; for these, the argument gives a range of $p$
+which does not reach $2$.
+\end{proposition}
+\status{\SProved}{Source: \fte{A}, Remark~4.5. It uses the continuity of
+$(p,a)\mapsto\lambda_j(p;R_a)$, {\cite[Lemma~2.3]{Bob26a}}; compare
+{\cite[Proposition~3.1]{Bob26a}}.}
+
+\begin{proposition}[Higher multiplicity]\label{prop:higher}
+In the setting of Theorem~\ref{thm:criterion}, let $m\ge3$ and let
+$v_1,\dots,v_m$ be the products of sines in $V$, with reflection
+eigenvalues $\mu^i(p)$. Assume that the numbers $G(v_i)$ are distinct and
+that $G_{\min}<\min_iG(v_i)$ or $G_{\max}>\max_iG(v_i)$. Then, for $p\ne2$
+close to $2$, at least one of the $\mu^i(p)$ is not LS.
+\end{proposition}
+\status{\SProved}{Source: \fte{A}, Remark~4.3. It does not use the computation.}
+
+\begin{proposition}[Other minimax sequences]\label{prop:other}
+Theorems~\ref{thm:expansion} and~\ref{thm:criterion} hold for any
+nondecreasing sequence $(\nu_j(p))_j$ of eigenvalues of $Q$ such that
+$\nu_j(p)\ge\lambda_j(p)$ and
+$\nu_j(p)\le\max\{R_p(u):u\in Z\setminus\{0\}\}$ for every $j$-dimensional
+subspace $Z\subset W^{1,p}_0(Q)$. In particular they hold for the sequence
+defined by odd continuous images of spheres \cite{DR99,Dra12}, which is the
+cogenus sequence \cite{Bob26b}, and for the sequence defined by the
+cohomological index. For $m=2$ the eigenvalue $\mu(p)$ of
+Theorem~\ref{thm:criterion} belongs to none of them.
+\end{proposition}
+\status{\SProved}{Source: \fte{A}, Remark~4.4. It does not use the computation: the
+upper bounds use the genus only through \ref{F2}, and the lower bounds are
+inherited from $\lambda_j$. Compare {\cite[Remark~3.3]{Bob26a}}.}
+
+\begin{remark}[The square]\label{rem:square}
+In the unit square, $V=\operatorname{span}\{v_1,v_2\}$ with
+$v_1=\sin2\pi x\sin\pi y$, $v_2=\sin\pi x\sin2\pi y$ and $\lambda^*=5\pi^2$.
+The numerical step of the proof of Theorem~\ref{thm:bobkov} consists of two
+values of $G$, computed in \cite{Bob26a} by floating-point quadrature. With
+the method of Proposition~\ref{prop:validation} one obtains the rigorous
+enclosures
+\[
+G(v_1)\in[88.019,\,88.022],\qquad G(v_1+v_2)\in[85.927,\,85.930],
+\]
+which certify the inequality $\partial_p\ld<\partial_p\lv$ at $p=2$ used in
+that proof \stag{\SProved; \fte{A}, Remark~4.6}. Numerically, these are the
+extreme values of $G$ on $V\setminus\{0\}$. If so, the branches $\ld$ and
+$\lv=\lh$ leave $5\pi^2$ with the same slopes as the LS eigenvalues,
+\eqref{eq:between} fails for the three of them, and the first-order analysis
+does not decide: this is why a second parameter is needed in \cite{Bob26a}
+\stag{\SNum}.
+\end{remark}
+
+\begin{remark}[The disk]\label{rem:disk}
+In a disk, rotations act transitively on the unit sphere of the eigenspace
+of a double eigenvalue of the Laplacian, and $G$ is invariant under
+rotations; hence $G$ is constant on each such eigenspace \stag{\SProved;
+\fte{A}, Section~8.4; no computation}. Consequently the first-order analysis
+cannot separate the LS eigenvalues of the cluster from the eigenvalue of the
+corresponding sector \stag{\SCond{a uniform gradient bound in
+sectors}}\discrepancy{\fte{N} states this consequence \emph{assuming} a
+uniform gradient bound in sectors, which it does not prove; \fte{A},
+Section~8.4, asserts it without that proviso. We keep the conditional
+form}. In balls of dimension $n\ge3$ the function $G$ may vary on
+eigenspaces; this has not been explored.
+\end{remark}
+
+\begin{remark}[A necessary condition, and an exploration]\label{rem:explor}
+Theorem~\ref{thm:criterion} can be read as a necessary condition for a
+positive answer to (P) near $p=2$: if all the eigenvalues of a box $Q$ are
+LS for a sequence $p_n\to2$, $p_n\ne2$, then for each double eigenvalue of
+the Laplacian in $Q$ the two product eigenfunctions are global extrema of
+$G$ on the eigenspace. In a non-rigorous exploration this fails for $17$ of
+the $47$ double eigenvalues found in rectangles with $1\le a^2\le6$ and mode
+indices at most $5$; with indices at most $9$ (a sweep interrupted at
+$a^2\approx5.4$) the criterion is met in $143$ (for $p>2$) and $96$ (for
+$p<2$) of $516$ clusters. Only cases A and B are certified. \stag{\SNum}
+\end{remark}
+
+For $m\ge3$, Theorem~\ref{thm:expansion} says nothing about the eigenvalues
+$\lambda_j(p)$ with $k<j<k+m-1$. It is natural to expect that, to first
+order, the LS eigenvalues of a cluster are governed by the minimax values of
+$G$ on the unit sphere $S_V$ of the eigenspace.
+
+\begin{conjecture}[Intermediate indices]\label{conj:first}
+Let $\lambda^*=\lambda_k(2)=\dots=\lambda_{k+m-1}(2)$ be an eigenvalue of the
+Dirichlet Laplacian in a box, with eigenspace $V$. Then, for $i=1,\dots,m$,
+\begin{gather*}
+\lambda_{k-1+i}(p)=\lambda^*+(p-2)\,c_i+o(p-2)\qquad(p\downarrow2),\\
+c_i=\inf\big\{\max\nolimits_AG:\ A\subset S_V\text{ closed and symmetric},\ \gen(A)\ge i\big\},
+\end{gather*}
+and the same holds for $p\uparrow2$ with
+$\tilde c_i=\sup\{\min_AG:\gen(A)\ge i\}$ in place of $c_i$.
+\end{conjecture}
+\status{\SOpen}{Source: \fte{A}, Conjecture~8.1. Theorem~\ref{thm:expansion} is the
+conjecture for $i=1$ and $i=m$; in particular it holds for $m\le2$. Open for
+$1<i<m$: the competitors and the constraints used in the proof of
+Theorem~\ref{thm:expansion} are linear, while the sets $A$ in the definition
+of $c_i$ need not be spheres of subspaces of $V$.}
+
+\subsection{Comparison with Bobkov's theorem}\label{ss:comparacion}
+Table~\ref{tab:comp} summarizes the comparison between
+Theorem~\ref{thm:bobkov} and
+Theorems~\ref{thm:expansion}--\ref{thm:dim}. Neither result gives an
+effective interval of values of $p$. The method of this section has two
+limitations: $\delta$ is not explicit, because the lower bounds are obtained
+by compactness; and it is restricted to boxes, where reflections are used
+both to produce the additional eigenvalue and to obtain the regularity,
+uniform in $p$, of the constrained minimizers.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{6.3cm}@{}}
+\toprule
+ & Bobkov \cite[Theorem~1.1]{Bob26a} & Theorems~\ref{thm:expansion}--\ref{thm:dim}\\
+\midrule
+Dimension & $n=2$ & every $n\ge2$\\
+Side of $p=2$ & $p>2$, close to $2$ & both: $0<|p-2|<\delta$\\
+Domain & rectangles $R_a$ with $1<a<a^*(p)$: close to the square, in a range depending on $p$ & fixed: $R_a$ with $a^2=8/3$ or $7/5$; $R_a\times(0,c)^{n-2}$\\
+Degeneracy at $p=2$ & by symmetry (square, $\lambda_2=\lambda_3$) & accidental: $\lambda_3=\lambda_4$ (A), $\lambda_{10}=\lambda_{11}$ (B)\\
+Conclusion & ``one of two'': $\lv$ or $\lh$ is not LS, without telling which & identified eigenvalue, strictly between two consecutive LS eigenvalues\\
+Control of the LS eigenvalues & third branch ($\lambda_2\le\ld$) and characterization of $\lambda_2$, specific to $k=2$ & linear competitors and linear constraints; any index ($k=3$ and $k=10$)\\
+Interval of $p$ & not explicit & not explicit ($\delta$ by compactness)\\
+Numerical step & $2$ values of $G$, quadrature without validation & $6$ values of $G$ ($12$ integrals) with interval arithmetic; it also certifies the $2$ values of Bobkov\\
+Laplacian in the domain & simple low spectrum & double eigenvalue at $\lambda^*$ (and, by stability, rectangles with simple spectrum for $p$ in a range which does not reach $2$)\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\caption{Comparison of Theorem~\ref{thm:bobkov} with the results of
+Section~\ref{sec:noLS}.}\label{tab:comp}
+\end{table}
+
+%=====================================================================
+\section{Domains with an axial symmetry}\label{sec:sim}
+%=====================================================================
+
+Nothing in this section is proved outside boxes: we formulate the statement
+which we expect, and we say what is proved and what is missing.
+\statusnote{Everything specific to this section comes from \fte{S},
+Section~3, which the file itself declares ``neither verified nor written''.}
+
+Let $\Omega$ be a bounded regular domain
+which is invariant under a reflection $\sigma$, and let $\lambda^*$ be a
+double eigenvalue of the Laplacian with
+$V=\operatorname{span}\{e,o\}$, where $e$ is even and $o$ is odd with
+respect to $\sigma$. Let $\mu(p)$ be the LS eigenvalue of the odd class
+(the Dirichlet problem in a half of $\Omega$) which passes through
+$\lambda^*$; it is an eigenvalue of $\Omega$ by symmetric criticality.
+
+\begin{conjecture}[Expected statement]\label{conj:sim}
+If $\min_VG<G(o)<\max_VG$, then $\mu(p)$ is a non-LS eigenvalue of $\Omega$
+for every $p\in(2-\delta,2+\delta)$, $p\ne2$. The same holds with $e$ and
+the even class and, more generally, with any finite group of isometries and
+any class defined by a character with values in $\{\pm1\}$.
+\end{conjecture}
+\status{\SOpen}{Source: \fte{S}, Section~3. There is no written proof and no
+certified case outside boxes. The idea is to repeat the two-sided argument
+of Section~\ref{ss:ideas-noLS} \emph{inside} the symmetry class, where the
+eigenvalue is simple, to obtain that the slope of $\mu$ is exactly $G(o)$;
+cells are no longer needed, nor that $o$ be the first eigenfunction of a
+subdomain.}
+
+\subsection{What is proved}
+\begin{itemize}[leftmargin=*]
+\item The case of boxes (Theorem~\ref{thm:criterion}). The rectangles A and
+B are instances of the symmetric statement: their two modes have different
+parities. Neither of the two frameworks contains the other: the symmetric
+one does not cover degeneracies between modes of the same parity, for which
+the rectangle still has its cells. \stag{\SProved, only for boxes}
+\item The Lipschitz bound, uniform in $p$, for the \emph{eigenfunctions} in
+domains of class $C^{1,\alpha}$ (property (L),
+Proposition~\ref{prop:L}). \stag{\SDraft} It does not cover the constrained
+minimizers, which are what the two-sided argument uses.
+\end{itemize}
+
+\subsection{What has been pointed out but not written in this generality}
+The following is not written in the generality of this section.
+\stag{\SOpen}
+\begin{itemize}[leftmargin=*]
+\item Two ingredients of the proof of Theorem~\ref{thm:expansion} should
+carry over to domains other than boxes: the upper bound, whose proof only
+uses that the eigenfunctions of the Laplacian involved are Lipschitz up to
+the boundary; and, for $p>2$, the lower bound obtained by convexity, which
+does not use any regularity of the minimizers \stag{indicated in \fte{A},
+Section~3.1 and Remark~3.5}.
+\item By the symmetry, $G(\cos\theta\,e+\sin\theta\,o)$ is even with respect
+to $\theta=0$ and to $\theta=\pi/2$: $e$ and $o$ would always be critical
+points of $G$ on the circle, and the question is whether they are global
+extrema. This is consistent with Theorem~\ref{thm:slopes}.
+\end{itemize}
+
+\subsection{What is missing}
+\begin{itemize}[leftmargin=*]
+\item To write and verify the two-sided argument in the symmetry class.
+\item \emph{Regularity for $p<2$:} a bound, uniform in $p$, for the
+constrained minimizers (a bounded gradient up to the boundary or, possibly,
+just a uniform higher integrability of the gradient); the references for
+this are still ``to be verified''. For $p>2$ it would be enough that $G$ be
+finite and continuous on the spheres of the eigenspaces (a claim which is
+``not written in detail'').
+\item \emph{An example:} one needs an accidental even/odd degeneracy, which
+is not generic, not even among symmetric domains. In ellipses the crossing
+would exist by the intermediate value theorem but it is not explicit, and
+then the strict inequality for $G$ at the crossing has to be verified
+(Mathieu eigenfunctions: ``exploring is easy, certifying is heavy''). There
+is no numerical evidence yet. Other candidate families: cylinders (disk
+times interval), sectors and annuli.
+\item \emph{Degeneracies forced by the symmetry} (the square; presumably
+dihedral symmetry and the ball): one expects that the symmetric branches
+fall on the extrema of $G$ and are not separated at first order; this is
+``an expectation, not a computation''. In balls of dimension
+$n\ge3$, $G$ may vary on the eigenspaces (unexplored;
+Remark~\ref{rem:disk}).
+\item \emph{Without symmetry:} for an open set of domains around a rectangle
+one would have to produce the additional branch by a local minimax; we do
+not see how to close this, and it is the same as an open question
+of~\cite{Bob26a} (Section~\ref{ss:estado}).
+\end{itemize}
+
+%=====================================================================
+\section{A positive result: below \texorpdfstring{$\Lambda$}{Lambda} and near \texorpdfstring{$p=2$}{p=2}, every eigenvalue is LS}\label{sec:pos}
+%=====================================================================
+
+\statusnote{Everything in this section comes from \fte{B}, whose last
+sentence about its own state is: ``Nothing has yet been checked by a human
+reader''.}
+
+\subsection{Setting}
+In this section $n\ge2$ and $\Omega\subset\R^n$ is a bounded domain with
+Lipschitz boundary; $(e_j)_{j\ge1}$ is an $L^2$-orthonormal basis of
+Dirichlet eigenfunctions of the Laplacian in $\Omega$ with eigenvalues
+$\lambda_1<\lambda_2\le\dots$ (so $\lambda_j=\lambda_j(2;\Omega)$), and
+$\sigma(-\Delta)$ is the set of these eigenvalues. An \emph{eigenpair} is a
+pair $(\lambda,u)$ with $u\in W^{1,p}_0(\Omega)$ an eigenfunction with
+eigenvalue $\lambda$; it is \emph{normalized} if $\|u\|_p=1$. We consider
+the following property of $\Omega$.
+\begin{enumerate}[label=\textup{(L)},leftmargin=*]
+\item \emph{Uniform Lipschitz bound.} For every $\Lambda'>0$ there is $M$
+such that every normalized eigenpair $(\lambda,u)$ of the $p$-Laplacian in
+$\Omega$ with $p\in[\frac32,3]$ and $\lambda\le\Lambda'$ satisfies
+$\|\nabla u\|_\infty\le M$.
+\end{enumerate}
+Boxes have property (L), by Lemma~\ref{lem:gradient} with $f=0$. Property
+(L) is a restriction on the domain: for $p=2$ it says that the
+eigenfunctions of the Laplacian are Lipschitz, which fails, for instance, in
+polygons with a re-entrant corner.
+
+\begin{proposition}[Property (L) in $C^{1,\alpha}$ domains]\label{prop:L}
+Every bounded domain of class $C^{1,\alpha}$, $0<\alpha\le1$, has property
+\textup{(L)}.
+\end{proposition}
+\status{\SDraft}{Source: \fte{B}, Proposition~B.1. It rests on the interior estimate
+of {\cite[Theorem~1.7]{Lie91}} with constants independent of
+$p\in[\frac32,3]$, plus a barrier at the boundary. The automatic referee
+(\fte{R}, \repo{informe_L.md}) found no error, tested the barrier
+numerically and compared the statement of Lieberman's theorem ``as
+printed''; it did not re-examine the proof of that theorem.}
+
+\begin{conjecture}[Local positive conjecture]\label{conj:local}
+Let $\Lambda>0$ be such that all the eigenvalues of the Dirichlet Laplacian
+in $\Omega$ which are \emph{smaller than or equal to} $\Lambda$ are simple.
+Then there is $\delta=\delta(\Lambda)>0$ such that, if $|p-2|<\delta$, every
+eigenvalue $\lambda<\Lambda$ of the $p$-Laplacian in $\Omega$ is an LS
+eigenvalue.
+\end{conjecture}
+\status{\SOpen}{Source: \fte{B}, Conjecture~1.1. Open in general domains; for boxes
+see Theorem~\ref{thm:box}.}
+
+The simplicity assumption cannot be dropped, by Theorem~\ref{thm:rect}. The
+same example shows that the level $\Lambda$ itself must be included in the
+assumption: for $\Lambda=\frac{35}{8}\pi^2$ in $R_{\sqrt{8/3}}$ the
+eigenvalues of the Laplacian which are smaller than $\Lambda$ are simple,
+but the non-LS eigenvalue has a positive slope at $p=2$
+(Proposition~\ref{prop:validation}), so it lies below $\Lambda$ for $p<2$
+close to $2$. In a box the assumption holds for every $\Lambda$ if the
+numbers $a_i^{-2}$ are linearly independent over the rationals. Increasing
+$\Lambda$ slightly, the assumption is equivalent to
+\begin{equation}\label{S}\tag{S}
+\Lambda\notin\sigma(-\Delta),\qquad \lambda_1<\dots<\lambda_N<\Lambda<\lambda_{N+1},\qquad
+\lambda_1,\dots,\lambda_N\ \text{simple},
+\end{equation}
+and we denote by $g_k$ the distance from $\lambda_k$ to
+$\sigma(-\Delta)\setminus\{\lambda_k\}$.
+
+\subsection{General domains}
+
+\begin{theorem}[Slopes are critical values of $G$]\label{thm:slopes}
+Assume that $\Omega$ has property \textup{(L)}. Let $\lambda^*$ be an
+eigenvalue of the Dirichlet Laplacian in $\Omega$, of any multiplicity, with
+eigenspace $V$ and $S_V=\{v\in V:\|v\|_2=1\}$. Let $p_n\to2$, $p_n\ne2$, and
+let $(\lambda_n,u_n)$ be normalized eigenpairs of the $p_n$-Laplacian with
+$\lambda_n\to\lambda^*$. Then a subsequence of $(u_n)$ converges in
+$H^1_0(\Omega)$ to some $v\in S_V$ which is a critical point of the
+restriction of $G$ to $S_V$, and along it
+\[
+\lambda_n=\lambda^*+(p_n-2)\,G(v)+o(|p_n-2|).
+\]
+\end{theorem}
+
+\begin{theorem}[Clusters are thin]\label{thm:weak}
+Assume that $\Omega$ has property \textup{(L)} and that \eqref{S} holds.
+There are $\delta,C,c>0$ such that, for $0<|p-2|<\delta$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item every $\lambda\in\sigma_p(\Omega)$ with $\lambda<\Lambda$ satisfies
+$|\lambda-\lambda_k|\le C|p-2|$ for exactly one $k\le N$, and then
+\[
+\big|\lambda-\lambda_k-(p-2)\,G(e_k)\big|\le C\,|p-2|^2\big(1+|\ln|p-2||\big);
+\]
+in particular $|\lambda-\lambda_k(p)|\le2C|p-2|^2(1+|\ln|p-2||)$;
+\item if $(\lambda,u)$ and $(\lambda',u')$ are normalized eigenpairs with
+$\lambda,\lambda'$ as in \textup{(i)} for the same $k$, and
+$\int ue_k\ge0$, $\int u'e_k\ge0$, then
+\[
+|\lambda-\lambda'|+\|\nabla(u-u')\|_2\le\exp\big(-c/|p-2|\big).
+\]
+\end{enumerate}
+\end{theorem}
+\status{\SDraft}{Theorems~\ref{thm:slopes} and~\ref{thm:weak}. Source: \fte{B},
+Theorems~1.2 and~1.3. They hold in Lipschitz domains with (L): boxes, and
+domains of class $C^{1,\alpha}$ through Proposition~\ref{prop:L}. Read by
+two automatic referees, which found no error (\fte{R}). They also use the
+continuity in $p$ of the LS eigenvalues {\cite{Par11}}.}
+
+Thus, under \eqref{S} and for $p$ close to $2$, the spectrum below $\Lambda$
+consists of the LS eigenvalues $\lambda_1(p),\dots,\lambda_N(p)$ and,
+possibly, of ``satellites'' at an exponentially small distance from them. We
+call \emph{cluster of $\lambda_k$} the set of the normalized eigenpairs
+$(\lambda,u)$ with $|\lambda-\lambda_k|\le g_k/2$. To exclude the satellites
+it is enough to know the following.
+\begin{enumerate}[label=\textup{(N)},leftmargin=*]
+\item \emph{Non-degeneracy of one eigenfunction in each cluster, uniformly
+in $p$.} There are $\gamma\in(0,1]$, $\delta_0>0$ and $C_N$ such that, for
+$0<|p-2|<\delta_0$ and every $k\le N$, there is a normalized eigenpair
+$(\lambda,u)$ of the $p$-Laplacian in $\Omega$ with
+$|\lambda-\lambda_k|\le g_k/2$ and
+\[
+\int_\Omega|\nabla u|^{-\gamma}\,dx\le C_N .
+\]
+\end{enumerate}
+
+\begin{theorem}[Conditional theorem, under \textup{(S)}, \textup{(N)} and \textup{(L)}]\label{thm:cond}
+Assume that $\Omega$ has property \textup{(L)} and that \eqref{S} and
+\textup{(N)} hold. Then there is $\delta>0$ such that, for
+$0<|p-2|<\delta$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\sigma_p(\Omega)\cap(0,\Lambda)=\{\lambda_1(p),\dots,\lambda_N(p)\}$; in
+particular every eigenvalue below $\Lambda$ is an LS eigenvalue, and
+Conjecture~\ref{conj:local} holds;
+\item $\lambda_1(p)<\dots<\lambda_N(p)$, and each of these eigenvalues is
+simple: its normalized eigenfunction is unique up to sign \textup{(}and it
+is, up to sign, the eigenfunction in \textup{(N))};
+\item $\lambda_k(p)=\lambda_k+(p-2)\,G(e_k)+O\big(|p-2|^2|\ln|p-2||\big)$ for
+$k\le N$.
+\end{enumerate}
+\end{theorem}
+\status{\SCond{(S), (N) and (L)}}{Source: \fte{B}, Theorem~1.4. The implication is proved in \fte{B}
+(no human review; two automatic referees, no errors found in the proofs).
+(L) holds in boxes and, by Proposition~\ref{prop:L}, in $C^{1,\alpha}$
+domains. (N) is \textbf{not} proved in general domains: there it is a
+quantitative form of unique continuation for one eigenfunction of each
+cluster, uniform as $p\to2$; unique continuation for the $p$-Laplacian is
+open if $n\ge3$ {\cite{GM14}}, and in the plane there are only recent
+qualitative results, not yet refereed {\cite{Mer26a,Mer26b}} (on the scope
+of these, see the discrepancy noted in
+Section~\ref{ss:otros}).}
+
+\subsection{Boxes}
+In a box each cluster contains an eigenfunction which is known explicitly
+up to the first eigenfunction of a smaller box, and whose symmetries
+determine its critical set near the nodal set.
+
+\begin{theorem}[Boxes]\label{thm:box}
+Let $Q=\prod_{i=1}^n(0,a_i)$, $n\ge2$, and assume \eqref{S} in $\Omega=Q$. For
+$k\le N$ let $e_k$ be the mode $(i_1,\dots,i_n)$, that is,
+$e_k=c\prod_{l}\sin(i_l\pi x_l/a_l)$, let $Q'_k=\prod_l(0,a_l/i_l)$, and let
+$\Phi_{k,p}$ be the extension to $Q$, by odd reflections, of the positive
+first eigenfunction of the $p$-Laplacian in $Q'_k$, normalized by
+$\|\Phi_{k,p}\|_{L^p(Q)}=1$. There are $\delta_0>0$ and $C$ such that, for
+$0<|p-2|<\delta_0$ and $k\le N$, $\Phi_{k,p}$ is an eigenfunction of the
+$p$-Laplacian in $Q$ with eigenvalue $\lambda_1(p;Q'_k)$,
+$|\lambda_1(p;Q'_k)-\lambda_k|\le g_k/2$, and
+\[
+\int_Q|\nabla\Phi_{k,p}|^{-1/4}\,dx\le C .
+\]
+So \textup{(N)} holds with $\gamma=\frac14$, and the conclusions of
+Theorem~\ref{thm:cond} hold without any further assumption:
+Conjecture~\ref{conj:local} is true for boxes, in every dimension.
+\end{theorem}
+
+\begin{corollary}\label{cor:refl}
+Under the assumptions and with the notation of Theorem~\ref{thm:box}, there
+is $\delta>0$ such that, for $0<|p-2|<\delta$ and $k\le N$,
+\[
+\lambda_k(p;Q)=\lambda_1(p;Q'_k),
+\]
+and the eigenfunctions of $\lambda_k(p;Q)$ are the multiples of $\Phi_{k,p}$.
+In particular, every eigenfunction of the $p$-Laplacian in $Q$ with
+eigenvalue smaller than $\Lambda$ has the same nodal set, and the same nodal
+domains, as an eigenfunction of the Laplacian: the nodal domains of the
+eigenfunctions of $\lambda_k(p;Q)$ are the $i_1\cdots i_n$ boxes congruent to
+$Q'_k$.
+\end{corollary}
+\status{\SDraft}{Theorem~\ref{thm:box} and Corollary~\ref{cor:refl}. Source: \fte{B},
+Theorem~1.5 and Corollary~1.6. Read by one automatic referee (\fte{R},
+\repo{informe_cajas.md}): no errors, taking as given the uniform Lipschitz
+bound, the estimate of {\cite{Lie91}} and the lemmas of \fte{A}. The
+constants are not effective (compactness): there is no estimate of
+$\delta(\Lambda)$.}
+
+\begin{proposition}[All the eigenfunctions of a cluster, in the plane]\label{prop:plane}
+Let $n=2$, let $Q$ be a rectangle and assume \eqref{S}. There are
+$\delta_0>0$ and $C$ such that every normalized eigenpair $(\lambda,u)$ of
+the $p$-Laplacian in $Q$ with $0<|p-2|<\delta_0$ and $\lambda<\Lambda$
+satisfies
+\[
+\int_Q|\nabla u|^{-1/4}\,dx\le C .
+\]
+\end{proposition}
+\status{\SDraft}{Source: \fte{B}, Proposition~A.1. By Theorems~\ref{thm:box}
+and~\ref{thm:cond} it gives nothing new for rectangles; but its proof does
+not use the reflected eigenfunction, and near an interior crossing of nodal
+lines it uses no symmetry at all. It is kept as a model for planar domains
+without reflections.}
+
+\subsection{Main ideas}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item With (L), the $p$-Laplacian is a perturbation of size $|p-2|$ of the
+Laplacian in $H^{-1}$: the residual $\xi-|\xi|^{p-2}\xi$ is $O(|p-2|)$ on
+bounded gradients. From the identity for the residual one gets that every
+bounded eigenvalue is at distance $O(|p-2|)$ from the linear spectrum and
+its eigenfunction at distance $O(|p-2|)$ from the eigenspace; projecting on
+$V$ gives Theorem~\ref{thm:slopes}.
+\item The nonlinear part is only log-Lipschitz (the derivative of the
+residual has size $|p-2|\,|\ln|\xi||$, which is unbounded at $\xi=0$):
+comparing two eigenfunctions of the same cluster, at distance $D$ from each
+other, gives $D\le C|p-2|\,D(1+|\ln D|)$, that is, $D\le e^{-c/|p-2|}$, but
+not $D=0$. To conclude one has to control how small the gradient can be:
+this is (N), and it is enough to require it for \emph{one} eigenfunction of
+each cluster, because the coefficients of the linearization between two
+eigenfunctions are controlled by the maximum of the two gradients.
+\item In a box one chooses as that eigenfunction the reflected one,
+$\Phi_{k,p}$: it is odd with respect to the grid of nodal hyperplanes, and
+near the points where several hyperplanes meet its critical set and its
+profiles ($y_1\cdots y_j$ at all scales) are fixed by the symmetry
+(improvement of flatness by compactness, induction on $j$); away from the
+grid one uses a local version of the estimate of Damascelli and
+Sciunzi~\cite{DS04}. No unique continuation is used.
+\end{enumerate}
+
+\subsection{What the result adds, and its relation with the literature}
+Already for $N=2$ the result is new: in boxes whose largest side is attained
+only once, $\lambda_2(p)$ is simple and isolated for $p$ close to $2$, and
+its eigenfunctions are odd with respect to the hyperplane which bisects the
+largest side (in general it is not known whether $\lambda_2(p)$ is isolated
+from above; Section~\ref{ss:bajo}). For the second eigenvalue of a rectangle
+which is not a square, Corollary~\ref{cor:refl} is the local part, near
+$p=2$, of the conjecture of Hor\'ak~\cite{Hor11} on the nodal domains of the
+second eigenfunction (Section~\ref{ss:estado}). There is no contradiction
+with Theorem~\ref{thm:bobkov}: the quantifiers are in the opposite order
+(there $p$ is fixed and the rectangle tends to the square; here the
+rectangle is fixed and $p\to2$), and Theorem~\ref{thm:bobkov} forces
+$\delta\to0$ as the rectangle tends to the square.
+
+\subsection{What remains open on this topic}
+Hypothesis (N) in domains without a reflection structure (in the plane the
+version up to the boundary is missing; in dimension $n\ge3$ we do not know
+how to treat, without symmetry, the interior crossings of nodal
+hyperplanes); effective constants; and multiple eigenvalues, for which we
+expect, without proof, that near $\lambda^*$ every eigenvalue is LS if and
+only if the critical values of $G|_{S_V}$ are minimax values (in case A
+there would be, numerically, three of them: the maximum, the minimum and a
+local maximum at the mode $(3,1)$, which gives the non-LS eigenvalue).
+\stag{\SOpen}
+
+%=====================================================================
+\section{Away from \texorpdfstring{$p=2$}{p=2}: a program, and a first step at \texorpdfstring{$p=4$}{p=4}}\label{sec:p0}
+%=====================================================================
+
+\textbf{What this section describes is a program, not a theorem}, except for
+the two certified inequalities of Theorem~\ref{thm:p4} and for
+Lemma~\ref{lem:brack}.
+\statusnote{Sources: \fte{L}, Sections~6--7 (which presents its content as
+``an opinion; none of this is written or verified'') and \fte{P4}.}
+
+\subsection{Perturbing around a base point \texorpdfstring{$p_0\ne2$}{p0 different from 2}: what carries over and what becomes a hypothesis}
+The structure of the proofs of Section~\ref{sec:pos} is not specific to
+$p=2$. Two things would pass from $p_0$ to nearby $p$ without work: (i) the
+\emph{localization} (by compactness, if $\lambda_n\in\sigma_{p_n}$,
+$p_n\to p_0$ and $\lambda_n\to\lambda$, then $\lambda\in\sigma_{p_0}$: if the
+spectrum at $p_0$ is discrete below $\Lambda$, the spectrum for $p$ close to
+$p_0$ lives in clusters around it); and (ii) \emph{being non-LS is an open
+condition in $p$} when the branch exists for every $p$, like the reflected
+ones in boxes, because the LS levels and the branch are continuous in $p$.
+On the other hand, what is free at $p=2$ becomes a hypothesis at $p_0$:
+\begin{enumerate}[label=\textup{\arabic*.},leftmargin=*]
+\item \emph{To know the whole spectrum below $\Lambda$ at $p_0$.} At $p=2$
+this is given by the linear theory; at $p_0\ne2$ it is available only where
+it has already been proved (boxes with simple spectrum and
+$|p_0-2|<\delta$), for $n=1$ and, for $\lambda_1$, always.
+\item \emph{Non-degeneracy of the linearized operator}
+$-\operatorname{div}(A_0\nabla z)-\lambda_0c_0z$, with
+$A_0\sim|\nabla u_0|^{p_0-2}$: that its kernel be spanned by $u_0$. At
+$p=2$ this is equivalent to the eigenvalue being simple; at $p_0$ it fails
+precisely at the secondary bifurcations.
+\item \emph{Hypothesis \textup{(N)} around $u_0$.} In boxes, near the grid
+the profile is no longer $y_1\cdots y_j$ but the homogeneous $p_0$-harmonic
+function of the orthant; the improvement of flatness would have to be redone
+with that profile.
+\end{enumerate}
+
+\begin{conjecture}[Program: the expected continuation theorem]\label{conj:cont}
+Under \textup{1--3}, the argument of uniqueness by linearization and
+compactness can be repeated: the property ``below $\Lambda$ there are only
+the reflected branches, each of them unique up to sign'' \textup{(}which
+holds near $p=2$ in the boxes of Theorem~\ref{thm:box}\textup{)} holds in a
+maximal open interval of values of $p$ around $2$, and at its endpoint a degeneration occurs (a bifurcation
+from a reflected branch, the birth of a pair of new branches, or a crossing
+of the level $\Lambda$). For $\lambda_2$ in a rectangle, that endpoint would
+be the threshold observed by Hor\'ak.
+\end{conjecture}
+\status{\SOpen}{Source: \fte{L}, Section~6. A program: it is neither written nor
+verified, and ``it is still not quantitative''.}
+
+The point $p=2$ is special for the following reason: it is the only $p$ for
+which the critical sets are whole spheres (those of the multiple
+eigenspaces), and the non-LS eigenvalues near $2$ are born from the
+unfolding of that degeneracy. At $p_0\ne2$ we expect that two non-degenerate
+branches ``cross without creating anything'', and that new non-LS
+eigenvalues are born at secondary bifurcations. \stag{\SOpen}
+
+\subsection{Why an even \texorpdfstring{$p$}{p} is a natural base point}
+That $p_0=2k$ is even does \emph{not} improve the perturbative step, nor the
+regularity, nor (N), and it does not give analyticity in $p$. What it
+improves is \emph{obtaining the information at the base point}: for $p=2k$
+the Rayleigh quotient is a quotient of homogeneous polynomials; in boxes,
+with a basis of sines, the Galerkin integrals are exact (rational numbers
+times powers of $\pi$); and the inequalities to be proved are polynomial,
+hence certifiable by computer. This suggests a concrete program: \emph{a
+non-LS eigenvalue at $p=4$, in a fixed rectangle, with a computer-assisted
+proof}. Since being non-LS is an open condition in $p$, this would give
+non-LS eigenvalues for $p$ close to $4$, which would be the first result far
+from $2$. For a statement of the type ``everything is LS below $\Lambda$''
+near $2k$ one would need the whole spectrum at $2k$, and for this we only
+see ``a hope, not a clear path''. \stag{\SOpen}
+
+\subsection{The state at \texorpdfstring{$p=4$}{p=4}}\label{ss:p4}
+Let $R=(0,a)\times(0,1)$ with $a=\sqrt{8/3}$ (the rectangle of case A), let
+\[
+\mu_{31}=\lambda_1\big(4;(0,\tfrac a3)\times(0,1)\big),\qquad
+\mu_{12}=\lambda_1\big(4;(0,a)\times(0,\tfrac12)\big)
+\]
+be the reflection eigenvalues of the modes $(3,1)$ and $(1,2)$ for the
+$4$-Laplacian, and let $K=3\pi^4/4\approx73.06$ be the first eigenvalue of
+the $4$-Laplacian in $(0,1)$. The objective is
+\begin{equation}\label{eq:obj}
+\lambda_3(4;R)<\mu_{31}<\lambda_4(4;R),
+\end{equation}
+which would give a non-LS eigenvalue at $p=4$ and, by the continuity in $p$
+of $\lambda_k(p;R)$ and of $\lambda_1(p;(0,\frac a3)\times(0,1))$, in a
+neighbourhood of $p=4$.
+
+\begin{theorem}[Computer-assisted]\label{thm:p4}
+With the notation above:
+\begin{enumerate}[label=\textup{(\Roman*)}]
+\item $\lambda_3(4;R)<\frac{1907}{200}\,\pi^4\approx928.80$;
+\item $\mu_{31}\ge934.123974>\frac{1907}{200}\,\pi^4$.
+\end{enumerate}
+Consequently $\lambda_3(4;R)<\mu_{31}$, and \eqref{eq:obj} is equivalent to
+$\lambda_4(4;R)>\mu_{31}$.
+\end{theorem}
+\status{\SCert}{Source: \fte{P4}, pieces (I) and (II). (I): the sphere of a
+three-dimensional subspace has genus $3$; for sine polynomials with integer
+coefficients, $R_4/\pi^4$ is rational, and the positivity of a quartic form
+on $\R^3$ is proved by subdivision with exact Taylor bounds (modes
+$m\le16$, $n\le10$). (II): a dual lemma of Barta type (if $\tau$ is a
+Lipschitz field in $D$ with
+$\operatorname{div}\tau-3|\tau|^{4/3}\ge m$ a.e., then
+$\lambda_1(4;D)\ge m$), with a separable piecewise linear field and a
+rational verification on $410\,881$ pairs of nodes. Two independent
+automatic referees (\repo{revision/informe_I.md} and
+\repo{revision/informe_II.md}, 20 December 2026) redid (I) and (II) by other
+methods and conclude that they ``hold'', with no critical or major errors;
+\fte{P4} incorporated their minor corrections. No person has checked the
+certificate or the reports.}
+
+\statusnote{On the last sentence of Theorem~\ref{thm:p4}: \fte{P4} states
+it as ``$\mu_{31}$ is non-LS \emph{if and only if}
+$\lambda_4(4;R)>\mu_{31}$''. Only one implication follows from (I) and (II):
+if $\lambda_4(4;R)>\mu_{31}$, then $\mu_{31}$ is not LS, by \ref{F4}. If
+$\lambda_4(4;R)<\mu_{31}$, the inequalities (I) and (II) do not exclude that
+$\mu_{31}$ lies strictly between two higher consecutive LS eigenvalues. The
+equivalence is therefore stated for \eqref{eq:obj} only.}
+
+\begin{conjecture}\label{conj:p4}
+$\lambda_4(4;R)>\mu_{31}$. Therefore $\mu_{31}$ is a non-LS eigenvalue of the
+$4$-Laplacian in $R$ and, by continuity in $p$, the reflection eigenvalue of
+the mode $(3,1)$ is a non-LS eigenvalue of $R$ for $p$ in a neighbourhood of
+$4$.
+\end{conjecture}
+\status{\SOpen}{Source: \fte{P4}, piece (III): ``open; new reduction plus numerical
+evidence''. There is not yet a rigorous method for the lower bound of
+$\lambda_4(4;R)$.}
+
+\subsubsection*{Numerical evidence for the order}
+Table~\ref{tab:p4} comes from an uncertified exploration with Galerkin
+approximations in a basis of sines. The fourth column \emph{is not a bound}:
+it is a numerical local minimum with three linear constraints in a truncated
+basis, and it decreases under refinement. Among the reflected branches no
+crossings are observed in $(2,4]$ near these levels. At $p=4$ the reference
+values are $\mu_{31}\approx1010.5$, $\mu_{12}\approx1225$,
+$\lambda_4(4;R)\approx1212$--$1225$ (estimated), and the best numerical upper
+bound for $\lambda_3(4;R)$ is $\approx928.4$. \stag{\SNum}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$p$ & upper bound for $\lambda_3$ & $\mu_{31}$ & estimate of the lower bound for $\lambda_4$ & $\mu_{12}$\\
+\midrule
+$2.2$ & $60.12$ & $60.45$ & $61.53$ & $61.53$\\
+$2.5$ & $97.59$ & $98.84$ & $103.5$ & $103.4$\\
+$3$ & $212.2$ & $218.8$ & $240.9$ & $240.3$\\
+$4$ & $928.4$ & $1010.5$ & $\approx1212$--$1220$ & $\approx1225$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\caption{Floating-point values, without error control; here $\mu_{31}$ and
+$\mu_{12}$ denote the reflection eigenvalues of the modes $(3,1)$ and
+$(1,2)$ for the given $p$. The rows $p<4$ come from the first exploration.
+In the row $p=4$ the bound for $\lambda_3$ is the best one available (basis
+$16\times10$; the basis $12\times8$ gives $940.1$, and the certified bound
+of Theorem~\ref{thm:p4} is $928.80$). \stag{\SNum; rows $p<4$: \fte{L},
+Section~7; row $p=4$: \fte{P4}}}\label{tab:p4}
+\end{table}
+
+\subsubsection*{The reduction to two-phase problems in strips}
+
+\begin{lemma}[Balanced bracketing]\label{lem:brack}
+Let $k\ge2$ and $\Omega=\Omega_1\cup\dots\cup\Omega_{k-1}$ up to a set of
+measure zero, with $\Omega_i$ disjoint Lipschitz open sets, and let
+\[
+\nu_i=\inf\bigg\{\frac{\int_{\Omega_i}|\nabla v|^p}{\int_{\Omega_i}|v|^p}:\
+v\in W^{1,p}(\Omega_i)\setminus\{0\},\ v=0\ \text{on }\partial\Omega_i\cap\partial\Omega,\
+\int_{\Omega_i}|v|^{p-1}v=0\bigg\}.
+\]
+Then $\lambda_k(p;\Omega)\ge\min_i\nu_i$.
+\end{lemma}
+\status{\SDraft}{Source: \fte{P4}, with a three-line proof (the odd continuous map
+$u\mapsto(\int_{\Omega_i}|u|^{p-1}u)_i\in\R^{k-1}$ vanishes at some point of
+every set of genus at least $k$). No person has checked it.}
+
+The constraint says that in each piece the positive and the negative part
+have the same $L^p$ mass: $\nu_i$ is a two-phase problem (a point of the
+first Fučík curve of the mixed problem), with \emph{one} constraint per
+piece. For $k=4$ we take three vertical strips of widths $\ell,w,\ell$, with
+$2\ell+w=a$ and $w<a/3$ (the central one with Neumann conditions on the two
+cuts, the lateral ones with the Dirichlet condition on the outer side; the
+pure mode $(3,1)$ has constant sign on each third, which is why $w<a/3$ is
+needed). Table~\ref{tab:franjas} gives numerical values; they are
+\emph{upper bounds} for the $\nu$, under-resolved by about $1$--$2\,\%$.
+\stag{\SNum}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$w$ & $0.20$ & $0.25$ & $0.30$ & $0.35$ & $0.40$ & $0.45$ & $0.50$\\
+\midrule
+$\nu_{\mathrm{central}}$ & $16K$ & $16K$ & $16K$ & $16K$ & $\approx1156$ & $\approx1065$ & $\approx946$\\
+$\ell$ & $0.7165$ & $0.6915$ & $0.6665$ & $0.6415$ & $0.6165$ & $0.5915$ & $0.5665$\\
+$\nu_{\mathrm{lateral}}$ & $\approx1153$ & $\approx1208$ & $\approx1256$ & $\approx1288$ & $\approx1299$ & $\approx1312$ & $\approx1327$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\caption{Two-phase problems in the three strips at $p=4$ (Galerkin
+$12\times14$, floating point). Here $16K=1168.9$; the corresponding
+minimizer has a horizontal cut, and it is one-dimensional and exact. For
+$w\ge0.40$ the interface is tilted.}\label{tab:franjas}
+\end{table}
+
+With $w\approx0.25$--$0.35$ one would get
+$\lambda_4(4;R)\gtrsim1169>\mu_{31}\approx1010.5$ (a margin of $15\,\%$),
+compatible with the estimate $\lambda_4(4;R)\approx1212$--$1225$.
+\textbf{What is missing} is a \emph{rigorous} lower bound for the numbers
+$\nu$ above $\mu_{31}$ (one needs more than $13.83K$). The following do not
+suffice: anisotropic slicing ($|\nabla v|^4\ge v_x^4+v_y^4$: the cross term
+$2v_x^2v_y^2$ is essential), Lagrangian duality, two dual fields (one for
+each phase), and the convex relaxation in densities. A further attack on the
+Neumann strip adds two reductions (a Faber--Krahn
+inequality in the flat cylinder through the isoperimetric profile, and a
+reduction in $x$ which retains the cross term), which are ``complete except
+for the bound of the final one-dimensional problem, which for the moment is
+numerical'': they would suffice for Neumann strips of width $w\lesssim0.2$
+(perhaps $0.25$), and they give nothing for the lateral strip, of width
+$\approx0.72$. \stag{\SNum}
+
+With five pieces (two boundary pieces without constraint, of width $e<a/6$,
+whose first mixed eigenvalue is larger than $\mu_{31}$ by domain
+monotonicity, and three equal Neumann strips of width
+$(a-2e)/3\approx0.364$) there would remain \emph{a single lemma}:
+$\nu(0.364)>\mu_{31}$, where $\nu(w)$ is the balanced infimum in the strip
+$(0,w)\times(0,1)$ with Neumann conditions on the vertical sides and
+Dirichlet conditions on the horizontal ones (numerically
+$\nu(0.364)\approx1168$). The gap to be covered is to go from width
+$0.2$--$0.25$ to width $0.364$ in the two-phase bound for the Neumann strip;
+the missing lemma can be formulated as a sharpened Faber--Krahn inequality
+in the flat cylinder for the $4$-Laplacian. \stag{\SOpen}
+
+%=====================================================================
+\section{What is local in \texorpdfstring{$p$}{p} and what is not; open problems}\label{sec:local}
+%=====================================================================
+
+We discuss which of the restrictions to $p$ close to $2$ in the previous
+sections should be technical and which are genuine. Most of what follows is
+heuristic.
+\statusnote{Summary of \fte{L}; the qualifications which those notes attach
+to their own claims are quoted.}
+
+\subsection{Existence of non-LS eigenvalues: the restriction to \texorpdfstring{$p$}{p} close to 2 should be technical}
+We expect non-LS eigenvalues to exist for every $p\ne2$ in dimension
+$n\ge2$, at least in boxes \stag{\SOpen}; this is proved only near $2$, and
+we do not expect the non-LS eigenvalue to be always the same branch. The
+reasons are the following. In boxes the candidate branch is already global
+(the reflected function is an eigenfunction for every $p$,
+Lemma~\ref{lem:reflection}); what is missing far from $2$ is to locate the
+LS levels, and there are no lower bounds for the minimax values $\lambda_k$,
+$k\ge3$ (only $\lambda_2$ has a global characterization). An indication in
+the square (``literature plus our own computation'', not reviewed): the
+order between the parallel mode and the diagonal mode in the limits $p\to1$
+(Cheeger constants) and $p\to\infty$ (inradii) agrees with that of the
+slopes at $p=2$.
+
+\subsection{``Every eigenvalue below \texorpdfstring{$\Lambda$}{Lambda} is LS'': the locality is genuine}
+This holds only for $|p-2|<\delta(\Lambda,\Omega)$, and one cannot take
+$\delta=\infty$.
+\begin{itemize}[leftmargin=*]
+\item $\delta\to0$ as the rectangle tends to the square: this is forced by
+Theorem~\ref{thm:bobkov}, for $p>2$. \stag{\SDraft: it presupposes
+Theorem~\ref{thm:box}}
+\item $\delta$ is finite even with large gaps (``literature plus our own
+computation''): in $R_a$ with $1<a<2$, for $p$ large,
+$\lambda_2(p;R_a)<\lambda_1(p;\text{half rectangle})$, because
+$\lambda_2(p)^{1/p}\to1/r_2$ with $r_2=(a+1-\sqrt{2a})/2>a/4$
+\unverified{the notes \fte{L} quote here from memory, ``to be verified'',
+two papers of Juutinen, Lindqvist and Manfredi on the limit $p\to\infty$;
+compare \cite{JLM99,JL05} in Section~\ref{ss:otros}}. Then the conclusion of
+Corollary~\ref{cor:refl} on the nodal domains fails for $p$ large (this does
+not prove by itself that there is a non-LS eigenvalue).
+\item Hor\'ak~\cite{Hor11} observes thresholds $p_0\approx2.44$--$2.48$,
+$3.6$--$3.7$ and $5.6$--$6.0$ for the side ratios $2/1.9$, $2/1.75$ and
+$2/1.6$; below $p_0$ the second eigenfunction is the reflected one.
+\stag{\SNum}
+\item A heuristic two-parameter model near the square (side
+$1+\varepsilon$, $p=2+t$): on the circle of the modes $(2,1)$, $(1,2)$,
+$F(\theta)=\text{const}-3\pi^2\varepsilon\cos2\theta+t\,G(\theta)$, with a
+pitchfork bifurcation at $|t|\approx7.1\,\varepsilon$. Past the threshold,
+for $p>2$ the lower reflected mode would be non-LS (in essence,
+Theorem~\ref{thm:bobkov}) and for $p<2$ the upper mode would be, which would
+be new. \stag{\SOpen}
+\end{itemize}
+The conclusion we draw is that in domains with simple spectrum non-LS
+eigenvalues would also appear, by secondary bifurcation, when $|p-2|$
+exceeds a threshold comparable to the gap; ``everything is LS for every
+$p$'' is expected only in rigid cases ($n=1$, radial). \stag{\SOpen}
+
+\subsection{Why continuation in \texorpdfstring{$p$}{p} is not enough}
+(1) For $p\ne2$ and $n\ge2$ it is not known whether the spectrum is
+discrete: there is no isolated curve to follow. (2) The linearized operator
+degenerates where the gradient vanishes: one would need (N) along the whole
+branch. (3) Being LS is not preserved under continuation: at the secondary
+bifurcations the minimax level changes branch. One would need lower bounds,
+far from $2$, for the minimax values of high order.
+
+\subsection{Open problems}\label{ss:open}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item An explicit $\delta$ in Theorem~\ref{thm:rect} (the lower bound is
+obtained by compactness), an explicit $c$ in Theorem~\ref{thm:dim}, and an
+explicit $\delta(\Lambda)$ in Theorem~\ref{thm:box}.
+\item The intermediate indices of a cluster with $m\ge3$
+(Conjecture~\ref{conj:first}).
+\item Does $R_{\sqrt{8/3}}$ have non-LS eigenvalues for every $p\ne2$? Does
+the eigenvalue of Theorem~\ref{thm:rect} remain strictly between two
+consecutive LS eigenvalues for all $p\ne2$? At $p=4$ this is
+Conjecture~\ref{conj:p4}.
+\item The other reflection eigenvalue (the mode $(1,2)$ in case A, $(3,3)$
+in case B), at which $G$ is numerically extremal: does it coincide with an
+LS eigenvalue?
+\item Is the number of non-LS eigenvalues of a fixed rectangle unbounded as
+$p\to2$? Is the set of eigenvalues between $\lambda_k(p)$ and
+$\lambda_{k+m-1}(p)$ finite?
+\item To extend Theorem~\ref{thm:expansion} to other domains:
+Conjecture~\ref{conj:sim} and an example (ellipses); every rational $a^2$
+(asymptotics of $G$ at high modes); domains without symmetry and generic
+domains, for which we see no path.
+\item Hypothesis (N) in domains without a reflection structure, and
+Conjecture~\ref{conj:local} in general; the spectrum near a multiple
+eigenvalue when $G|_{S_V}$ is a Morse function.
+\item A two-parameter version, in $(a,p)$, of Theorem~\ref{thm:expansion}
+near the square: it would identify the non-LS eigenvalue of
+Theorem~\ref{thm:bobkov} and give the side $p<2$ and the law of the
+threshold. The conjecture of Kawohl~\cite{Kaw11} in the square for every
+$p$.
+\item Non-LS eigenvalues for $p$ far from $2$; Conjecture~\ref{conj:cont};
+the ball of $\R^n$, $n\ge3$.
+\item Is $\sigma_p(\Omega)$ discrete? Our opinion is that there should be no
+examples of the contrary: near $2$ ``everything points to discreteness''.
+\end{enumerate}
+
+%=====================================================================
+%=====================================================================
+\part*{Proofs}
+%=====================================================================
+
+\noindent The proofs of the results stated in
+Sections~\ref{sec:prelim}--\ref{sec:p0} are to be inserted here, in the
+order of the statements. Sections~\ref{sec:sim} and~\ref{sec:local} contain
+no proved statement. Each placeholder indicates where the material currently
+is in the repository. The auxiliary results of the sources (for instance
+Lemma~3.1 and Propositions~3.2 and~3.3 of \repo{articulo.tex}, and Section~2
+of \repo{trabajo_en_curso/borrador_conjetura_local.tex}) are to be brought
+in together with the proofs which use them.
+
+%=====================================================================
+\section{Proofs of the preliminaries}\label{sec:pf-prelim}
+%=====================================================================
+
+\pfhead{Lemma}{lem:reflection}{reflection}
+\todoproof{\repo{articulo.tex}, Section~2.2, proof of Lemma~2.1.}
+
+\pfhead{Lemma}{lem:gradient}{gradient bound uniform in p}
+\todoproof{\repo{articulo.tex}, Section~2.3, proof of Lemma~2.2.}
+
+%=====================================================================
+\section{Proofs of the results of Section~\ref{sec:noLS}}\label{sec:pf-noLS}
+%=====================================================================
+
+\pfhead{Theorem}{thm:expansion}{first-order expansion}
+\todoproof{\repo{articulo.tex}, Section~3 (Lemma~3.1; Proposition~3.2, upper
+bounds; Proposition~3.3, lower bound under linear constraints; Remark~3.5,
+the case $p>2$ by convexity) and the proof of Theorem~1.4 at the beginning
+of Section~4. An older, one-sided version is in
+\repo{autovalores_p_laplaciano.tex}, section ``An\'alisis de primer orden en
+$p=2$'' (label \texttt{sec:primerorden}); it is superseded by
+\repo{articulo.tex}.}
+
+\pfhead{Corollary}{cor:deriv}{derivatives at p=2}
+\todoproof{\repo{articulo.tex}, Corollary~3.4 (part~(ii)), Corollary~4.1
+(part~(i)), and the first lines of the proof of Theorem~4.2 (the expansion
+of the reflection eigenvalue).}
+
+\pfhead{Theorem}{thm:criterion}{criterion}
+\todoproof{\repo{articulo.tex}, Section~4, proof of Theorem~4.2.}
+
+\pfhead{Proposition}{prop:validation}{enclosures of G}
+\todoproof{\repo{articulo.tex}, Section~7 (reduction to two integrals,
+Lemma~7.1, refinement and arithmetic, Table~3, consistency checks); program
+\repo{validacion_G.py} and output \repo{validacion_G.log}.}
+
+\pfhead{Theorem}{thm:rect}{two rectangles}
+\todoproof{\repo{articulo.tex}, Section~5 (multiplicity and index of the two
+eigenvalues; proof of Theorem~1.2). The body of
+\repo{autovalores_p_laplaciano.tex} contains the older ``one of two'',
+one-sided version of this theorem, which is superseded.}
+
+\pfhead{Theorem}{thm:dim}{boxes in every dimension}
+\todoproof{\repo{articulo.tex}, Section~6 (Lemma~6.1, lifting; proof of
+Theorem~1.3; Remark~6.2).}
+
+\pfhead{Proposition}{prop:many}{several non-LS eigenvalues}
+\todoproof{\repo{articulo.tex}, Remark~5.3.}
+
+\pfhead{Proposition}{prop:stability}{stability with respect to the side}
+\todoproof{\repo{articulo.tex}, Remark~4.5.}
+
+\pfhead{Proposition}{prop:higher}{higher multiplicity}
+\todoproof{\repo{articulo.tex}, Remark~4.3.}
+
+\pfhead{Proposition}{prop:other}{other minimax sequences}
+\todoproof{\repo{articulo.tex}, Remark~4.4.}
+
+%=====================================================================
+\section{Proofs of the results of Section~\ref{sec:pos}}\label{sec:pf-pos}
+%=====================================================================
+
+\pfhead{Proposition}{prop:L}{property (L) in C1,alpha domains}
+\todoproof{\repo{trabajo_en_curso/borrador_conjetura_local.tex}, Appendix~B
+(Proposition~B.1 and Lemmas~B.2--B.4); referee report
+\repo{trabajo_en_curso/revision_demostracion/informe_L.md}.}
+
+\pfhead{Theorem}{thm:slopes}{slopes are critical values of G}
+\todoproof{\repo{trabajo_en_curso/borrador_conjetura_local.tex}, Section~2
+(tools, the residual identity, localization and structure) and Section~3
+(proof of Theorem~1.2).}
+
+\pfhead{Theorem}{thm:weak}{clusters are thin}
+\todoproof{\repo{trabajo_en_curso/borrador_conjetura_local.tex}, Section~4
+(proof of Theorem~1.3, parts (i) and (ii)).}
+
+\pfhead{Theorem}{thm:cond}{conditional theorem}
+\todoproof{\repo{trabajo_en_curso/borrador_conjetura_local.tex}, Section~5
+(the estimate (N): what is used, what is known) and Section~6 (proof of
+Theorem~1.4). The reports \repo{informe_condicional.md} and
+\repo{informe_plano.md} in
+\repo{trabajo_en_curso/revision_demostracion/} refer to the third version of
+the draft, whose numbering is different.}
+
+\pfhead{Theorem}{thm:box}{boxes}
+\todoproof{\repo{trabajo_en_curso/borrador_conjetura_local.tex}, Section~7
+(convergence in $C^1$, the reflected eigenfunctions, odd profiles and
+improvement of flatness, right-hand sides bounded away from zero, proof of
+Theorem~1.5); referee report
+\repo{trabajo_en_curso/revision_demostracion/informe_cajas.md}.}
+
+\pfhead{Corollary}{cor:refl}{LS eigenvalues of a box near p=2}
+\todoproof{\repo{trabajo_en_curso/borrador_conjetura_local.tex},
+Section~1.3, proof of Corollary~1.6.}
+
+\pfhead{Proposition}{prop:plane}{the plane without symmetry}
+\todoproof{\repo{trabajo_en_curso/borrador_conjetura_local.tex}, Appendix~A
+(Proposition~A.1).}
+
+%=====================================================================
+\section{Proofs of the results of Section~\ref{sec:p0}}\label{sec:pf-p4}
+%=====================================================================
+
+\pfhead{Theorem}{thm:p4}{the certified inequalities at p=4}
+\todoproof{\repo{trabajo_en_curso/demostracion_p4/NOTAS.md}, sections
+``Pieza~(I)'' and ``Pieza~(II)'' (the two lemmas proved on paper and the
+description of the finite verifications); scripts \repo{certificado_I.py},
+\repo{certificado_II.py}, \repo{exacto.py}, \repo{certifica.py} and data
+\repo{subespacio_16x10.json}, \repo{campo_separable.json} in the same
+folder; reports \repo{revision/informe_I.md} and
+\repo{revision/informe_II.md}.}
+
+\pfhead{Lemma}{lem:brack}{balanced bracketing}
+\todoproof{\repo{trabajo_en_curso/demostracion_p4/NOTAS.md}, in the section
+on ``Pieza~(III)'', the paragraph ``Reducci\'on nueva: bracketing
+balanceado''.}
+
+%=====================================================================
+% Bibliography.  The 98 entries which come from historia.tex keep their
+% verification level \nv{a|b|c} and the mark \ind.  The six entries which
+% come only from resultados.tex (DS04, GM14, Joh17, Lie91, Mer26a, Mer26b)
+% keep the data they have there and are marked \nv{--} (not graded).
+%=====================================================================
+\begin{thebibliography}{999}
+
+\bibitem{AH98} W.~Allegretto, Y.~X.~Huang, \emph{A Picone's identity for the
+$p$-Laplacian and applications}, Nonlinear Anal. \textbf{32} (1998), 819--830.
+\href{https://doi.org/10.1016/S0362-546X(97)00530-0}{doi:10.1016/S0362-546X(97)00530-0}. \nv{b}
+
+\bibitem{Ama72} H.~Amann, \emph{Lusternik--Schnirelman theory and non-linear
+eigenvalue problems}, Math. Ann. \textbf{199} (1972), 55--72.
+\href{https://doi.org/10.1007/BF01419576}{doi:10.1007/BF01419576}. \nv{b}
+
+\bibitem{Amg03} S.~Amghibech, \emph{Eigenvalues of the discrete $p$-Laplacian
+for graphs}, Ars Combin. \textbf{67} (2003), 283--302.\ind \nv{a}
+
+\bibitem{Ana87} A.~Anane, \emph{Simplicité et isolation de la première
+valeur propre du $p$-laplacien avec poids}, C.~R. Acad. Sci. Paris Sér.~I
+Math. \textbf{305} (1987), no.~16, 725--728.\ind \nv{b}
+
+\bibitem{Ana88} A.~Anane, \emph{Étude des valeurs propres et de la résonance
+pour l'opérateur $p$-laplacien}, doctoral thesis, 1988.\ind \nv{a}
+
+\bibitem{AC00} A.~Anane, O.~Chakrone, \emph{Sur un théorème de point critique
+et application à un problème de non-résonance entre deux valeurs propres du
+$p$-laplacien}, Ann. Fac. Sci. Toulouse Math. (6) \textbf{9} (2000), 5--30.
+\href{https://doi.org/10.5802/afst.951}{doi:10.5802/afst.951}. \nv{a}
+
+\bibitem{AT96} A.~Anane, N.~Tsouli, \emph{On the second eigenvalue of the
+$p$-Laplacian}, in: Nonlinear Partial Differential Equations (Fès, 1994),
+Pitman Res. Notes Math. Ser. \textbf{343}, Longman, Harlow, 1996, 1--9.\ind \nv{b}
+
+\bibitem{ADS16} T.~V.~Anoop, P.~Drábek, S.~Sasi, \emph{On the structure of the
+second eigenfunctions of the $p$-Laplacian on a ball}, Proc. Amer. Math. Soc.
+\textbf{144} (2016), 2503--2512.
+\href{https://doi.org/10.1090/proc/12902}{doi:10.1090/proc/12902};
+arXiv:1506.05184. \nv{a}
+
+\bibitem{ABP18} B.~Audoux, V.~Bobkov, E.~Parini, \emph{On multiplicity of
+eigenvalues and symmetry of eigenfunctions of the $p$-Laplacian}, Topol.
+Methods Nonlinear Anal. \textbf{51} (2018), 565--582.
+\href{https://doi.org/10.12775/TMNA.2017.055}{doi:10.12775/TMNA.2017.055};
+arXiv:1704.03194. \nv{a}
+
+\bibitem{BL16} G.~Barbatis, P.~D.~Lamberti, \emph{Monotonicity, continuity and
+differentiability results for the $L^p$ Hardy constant}, Israel J. Math.
+\textbf{215} (2016), 1011--1024.
+\href{https://doi.org/10.1007/s11856-016-1400-z}{doi:10.1007/s11856-016-1400-z}. \nv{a}
+
+\bibitem{Bar88} G.~Barles, \emph{Remarks on uniqueness results of the first
+eigenvalue of the $p$-Laplacian}, Ann. Fac. Sci. Toulouse Math. (5)
+\textbf{9} (1988), 65--75.
+\href{https://doi.org/10.5802/afst.649}{doi:10.5802/afst.649}. \nv{b}
+
+\bibitem{BK02} M.~Belloni, B.~Kawohl, \emph{A direct uniqueness proof for
+equations involving the $p$-Laplace operator}, Manuscripta Math. \textbf{109}
+(2002), 229--231.
+\href{https://doi.org/10.1007/s00229-002-0305-9}{doi:10.1007/s00229-002-0305-9}. \nv{a}
+
+\bibitem{BDG12} J.~Benedikt, P.~Drábek, P.~Girg, \emph{The second
+eigenfunction of the $p$-Laplacian on the disk is not radial}, Nonlinear Anal.
+\textbf{75} (2012), 4422--4435.
+\href{https://doi.org/10.1016/j.na.2011.06.012}{doi:10.1016/j.na.2011.06.012}. \nv{a}
+
+\bibitem{Bha89} T.~Bhattacharya, \emph{Some results concerning the eigenvalue
+problem for the $p$-Laplacian}, Ann. Acad. Sci. Fenn. Ser. A~I Math.
+\textbf{14} (1989), 325--343.
+\href{https://doi.org/10.5186/aasfm.1989.1403}{doi:10.5186/aasfm.1989.1403}. \nv{b}
+
+\bibitem{BR07} P.~A.~Binding, B.~P.~Rynne, \emph{The spectrum of the periodic
+$p$-Laplacian}, J. Differential Equations \textbf{235} (2007), 199--218.
+\href{https://doi.org/10.1016/j.jde.2006.11.019}{doi:10.1016/j.jde.2006.11.019}. \nv{b}
+
+\bibitem{BR08} P.~A.~Binding, B.~P.~Rynne, \emph{Variational and
+non-variational eigenvalues of the $p$-Laplacian}, J. Differential Equations
+\textbf{244} (2008), 24--39.
+\href{https://doi.org/10.1016/j.jde.2007.10.010}{doi:10.1016/j.jde.2007.10.010}. \nv{a}
+
+\bibitem{Bob26a} V.~Bobkov, \emph{Non-Ljusternik--Schnirelman eigenvalues of
+the pure $p$-Laplacian exist}, preprint (2026).
+\href{https://arxiv.org/abs/2604.01138v2}{arXiv:2604.01138v2}.
+\discrepancynote{``accepted in / to appear in Algebra i Analiz'' according
+to the history file, \fte{A} and \fte{B}; not verified, see
+Section~\ref{ss:bobkov}} \nv{a}
+
+\bibitem{Bob26b} V.~Bobkov, \emph{On Pleijel-type nodal domain bounds for the
+$p$-Laplacian}, preprint (2026).
+\href{https://arxiv.org/abs/2606.31305}{arXiv:2606.31305}. \nv{a}
+
+\bibitem{BD17} V.~Bobkov, P.~Drábek, \emph{On some unexpected properties of
+radial and symmetric eigenvalues and eigenfunctions of the $p$-Laplacian on a
+disk}, J. Differential Equations \textbf{263} (2017), 1755--1772.
+\href{https://doi.org/10.1016/j.jde.2017.03.028}{doi:10.1016/j.jde.2017.03.028};
+arXiv:1605.01175. \nv{a}
+
+\bibitem{BG25} V.~Bobkov, T.~Galimov, \emph{Inverse iteration method for
+higher eigenvalues of the $p$-Laplacian}, Nonlinearity \textbf{38} (2025),
+095021.
+\href{https://doi.org/10.1088/1361-6544/ae0232}{doi:10.1088/1361-6544/ae0232};
+arXiv:2504.12836. \nv{a}
+
+\bibitem{BBP26} L.~Brasco, L.~Briani, F.~Prinari, \emph{Low eigenvalues of the
+$p$-Laplacian in general open sets}, preprint (2026).
+\href{https://arxiv.org/abs/2602.21118}{arXiv:2602.21118}. \nv{a}
+
+\bibitem{BF13} L.~Brasco, G.~Franzina, \emph{On the Hong--Krahn--Szego
+inequality for the $p$-Laplace operator}, Manuscripta Math. \textbf{141}
+(2013), 537--557.
+\href{https://doi.org/10.1007/s00229-012-0582-x}{doi:10.1007/s00229-012-0582-x}. \nv{a}
+
+\bibitem{BF19} L.~Brasco, G.~Franzina, \emph{A pathological example in
+nonlinear spectral theory}, Adv. Nonlinear Anal. \textbf{8} (2019), 707--714.
+\href{https://doi.org/10.1515/anona-2017-0043}{doi:10.1515/anona-2017-0043};
+arXiv:1707.00867. \nv{a}
+
+\bibitem{BPS16} L.~Brasco, E.~Parini, M.~Squassina, \emph{Stability of
+variational eigenvalues for the fractional $p$-Laplacian}, Discrete Contin.
+Dyn. Syst. \textbf{36} (2016), 1813--1845.
+\href{https://doi.org/10.3934/dcds.2016.36.1813}{doi:10.3934/dcds.2016.36.1813}. \nv{a}
+
+\bibitem{Bro65} F.~E.~Browder, \emph{Infinite dimensional manifolds and
+non-linear elliptic eigenvalue problems}, Ann. of Math. (2) \textbf{82}
+(1965), 459--477.
+\href{https://doi.org/10.2307/1970708}{doi:10.2307/1970708}. \nv{b}
+
+\bibitem{CDG04} J.~Čepička, P.~Drábek, P.~Girg, \emph{Open problems related
+to the $p$-Laplacian}, Bol. Soc. Esp. Mat. Apl. \textbf{29} (2004), 13--34. \nv{c}
+
+\bibitem{CDP07} T.~Champion, L.~De Pascale, \emph{Asymptotic behaviour of
+nonlinear eigenvalue problems involving $p$-Laplacian-type operators}, Proc.
+Roy. Soc. Edinburgh Sect.~A \textbf{137} (2007), 1179--1195.
+\href{https://doi.org/10.1017/S0308210506000667}{doi:10.1017/S0308210506000667}. \nv{a}
+
+\bibitem{Che70} J.~Cheeger, \emph{A lower bound for the smallest eigenvalue of
+the Laplacian}, in: Problems in Analysis (volume in honour of S.~Bochner),
+Princeton Univ. Press, 1970, 195--199.
+\href{https://doi.org/10.1515/9781400869312-013}{doi:10.1515/9781400869312-013}
+(reprint). \nv{b}
+
+\bibitem{CDV18} S.~Cingolani, M.~Degiovanni, G.~Vannella, \emph{Amann--Zehnder
+type results for $p$-Laplace problems}, Ann. Mat. Pura Appl. (4) \textbf{197}
+(2018), 605--640.
+\href{https://doi.org/10.1007/s10231-017-0694-8}{doi:10.1007/s10231-017-0694-8};
+arXiv:1611.02640. \nv{a}
+
+\bibitem{Cof69} C.~V.~Coffman, \emph{A minimum-maximum principle for a class
+of non-linear integral equations}, J. Analyse Math. \textbf{22} (1969),
+391--419.
+\href{https://doi.org/10.1007/BF02786802}{doi:10.1007/BF02786802}. \nv{b}
+
+\bibitem{Cou20} R.~Courant, \emph{Über die Eigenwerte bei den
+Differentialgleichungen der mathematischen Physik}, Math. Z. \textbf{7}
+(1920), 1--57.
+\href{https://doi.org/10.1007/BF01199396}{doi:10.1007/BF01199396}. \nv{b}
+
+\bibitem{Cou23} R.~Courant, \emph{Ein allgemeiner Satz zur Theorie der
+Eigenfunktionen selbstadjungierter Differentialausdrücke}, Nachr. Ges. Wiss.
+Göttingen, Math.-Phys. Kl. (1923), 81--84. \nv{c}
+
+\bibitem{CH24} R.~Courant, D.~Hilbert, \emph{Methoden der mathematischen
+Physik~I}, Springer, Berlin, 1924.
+\href{https://doi.org/10.1007/978-3-662-36445-1}{doi:10.1007/978-3-662-36445-1}. \nv{b}
+
+\bibitem{Cue00} M.~Cuesta, \emph{On the Fučík spectrum of the Laplacian and
+the $p$-Laplacian}, in: Proceedings of the ``2000 Seminar in Differential
+Equations'', Kvilda (Czech Republic), 2000.\ind \nv{a}
+
+\bibitem{CdFG99} M.~Cuesta, D.~de Figueiredo, J.-P.~Gossez, \emph{The
+beginning of the Fučik spectrum for the $p$-Laplacian}, J. Differential
+Equations \textbf{159} (1999), 212--238.
+\href{https://doi.org/10.1006/jdeq.1999.3645}{doi:10.1006/jdeq.1999.3645}. \nv{b}
+
+\bibitem{CdFG00} M.~Cuesta, D.~G.~de Figueiredo, J.-P.~Gossez, \emph{A nodal
+domain property for the $p$-Laplacian}, C.~R. Acad. Sci. Paris Sér.~I Math.
+\textbf{330} (2000), 669--673.
+\href{https://doi.org/10.1016/S0764-4442(00)00245-7}{doi:10.1016/S0764-4442(00)00245-7}. \nv{b}
+
+\bibitem{DS04} L.~Damascelli, B.~Sciunzi, \emph{Regularity, monotonicity and
+symmetry of positive solutions of $m$-Laplace equations}, J. Differential
+Equations \textbf{206} (2004), 483--515. \nv{--}
+
+\bibitem{Dan77} E.~N.~Dancer, \emph{On the Dirichlet problem for weakly
+non-linear elliptic partial differential equations}, Proc. Roy. Soc. Edinburgh
+Sect.~A \textbf{76} (1977), 283--300.
+\href{https://doi.org/10.1017/S0308210500019648}{doi:10.1017/S0308210500019648}. \nv{b}
+
+\bibitem{DM15} M.~Degiovanni, M.~Marzocchi, \emph{On the dependence on $p$ of
+the variational eigenvalues of the $p$-Laplace operator}, Potential Anal.
+\textbf{43} (2015), 593--609.
+\href{https://doi.org/10.1007/s11118-015-9487-0}{doi:10.1007/s11118-015-9487-0}. \nv{a}
+
+\bibitem{DPT23} P.~Deidda, M.~Putti, F.~Tudisco, \emph{Nodal domain count for
+the generalized graph $p$-Laplacian}, Appl. Comput. Harmon. Anal. \textbf{64}
+(2023), 1--32.
+\href{https://doi.org/10.1016/j.acha.2022.12.003}{doi:10.1016/j.acha.2022.12.003};
+arXiv:2201.01248. \nv{a}
+
+\bibitem{dPEM89} M.~del Pino, M.~Elgueta, R.~Manásevich, \emph{A homotopic
+deformation along $p$ of a Leray--Schauder degree result and existence for
+$(|u'|^{p-2}u')'+f(t,u)=0$, $u(0)=u(T)=0$, $p>1$}, J. Differential Equations
+\textbf{80} (1989), 1--13.
+\href{https://doi.org/10.1016/0022-0396(89)90093-4}{doi:10.1016/0022-0396(89)90093-4}. \nv{b}
+
+\bibitem{dPM91} M.~del Pino, R.~Manásevich, \emph{Global bifurcation from the
+eigenvalues of the $p$-Laplacian}, J. Differential Equations \textbf{92}
+(1991), 226--251.
+\href{https://doi.org/10.1016/0022-0396(91)90048-E}{doi:10.1016/0022-0396(91)90048-E}. \nv{a}
+
+\bibitem{DS87} J.~I.~Díaz, J.~E.~Saá, \emph{Existence et unicité de solutions
+positives pour certaines équations elliptiques quasilinéaires}, C.~R. Acad.
+Sci. Paris Sér.~I Math. \textbf{305} (1987), no.~12, 521--524.\ind \nv{b}
+
+\bibitem{DiB83} E.~DiBenedetto, \emph{$C^{1+\alpha}$ local regularity of weak
+solutions of degenerate elliptic equations}, Nonlinear Anal. \textbf{7}
+(1983), 827--850.
+\href{https://doi.org/10.1016/0362-546X(83)90061-5}{doi:10.1016/0362-546X(83)90061-5}. \nv{b}
+
+\bibitem{MFO13} L.~Diening, P.~Lindqvist, B.~Kawohl (organizers),
+\emph{Mini-Workshop: The $p$-Laplacian Operator and Applications},
+Oberwolfach Rep. \textbf{10} (2013), 433--482.
+\href{https://doi.org/10.4171/OWR/2013/08}{doi:10.4171/OWR/2013/08}. \nv{b}
+
+\bibitem{Dra92} P.~Drábek, \emph{Solvability and Bifurcations of Nonlinear
+Equations}, Pitman Res. Notes Math. Ser. \textbf{264}, Longman, Harlow,
+1992.\ind \nv{b}
+
+\bibitem{Dra07} P.~Drábek, \emph{The $p$-Laplacian -- mascot of nonlinear
+analysis}, Acta Math. Univ. Comenian. \textbf{76} (2007), 85--98.\ind \nv{b}
+
+\bibitem{Dra12} P.~Drábek, \emph{On the variational eigenvalues which are not
+of Ljusternik--Schnirelmann type}, Abstr. Appl. Anal. \textbf{2012}, Art.~ID
+434631.
+\href{https://doi.org/10.1155/2012/434631}{doi:10.1155/2012/434631}. \nv{a}
+
+\bibitem{DM99} P.~Drábek, R.~Manásevich, \emph{On the closed solution to some
+nonhomogeneous eigenvalue problems with $p$-Laplacian}, Differential Integral
+Equations \textbf{12} (1999), 773--788.
+\href{https://doi.org/10.57262/die/1367241475}{doi:10.57262/die/1367241475}. \nv{a}
+
+\bibitem{DR99} P.~Drábek, S.~B.~Robinson, \emph{Resonance problems for the
+$p$-Laplacian}, J. Funct. Anal. \textbf{169} (1999), 189--200.
+\href{https://doi.org/10.1006/jfan.1999.3501}{doi:10.1006/jfan.1999.3501}. \nv{a}
+
+\bibitem{DR00} P.~Drábek, S.~B.~Robinson, \emph{Resonance problems for the
+one-dimensional $p$-Laplacian}, Proc. Amer. Math. Soc. \textbf{128} (2000),
+755--765.
+\href{https://doi.org/10.1090/S0002-9939-99-05485-4}{doi:10.1090/S0002-9939-99-05485-4}. \nv{a}
+
+\bibitem{DR02} P.~Drábek, S.~B.~Robinson, \emph{On the generalization of the
+Courant nodal domain theorem}, J. Differential Equations \textbf{181} (2002),
+58--71.
+\href{https://doi.org/10.1006/jdeq.2001.4070}{doi:10.1006/jdeq.2001.4070}. \nv{a}
+
+\bibitem{DT10} P.~Drábek, P.~Takáč, \emph{On variational eigenvalues of the
+$p$-Laplacian which are not of Ljusternik--Schnirelmann type}, J. London Math.
+Soc. (2) \textbf{81} (2010), 625--649.
+\href{https://doi.org/10.1112/jlms/jdq006}{doi:10.1112/jlms/jdq006}. \nv{a}
+
+\bibitem{Elb81} Á.~Elbert, \emph{A half-linear second order differential
+equation}, in: Qualitative Theory of Differential Equations (Szeged, 1979),
+Colloq. Math. Soc. János Bolyai \textbf{30}, North-Holland, 1981, 153--180. \nv{c}
+
+\bibitem{FR77} E.~R.~Fadell, P.~H.~Rabinowitz, \emph{Bifurcation for odd
+potential operators and an alternative topological index}, J. Funct. Anal.
+\textbf{26} (1977), 48--67.
+\href{https://doi.org/10.1016/0022-1236(77)90015-5}{doi:10.1016/0022-1236(77)90015-5}. \nv{a}
+
+\bibitem{FBP03} J.~Fernández Bonder, J.~P.~Pinasco, \emph{Asymptotic behavior
+of the eigenvalues of the one-dimensional weighted $p$-Laplace operator},
+Ark. Mat. \textbf{41} (2003), 267--280.
+\href{https://doi.org/10.1007/BF02390815}{doi:10.1007/BF02390815}. \nv{b}
+
+\bibitem{Fis05} E.~Fischer, \emph{Über quadratische Formen mit reellen
+Koeffizienten}, Monatsh. Math. Phys. \textbf{16} (1905), 234--249.
+\href{https://doi.org/10.1007/BF01693781}{doi:10.1007/BF01693781}. \nv{b}
+
+\bibitem{Fri89} L.~Friedlander, \emph{Asymptotic behaviour of the eigenvalues
+of the $p$-Laplacian}, Comm. Partial Differential Equations \textbf{14}
+(1989), 1059--1069.
+\href{https://doi.org/10.1080/03605308908820643}{doi:10.1080/03605308908820643}. \nv{a}
+
+\bibitem{Fuc76} S.~Fučík, \emph{Boundary value problems with jumping
+nonlinearities}, Časopis Pěst. Mat. \textbf{101} (1976), 69--87.
+\href{https://doi.org/10.21136/CPM.1976.108683}{doi:10.21136/CPM.1976.108683}. \nv{b}
+
+\bibitem{FN72} S.~Fučík, J.~Nečas, \emph{Ljusternik--Schnirelmann theorem and
+nonlinear eigenvalue problems}, Math. Nachr. \textbf{53} (1972), 277--289.
+\href{https://doi.org/10.1002/mana.19720530123}{doi:10.1002/mana.19720530123}. \nv{b}
+
+\bibitem{FNSS72} S.~Fučík, J.~Nečas, J.~Souček, V.~Souček, \emph{Upper bound
+for the number of critical levels for nonlinear operators in Banach spaces of
+the type of second order nonlinear partial differential operators}, J. Funct.
+Anal. \textbf{11} (1972), 314--333.
+\href{https://doi.org/10.1016/0022-1236(72)90072-9}{doi:10.1016/0022-1236(72)90072-9}. \nv{a}
+
+\bibitem{FNSS73} S.~Fučík, J.~Nečas, J.~Souček, V.~Souček, \emph{Spectral
+Analysis of Nonlinear Operators}, Lecture Notes in Math. \textbf{346},
+Springer, 1973.
+\href{https://doi.org/10.1007/BFb0059360}{doi:10.1007/BFb0059360}. \nv{a}
+
+\bibitem{FIN99} N.~Fukagai, M.~Ito, K.~Narukawa, \emph{Limit as $p\to\infty$
+of $p$-Laplace eigenvalue problems and $L^\infty$-inequality of the Poincaré
+type}, Differential Integral Equations \textbf{12} (1999), 183--206.
+\href{https://doi.org/10.57262/die/1367265629}{doi:10.57262/die/1367265629}. \nv{a}
+
+\bibitem{GAP87} J.~García Azorero, I.~Peral Alonso, \emph{Existence and
+nonuniqueness for the $p$-Laplacian: nonlinear eigenvalues}, Comm. Partial
+Differential Equations \textbf{12} (1987), 1389--1430.
+\href{https://doi.org/10.1080/03605308708820534}{doi:10.1080/03605308708820534}. \nv{a}
+
+\bibitem{GAP88} J.~García Azorero, I.~Peral Alonso, \emph{Comportement
+asymptotique des valeurs propres du $p$-laplacien}, C.~R. Acad. Sci. Paris
+Sér.~I Math. \textbf{307} (1988), 75--78. \nv{c}
+
+\bibitem{GM14} S.~Granlund, N.~Marola, \emph{On the problem of unique
+continuation for the $p$-Laplace equation}, Nonlinear Anal. \textbf{101}
+(2014), 89--97. \nv{--}
+
+\bibitem{Hor11} J.~Horák, \emph{Numerical investigation of the smallest
+eigenvalues of the $p$-Laplace operator on planar domains}, Electron. J.
+Differential Equations \textbf{2011}, No.~132, 1--30.\ind \nv{a}
+
+\bibitem{Hua97} Y.~X.~Huang, \emph{On the eigenvalues of the $p$-Laplacian
+with varying $p$}, Proc. Amer. Math. Soc. \textbf{125} (1997), 3347--3354.
+\href{https://doi.org/10.1090/S0002-9939-97-03961-0}{doi:10.1090/S0002-9939-97-03961-0}. \nv{b}
+
+\bibitem{HL26} R.~Hynd, P.~Lindqvist, \emph{Isolation of the first eigenvalue
+of the vectorial $p$-Laplacian}, preprint (2026).
+\href{https://arxiv.org/abs/2612.14120}{arXiv:2612.14120}. \nv{a}
+
+\bibitem{Joh17} F.~Johansson, \emph{Arb: efficient arbitrary-precision
+midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017),
+1281--1292. \nv{--}
+
+\bibitem{JL05} P.~Juutinen, P.~Lindqvist, \emph{On the higher eigenvalues for
+the $\infty$-eigenvalue problem}, Calc. Var. Partial Differential Equations
+\textbf{23} (2005), 169--192.
+\href{https://doi.org/10.1007/s00526-004-0295-4}{doi:10.1007/s00526-004-0295-4}. \nv{a}
+
+\bibitem{JLM99} P.~Juutinen, P.~Lindqvist, J.~J.~Manfredi, \emph{The
+$\infty$-eigenvalue problem}, Arch. Ration. Mech. Anal. \textbf{148} (1999),
+89--105.
+\href{https://doi.org/10.1007/s002050050157}{doi:10.1007/s002050050157}. \nv{a}
+
+\bibitem{Kaw11} B.~Kawohl, \emph{Variations on the $p$-Laplacian}, in:
+Nonlinear Elliptic Partial Differential Equations, Contemp. Math.
+\textbf{540}, Amer. Math. Soc., 2011, 35--46.
+\href{https://doi.org/10.1090/conm/540/10657}{doi:10.1090/conm/540/10657}. \nv{a}
+
+\bibitem{KF03} B.~Kawohl, V.~Fridman, \emph{Isoperimetric estimates for the
+first eigenvalue of the $p$-Laplace operator and the Cheeger constant},
+Comment. Math. Univ. Carolin. \textbf{44} (2003), 659--667.\ind \nv{a}
+
+\bibitem{KL06} B.~Kawohl, P.~Lindqvist, \emph{Positive eigenfunctions for the
+$p$-Laplace operator revisited}, Analysis (Munich) \textbf{26} (2006),
+545--550.
+\href{https://doi.org/10.1524/anly.2006.26.4.545}{doi:10.1524/anly.2006.26.4.545}. \nv{a}
+
+\bibitem{Kra64} M.~A.~Krasnosel'ski\u{\i}, \emph{Topological Methods in the
+Theory of Nonlinear Integral Equations}, Pergamon Press, 1964 (Russian
+original: Moscow, 1956). \nv{b}
+
+\bibitem{Le06} A.~Lê, \emph{Eigenvalue problems for the $p$-Laplacian},
+Nonlinear Anal. \textbf{64} (2006), 1057--1099.
+\href{https://doi.org/10.1016/j.na.2005.05.056}{doi:10.1016/j.na.2005.05.056}. \nv{b}
+
+\bibitem{Lie88} G.~M.~Lieberman, \emph{Boundary regularity for solutions of
+degenerate elliptic equations}, Nonlinear Anal. \textbf{12} (1988),
+1203--1219.
+\href{https://doi.org/10.1016/0362-546X(88)90053-3}{doi:10.1016/0362-546X(88)90053-3}. \nv{b}
+
+\bibitem{Lie91} G.~M.~Lieberman, \emph{The natural generalization of the
+natural conditions of Ladyzhenskaya and Ural'tseva for elliptic equations},
+Comm. Partial Differential Equations \textbf{16} (1991), 311--361. \nv{--}
+
+\bibitem{Lin90} P.~Lindqvist, \emph{On the equation
+$\operatorname{div}(|\nabla u|^{p-2}\nabla u)+\lambda|u|^{p-2}u=0$}, Proc.
+Amer. Math. Soc. \textbf{109} (1990), 157--164.
+\href{https://doi.org/10.1090/S0002-9939-1990-1007505-7}{doi:10.1090/S0002-9939-1990-1007505-7}. \nv{a}
+
+\bibitem{Lin92} P.~Lindqvist, \emph{Addendum to ``On the equation
+$\operatorname{div}(|\nabla u|^{p-2}\nabla u)+\lambda|u|^{p-2}u=0$''}, Proc.
+Amer. Math. Soc. \textbf{116} (1992), 583--584.
+\href{https://doi.org/10.1090/S0002-9939-1992-1139483-6}{doi:10.1090/S0002-9939-1992-1139483-6}. \nv{a}
+
+\bibitem{Lin93} P.~Lindqvist, \emph{On non-linear Rayleigh quotients},
+Potential Anal. \textbf{2} (1993), 199--218.
+\href{https://doi.org/10.1007/BF01048505}{doi:10.1007/BF01048505}. \nv{a}
+
+\bibitem{Lin95} P.~Lindqvist, \emph{Some remarkable sine and cosine
+functions}, Ricerche Mat. \textbf{44} (1995), 269--290. \nv{c}
+
+\bibitem{Lin08} P.~Lindqvist, \emph{A nonlinear eigenvalue problem}, in:
+Topics in Mathematical Analysis, Ser. Anal. Appl. Comput. \textbf{3}, World
+Scientific, 2008, 175--203.
+\href{https://doi.org/10.1142/9789812811066_0005}{doi:10.1142/9789812811066\_0005}. \nv{a}
+
+\bibitem{Lin19} P.~Lindqvist, \emph{Notes on the Stationary $p$-Laplace
+Equation}, SpringerBriefs in Mathematics, Springer, 2019.
+\href{https://doi.org/10.1007/978-3-030-14501-9}{doi:10.1007/978-3-030-14501-9}. \nv{b}
+
+\bibitem{LS14} S.~Littig, F.~Schuricht, \emph{Convergence of the eigenvalues
+of the $p$-Laplace operator as $p$ goes to $1$}, Calc. Var. Partial
+Differential Equations \textbf{49} (2014), 707--727.
+\href{https://doi.org/10.1007/s00526-013-0597-5}{doi:10.1007/s00526-013-0597-5}. \nv{a}
+
+\bibitem{LS34} L.~Lusternik, L.~Schnirelmann, \emph{Méthodes topologiques
+dans les problèmes variationnels. I.~Espaces à un nombre fini de dimensions},
+Actualités Sci. Indust. \textbf{188}, Hermann, Paris, 1934. \nv{b}
+
+\bibitem{Maz25} L.~Mazurowski, \emph{A Weyl law for the $p$-Laplacian}, J.
+Funct. Anal. \textbf{288} (2025), 110734.
+\href{https://doi.org/10.1016/j.jfa.2024.110734}{doi:10.1016/j.jfa.2024.110734};
+arXiv:1910.11855. \nv{a}
+
+\bibitem{Mer26a} C.~Mercuri, \emph{Unique continuation, nonexistence and
+bubbling for the critical $p$-Laplace equation in the plane}, preprint (2026),
+arXiv:2609.34204. \nv{--}
+
+\bibitem{Mer26b} C.~Mercuri, \emph{Unique continuation, nonexistence and
+bubbling for the critical $p$-Laplace equation II: the degenerate elliptic
+case and higher dimensions}, preprint (2026), arXiv:2611.06694. \nv{--}
+
+\bibitem{Ota84} M.~Ôtani, \emph{On certain second order ordinary differential
+equations associated with Sobolev--Poincaré-type inequalities}, Nonlinear
+Anal. \textbf{8} (1984), 1255--1270.
+\href{https://doi.org/10.1016/0362-546X(84)90014-2}{doi:10.1016/0362-546X(84)90014-2}. \nv{b}
+
+\bibitem{Par10} E.~Parini, \emph{The second eigenvalue of the $p$-Laplacian as
+$p$ goes to $1$}, Int. J. Differ. Equ. \textbf{2010}, Art.~ID 984671.
+\href{https://doi.org/10.1155/2010/984671}{doi:10.1155/2010/984671}. \nv{a}
+
+\bibitem{Par11} E.~Parini, \emph{Continuity of the variational eigenvalues of
+the $p$-Laplacian with respect to $p$}, Bull. Aust. Math. Soc. \textbf{83}
+(2011), 376--381.
+\href{https://doi.org/10.1017/S000497271100205X}{doi:10.1017/S000497271100205X}. \nv{a}
+
+\bibitem{Per03} K.~Perera, \emph{Nontrivial critical groups in $p$-Laplacian
+problems via the Yang index}, Topol. Methods Nonlinear Anal. \textbf{21}
+(2003), 301--310.
+\href{https://doi.org/10.12775/TMNA.2003.018}{doi:10.12775/TMNA.2003.018}. \nv{a}
+
+\bibitem{PAO10} K.~Perera, R.~P.~Agarwal, D.~O'Regan, \emph{Morse Theoretic
+Aspects of $p$-Laplacian Type Operators}, Math. Surveys Monogr. \textbf{161},
+Amer. Math. Soc., 2010.
+\href{https://doi.org/10.1090/surv/161}{doi:10.1090/surv/161}. \nv{a}
+
+\bibitem{Ple56} Å.~Pleijel, \emph{Remarks on Courant's nodal line theorem},
+Comm. Pure Appl. Math. \textbf{9} (1956), 543--550.
+\href{https://doi.org/10.1002/cpa.3160090324}{doi:10.1002/cpa.3160090324}. \nv{a}
+
+\bibitem{Rab86} P.~H.~Rabinowitz, \emph{Minimax Methods in Critical Point
+Theory with Applications to Differential Equations}, CBMS Reg. Conf. Ser.
+Math. \textbf{65}, Amer. Math. Soc., 1986.
+\href{https://doi.org/10.1090/cbms/065}{doi:10.1090/cbms/065}. \nv{b}
+
+\bibitem{Ray77} J.~W.~Strutt (Lord Rayleigh), \emph{The Theory of Sound},
+Macmillan, London, 1877--1878 (reprinted by Cambridge Univ. Press, 2011, two
+volumes:
+\href{https://doi.org/10.1017/CBO9781139058087}{doi:10.1017/CBO9781139058087},
+\href{https://doi.org/10.1017/CBO9781139058094}{doi:10.1017/CBO9781139058094}). \nv{b}
+
+\bibitem{Szu88} A.~Szulkin, \emph{Ljusternik--Schnirelmann theory on
+$C^1$-manifolds}, Ann. Inst. H. Poincaré Anal. Non Linéaire \textbf{5}
+(1988), 119--139.
+\href{https://doi.org/10.1016/S0294-1449(16)30348-1}{doi:10.1016/S0294-1449(16)30348-1}. \nv{a}
+
+\bibitem{Tol84} P.~Tolksdorf, \emph{Regularity for a more general class of
+quasilinear elliptic equations}, J. Differential Equations \textbf{51} (1984),
+126--150.
+\href{https://doi.org/10.1016/0022-0396(84)90105-0}{doi:10.1016/0022-0396(84)90105-0}. \nv{a}
+
+\bibitem{TH18} F.~Tudisco, M.~Hein, \emph{A nodal domain theorem and a
+higher-order Cheeger inequality for the graph $p$-Laplacian}, J. Spectr.
+Theory \textbf{8} (2018), 883--908.
+\href{https://doi.org/10.4171/JST/216}{doi:10.4171/JST/216}. \nv{a}
+
+\bibitem{Wal98} W.~Walter, \emph{Sturm--Liouville theory for the radial
+$\Delta_p$-operator}, Math. Z. \textbf{227} (1998), 175--185.
+\href{https://doi.org/10.1007/PL00004362}{doi:10.1007/PL00004362}. \nv{b}
+
+\bibitem{Wey12} H.~Weyl, \emph{Das asymptotische Verteilungsgesetz der
+Eigenwerte linearer partieller Differentialgleichungen (mit einer Anwendung
+auf die Theorie der Hohlraumstrahlung)}, Math. Ann. \textbf{71} (1912),
+441--479.
+\href{https://doi.org/10.1007/BF01456804}{doi:10.1007/BF01456804}. \nv{b}
+
+\bibitem{Zha25} D.~Zhang, \emph{Homological eigenvalues of graph
+$p$-Laplacians}, J. Topol. Anal. \textbf{17} (2025), 555--606.
+\href{https://doi.org/10.1142/S1793525323500346}{doi:10.1142/S1793525323500346};
+arXiv:2110.06054. \nv{a}
+
+\end{thebibliography}
+
+% The addresses of the authors are printed here, so that the appendix
+% below, which is to be removed before submission, comes after them.
+\makeatletter
+\enddoc@text
+\let\enddoc@text\relax
+\makeatother
+
+%=====================================================================
+\appendix
+\clearpage
+\section{Verification status of the citations (to be removed before submission)}\label{sec:verif}
+%=====================================================================
+
+This appendix concerns the citations of Section~\ref{sec:intro}. It records
+which bibliographic data and which attributions were checked, and which are
+written from memory; the corresponding marks in the text and in the
+bibliography are printed while \texttt{\char`\\showveriftrue} is set
+in the preamble.
+
+\subsection{Method and levels}
+The bibliographic data (authors, title, journal, year, volume, pages, DOI)
+were checked against \texttt{api.crossref.org} and against
+\texttt{arxiv.org} (abstract and, in eleven cases, the text of the
+preprint). The content attributed to each work was checked, when possible,
+against a source which was read: the abstract in Crossref or arXiv, the text
+of an arXiv preprint which describes it, or the reports of the
+bibliographic review of the repository which mark it as read. Levels:
+\begin{description}[leftmargin=2.2em,labelindent=0em]
+\item[{[a]}] bibliographic data verified and content confirmed by a source
+which was read;
+\item[{[b]}] bibliographic data verified; the content attributed to the work
+is written from memory;
+\item[{[c]}] bibliographic data not verified (no record was found).
+\end{description}
+The mark \ind{} indicates that the bibliographic data are not in Crossref
+and were checked only against the reference lists of arXiv preprints which
+were read (agreement between at least one list and memory); it must be taken
+as a weaker verification. The arXiv preprints whose text was consulted are
+\cite{Bob26a,Bob26b,Maz25,BG25,ABP18,BD17,ADS16,DPT23,Zha25,HL26,BBP26}
+(introduction and bibliography; of \cite{Bob26a}, everything except the
+proofs of its Section~2). The level [a] of \cite{Lin93,DM15,BL16,CDV18} and
+the details of \cite{BR08,DT10,Hor11} rest on the reports of the repository,
+not on a reading of the originals by the authors of the review.
+
+\smallskip\noindent\textbf{Totals.} The bibliography has $104$ entries. The
+$98$ entries of the historical part are graded: $57$ of level [a] (five
+with \ind), $36$ of level [b] (five with \ind) and $5$ of level [c]. The
+remaining six, \cite{DS04,GM14,Joh17,Lie91,Mer26a,Mer26b}, are cited only in
+connection with the new results; they are taken with the data they have in
+the files of the repository, were not part of this verification, and are
+marked \textbf{[--]}.
+
+\subsection{Pending verification}\label{ss:pendiente}
+{\small
+
+\noindent\textbf{Level [c]: references not found.}
+\begin{itemize}[leftmargin=*]
+\item \cite{Cou23} (Courant 1923): no record in Crossref; journal, year and
+pages from memory. The nodal theorem is in \cite{CH24}.
+\item \cite{Elb81} (Elbert) and \cite{Lin95} (Lindqvist, ``sine and
+cosine''): no record; data from memory. Crossref does have another work of
+Elbert on the subject (Acta Math. Hungar. 49 (1987), 487--508), which is not
+the one cited.
+\item \cite{GAP88} (Garc\'ia Azorero--Peral, C.~R. Acad. Sci. 1988): no
+record; data from memory. The growth bounds are confirmed for \cite{Fri89}
+by the description in \cite{Maz25}.
+\item \cite{CDG04} (Čepička--Dr\'abek--Girg, list of open problems): no
+record. Crossref only returns another work of the same authors from 2004
+(Contemp. Math. 357, 111--139, ``Quasilinear boundary value problems:
+existence and multiplicity results''). Title, journal and pages have to be
+confirmed, and also that the list includes (P).
+\end{itemize}
+
+\noindent\textbf{Level [b]: content from memory.} In addition to what is
+marked in the text:
+\begin{itemize}[leftmargin=*]
+\item \emph{Attribution of \eqref{eq:l2}.} The paper \cite{AT96} could not
+be read (the reports of the repository say the same). The sources which were
+read do not agree on the citation: \cite{ABP18} refers to \cite{Ana87};
+\cite{BBP26} refers to \cite{JL05} (Theorem~3.4); \cite{BG25} cites
+\cite{AT96,CdFG99,BF13} for the variational characterizations of
+$\lambda_2$; \cite{Bob26b} says that \cite{AT96} contains a weaker version
+of the nodal bound of \cite{DR02}. The fact itself is beyond doubt; what is
+missing is the original statement.
+\item \emph{The sixties and seventies}
+(\cite{Bro65,Cof69,Ama72,FN72,Rab86}, \cite{LS34,Kra64}): the bibliographic
+data are verified (those of \cite{LS34,Kra64}, through reviews recorded in
+Crossref), but what exactly each of them proves was not checked. Of
+\cite{Bro65}, Crossref only gives the first page.
+\item \emph{Linear classics} (\cite{Ray77,Fis05,Cou20,Wey12}): standard
+attributions, not checked against the originals. Of \cite{Ray77} and
+\cite{Che70}, Crossref records reprints.
+\item \emph{First eigenvalue}: the regularity hypothesis in \cite{Ana87} and
+the content of \cite{Bar88,Bha89,DS87,AH98}.
+\item \emph{Dimension one and radial}: who introduces $\sin_p$ and who
+describes the spectrum (\cite{Ota84,dPEM89}); the content of \cite{Wal98};
+that it is not known whether the radial eigenvalues $\murad_k$ are LS.
+\item \emph{Fučík}: \cite{Fuc76,Dan77,Dra92} and the precise content of
+\cite{CdFG99,CdFG00}.
+\item \emph{Surveys}: that \cite{Lin19,Lin08,Le06,Dra07,PAO10} state (P) as
+an open problem; the content of \cite{FBP03,Hua97,BR07}.
+\end{itemize}
+
+\noindent\textbf{Discrepancies in the bibliographic data.}
+\begin{itemize}[leftmargin=*]
+\item \cite{GAP87}: Crossref (and the bibliography of \cite{Bob26a}) gives
+pages 126--202; the bibliographies of \cite{Bob26b,ABP18,Maz25,BBP26} give
+1389--1430, which is the usual one and the one we use.
+\item \cite{ABP18}: Crossref gives volume 49(2); arXiv and the bibliography
+of \cite{Bob26b} give 51(2) (2018), 565--582, which is what we use.
+\item \cite{Per03}: Crossref gives only the first page 301; \cite{Bob26b}
+gives 301--310 and the notes of the repository 301--309.
+\item \cite{Che70}: the usual pagination of the original is 195--199;
+Crossref records 195--200 for the 2015 reprint.
+\item \cite{Fri89}: the title recorded in Crossref says ``Asymptotic
+behaviour'' (and, by a typographical error, ``$\varphi$-laplacian''); the
+notes of the repository and \fte{A} write ``behavior''.
+\item \cite{Ana88}: it is known only through the bibliography of
+\cite{Bob26a}, which does not indicate the university.
+\end{itemize}
+
+\noindent\textbf{Not included.} P.~A.~Binding, ``Exploding eigenvalues
+involving the $p$-Laplacian'', RIMS K\^oky\^uroku 1850 (2013), quoted in the
+notes of the repository, has no record in Crossref or arXiv and is not cited
+here.
+\par}
+
+\subsection{Points on which the source files of this paper disagree}\label{ss:discrep}
+This paper was assembled from two working documents of the repository
+(\repo{trabajo_en_curso/redaccion/historia.tex}, for
+Section~\ref{sec:intro}, and
+\repo{trabajo_en_curso/redaccion/resultados.tex}, for
+Sections~\ref{sec:prelim}--\ref{sec:local}), with the English statements of
+\fte{A} and \fte{B} and the current state of \fte{P4}; here
+\fte{A}~=~\repo{articulo.tex}, \fte{N}~=~\repo{autovalores_p_laplaciano.tex},
+\fte{B}~=~\repo{trabajo_en_curso/borrador_conjetura_local.tex} and
+\fte{P4}~=~\repo{trabajo_en_curso/demostracion_p4/NOTAS.md}. Where they
+disagree, the weaker claim was written and the place was marked.
+{\small
+\begin{itemize}[leftmargin=*]
+\item \emph{Status of \cite{Bob26a}.} ``Accepted in Algebra i Analiz''
+(history file; ``to appear'' in \fte{A} and \fte{B}) against ``preprint''
+(results file: the automatic referee could not verify the acceptance). It is
+cited as a preprint; see Section~\ref{ss:bobkov}.
+\item \emph{Unique continuation for the $p$-Laplacian.} ``Not known, not
+even for the second eigenfunction'' (history file, after \cite{Bob26b})
+against ``open if $n\ge3$ \cite{GM14}; in the plane only recent qualitative
+results, not refereed \cite{Mer26a,Mer26b}'' (results file) and ``proved in
+the plane only very recently'' (\fte{B}). Both formulations are kept, each
+in its place, with a mark; see Section~\ref{ss:otros} and the status note of
+Theorem~\ref{thm:cond}.
+\item \emph{The disk} (Remark~\ref{rem:disk}). \fte{N} states that the first
+order does not separate the LS eigenvalues from the sector eigenvalue under
+an unproved uniform gradient bound in sectors; \fte{A} states it without
+that proviso. The conditional form is kept.
+\item \emph{The equivalence at $p=4$} (Theorem~\ref{thm:p4} and the note
+after it). \fte{P4} and the results file say that $\mu_{31}$ is
+non-LS ``if and only if'' $\lambda_4(4;R)>\mu_{31}$; only the implication
+from right to left follows from the certified inequalities, and only that is
+stated.
+\item \emph{Numerical values at $p=4$.} Where the results file is older than
+\fte{P4}, the values of \fte{P4} are used: best numerical upper bound for
+$\lambda_3(4;R)$ $\approx928.4$ (the results file has $940.1$, which is the
+value for the smaller basis); $\mu_{12}\approx1225$ (also $1224.7$ and
+$1226$ in the notes); $\lambda_4(4;R)\approx1212$--$1225$ (also
+$1212$--$1220$, which is the value of the constrained numerical minimum
+shown in Table~\ref{tab:p4}); threshold $13.83K$ (also $13.84K$).
+\end{itemize}
+\par}
+
+\end{document}
