@@ -315,6 +315,99 @@ lateral de ancho ≈ 0.72. Para cerrar (III) hay dos configuraciones posibles:
 3. Elegir otras piezas u otras aplicaciones impares `W_0^{1,4} → R³` cuyo
    conjunto de ceros sea más manejable.
 
+### Faber–Krahn en el cilindro: reformulación de una fase y tests (20/12/2026, tarde)
+
+Todo lo de esta subsección es exploración: un lema nuevo con demostración de
+pocas líneas (no revisada por nadie) y numérica en punto flotante.
+
+**Lema (bisección de medidas).** Sean `m_1, …, m_{k−1}` medidas finitas en `Ω`,
+absolutamente continuas respecto de Lebesgue. Entonces
+
+    λ_k(p; Ω) ≥ Ψ := inf { λ_1(p; D) : D ⊂ Ω,  m_j(D) ≤ m_j(Ω)/2  para todo j }.
+
+*Dem.* Sea `A` simétrico compacto de género `≥ k` y `T_ε(s) = max(−1, min(1, s/ε))`.
+La aplicación impar continua `u ↦ (∫ T_ε(u) dm_j)_j ∈ R^{k−1}` se anula en algún
+`u_ε ∈ A`. Con `ε → 0` y compacidad, `u_ε → u ∈ A` y
+`|m_j{u>0} − m_j{u<0}| ≤ m_j{u=0}`, o sea `m_j{u>0} ≤ m_j(Ω)/2` y lo mismo para
+`{u<0}`. Como `R(u) ≥ min(R(u_+), R(u_−))`, queda `sup_A R ≥ Ψ`. ∎
+
+Con `k = 2` y `m` = Lebesgue es la demostración de Hong–Krahn–Szegő. Frente al
+bracketing balanceado tiene tres ventajas: el problema que queda es de **una
+fase** (un Faber–Krahn con restricciones de área), no hay cortes Neumann (`D`
+es un abierto del rectángulo entero con Dirichlet en todo su borde) y las
+medidas son libres. Si las `m_j` dependen sólo de `x`, la simetrización de
+Steiner en `y` reduce a tubos `T_a = {|y − 1/2| < a(x)/2}` con
+`∫ a ω_j ≤ ½ ∫ ω_j`. No encontré este lema en la bibliografía (dos búsquedas
+rápidas, no exhaustivas).
+
+**Bibliografía sobre Faber–Krahn en el cilindro plano.** No apareció ningún
+resultado que diga qué dominio minimiza `λ_1` a área fija en el cilindro. Lo
+que hay: la cota por perfil isoperimétrico (la misma que usamos; un artículo
+de 2023 sobre dominios en cadena, arXiv:2305.16452, la usa y aclara que
+"probablemente no es óptima"), y los dominios extremales periódicos de
+Schlenk–Sicbaldi que bifurcan de la banda recta (arXiv:1101.3988). Esto último
+ya avisa que la banda deja de ser mínimo local cuando el período es largo.
+
+**Test numérico** (`exploracion_III/tubo.py`: P1 en malla ajustada al tubo,
+optimización conjunta en `u` y en el perfil `a`; cada valor es una cota
+superior de `λ_1` de un tubo admisible). Validación: rectángulo `(a/3) × 1`
+13.86K (referencia 13.83K), banda 16.004K, semidisco 14.98K (exacto 14.94K).
+
+*Franja Neumann `(0,s) × (0,1)`, área `≤ s/2`* (`tubo_franja.py`):
+
+| `s` | ínfimo numérico | forma | semidisco de área `s/2` |
+|---|---|---|---|
+| 0.25 | 16.00K | banda plana | no cabe |
+| 0.30 | 16.00K | banda plana | no cabe |
+| 0.33 | 16.00K | banda plana | 18.21K |
+| 0.3643 | 14.77K | banda ondulada, `a` de 0.62 a 0.30 | 14.94K |
+| 0.40 | 12.46K | semidisco (deformado) | 12.40K |
+| 0.45 | 9.87K | semidisco (deformado) | 9.80K |
+
+Conclusiones: (1) la conjetura "el mínimo es `min(disco, banda)`" es **falsa**
+en `s = 0.3643`: gana una banda ondulada, aunque por poco (1 %); (2) la banda
+plana es punto crítico y deja de ser mínimo entre `s = 0.33` y `0.36`, así que
+el problema es genuinamente no convexo y no puede haber un certificado dual
+único (intenté la variable `ℓ(x,t) = |{y : u(x,y) > t}|`, en la que masa y
+restricciones son lineales: la energía es convexa sólo entre funciones con el
+mismo máximo por columna `T(x) = u(x, 1/2)`); (3) con la configuración de
+cinco piezas el margen sobre el umbral 13.83K es 6.8 %.
+
+*Rectángulo entero, tres franjas iguales que cubren `(e, a − e)`*
+(`tubo_global.py`, malla gruesa, sesgo `≈ +0.5 %`):
+
+| `e` | `s` | `Ψ/K ≤` | forma que gana |
+|---|---|---|---|
+| 0.15 | 0.444 | 10.22 | disco a caballo de dos franjas |
+| 0.20 | 0.411 | 11.95 | ídem |
+| 0.24 | 0.384 | 13.65 | ídem |
+| 0.2721 (`a/6`) | 0.363 | 15.07 | banda ondulada |
+| 0.30 | 0.344 | 14.67 | borde lleno con cola que se afina |
+| 0.33 | 0.324 | 13.28 | ídem |
+| 0.36 | 0.304 | 12.03 | ídem |
+| 0.39 | 0.284 | 10.94 | ídem |
+
+El umbral es 13.83K y el tope es `μ_12 = 16.77K` (la media banda siempre es
+admisible). El mejor diseño de esta familia es `e ≈ a/6`, con margen `≈ 9 %`;
+la ventana de diseños que sirven es angosta (`e` entre 0.25 y 0.32
+aproximadamente). Quedan sin probar franjas desiguales, huecos sin peso entre
+franjas y densidades no uniformes.
+
+**Modelo 1D con término cruzado** (`modelo1d.py`, cota inferior, sin
+certificar): en la franja Neumann de una fase da 15.84K (`s = 0.2`) y 14.69K
+(`s = 0.25`), prácticamente los mismos valores que en la versión de dos
+fases. Sigue perdiendo cerca de 20 % en `s ≥ 0.3`, y en rectángulos pierde
+5 %: no alcanza. Lo que el modelo ignora es el costo de cambiar la forma de la
+sección (el término con `a'`); una reducción con un segundo momento
+(`∫ y² u⁴ dy`) lo recuperaría en parte, a costa de un problema 1D con dos
+funciones de estado.
+
+**Estado.** El lema que falta se reformula así: *todo abierto `D` del
+rectángulo con `|D ∩ S_j| ≤ |S_j|/2` (`j = 1, 2, 3`) tiene
+`λ_1(4; D) > μ_31`*, con valor numérico del ínfimo `≈ 15.0K` contra 13.83K.
+Sigue sin haber un método riguroso: el perfil isoperimétrico y el rebanado
+pierden 20–30 %, y el problema no es convexo.
+
 ## Cómo reproducir
 
 ```bash
@@ -328,3 +421,10 @@ python3 certificado_II.py 1907/200
 Solo usan la biblioteca estándar (salvo una evaluación flotante informativa
 en `certificado_I.py`, que usa numpy). `prueba_exacto.py` y
 `prueba_certifica.py` comparan la aritmética exacta con cuadratura flotante.
+
+Para los tests de una fase (requieren `pip install jax`):
+
+    cd exploracion_III
+    python3 tubo_franja.py 0.3643      # franja Neumann, un ancho
+    python3 tubo_global.py 0.2721 0.30 # rectángulo entero, anchos de borde e
+    python3 modelo1d.py                # modelo 1D (lento)
