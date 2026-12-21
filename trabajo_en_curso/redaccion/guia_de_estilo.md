@@ -11,18 +11,21 @@ cierres de tres artículos de J. Fernández Bonder:
 
 Los artículos no están en el repo.
 
-## 0. Una advertencia sobre [LS-m]
+## 0. Preferencias explícitas del autor (21/12/2026)
 
-La introducción de [LS-m] tiene un registro muy distinto del de los otros dos.
-Usa frases como "stand as some of the most extensively investigated
-challenges", "have garnered considerable attention", "This contribution marks
-a significant advancement", "readers can refer to". Abundan los adjetivos
-valorativos y los párrafos de motivación general. [FBP] y [QE] son sobrios y
-directos. **Tomo como referencia [FBP] y [QE]**, y de [LS-m] sólo lo que
-coincide con ellos: la estructura "Introduction and main results", el
-enunciado informal del teorema principal en la introducción y la frase "For a
-precise and detailed statement … refer to Theorem X in Section Y". Si la voz
-que querés es la de [LS-m], avisame y lo cambio.
+Estas preferencias tienen prioridad sobre todo lo demás de esta guía.
+
+- **Prosa ante todo.** Pocas subsecciones: sólo donde el lector realmente
+  necesita un corte. Nada de `\subsubsection*` sueltos.
+- **Sin tablas**, salvo que sean estrictamente necesarias. Los números van
+  dentro del texto.
+- **Estilo directo y sincero.** Se dice lo que se sabe y lo que no, sin rodeos
+  y sin exagerar.
+- **Algo de ornamentación no molesta.** El registro de [LS-m], más nuevo y más
+  elaborado, fue una elección y es aceptable en dosis moderadas. Lo que no va
+  es la venta vacía.
+- **Terminología: "LS eigenvalues"**, por ser más preciso. Se justifica una
+  vez, en una frase: "variational" es ambiguo.
 
 ## 1. Arquitectura
 
@@ -196,6 +199,6 @@ Section 2.
 In this paper we study the question in both directions. ...
 ```
 
-**Aviso sobre la muestra.** Las claves de cita `Wal98`, `FBP99` y `BR01` son
+**Aviso sobre la muestra.** Dos afirmaciones de la muestra son incorrectas. El caso radial no está resuelto: no se sabe si los autovalores radiales son LS. Y el caso periódico da no LS sólo con potencial o peso pequeño. El texto del paper ya está corregido. Las claves de cita `Wal98`, `FBP99` y `BR01` son
 ilustrativas y hay que cambiarlas por las del `.bib` del esqueleto. La
 caracterización del caso radial también hay que verificarla.

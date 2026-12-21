@@ -13,7 +13,7 @@
 
 % =====================================================================
 % SKELETON OF THE PAPER.  All the statements are in place; the proofs are
-% still to be inserted in the part "Proofs" (Sections 8-11), where every
+% still to be inserted in the part "Proofs" (Sections 9-12), where every
 % placeholder says where the material currently lives in the repository.
 %
 % Three kinds of editorial marks are printed.  ALL OF THEM MUST BE REMOVED
@@ -110,30 +110,26 @@
 \begin{document}
 
 \begin{abstract}
-The Ljusternik--Schnirelmann (LS) minimax scheme produces a sequence of
-eigenvalues of the Dirichlet $p$-Laplacian, and whether this sequence is the
-whole spectrum was an open question until 2026, when Bobkov showed that for
-$p>2$ close to $2$, in planar rectangles close to the square (depending on
-$p$), one of two explicit eigenvalues is not LS. We first review the
-eigenvalue problem, from the linear theory to Bobkov's theorem. Then we study
-the question on both sides. In the negative direction, a first-order analysis
-at $p=2$ of the lowest and of the highest LS eigenvalue emanating from an
-eigenvalue of the Laplacian in a box gives \emph{identified} non-LS
-eigenvalues in two \emph{fixed} rectangles for every $p\ne2$ close to $2$,
-and in boxes of every dimension $n\ge2$; the hypotheses are verified by
-enclosing twelve explicit integrals with interval arithmetic. In the positive
-direction, in a box and below any level $\Lambda$ up to which the eigenvalues
-of the Laplacian are simple, for $p$ close to $2$ every eigenvalue of the
-$p$-Laplacian is an LS eigenvalue, it is simple, and its eigenfunctions have
-the nodal set of an eigenfunction of the Laplacian; in general domains we
-obtain the same conclusion under a non-degeneracy hypothesis on one
-eigenfunction per cluster, which is open. Away from $p=2$ we describe a
-program and a first computer-assisted step at $p=4$: in the rectangle
-$(0,\sqrt{8/3})\times(0,1)$ the third LS eigenvalue lies strictly below a
-reflection eigenvalue, which reduces the existence of a non-LS eigenvalue
-near $p=4$ to a lower bound for the fourth LS eigenvalue, left as a
-conjecture. We also discuss domains with a reflection symmetry, which of
-these phenomena are genuinely local in $p$, and open problems.
+In this work we study the Dirichlet eigenvalue problem for the
+$p$-Laplacian and the question of whether every eigenvalue is a
+Ljusternik--Schnirelmann (LS) eigenvalue, recently answered in the negative
+by Bobkov in planar rectangles close to the square, for $p>2$ close to $2$.
+We show that for every $p\neq2$ close to $2$ there are identified non-LS
+eigenvalues in two fixed rectangles and in boxes of every dimension
+$n\ge2$; the only computer-assisted step is the validation of some
+inequalities between twelve explicit integrals. On the other hand, below
+any level $\Lambda$ up to which the eigenvalues of the Laplacian are simple,
+for $p$ close to $2$ (depending on $\Lambda$) the part of the spectrum of
+the $p$-Laplacian below $\Lambda$ is finite and consists of simple LS
+eigenvalues; to our knowledge, this is the first
+discreteness result in dimension $n\ge2$ beyond the first two eigenvalues.
+We prove this in boxes of every
+dimension\stag{\SDraft}, and in more general domains under a
+non-degeneracy hypothesis which remains open. Away from $p=2$ we take a
+first computer-assisted step at $p=4$\stag{\SCert}, which reduces the
+existence of a non-LS eigenvalue in a fixed rectangle to a lower bound for
+the fourth LS eigenvalue that we leave as a conjecture. We also give a brief
+account of the history of the problem.
 \end{abstract}
 
 \maketitle
@@ -168,7 +164,7 @@ a finite verification done in exact rational arithmetic'' by the scripts of
 heuristic, a program or an opinion.
 \end{itemize}
 Results of other authors carry no status note: they are attributed. The
-abstract and Section~\ref{ss:contrib} describe the results in the form
+abstract and the Introduction describe the results in the form
 intended for the paper; they do not change the status of any statement. In
 particular, the results of Section~\ref{sec:pos} and Lemma~\ref{lem:brack}
 are so far proved only in a draft which no person has checked,
@@ -202,450 +198,420 @@ preamble (\texttt{\char`\\showstatusfalse},
 \section{Introduction}\label{sec:intro}
 %=====================================================================
 
-\subsection{The linear problem}\label{ss:lineal}
-The starting point is the problem of the vibrating membrane,
-\begin{equation}\label{eq:lap}
--\Delta u=\mu u\quad\text{in }\Omega,\qquad u=0\quad\text{on }\partial\Omega,
+In this work we study the eigenvalue problem for the $p$-Laplace operator
+with Dirichlet boundary conditions,
+\begin{equation}\label{eq:P}
+-\Delta_pu:=-\operatorname{div}\big(|\nabla u|^{p-2}\nabla u\big)=\lambda|u|^{p-2}u\quad\text{in }\Omega,
+\qquad u=0\quad\text{on }\partial\Omega,
 \end{equation}
-with $\Omega\subset\R^n$ open and bounded. The numbers $\mu$ for which there
-is a nontrivial solution are the squares of the eigenfrequencies, and
-Rayleigh~\cite{Ray77} studied them as stationary values of the quotient which
-now bears his name\unverified{(b)},
+where $\Omega\subset\R^n$ is a bounded open set and $1<p<\infty$. The
+problem is understood in the weak sense: $\lambda\in\R$ is an
+\emph{eigenvalue} if there is $u\in W^{1,p}_0(\Omega)\setminus\{0\}$ with
+$\int_\Omega|\nabla u|^{p-2}\nabla u\cdot\nabla\varphi=\lambda\int_\Omega|u|^{p-2}u\varphi$
+for all $\varphi\in W^{1,p}_0(\Omega)$. We write $\sigma_p(\Omega)$ for the
+set of eigenvalues. The operator is not linear, but both sides of
+\eqref{eq:P} have the same homogeneity, so the eigenvalues are exactly the
+critical values of the Rayleigh quotient
 \[
-R_2(u)=\frac{\int_\Omega|\nabla u|^2}{\int_\Omega u^2}.
+R_p(u)=R_p(u;\Omega)=\frac{\int_\Omega|\nabla u|^p}{\int_\Omega|u|^p},\qquad u\in W^{1,p}_0(\Omega)\setminus\{0\}.
 \]
-The spectral theory of compact self-adjoint operators gives a sequence
-$0<\mu_1\le\mu_2\le\cdots\to\infty$ and an orthonormal basis of
-eigenfunctions (see~\cite{CH24}). Three classical results on this sequence
-are the terms of comparison for everything that follows.
 
-\begin{itemize}[leftmargin=*]
-\item \emph{The minimax principle.} Fischer formulated it for quadratic
-forms~\cite{Fis05} and Courant carried it over to the problems of
-mathematical physics~\cite{Cou20}\unverified{(b)}:
+The history of~\eqref{eq:P} starts with the linear case $p=2$, the
+problem of the vibrating membrane,
+\begin{equation}\label{eq:lap}
+-\Delta u=\mu u\quad\text{in }\Omega,\qquad u=0\quad\text{on }\partial\Omega.
+\end{equation}
+The numbers $\mu$ for which there is a nontrivial solution are the squares
+of the eigenfrequencies, and Rayleigh~\cite{Ray77} studied them as
+stationary values of the quotient which now bears his
+name\unverified{(b)}, $R_2(u)=\int_\Omega|\nabla u|^2/\int_\Omega u^2$. The
+spectral theory of compact self-adjoint operators gives a sequence
+$0<\mu_1\le\mu_2\le\cdots\to\infty$ and an orthonormal basis of
+eigenfunctions. See~\cite{CH24}. Three classical results on this sequence
+are the terms of comparison for everything that follows. The first is the
+minimax principle, formulated by Fischer for quadratic forms~\cite{Fis05}
+and carried over by Courant to the problems of mathematical
+physics~\cite{Cou20}\unverified{(b)}:
 \begin{equation}\label{eq:CF}
 \mu_k=\min_{\substack{X\subset W^{1,2}_0(\Omega)\\ \dim X=k}}\ \max_{u\in X\setminus\{0\}}R_2(u).
 \end{equation}
-Formula~\eqref{eq:CF} describes the \emph{whole} spectrum, with
-multiplicities.
-\item \emph{Weyl's law}~\cite{Wey12}\unverified{(b)}: if $N(\mu)$ is the
-number of eigenvalues smaller than $\mu$ and $\omega_n$ is the volume of the
-unit ball,
+Observe that~\eqref{eq:CF} describes the \emph{whole} spectrum, with
+multiplicities. The second is Weyl's law~\cite{Wey12}\unverified{(b)}: if
+$N(\mu)$ is the number of eigenvalues smaller than $\mu$ and $\omega_n$ is
+the volume of the unit ball,
 \[
 N(\mu)\sim\frac{\omega_n|\Omega|}{(2\pi)^n}\,\mu^{n/2}\quad(\mu\to\infty),
 \qquad\text{that is,}\qquad
 \mu_k\sim\frac{(2\pi)^2}{\omega_n^{2/n}}\Big(\frac{k}{|\Omega|}\Big)^{2/n}.
 \]
-\item \emph{Courant's nodal theorem}~\cite{Cou23,CH24}\unverified{(b)}: an
+The third is Courant's nodal theorem~\cite{Cou23,CH24}\unverified{(b)}: an
 eigenfunction of $\mu_k$ has at most $k$ nodal domains. Pleijel showed in
-the plane that the bound is not asymptotically sharp:
+the plane that the bound is not asymptotically sharp,
 $\limsup_k\nu(\varphi_k)/k<1$, where $\nu$ is the number of nodal
-domains~\cite{Ple56}; B\'erard and Meyer extended this to every dimension
-(see~\cite{Bob26b}).
-\end{itemize}
+domains~\cite{Ple56}, and B\'erard and Meyer extended this to every
+dimension. See~\cite{Bob26b}.
 
-\subsection{From the Laplacian to the \texorpdfstring{$p$}{p}-Laplacian: the LS sequence}\label{ss:LS}
-For $1<p<\infty$, replacing the quadratic energy by $\int|\nabla u|^p$ one
-is led to
-\begin{equation}\label{eq:P}
--\Delta_pu:=-\operatorname{div}\big(|\nabla u|^{p-2}\nabla u\big)=\lambda|u|^{p-2}u\quad\text{in }\Omega,
-\qquad u=0\quad\text{on }\partial\Omega,
-\end{equation}
-understood in the weak sense in $W^{1,p}_0(\Omega)$: $\lambda\in\R$ is an
-\emph{eigenvalue} if there is $u\in W^{1,p}_0(\Omega)\setminus\{0\}$ with
-$\int_\Omega|\nabla u|^{p-2}\nabla u\cdot\nabla\varphi=\lambda\int_\Omega|u|^{p-2}u\varphi$
-for all $\varphi\in W^{1,p}_0(\Omega)$. The operator is not linear, but both
-sides have the same homogeneity, so that the eigenvalues are the critical
-values of the Rayleigh quotient
-\[
-R_p(u)=R_p(u;\Omega)=\frac{\int_\Omega|\nabla u|^p}{\int_\Omega|u|^p},\qquad u\in W^{1,p}_0(\Omega)\setminus\{0\},
-\]
-or of the energy $\int|\nabla u|^p$ on the unit sphere of $L^p$. We write
-$\sigma_p(\Omega)$ for the set of eigenvalues. Eigenfunctions are bounded and
-of class $C^{1,\alpha}$ in the interior~\cite{DiB83,Tol84}, and up to the
-boundary if the boundary is regular~\cite{Lie88}\unverified{(b)}; in general
-they are not of class $C^2$.
-
-When $p\ne2$ the $k$-dimensional subspaces of~\eqref{eq:CF} do not produce
-critical values~\cite{Bob26a}, and there is no spectral theorem. What
-survives is the symmetry $u\mapsto-u$ of the quotient.
-
-\subsubsection*{The theory of Ljusternik and Schnirelmann}
-Ljusternik and Schnirelmann showed that an even function on a sphere has at
-least as many pairs of critical points as the dimension of the space, and
-that they are obtained by a minimax scheme over families of symmetric sets
-ordered by a topological index~\cite{LS34}. The most used index is the
-\emph{genus} of Krasnosel'ski\u{\i}~\cite{Kra64}: $\gen(A)$ is the least $m$
-such that there is a continuous odd map $A\to\R^m\setminus\{0\}$. In the
-sixties and seventies the theory was extended to functionals on Banach
-spaces and to nonlinear elliptic eigenvalue problems, with the works of
+When $p\ne2$ there is no spectral theorem, and the $k$-dimensional
+subspaces of~\eqref{eq:CF} no longer produce critical values~\cite{Bob26a}.
+What survives is the symmetry $u\mapsto-u$ of the quotient, and this is
+enough for the nonlinear theory. This theory starts with Ljusternik and Schnirelmann, who showed
+that an even function on a sphere has at least as many pairs of critical
+points as the dimension of the space, and that they are obtained by a
+minimax scheme over families of symmetric sets ordered by a topological
+index~\cite{LS34}. The most used index is the \emph{genus} of
+Krasnosel'ski\u{\i}~\cite{Kra64}: $\gen(A)$ is the least $m$ such that there
+is a continuous odd map $A\to\R^m\setminus\{0\}$. In the sixties and
+seventies the theory was extended to functionals on Banach spaces and to
+nonlinear elliptic eigenvalue problems, with the works of
 Browder~\cite{Bro65}, Coffman~\cite{Cof69}, Amann~\cite{Ama72} and Fučík and
 Nečas~\cite{FN72}, and with the monograph of Fučík, Nečas, Souček and
-Souček~\cite{FNSS73}; a much quoted later exposition is that of
+Souček~\cite{FNSS73}. A much quoted later exposition is that of
 Rabinowitz~\cite{Rab86}\unverified{(b): the whole paragraph, including the
 attribution of the contributions among these works, is written from memory}.
 
-For problem~\eqref{eq:P} the construction was established at the end of the
-eighties. Garc\'ia Azorero and Peral~\cite{GAP87} and the thesis of
-Anane~\cite{Ana88} are the usual references for the existence of the
-sequence; since the functionals involved are only of class $C^1$ when $p<2$,
-it is convenient to have the theory on manifolds of class $C^1$, which was
-given by Szulkin~\cite{Szu88} with an application precisely to this problem.
-If $\Sigma_k$ is the family of the compact symmetric sets
-$A\subset W^{1,p}_0(\Omega)\setminus\{0\}$ with $\gen(A)\ge k$, one defines
+For problem~\eqref{eq:P} the construction was established at the end of
+the eighties. If $\Sigma_k$ is the family of the compact
+symmetric sets $A\subset W^{1,p}_0(\Omega)\setminus\{0\}$ whose
+genus $\gen(A)$ is at least $k$, one defines
 \begin{equation}\label{eq:LS}
 \lambda_k(p;\Omega)=\inf_{A\in\Sigma_k}\ \max_{u\in A}R_p(u),\qquad k\in\N .
 \end{equation}
-It is known that each $\lambda_k$ is an eigenvalue, that
-$0<\lambda_1<\lambda_2\le\lambda_3\le\cdots\to\infty$ (for $\Omega$
-connected), and that if $\lambda_k=\dots=\lambda_{k+l}$ then the set of
-normalized eigenfunctions of that level has genus at least
-$l+1$~\cite{GAP87,Ana88,Cue00,Bob26a}. For $p=2$ the
-sequence~\eqref{eq:LS} coincides with~\eqref{eq:CF}~\cite{Cue00,AC00,BPS16},
-that is, $\lambda_k(2;\Omega)=\mu_k$. We call the numbers~\eqref{eq:LS}
-\emph{LS eigenvalues}, and we write $\lambda_k(p)$ when the domain is clear.
-In the literature they are also called ``variational'', an ambiguous term,
-because every eigenvalue is a critical value and some eigenvalues which are
-not LS admit minimax characterizations of their own~\cite{Dra12,Bob26a}.
+Each $\lambda_k$ is an eigenvalue, $0<\lambda_1<\lambda_2\le\lambda_3\le\cdots\to\infty$
+when $\Omega$ is connected, and if $\lambda_k=\dots=\lambda_{k+l}$ then the
+set of normalized eigenfunctions of that level has genus at least $l+1$.
+See \cite{GAP87,Ana88,Cue00,Bob26a}. Garc\'ia Azorero and
+Peral~\cite{GAP87} and the thesis of Anane~\cite{Ana88} are the usual
+references for the existence of the sequence. Since the functionals
+involved are only of class $C^1$ when $p<2$, it is convenient to have the
+theory on manifolds of class $C^1$, and this was done by
+Szulkin~\cite{Szu88}, with an application precisely to this problem. For $p=2$ the sequence~\eqref{eq:LS}
+is the Courant--Fischer sequence~\cite{Cue00,AC00,BPS16}. We call the
+numbers~\eqref{eq:LS} \emph{LS eigenvalues}, and we write $\lambda_k(p)$
+when the domain is clear. Let us remark that we avoid the more common name
+of \emph{variational eigenvalues} on purpose: it is ambiguous, since every
+eigenvalue is a critical value of $R_p$ and some eigenvalues which are not
+LS have minimax characterizations of their own~\cite{Dra12,Bob26a}.
 
-\subsubsection*{General properties of the spectrum}
-The set $\sigma_p(\Omega)$ is closed, it is unbounded above, and its minimum
-is $\lambda_1>0$~\cite{Lin08,BG25}. Beyond this very little is known
-(Section~\ref{ss:pregunta}).
-
-\subsubsection*{Other minimax sequences}
 The genus is not the only possible index. With the cohomological index of
 Fadell and Rabinowitz~\cite{FR77} one obtains another sequence
-$\lambda_k^{P}$, introduced by Perera~\cite{Per03,PAO10}; and Dr\'abek and
+$\lambda_k^{P}$, introduced by Perera~\cite{Per03,PAO10}. Dr\'abek and
 Robinson~\cite{DR99} used only the odd continuous images of spheres
-$S^{k-1}$, which amounts to using the \emph{cogenus}~\cite{Bob26b} and gives
-a sequence $\lambda_k^{DR}$. The three of them are sequences of eigenvalues
-tending to infinity, and
+$S^{k-1}$, which amounts to using the \emph{cogenus}~\cite{Bob26b}, and
+obtained a sequence $\lambda_k^{DR}$. The three of them are sequences of
+eigenvalues tending to infinity, and
 \begin{equation}\label{eq:otras}
-\lambda_k\ \le\ \lambda_k^{P}\ \le\ \lambda_k^{DR}\qquad\text{for every }k
+\lambda_k\ \le\ \lambda_k^{P}\ \le\ \lambda_k^{DR}\qquad\text{for every }k.
 \end{equation}
-\cite{PAO10,Bob26b}. They coincide for $k=1,2$, and for every $k$ if
-$p=2$~\cite{Bob26a,Bob26b}. For $p\ne2$ and $k\ge3$ \emph{it is not known
-whether they coincide}~\cite{BD17,CDV18}.
+See \cite{PAO10,Bob26b}. They coincide for $k=1,2$, and for every $k$ if
+$p=2$~\cite{Bob26a,Bob26b}. For $p\ne2$ and $k\ge3$ it is not known whether
+they coincide~\cite{BD17,CDV18}.
 
-\subsection{The bottom of the spectrum: \texorpdfstring{$\lambda_1$ and $\lambda_2$}{the first two eigenvalues}}\label{ss:bajo}
-The number $\lambda_1(p;\Omega)=\min R_p$ is the analogue of the fundamental
-frequency. If $\Omega$ is connected, $\lambda_1$ is \emph{simple} (the
+From the end of the eighties on, the first eigenvalues were studied
+intensively,
+and several of their properties were proved more than once, with
+different methods. Let us now collect what is known about $\sigma_p(\Omega)$. We refer the
+interested reader to the notes of Lindqvist~\cite{Lin19} and of
+Cuesta~\cite{Cue00} and to the monograph~\cite{PAO10}, among others.
+\begin{itemize}[leftmargin=*]
+\item The set $\sigma_p(\Omega)$ is closed, it is unbounded above, and its
+minimum is $\lambda_1>0$. See~\cite{Lin08,BG25}.
+
+\item Eigenfunctions are bounded and of class $C^{1,\alpha}$ in the
+interior~\cite{DiB83,Tol84}, and up to the boundary if the boundary is
+regular~\cite{Lie88}\unverified{(b)}. In general they are not of class
+$C^2$.
+
+\item If $\Omega$ is connected, $\lambda_1=\min R_p$ is \emph{simple} (the
 eigenfunctions are the multiples of a single one, which does not change
-sign), it is the only eigenvalue with an eigenfunction of constant sign, and
-it is \emph{isolated} in $\sigma_p(\Omega)$. Simplicity and isolation are due
-to Anane~\cite{Ana87}, for regular domains\unverified{(b): exact hypotheses
-on the boundary}, and to Lindqvist~\cite{Lin90,Lin92} for an arbitrary
-bounded domain~\cite{HL26}. There were partial or alternative proofs in the
+sign), it is the only eigenvalue with an eigenfunction of constant sign,
+and it is \emph{isolated} in $\sigma_p(\Omega)$. Simplicity and isolation
+are due to Anane~\cite{Ana87}, for regular domains\unverified{(b): exact
+hypotheses on the boundary}, and to Lindqvist~\cite{Lin90,Lin92} for an
+arbitrary bounded domain. There were partial or alternative proofs in the
 same years, among them those of Barles~\cite{Bar88} and
 Bhattacharya~\cite{Bha89}\unverified{(b)}, and simplicity also follows from
-the inequality of D\'iaz and Sa\'a~\cite{DS87} or from the Picone identity of
-Allegretto and Huang~\cite{AH98}\unverified{(b)}. The shortest proofs
+the inequality of D\'iaz and Sa\'a~\cite{DS87} or from the Picone identity
+of Allegretto and Huang~\cite{AH98}\unverified{(b)}. The shortest proofs
 available are those of Belloni and Kawohl~\cite{BK02} and of Kawohl and
 Lindqvist~\cite{KL06}; the latter also gives that every eigenfunction of an
-eigenvalue larger than $\lambda_1$ changes sign~\cite{ABP18}.
+eigenvalue larger than $\lambda_1$ changes sign. See~\cite{HL26,ABP18}.
 
-Since $\lambda_1$ is isolated and the spectrum is closed,
-$\min\big(\sigma_p(\Omega)\setminus\{\lambda_1\}\big)$ exists. The central
-fact is that this minimum is the second LS eigenvalue:
+\item The second eigenvalue is the second LS eigenvalue: since $\lambda_1$
+is isolated and the spectrum is closed,
+$\min\big(\sigma_p(\Omega)\setminus\{\lambda_1\}\big)$ exists, and
 \begin{equation}\label{eq:l2}
 \sigma_p(\Omega)\cap(\lambda_1,\lambda_2)=\emptyset .
 \end{equation}
-It is attributed to Anane and Tsouli~\cite{AT96}\unverified{(b): we could not
-read the original statement; the attributions in the literature differ, see
-Appendix~\ref{sec:verif}}. In particular
-$\sigma_p(\Omega)\cap(-\infty,\lambda_2]=\{\lambda_1,\lambda_2\}$ consists of
-LS eigenvalues. The second eigenvalue has other variational
-characterizations as well~\cite{BG25}: as a mountain-pass value, in the work
-of Cuesta, de Figueiredo and Gossez on the Fučík spectrum~\cite{CdFG99}
-(Section~\ref{ss:otros})\unverified{(b)}; as the second term of the sequence
-of Dr\'abek and Robinson~\cite{DR99}; and by partitions,
+This is attributed to Anane and Tsouli~\cite{AT96}\unverified{(b): we could
+not read the original statement; the attributions in the literature differ,
+see Appendix~\ref{sec:verif}}. In particular
+$\sigma_p(\Omega)\cap(-\infty,\lambda_2]=\{\lambda_1,\lambda_2\}$ consists
+of LS eigenvalues. The second eigenvalue has other variational
+characterizations as well: as a mountain-pass value, in the work of Cuesta,
+de Figueiredo and Gossez on the Fučík spectrum~\cite{CdFG99}\unverified{(b)};
+as the second term of the sequence of Dr\'abek and Robinson~\cite{DR99};
+and by partitions,
 \[
 \lambda_2(p;\Omega)=\inf\big\{\max\{R_p(u^+),R_p(u^-)\}:\ u\in W^{1,p}_0(\Omega),\ u^\pm\not\equiv0\big\}
 \]
-\cite{BF13,BG25}. Every eigenfunction of $\lambda_2$ has exactly two nodal
-domains~\cite{CdFG00,DR02}.
+\cite{BF13}. Every eigenfunction of $\lambda_2$ has exactly two nodal
+domains~\cite{CdFG00,DR02}. However, it is not known whether $\lambda_2$
+is isolated from above when $p\ne2$ and $n\ge2$. See~\cite{BG25} for these
+characterizations and for this question.
 
-This is where the general knowledge ends. \emph{It is not known whether
-$\lambda_2$ is isolated from above} when $p\ne2$ and
-$n\ge2$~\cite{BG25}.
-
-\subsection{Two solved cases: dimension one and the radial problem}\label{ss:1D}
-In an interval $(0,L)$ the problem
+\item In an interval $(0,L)$ the problem
 $-(|u'|^{p-2}u')'=\lambda|u|^{p-2}u$, $u(0)=u(L)=0$, can be integrated
 explicitly. Let $\sin_p$ be the function defined on $[0,\pi_p/2]$ as the
 inverse of $x\mapsto\int_0^x(1-t^p)^{-1/p}\,dt$, where
-\[
-\pi_p=2\int_0^1\frac{dt}{(1-t^p)^{1/p}}=\frac{2\pi}{p\,\sin(\pi/p)},
-\]
-and extended to $\R$ like the classical sine. Then the eigenvalues are
+$\pi_p=2\int_0^1(1-t^p)^{-1/p}\,dt=2\pi/(p\sin(\pi/p))$, and extended to
+$\R$ like the classical sine. Then the eigenvalues are
 \[
 \lambda_k=(p-1)\Big(\frac{k\pi_p}{L}\Big)^p,\qquad k\in\N,
 \]
 all of them simple, with eigenfunctions $\sin_p(k\pi_px/L)$. These functions
 appear in Elbert~\cite{Elb81}\unverified{(c)} and in \^Otani~\cite{Ota84};
 the spectrum was described by del Pino, Elgueta and
-Man\'asevich~\cite{dPEM89}, and the functions are studied in detail in
-Lindqvist~\cite{Lin95}\unverified{(c)} and in Dr\'abek and
+Man\'asevich~\cite{dPEM89}, and the functions are studied in detail in the
+work of Lindqvist~\cite{Lin95}\unverified{(c)} and in that of Dr\'abek and
 Man\'asevich~\cite{DM99}, who also treat the Neumann and periodic
 conditions\unverified{(b): the formula and the attribution of credits
-between \cite{Ota84,dPEM89} are from memory; \cite{DM99} was checked}.
+between \cite{Ota84,dPEM89} are from memory; \cite{DM99} was checked}. In
+dimension one \emph{every eigenvalue is LS}: every eigenfunction is a
+multiple of a rescaled $\sin_p$, by the uniqueness for the initial value
+problem, each eigenvalue is simple, and the $k$-th eigenfunction has $k$
+nodal domains, which identifies it with the $k$-th level. This is the only
+case with $p\ne2$ in which the whole spectrum is known.
+See~\cite{AC00,Cue00,DR00,Dra12}.
 
-The decisive point is that \emph{in dimension one every eigenvalue is LS}:
-$\sigma_p\big((0,L)\big)=\{\lambda_k(p)\}$~\cite{AC00,Cue00,DR00,Dra12}. The
-reason is the uniqueness for the initial value problem: every eigenfunction
-is a multiple of a rescaled $\sin_p$, each eigenvalue is simple, and the
-$k$-th eigenfunction has $k$ nodal domains, which identifies it with the
-$k$-th level~\cite{Dra12}. This is the only case with $p\ne2$ in which the
-whole spectrum is known.
-
-In a ball $B\subset\R^n$ the radial eigenfunctions solve the ordinary
-differential equation
+\item In a ball $B\subset\R^n$ the radial eigenfunctions solve
 $-(r^{n-1}|u'|^{p-2}u')'=\mu r^{n-1}|u|^{p-2}u$, $u'(0)=0$, $u(1)=0$, and
 the situation is that of the interval: there is a sequence
-$\murad_1(p)<\murad_2(p)<\cdots\to\infty$ of radial eigenvalues, each with
-a radial eigenfunction which is unique up to multiples and has exactly $k$
-nodal domains~\cite{dPM91,BD17,ABP18}; the corresponding Sturm--Liouville
-theory is due to Walter~\cite{Wal98}\unverified{(b)}. Within the class of
-radial functions, then, nothing is left to decide.
+$\murad_1(p)<\murad_2(p)<\cdots\to\infty$ of radial eigenvalues, each with a
+radial eigenfunction which is unique up to multiples and has exactly $k$
+nodal domains~\cite{dPM91,BD17,ABP18}. The corresponding Sturm--Liouville theory is due to
+Walter~\cite{Wal98}\unverified{(b)}. Within the class of radial functions
+nothing is left to decide. But the $\murad_k$ are only a part of the
+spectrum of the ball. The second eigenfunction is not radial: this was
+proved by Parini in the disk for $p$ close to $1$~\cite{Par10}, by Benedikt,
+Dr\'abek and Girg in the disk for every $p$~\cite{BDG12}, and by Anoop,
+Dr\'abek and Sasi in the ball of any dimension~\cite{ADS16}. Moreover,
+$\lambda_k(p;B)<\murad_k(p)$ for every $k\ge2$ and every $p$~\cite{BD17},
+and $\lambda_2\le\dots\le\lambda_{n+1}\le\lambda_\ominus$, where
+$\lambda_\ominus$ is the eigenvalue whose eigenfunction vanishes on an
+equatorial section~\cite{ABP18}. Bobkov and Dr\'abek also observed that in
+the disk there are nonradial eigenfunctions associated with radial
+eigenvalues, a phenomenon with no linear analogue~\cite{BD17}. To our
+knowledge, it has not been decided whether the $\murad_k$ with $k\ge2$ are
+LS eigenvalues\unverified{(b): negative claim, without a source}.
 
-But the $\murad_k$ are only a part of the spectrum of the ball, and their
-relation with the LS sequence is unclear. The second eigenfunction is not
-radial: this was proved by Parini in the disk for $p$ close to
-$1$~\cite{Par10}, by Benedikt, Dr\'abek and Girg in the disk for every
-$p$~\cite{BDG12}, and by Anoop, Dr\'abek and Sasi in the ball of any
-dimension~\cite{ADS16}. Moreover, $\lambda_k(p;B)<\murad_k(p)$ for every
-$k\ge2$ and every $p$~\cite{BD17}, and
-$\lambda_2\le\dots\le\lambda_{n+1}\le\lambda_\ominus$, where $\lambda_\ominus$
-is the eigenvalue whose eigenfunction vanishes on an equatorial
-section~\cite{ABP18}. Bobkov and Dr\'abek also observed phenomena with no
-linear analogue: in the disk there are nonradial eigenfunctions associated
-with radial eigenvalues~\cite{BD17}. To our knowledge, it has not been
-decided whether the $\murad_k$ with $k\ge2$ are LS
-eigenvalues\unverified{(b): negative claim, without a source}.
-
-\subsection{Asymptotic behaviour of the LS eigenvalues}\label{ss:weyl}
-In dimension one the explicit formula gives $\lambda_k=c\,k^p$; for the
-weighted problem the asymptotics are known as
-well~\cite{FBP03}\unverified{(b)}. In dimension $n\ge2$, Garc\'ia Azorero and
-Peral~\cite{GAP88}\unverified{(c)} and Friedlander~\cite{Fri89} proved that
-the order of growth is the one suggested by the linear case: there are
-constants $C_1,C_2>0$, depending on $n$ and $p$, with
+\item In dimension one $\lambda_k=c\,k^p$, and for the weighted problem the
+asymptotics are known as well~\cite{FBP03}\unverified{(b)}. In dimension
+$n\ge2$, Garc\'ia Azorero and Peral~\cite{GAP88}\unverified{(c)} and
+Friedlander~\cite{Fri89} proved that the order of growth is the one
+suggested by the linear case: there are constants $C_1,C_2>0$, depending on
+$n$ and $p$, with
 \[
 C_1|\Omega|\,\lambda^{n/p}\ \le\ N(\lambda)\ \le\ C_2|\Omega|\,\lambda^{n/p},
 \qquad\text{that is,}\qquad c\,k^{p/n}\le\lambda_k\le C\,k^{p/n},
 \]
-where $N$ is the counting function of the minimax
-sequence~\cite{Maz25}. Friedlander conjectured that a Weyl law holds,
-$\lambda_k\sim C_W(n,p)\,(k/|\Omega|)^{p/n}$~\cite{Fri89,Maz25}.
+where $N$ is the counting function of the minimax sequence. Friedlander
+conjectured a Weyl law, $\lambda_k\sim C_W(n,p)\,(k/|\Omega|)^{p/n}$. The
+conjecture was open for thirty years. Mazurowski~\cite{Maz25} proved it,
+with ideas of Gromov and of Liokumovich, Marques and Neves, for the
+sequence of the cohomological index, in closed Riemannian manifolds and in
+bounded domains with Lipschitz boundary, and Bobkov~\cite{Bob26b} extended
+it to the cogenus sequence. For the genus sequence, which is the one of the
+original conjecture, the Weyl law is still open: the argument needs the
+superadditivity of the counting function with respect to disjoint
+subdomains, which is not known for the genus. Also, the value of
+$C_W(n,p)$ is not known if $p\ne2$: in the linear case it comes from the
+explicit spectrum of the cube, and that information does not exist for
+$p\ne2$. Friedlander had formulated a second conjecture, on the shape of
+the eigenfunctions of the LS eigenvalues of a rectangle~\cite{Bob26a}; we
+come back to it below. See~\cite{Maz25,Bob26b}.
 
-The conjecture was open for thirty years. Mazurowski~\cite{Maz25} proved it,
-with ideas of Gromov and of Liokumovich, Marques and Neves, for the sequence
-defined with the cohomological index, in closed Riemannian manifolds and in
-bounded domains with Lipschitz boundary. Bobkov~\cite{Bob26b} extended it to
-the cogenus sequence. For the genus sequence, which is the one of the
-original conjecture, the Weyl law \emph{is still open}: the argument needs
-the superadditivity of the counting function with respect to disjoint
-subdomains, which is not known for the genus~\cite{Bob26b}. The value of
-$C_W(n,p)$ is not known either if $p\ne2$: in the linear case it comes from
-the explicit structure of the spectrum of the cube, and that information
-does not exist for $p\ne2$~\cite{Bob26b}. In this connection Friedlander had
-formulated a second conjecture, on the shape of the eigenfunctions of the LS
-eigenvalues of a rectangle~\cite{Bob26a}; we come back to it in
-Section~\ref{ss:bobkov}.
-
-\subsection{Other aspects of the theory}\label{ss:otros}
-
-\subsubsection*{Nodal domains}
-The generalization of Courant's theorem is due to Dr\'abek and
+\item The generalization of Courant's nodal theorem is due to Dr\'abek and
 Robinson~\cite{DR02}: an eigenfunction associated with $\lambda_k^{DR}$ has
 at most $2k-2$ nodal domains ($k\ge2$), and at most $k$ if
-$\lambda_k<\lambda_{k+1}$ or if the unique continuation property holds (a
-somewhat weaker version was in~\cite{AT96}; for $k=2$ see
-also~\cite{CdFG00}). The bound $2k-2$ holds as well for the sequences of the
-genus and of the cohomological index~\cite{Bob26b}. Unique continuation for
-eigenfunctions of the $p$-Laplacian is not known, not even for the second
-one~\cite{Bob26b}\discrepancy{this sentence is the one of the history file,
-after \cite{Bob26b}. The results file says instead that unique continuation
-for the $p$-Laplacian is open if $n\ge3$ \cite{GM14} and that in the plane
-there are only recent qualitative results, not yet refereed
-\cite{Mer26a,Mer26b}; the draft \fte{B} says that it ``has been proved in
-the plane only very recently''. The scope of \cite{Mer26a,Mer26b} has to be
-checked; see also the status note of
-Theorem~\ref{thm:cond}}. There are also asymptotic bounds
-of Pleijel type: $\limsup_k\nu(\varphi_k)/k<1$ for $p$ in a neighbourhood of
-$2$, and $\le2\sqrt3/\pi\approx1.103$ for every $p$ in the
-plane~\cite{Bob26b}.
+$\lambda_k<\lambda_{k+1}$ or if the unique continuation property holds. A
+somewhat weaker version was in~\cite{AT96}, and for $k=2$ see
+also~\cite{CdFG00}. The bound $2k-2$ holds as well for the sequences of the
+genus and of the cohomological index. There are also asymptotic bounds of
+Pleijel type: $\limsup_k\nu(\varphi_k)/k<1$ for $p$ in a neighbourhood of
+$2$, and $\le2\sqrt3/\pi\approx1.103$ for every $p$ in the plane.
+See~\cite{Bob26b}.
 
-\subsubsection*{The Fučík spectrum}
-The Fučík spectrum is the set of the pairs $(\alpha,\beta)$ for which
-$-\Delta_pu=\alpha(u^+)^{p-1}-\beta(u^-)^{p-1}$ has a nontrivial solution; it
-contains $\sigma_p$ on the diagonal. It was introduced for $p=2$ by
+\item Unique continuation for eigenfunctions of the $p$-Laplacian is not
+known, not even for the second one. See~\cite{Bob26b}.\discrepancy{this
+sentence is the one of the history file, after \cite{Bob26b}. The results
+file says instead that unique continuation for the $p$-Laplacian is open if
+$n\ge3$ \cite{GM14} and that in the plane there are only recent qualitative
+results, not yet refereed \cite{Mer26a,Mer26b}; the draft \fte{B} says that
+it ``has been proved in the plane only very recently''. The scope of
+\cite{Mer26a,Mer26b} has to be checked; see also the status note of
+Theorem~\ref{thm:cond}}
+
+\item The Fučík spectrum is the set of the pairs $(\alpha,\beta)$ for which
+$-\Delta_pu=\alpha(u^+)^{p-1}-\beta(u^-)^{p-1}$ has a nontrivial solution;
+it contains $\sigma_p$ on the diagonal. It was introduced for $p=2$ by
 Fučík~\cite{Fuc76} and Dancer~\cite{Dan77}. For the $p$-Laplacian, in
-dimension one it is completely known (see~\cite{Dra92}), and in higher
-dimension Cuesta, de Figueiredo and Gossez~\cite{CdFG99} constructed by a
+dimension one it is completely known~\cite{Dra92}, and in higher dimension
+Cuesta, de Figueiredo and Gossez~\cite{CdFG99} constructed by a
 mountain-pass argument the first nontrivial curve, which passes through
-$(\lambda_2,\lambda_2)$; this is the origin of the characterization of
-$\lambda_2$ mentioned above\unverified{(b): the whole paragraph}. The notes
-of Cuesta~\cite{Cue00} collect this material together with the properties of
-the LS sequence.
+$(\lambda_2,\lambda_2)$; this is the origin of the mountain-pass
+characterization of $\lambda_2$\unverified{(b): the whole item}.
+See~\cite{Cue00}, where this material is collected together with the
+properties of the LS sequence.
 
-\subsubsection*{The limits \texorpdfstring{$p\to1$ and $p\to\infty$}{in p}}
-As $p\to1$, Kawohl and Fridman~\cite{KF03} proved that
-$\lambda_1(p;\Omega)\to h(\Omega)$, the Cheeger constant~\cite{Che70}
-($h(\Omega)=\inf|\partial A|/|A|$ over
-$A\subset\subset\Omega$)~\cite{BD17}. Parini~\cite{Par10} studied the limit
-of $\lambda_2$, which depends only on the geometry of the domain, and Littig
-and Schuricht~\cite{LS14} defined a sequence of variational eigenvalues of
-the $1$-Laplacian to which those of the $p$-Laplacian
-converge~\cite{ABP18}. At the other end, Juutinen, Lindqvist and
+\item As $p\to1$, Kawohl and Fridman~\cite{KF03} proved that
+$\lambda_1(p;\Omega)\to h(\Omega)$, the Cheeger constant~\cite{Che70},
+$h(\Omega)=\inf|\partial A|/|A|$ over $A\subset\subset\Omega$. Parini~\cite{Par10}
+studied the limit of $\lambda_2$, which depends only on the geometry of the
+domain, and Littig and Schuricht~\cite{LS14} defined a sequence of
+variational eigenvalues of the $1$-Laplacian to which those of the
+$p$-Laplacian converge. At the other end, Juutinen, Lindqvist and
 Manfredi~\cite{JLM99} proved that $\lambda_1(p;\Omega)^{1/p}\to1/R_1$, with
-$R_1$ the inradius of $\Omega$~\cite{BD17}, and identified the limit
-equation (the ``eigenvalue problem for the $\infty$-Laplacian''; see
-also~\cite{FIN99}); Juutinen and Lindqvist~\cite{JL05} showed that
-$\lambda_2(p;\Omega)^{1/p}\to1/R_2$, where $R_2$ is the largest radius of two
-equal disjoint balls contained in $\Omega$~\cite{ABP18}. At both ends the
-first eigenvalues become geometric quantities, which allows one to compare
-branches of eigenvalues far from $p=2$~\cite{BD17,Bob26a}.
+$R_1$ the inradius of $\Omega$, and identified the limit equation, the
+``eigenvalue problem for the $\infty$-Laplacian'' (see also~\cite{FIN99}).
+Juutinen and Lindqvist~\cite{JL05} showed that
+$\lambda_2(p;\Omega)^{1/p}\to1/R_2$, where $R_2$ is the largest radius of
+two equal disjoint balls contained in $\Omega$. At both ends the first
+eigenvalues become geometric quantities, and this allows one to compare
+branches of eigenvalues far from $p=2$. See~\cite{BD17,ABP18,Bob26a}.
 
-\subsubsection*{Dependence on \texorpdfstring{$p$}{p}}
-Lindqvist~\cite{Lin93} studied $p\mapsto\lambda_1(p;\Omega)$: he proved that
-$p\,\lambda_1(p)^{1/p}$ is strictly increasing and that $\lambda_1$ is
-continuous from the right in every bounded open set, and he constructed a
-domain in which it is not continuous from the left. Huang~\cite{Hua97}
-treated $\lambda_1$ and $\lambda_2$\unverified{(b)}. For the higher
-eigenvalues, Parini~\cite{Par11} observed that a result of Champion and De
-Pascale~\cite{CDP07} implies the continuity in $p$ of all the $\lambda_k$,
-and Degiovanni and Marzocchi~\cite{DM15} gave the definitive description:
-the $\lambda_k$ are continuous in $p$ if and only if $\lambda_1$ is
-continuous from the left, which is the case under weak hypotheses on the
-boundary. Continuity also holds for the other sequences
-in~\eqref{eq:otras}~\cite{DM15,Bob26b}. As for the \emph{derivative} with
-respect to $p$, to our knowledge only the case of $\lambda_1$ in regular
-domains had been treated: Barbatis and Lamberti~\cite{BL16} give the
-formula, which is an ingredient of Bobkov's proof.
+\item Lindqvist~\cite{Lin93} studied $p\mapsto\lambda_1(p;\Omega)$: he
+proved that $p\,\lambda_1(p)^{1/p}$ is strictly increasing and that
+$\lambda_1$ is continuous from the right in every bounded open set, and he
+constructed a domain in which it is not continuous from the left.
+Huang~\cite{Hua97} treated $\lambda_1$ and $\lambda_2$\unverified{(b)}. For
+the higher eigenvalues, Parini~\cite{Par11} observed that a result of
+Champion and De Pascale~\cite{CDP07} implies the continuity in $p$ of all
+the $\lambda_k$, and Degiovanni and Marzocchi~\cite{DM15} gave the
+definitive description: the $\lambda_k$ are continuous in $p$ if and only
+if $\lambda_1$ is continuous from the left, which is the case under weak
+hypotheses on the boundary. Continuity also holds for the other sequences
+in~\eqref{eq:otras}. As for the \emph{derivative} with respect to $p$, to
+our knowledge only the case of $\lambda_1$ in regular domains had been
+treated: Barbatis and Lamberti~\cite{BL16} give the formula, which is an
+ingredient of Bobkov's proof. See~\cite{DM15,Bob26b}.
+\end{itemize}
 
-\subsubsection*{The discrete analogue: graphs}
-For the $p$-Laplacian on finite graphs the question of
-Section~\ref{ss:pregunta} was posed in parallel and was settled earlier.
-Amghibech~\cite{Amg03} observed that in the complete graph there are more
-eigenvalues than vertices, so that not all of them are
-minimax~\cite{DPT23,Zha25}. Tudisco and Hein~\cite{TH18} proved a nodal
-theorem for the variational eigenvalues. Deidda, Putti and
-Tudisco~\cite{DPT23} showed that in trees and forests, the discrete analogue
-of the interval, the variational spectrum is the whole spectrum, and gave a
-graph with four vertices with nonvariational eigenvalues~\cite{Zha25};
-Zhang~\cite{Zha25} constructed a graph with six vertices with an eigenvalue
-which is not minimax for $p$ close to $1$. In these works the question in
-Euclidean domains appears as a major open problem~\cite{Zha25}.
+\medskip
 
-\subsection{The central question}\label{ss:pregunta}
-
+We can now state the central question of the subject.
 \begin{enumerate}[label=\textup{(P)},leftmargin=*]
 \item \emph{Is every eigenvalue of~\eqref{eq:P} an LS eigenvalue? That is,
 does $\sigma_p(\Omega)=\{\lambda_k(p;\Omega)\}_{k\in\N}$ hold?}
 \end{enumerate}
-
-According to the historical reconstruction of Bobkov~\cite{Bob26a}, the
-problem goes back at least to the works of Fučík, Nečas, Souček and Souček,
-who looked for \emph{upper} bounds for the number of critical levels of
-nonlinear functionals: under strong hypotheses they proved that the set of
-critical values is countable~\cite{FNSS72}, and in the
+The question is old. According to the historical reconstruction of
+Bobkov~\cite{Bob26a}, it goes back at least to Fučík, Nečas, Souček and
+Souček, who looked for \emph{upper} bounds for the number of critical levels
+of nonlinear functionals: under strong hypotheses they proved that the set
+of critical values is countable~\cite{FNSS72}, and in their
 monograph~\cite{FNSS73} they gave finite-dimensional examples in which the
 LS procedure does not describe all the critical values. Among the first
 explicit formulations of (P) for the $p$-Laplacian are the thesis of
 Anane~\cite{Ana88} and the article of Friedlander~\cite{Fri89}.
 
-The answer is affirmative in the cases already seen: $p=2$ (any $n$), $n=1$
-(any $p$), and the bottom of the spectrum
-$\sigma_p\cap(-\infty,\lambda_2]$. Outside them, until 2026 nothing was
-known, and the question appears as an open problem in the reference texts
-and in almost all the works on higher eigenvalues: in the notes and the
-survey article of Lindqvist~\cite{Lin19,Lin08}, in that of L\^e~\cite{Le06},
-in those of Dr\'abek~\cite{Dra07,Dra12}, in the list of open problems of
-Čepička, Dr\'abek and Girg~\cite{CDG04}\unverified{(c)}, in the monograph of
-Perera, Agarwal and O'Regan~\cite{PAO10} and in the report of the 2013
+The answer is affirmative in three cases: $p=2$, in any dimension; $n=1$,
+for any $p$; and the bottom of the spectrum, $\sigma_p(\Omega)\cap(-\infty,\lambda_2]$.
+The three proofs use, respectively, linearity, the uniqueness for the
+initial value problem, and the comparison with the first eigenfunction, and
+none of them extends to $\lambda_3$ in dimension $n\ge2$. Outside these cases nothing was known until
+2026, and (P) appears as an open problem in the reference texts and in
+almost all the works on higher eigenvalues. Let us mention the notes and
+the survey of Lindqvist~\cite{Lin19,Lin08}, the survey of L\^e~\cite{Le06},
+those of Dr\'abek~\cite{Dra07,Dra12}, the list of open problems of
+Čepička, Dr\'abek and Girg~\cite{CDG04}\unverified{(c)}, the monograph of
+Perera, Agarwal and O'Regan~\cite{PAO10} and the report of the 2013
 Oberwolfach workshop~\cite{MFO13}\unverified{(b): that each of these texts
 states (P); only \cite{Dra12} and the quotation of \cite{MFO13} in
-\cite{Zha25} were checked}. Recent formulations: ``a long-standing open
-problem''~\cite{BD17}; ``it is not known if the sequence exhausts all
-possible eigenvalues''~\cite{ABP18}; ``a major open problem'', in February
-2026~\cite{BBP26}.
+\cite{Zha25} were checked}. More recently it was called ``a long-standing
+open problem''~\cite{BD17}, ``it is not known if the sequence exhausts all
+possible eigenvalues''~\cite{ABP18}, and ``a major open problem'', in
+February 2026~\cite{BBP26}.
 
-The lack of knowledge goes deeper than (P). For $p\ne2$ and $n\ge2$:
-\begin{itemize}[leftmargin=*]
-\item it is not known whether $\sigma_p(\Omega)$ is discrete, not even
-whether it is countable~\cite{Bob26a}; in the words of Cingolani, Degiovanni
-and Vannella, ``nobody has so far excluded the possibility that
-$\sigma(-\Delta_p)=\{\lambda_1\}\cup[\lambda_2,+\infty)$''~\cite{CDV18};
-\item it is not known whether $\lambda_2$ is isolated~\cite{BG25}, and there
-are no multiplicity results for higher eigenvalues~\cite{ABP18};
-\item it is not known whether the sequences in~\eqref{eq:otras} coincide for
-$k\ge3$, nor whether any of them satisfies Courant's bound
-$\nu(\varphi_k)\le k$ for every $k$~\cite{Bob26b}.
-\end{itemize}
-The proofs of the three affirmative cases use, respectively, linearity, the
-uniqueness for the initial value problem, and the comparison with the first
-eigenfunction; none of them extends to $\lambda_3$ in dimension $n\ge2$.
+It is worth noticing that the ignorance goes deeper than (P). For $p\ne2$
+and $n\ge2$ it is not known whether $\sigma_p(\Omega)$ is discrete, not
+even whether it is countable~\cite{Bob26a}. In the words of Cingolani,
+Degiovanni and Vannella, ``nobody has so far excluded the possibility that
+$\sigma(-\Delta_p)=\{\lambda_1\}\cup[\lambda_2,+\infty)$''~\cite{CDV18}. It
+is not known whether $\lambda_2$ is isolated~\cite{BG25}, and there are no
+multiplicity results for higher eigenvalues~\cite{ABP18}. Also, it is not
+known whether the LS sequence coincides with the other natural minimax
+sequences for $k\ge3$, nor whether any of them satisfies Courant's bound
+$\nu(\varphi_k)\le k$ on the number of nodal domains for every
+$k$~\cite{Bob26b}.
 
-\subsection{Non-LS eigenvalues in neighbouring problems}\label{ss:vecinos}
-The first non-LS eigenvalues of a $p$-Laplacian appeared in a neighbouring
-problem~\cite{Bob26a}. Binding and Rynne, who had studied the spectrum of
-the one-dimensional periodic problem~\cite{BR07}\unverified{(b)}, considered
+Non-LS eigenvalues first appeared in problems close to~\eqref{eq:P}. See
+\cite{Bob26a}. Binding and Rynne, who had studied the spectrum of the
+one-dimensional periodic problem~\cite{BR07}\unverified{(b)}, considered
 in~\cite{BR08}
 \[
 -(|u'|^{p-2}u')'+q\,|u|^{p-2}u=\lambda\,|u|^{p-2}u\quad\text{in }(0,T),\qquad u\ \text{periodic}.
 \]
 With $q$ constant every eigenvalue is variational. But in that case the
-normalized eigenfunctions of each nonzero eigenvalue are the translates of a
-rescaled $\sin_p$, which form a circle; for $p\ne2$ this circle is not
+normalized eigenfunctions of each nonzero eigenvalue are the translates of
+a rescaled $\sin_p$, which form a circle, and for $p\ne2$ this circle is not
 contained in a plane: it spans a space of infinite dimension. Under
-perturbation the degeneracy is broken in a way which has no linear analogue:
-for $p\ne2$, and for every $k$, every $N$ and every $\varepsilon>0$, there
-is a periodic potential $q$ of class $C^1$, arbitrarily small
-($|q|_1<\varepsilon$ in the notation of the authors), such that the problem
-has at least $N$ nonvariational eigenvalues at distance less than
-$\varepsilon$ from the $k$-th unperturbed eigenvalue, with eigenfunctions
-having $2k$ zeros. Moreover, the two variational eigenvalues associated with
-$2k$ zeros are the minimum and the maximum of the (compact) set of the
-eigenvalues with that number of zeros: the nonvariational ones lie
-\emph{between} them. The result also holds with a weight instead of the
-potential, and by reduction to this case the authors obtain the first
-example in dimension $n\ge2$: in an annulus or a solid torus, for $p\ne2$
-and every $N$, there is a weight $r\in C^1(\overline\Omega)$ for which the
-Neumann problem $-\Delta_pu=\lambda r|u|^{p-2}u$ has at least $N$ non-LS
-eigenvalues~\cite{BR08,Bob26a}.
+perturbation the degeneracy is broken in a way which has no linear
+analogue. For $p\ne2$, and for every $k$, every $N$ and every
+$\varepsilon>0$, there is a periodic potential $q$ of class $C^1$,
+arbitrarily small ($|q|_1<\varepsilon$ in the notation of the authors),
+such that the problem has at least $N$ nonvariational eigenvalues at
+distance less than $\varepsilon$ from the $k$-th unperturbed eigenvalue,
+with eigenfunctions having $2k$ zeros. Moreover, the two variational
+eigenvalues associated with $2k$ zeros are the minimum and the maximum of
+the (compact) set of the eigenvalues with that number of zeros, so the
+nonvariational ones lie \emph{between} them. The result also holds with a
+weight instead of the potential, and by reduction to this case the authors
+obtain the first example in dimension $n\ge2$: in an annulus or a solid
+torus, for $p\ne2$ and every $N$, there is a weight
+$r\in C^1(\overline\Omega)$ for which the Neumann problem
+$-\Delta_pu=\lambda r|u|^{p-2}u$ has at least $N$ non-LS eigenvalues. See
+\cite{BR08,Bob26a}.
 
 Dr\'abek and Tak\'a\v{c}~\cite{DT10} made the phenomenon precise in the same
 periodic setting: for a small potential there is an eigenvalue strictly
 between two consecutive LS eigenvalues, and they characterize it by a
-minimax over a restricted class of curves, thereby showing that ``non-LS''
-does not mean ``nonvariational''; see also~\cite{Dra12}.
+minimax over a restricted class of curves. Hence, ``non-LS'' does not mean
+``nonvariational''. See also~\cite{Dra12}. Brasco and Franzina~\cite{BF19}
+considered the subhomogeneous variant of~\eqref{eq:P}, in which one takes
+the critical values of $\int|\nabla u|^p$ on the sphere of $L^q$ with
+$q<p$: already in the union of two disjoint balls the first eigenvalue is
+not isolated, the spectrum is not discrete, and the LS construction does
+not exhaust it.
 
-Brasco and Franzina~\cite{BF19} considered the subhomogeneous variant
-of~\eqref{eq:P}, in which one takes the critical values of
-$\int|\nabla u|^p$ on the sphere of $L^q$ with $q<p$: already in the union of
-two disjoint balls the first eigenvalue is not isolated, the spectrum is not
-discrete, and the LS construction does not exhaust it. To these one adds the
-examples on graphs of Section~\ref{ss:otros}. None of these examples is the
-pure problem~\eqref{eq:P}: they need a potential or a weight, another
-boundary condition and a domain which is not simply connected, or a
-disconnected set and a different homogeneity, or a discrete structure.
-Binding and Rynne point out that the case of constant coefficients remains
+On finite graphs the question was posed in parallel and was settled
+earlier. Amghibech~\cite{Amg03} observed that in the complete graph there
+are more eigenvalues than vertices, so not all of them are minimax.
+Tudisco and Hein~\cite{TH18} proved a nodal theorem for the variational
+eigenvalues. Deidda, Putti and Tudisco~\cite{DPT23} showed that in trees and
+forests, the discrete analogue of the interval, the variational spectrum is
+the whole spectrum, and gave a graph with four vertices with nonvariational
+eigenvalues. Zhang~\cite{Zha25} constructed a graph with six vertices with
+an eigenvalue which is not minimax for $p$ close to $1$. In these works the
+question in Euclidean domains appears as a major open problem. See
+\cite{DPT23,Zha25}.
+
+Let us remark that none of these examples is the pure
+problem~\eqref{eq:P}: they need a potential or a weight, another boundary
+condition and a domain which is not simply connected, or a disconnected set
+and a different homogeneity, or a discrete structure. Binding and Rynne
+point out that the case of constant coefficients remains
 open\unverified{(b): taken from the notes of the repository}, and Bobkov
 stresses that there was no answer for the pure problem~\cite{Bob26a}.
 
-\subsection{Bobkov's theorem}\label{ss:bobkov}
-The first answer to (P) for the pure problem is due to
+The first answer for~\eqref{eq:P} is due to
 Bobkov~\cite{Bob26a} (arXiv, April 2026; revised version, with a
 strengthened statement, in November 2026)\discrepancy{the history file, the
 article \fte{A} and the draft \fte{B} describe \cite{Bob26a} as accepted in
 (``to appear in'') \emph{Algebra i Analiz}; the results file cites it only
 as a preprint, because the automatic referee of the repository could not
-verify the acceptance. We cite it as a preprint until this is confirmed}.
-Let $R_a=(0,a)\times(0,1)$. Reflecting oddly the first eigenfunction of a
-half of $R_a$ across the middle line one obtains an eigenfunction of $R_a$,
-so that
+verify the acceptance. We cite it as a preprint until this is confirmed},
+and it is negative. Let $R_a=(0,a)\times(0,1)$. Reflecting oddly the first
+eigenfunction of a half of $R_a$ across the middle line one obtains an
+eigenfunction of $R_a$, so that
 \[
 \lv(p;R_a)=\lambda_1\big(p;(0,\tfrac a2)\times(0,1)\big),\qquad
 \lh(p;R_a)=\lambda_1\big(p;(0,a)\times(0,\tfrac12)\big)
@@ -658,139 +624,172 @@ every $a\in(1,a^*)$, at least one of $\lv(p;R_a)$, $\lh(p;R_a)$ is a non-LS
 eigenvalue of the $p$-Laplacian in $R_a$.
 \end{theorem}
 
-The idea is to follow the branches of eigenvalues in a neighbourhood of
-$(p,a)=(2,1)$. In the square and for $p=2$ one has
-$\lambda_2=\lv=\lh=\lambda_3=5\pi^2<\lambda_4$, and through this value there
-passes a third branch, $\ld(p)$, the first eigenvalue of the triangle which
-is half of the square. Comparing the derivatives with respect to $p$ at
-$p=2$ of the first eigenvalues of the half-square and of the triangle
-(formula of~\cite{BL16}, evaluated numerically), Bobkov obtains
-$\ld<\lv=\lh$ in the square for $p>2$ close to $2$, and then
-$\lambda_2\le\ld<\lv$. Stretching the square slightly (how slightly depends
-on $p$) one gets
+The idea is to follow the branches of eigenvalues near $(p,a)=(2,1)$. In the
+square and for $p=2$ one has $\lambda_2=\lv=\lh=\lambda_3=5\pi^2<\lambda_4$,
+and through this value there passes a third branch, $\ld(p)$, the first
+eigenvalue of the triangle which is half of the square. Comparing the
+derivatives with respect to $p$ at $p=2$ of the first eigenvalues of the
+half-square and of the triangle (with the formula of~\cite{BL16}, evaluated
+numerically), Bobkov obtains $\ld<\lv=\lh$ in the square for $p>2$ close to
+$2$, and hence $\lambda_2\le\ld<\lv$. Stretching the square slightly (how
+slightly depends on $p$) one gets
 \[
 \lambda_2(p;R_a)<\lv(p;R_a)<\lh(p;R_a)<\lambda_4(p;R_a).
 \]
-Since the LS eigenvalues are continuous in $p$ and for $p=2$ they exhaust
-the spectrum, between $\lambda_2$ and $\lambda_4$ there is room only for
-$\lambda_3$, and there are two distinct eigenvalues for that single place:
-one of the two is not LS. The last inequality comes from a uniform spectral
-gap, obtained by compactness: near $(2,1)$ there are no eigenvalues of the
-$p$-Laplacian in a compact interval free of eigenvalues of the Laplacian. In
-the words of the author, a \emph{simple} eigenvalue of the Laplacian can be
-a common point of several branches of eigenvalues of the $p$-Laplacian.
+The last inequality comes from a uniform spectral gap, obtained by
+compactness: near $(2,1)$ there are no eigenvalues of the $p$-Laplacian in a
+compact interval free of eigenvalues of the Laplacian. Since the LS
+eigenvalues are continuous in $p$ and for $p=2$ they exhaust the spectrum,
+between $\lambda_2$ and $\lambda_4$ there is room only for $\lambda_3$, and there
+are two distinct eigenvalues for that single place: one of them is not LS.
+In the words of the author, a \emph{simple} eigenvalue of the Laplacian can
+be a common point of several branches of eigenvalues of the $p$-Laplacian.
 
-The paper also contains~\cite{Bob26a}: (i) the stability of the conclusion
-under small perturbations of $(p,a)$; (ii) the observation that the proof
-works equally for the sequences of the cogenus and of the cohomological
-index, which therefore do not exhaust the spectrum either; (iii) the
-negative answer to the second conjecture of Friedlander
-(Section~\ref{ss:weyl}); (iv) the observation that the non-LS eigenvalue is
-variational all the same, being the minimum of $R_p$ over the functions
-which are antisymmetric with respect to the middle line; and (v) the proof
-that in the square $\lambda_3(p)<\lv(p)$ for $p$ large, using the limit
-$p\to\infty$ of~\cite{JLM99}. The inequality $\ld<\lv$ for $p>2$ is
-consistent with a conjecture of Kawohl~\cite{Kaw11}, supported by the
-computations of Hor\'ak~\cite{Hor11}: in the square, the second
-eigenfunction would have a nodal line parallel to a side if $p<2$ and a
-diagonal one if $p>2$.
+Besides Theorem~\ref{thm:bobkov}, Bobkov's paper contains the stability of the conclusion under small perturbations of
+$(p,a)$, and the observation that the proof works equally for the
+sequences of the cogenus and of the cohomological index, which therefore do
+not exhaust the spectrum either. It also gives a negative answer to the
+second conjecture of Friedlander mentioned above. It is worth noticing that
+the non-LS eigenvalue is variational all the same, being the minimum of
+$R_p$ over the functions which are antisymmetric with respect to the middle
+line. Finally, in the square $\lambda_3(p)<\lv(p)$ for $p$ large, by the
+limit $p\to\infty$ of~\cite{JLM99}. See~\cite{Bob26a}. The inequality
+$\ld<\lv$ for $p>2$ is consistent with a conjecture of
+Kawohl~\cite{Kaw11}, supported by the computations of Hor\'ak~\cite{Hor11}:
+in the square, the second eigenfunction would have a nodal line parallel to
+a side if $p<2$ and a diagonal one if $p>2$.
 
-\subsection{The state of the question after Bobkov}\label{ss:estado}
-Bobkov's theorem settles (P) in its literal form: the answer is negative.
-Its precise scope is the following, and it is the starting point of this
-paper.
-\begin{itemize}[leftmargin=*]
-\item \emph{Dimension.} Only $n=2$.
-\item \emph{Range of $p$.} Only $p>2$ close to $2$. For $p<2$ the order of
-the derivatives is reversed and the argument gives nothing~\cite{Bob26a}.
-\item \emph{Domain.} The rectangle depends on $p$: $a\in(1,a^*(p))$. The
-theorem does not give a fixed domain with non-LS eigenvalues for all $p$ in
-an interval.
-\item \emph{Identification.} It does not tell which of the two eigenvalues,
-$\lv$ or $\lh$, is the one which is not LS.
-\item \emph{Mechanism.} The degeneracy which is exploited is that of the
-square, which comes from a symmetry; and the upper bound for $\lambda_2$
-uses the characterization of the second eigenvalue, specific to the index
-$k=2$.
-\end{itemize}
-Bobkov poses, among others, these questions~\cite{Bob26a}: whether the
-non-LS eigenvalue persists under nonsymmetric perturbations of the domain;
-and a conjecture of Hor\'ak~\cite{Hor11}, according to which for each $a>1$
-there is $p^*(a)>2$ such that $\lambda_2(p;R_a)=\lv(p;R_a)$ if
-$p\in[2,p^*(a)]$ and $\lambda_2<\lv$ if $p>p^*(a)$ (with $p^*(a)\to2$ as
-$a\to1$ and, Bobkov conjectures, $p^*(a)=+\infty$ if $a\ge2$). All the
-questions of Section~\ref{ss:pregunta} remain open as well: the discreteness
-of the spectrum, the isolation of $\lambda_2$, the coincidence of the
-different minimax sequences, the Weyl law for the genus, and whether there
-are non-LS eigenvalues for $p$ far from $2$, for $p<2$, or in dimension
-$n\ge3$. The result is already quoted as the reference for the state of the
-scalar problem~\cite{HL26}.
+Theorem~\ref{thm:bobkov} settles (P) in its literal form. However, its
+scope is limited, and these limits are the starting point of this paper.
+The theorem is planar and only covers $p>2$; for $p<2$ the order of the
+derivatives is reversed and the argument gives nothing~\cite{Bob26a}. The
+rectangle depends on $p$, so there is no fixed domain with non-LS
+eigenvalues for all $p$ in an interval. The theorem does not tell which of
+$\lv$, $\lh$ is the non-LS eigenvalue. Finally, the degeneracy that is
+exploited is that of the square, which comes from a symmetry, and the upper
+bound for $\lambda_2$ uses a characterization which is specific to the
+second eigenvalue. Among other questions, Bobkov asks whether the non-LS
+eigenvalue persists under nonsymmetric perturbations of the domain, and
+recalls a conjecture of Hor\'ak~\cite{Hor11}: for each $a>1$ there would be
+$p^*(a)>2$ such that $\lambda_2(p;R_a)=\lv(p;R_a)$ if $p\in[2,p^*(a)]$ and
+$\lambda_2<\lv$ if $p>p^*(a)$, with $p^*(a)\to2$ as $a\to1$ and, Bobkov
+conjectures, $p^*(a)=+\infty$ if $a\ge2$~\cite{Bob26a}. The other questions
+above, from the discreteness of the spectrum to the existence of non-LS
+eigenvalues far from $p=2$, for $p<2$ or in dimension $n\ge3$, were left
+open. Bobkov's result is already quoted as the reference for the state of
+the scalar problem~\cite{HL26}.
 
-\subsection{Contributions of this paper}\label{ss:contrib}
-We address several of these points. We call \emph{box} a set
-$Q=\prod_{i=1}^n(0,a_i)$; if $j\in\N^n$, the box $T=\prod_i(0,a_i/j_i)$ is a
-\emph{cell} of $Q$, and $\lambda_1(p;T)$ is an eigenvalue of $Q$ for every
-$p$, by odd reflections of the first eigenfunction of $T$; we call these
-numbers \emph{reflection eigenvalues} of $Q$. For a Lipschitz function
-$u\ne0$ vanishing on the boundary let
+\medskip
+
+In this paper we study (P) in both directions. We call \emph{box} a set
+$Q=\prod_{i=1}^n(0,a_i)$. If $j\in\N^n$, the box $T=\prod_i(0,a_i/j_i)$ is
+a \emph{cell} of $Q$, and $\lambda_1(p;T)$ is an eigenvalue of $Q$ for
+every $p$, since the first eigenfunction of $T$ extends to $Q$ by odd
+reflections; we call these numbers \emph{reflection eigenvalues} of $Q$.
+The eigenvalues $\lv$ and $\lh$ above are of this kind. Our main tool is
+the derivative of the Rayleigh quotient with respect to $p$ at $p=2$: for a
+Lipschitz function $u\ne0$ vanishing on the boundary,
 \[
 G(u)=\frac{d}{dp}R_p(u)\Big|_{p=2}
 =\frac{\int_\Omega|\nabla u|^2\ln|\nabla u|-R_2(u)\int_\Omega u^2\ln|u|}{\int_\Omega u^2}.
 \]
 
-\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
-\item \emph{Non-LS eigenvalues near $p=2$, in fixed domains, on both sides
-of $2$ and in every dimension} (Section~\ref{sec:noLS}). If $\lambda^*$ is
-an eigenvalue of the Laplacian in a box, of multiplicity $m$ and eigenspace
-$V$, the lowest and the highest LS eigenvalue emanating from $\lambda^*$ are
-$\lambda^*+\min_V(p-2)G+o(|p-2|)$ and $\lambda^*+\max_V(p-2)G+o(|p-2|)$
-(Theorem~\ref{thm:expansion}). Hence a reflection eigenvalue through a
-double eigenvalue whose slope is strictly between the extreme values of $G$
-on $V$ is not LS (Theorem~\ref{thm:criterion}). Using accidental
-degeneracies we obtain an identified non-LS eigenvalue for every $p\ne2$
-close to $2$ in the rectangles $R_a$ with $a^2=8/3$ and $a^2=7/5$
-(Theorem~\ref{thm:rect}), and in boxes of every dimension $n\ge2$
-(Theorem~\ref{thm:dim}). The verification of the hypotheses is
-computer-assisted (Proposition~\ref{prop:validation}).
-\stag{\SProved}
-\item \emph{Domains with a reflection symmetry} (Section~\ref{sec:sim}). We
-formulate the statement which should replace the criterion when the
-additional branch is an LS eigenvalue of a symmetry class
-(Conjecture~\ref{conj:sim}), and we say what is proved and what is missing.
-\stag{\SOpen}
-\item \emph{A positive result near $p=2$} (Section~\ref{sec:pos}). In a
-domain in which the eigenfunctions are Lipschitz uniformly in $p$, every
-eigenvalue branch through an eigenvalue $\lambda^*$ of the Laplacian has a
-slope which is a critical value of $G$ on the unit sphere of the eigenspace
-(Theorem~\ref{thm:slopes}); if the eigenvalues of the Laplacian up to a
-level $\Lambda$ are simple, then for $p$ close to $2$ every eigenvalue below
-$\Lambda$ is within $\exp(-c/|p-2|)$ of an LS eigenvalue
-(Theorem~\ref{thm:weak}); under a non-degeneracy hypothesis (N) on one
-eigenfunction per cluster, the spectrum below $\Lambda$ consists exactly of
-the LS eigenvalues, which are simple (Theorem~\ref{thm:cond}); and in boxes
-(N) holds, so that the conclusion is unconditional there
-(Theorem~\ref{thm:box}). \stag{\SDraft; Theorem~\ref{thm:cond} is
-conditional}
-\item \emph{Away from $p=2$} (Section~\ref{sec:p0}). We describe a program
-for perturbing around a base point $p_0\ne2$, explain why even integers are
-natural base points, and take a first step at $p=4$: in the rectangle
-$R=(0,\sqrt{8/3})\times(0,1)$, the third LS eigenvalue is strictly below the
-reflection eigenvalue of the mode $(3,1)$ (Theorem~\ref{thm:p4},
-computer-assisted \stag{\SCert}). That this reflection eigenvalue is below
-the fourth LS eigenvalue, and hence non-LS, is
-Conjecture~\ref{conj:p4} \stag{\SOpen}.
-\item \emph{Local versus global in $p$, and open problems}
-(Section~\ref{sec:local}).
-\end{enumerate}
+Our first results are negative. When an eigenvalue $\lambda^*$ of the
+Laplacian in a box is multiple, the LS eigenvalues that emanate from it
+split as $p$ moves away from $2$, and to first order the lowest and the
+highest of them move with slopes given by the minimum and the maximum of
+$G$ on the eigenspace. A reflection eigenvalue through a double eigenvalue
+whose slope lies strictly between these two values is therefore trapped
+between two consecutive LS eigenvalues, and it cannot be LS. Rectangles with
+accidental degeneracies provide such situations, and the comparison of the
+slopes reduces to inequalities between twelve explicit integrals, which we
+validate with interval arithmetic. In this way we obtain, for every
+$p\ne2$ close to $2$, an identified non-LS eigenvalue in two rectangles
+which do not depend on $p$, and, taking products with a long cube, in
+boxes of every dimension $n\ge2$. Hence, for $p$ close to $2$, several of
+the limitations of Theorem~\ref{thm:bobkov} described above are removed: the
+domain is fixed, both sides $p>2$ and $p<2$ are covered, every dimension
+$n\ge2$ is reached, the non-LS eigenvalue is identified, and the degeneracy
+used is accidental and not due to a symmetry. Let us be clear about what is
+not covered. The interval of $p$ comes from a compactness argument and is
+not explicit; we say nothing about $p$ far from $2$; and the question of
+Bobkov on nonsymmetric perturbations of the domain remains open. For
+domains with a reflection symmetry we only formulate the statement that
+should hold, as a conjecture, and say what is missing.
 
-\subsection{Organization}
-Section~\ref{sec:prelim} fixes the notation and collects the preliminaries.
-Sections~\ref{sec:noLS}--\ref{sec:local} contain the statements of the
-results, each followed by the main ideas of its proof. The proofs are
+In the other direction, we show that non-LS eigenvalues near $p=2$ come
+from multiple eigenvalues of the Laplacian. Let $\Lambda$ be a level up to
+which the eigenvalues of the Laplacian are simple. Then there is
+$\delta=\delta(\Lambda)>0$ such that, for $0<|p-2|<\delta$, the set
+$\sigma_p(\Omega)\cap(0,\Lambda)$ is finite and consists exactly of the
+first LS eigenvalues $\lambda_1(p)<\dots<\lambda_N(p)$, each of them
+simple. In particular, the spectrum is discrete below $\Lambda$, which
+answers there the question recalled above. This does not settle the
+question of discreteness, but it is a significant step: to our knowledge,
+it is the first result on the discreteness of the spectrum of the
+$p$-Laplacian in dimension $n\ge2$ beyond the first two
+eigenvalues\unverified{(b): negative claim on the literature; what is
+known is the isolation of $\lambda_1$ and
+$\sigma_p\cap(\lambda_1,\lambda_2)=\emptyset$, see the list above}. Let us
+say its limits once. We prove it in boxes of every
+dimension\stag{\SDraft}, where moreover the eigenfunctions have the nodal
+set of an eigenfunction of the Laplacian. In more general domains, namely
+those in which the eigenfunctions are Lipschitz uniformly in $p$ (which
+include the domains of class $C^{1,\alpha}$\stag{\SDraft}), we obtain the
+same conclusion only under a non-degeneracy hypothesis on one
+eigenfunction of each cluster. This hypothesis is a quantitative form of
+unique continuation and we cannot verify it outside boxes;
+unconditionally we only obtain that the eigenvalues below $\Lambda$ are
+exponentially close to LS eigenvalues. Moreover, $\delta$ depends on
+$\Lambda$, so the result is local in $p$ and says nothing about the whole
+spectrum for a fixed $p\ne2$, which remains open. The rectangles above show
+that the simplicity assumption cannot be dropped. Also, in boxes and for
+$p$ close to $2$, we obtain partial answers to other questions recalled
+above: in boxes whose largest side is attained only once, $\lambda_2(p)$ is
+simple and isolated, and for rectangles which are not squares we obtain the
+part of the conjecture of Hor\'ak which is local near $p=2$.
+
+Away from $p=2$ we can say much less, and we do not solve the problem
+there. We describe a program for perturbing around a base point $p_0\ne2$,
+explain why even integers are natural base points, and take a first step
+at $p=4$ in the rectangle $R=(0,\sqrt{8/3})\times(0,1)$: a computer-assisted
+proof\stag{\SCert} shows that the third LS eigenvalue lies strictly below
+the reflection eigenvalue $\mu_{31}$ of the mode $(3,1)$. If, as the
+numerical computations suggest, $\lambda_4(4;R)>\mu_{31}$, then $\mu_{31}$
+is a non-LS eigenvalue for $p$ in a neighbourhood of $4$. We could not
+prove this lower bound for $\lambda_4(4;R)$, and it stays a conjecture.
+
+The paper is organized as follows. In Section~\ref{sec:prelim} we fix the
+notation and recall the preliminaries, including the functional $G$ and
+the reflections in boxes. In Section~\ref{sec:noLS} we prove the
+first-order expansion of the extreme LS eigenvalues of a cluster
+(Theorem~\ref{thm:expansion}) and the criterion for non-LS eigenvalues
+(Theorem~\ref{thm:criterion}), and we obtain the non-LS eigenvalues in the
+rectangles $R_a$ with $a^2=8/3$ and $a^2=7/5$ (Theorem~\ref{thm:rect}) and
+in boxes of every dimension (Theorem~\ref{thm:dim}); the computer-validated
+inequalities are in Proposition~\ref{prop:validation}, and the comparison
+with Theorem~\ref{thm:bobkov} closes that section. Section~\ref{sec:sim} is
+devoted to domains with a reflection symmetry, where we state
+Conjecture~\ref{conj:sim} and describe what is proved and what is missing.
+In Section~\ref{sec:pos} we state the local positive conjecture
+(Conjecture~\ref{conj:local}) and prove it for boxes
+(Theorem~\ref{thm:box} and Corollary~\ref{cor:refl}), together with the
+discreteness of the spectrum below $\Lambda$ (Corollary~\ref{cor:discrete});
+in general domains we prove that the slopes of the branches are critical
+values of $G$ (Theorem~\ref{thm:slopes}), that the clusters are
+exponentially thin (Theorem~\ref{thm:weak}), and the conditional result
+(Theorem~\ref{thm:cond}). In Section~\ref{sec:p0} we discuss the program
+away from $p=2$ and prove the inequalities at $p=4$
+(Theorem~\ref{thm:p4}), which reduce the existence of a non-LS eigenvalue
+near $p=4$ to Conjecture~\ref{conj:p4}. Finally, in
+Section~\ref{sec:local} we discuss which of these phenomena are genuinely
+local in $p$, arguing that for the existence of non-LS eigenvalues the
+restriction to $p$ close to $2$ should be technical while for the positive
+result it is not, and we close with a list of open problems. Each
+statement is followed by the main ideas of its proof; the proofs are
 collected, in the same order, in
-Sections~\ref{sec:pf-prelim}--\ref{sec:pf-p4}.
-Appendix~\ref{sec:verif} records the verification status of the citations of
-this introduction.
+Sections~\ref{sec:pf-prelim}--\ref{sec:pf-p4}. Appendix~\ref{sec:verif}
+records the verification status of the citations of this introduction.
 
 %=====================================================================
 \section{Notation and preliminaries}\label{sec:prelim}
@@ -821,7 +820,7 @@ $\lambda_j(p;\Omega)<\mu<\lambda_{j+1}(p;\Omega)$ for some $j$ is not an LS
 eigenvalue.
 \end{enumerate}
 In a bounded Lipschitz domain the LS eigenvalues are continuous functions of
-$p$ \cite{Par11,DM15}; see Section~\ref{ss:otros}.
+$p$ \cite{Par11,DM15}; see Section~\ref{sec:intro}.
 
 \subsection{The functional \texorpdfstring{$G$}{G}}
 Let $u\ne0$ be a Lipschitz function on $\overline\Omega$ vanishing on
@@ -1335,7 +1334,7 @@ Remark~\ref{rem:disk}).
 \item \emph{Without symmetry:} for an open set of domains around a rectangle
 one would have to produce the additional branch by a local minimax; we do
 not see how to close this, and it is the same as an open question
-of~\cite{Bob26a} (Section~\ref{ss:estado}).
+of~\cite{Bob26a} (Section~\ref{sec:intro}).
 \end{itemize}
 
 %=====================================================================
@@ -1483,7 +1482,7 @@ cluster, uniform as $p\to2$; unique continuation for the $p$-Laplacian is
 open if $n\ge3$ {\cite{GM14}}, and in the plane there are only recent
 qualitative results, not yet refereed {\cite{Mer26a,Mer26b}} (on the scope
 of these, see the discrepancy noted in
-Section~\ref{ss:otros}).}
+Section~\ref{sec:intro}).}
 
 \subsection{Boxes}
 In a box each cluster contains an eigenfunction which is known explicitly
@@ -1527,6 +1526,28 @@ Theorem~1.5 and Corollary~1.6. Read by one automatic referee (\fte{R},
 bound, the estimate of {\cite{Lie91}} and the lemmas of \fte{A}. The
 constants are not effective (compactness): there is no estimate of
 $\delta(\Lambda)$.}
+
+Let us state separately a consequence which deserves to be highlighted. As
+recalled in the Introduction, for $p\ne2$ and $n\ge2$ it was not even known
+whether $\sigma_p(\Omega)$ is countable.
+
+\begin{corollary}[Discreteness below $\Lambda$]\label{cor:discrete}
+Let $Q=\prod_{i=1}^n(0,a_i)$, $n\ge2$, and let $\Lambda$ satisfy \eqref{S}
+in $\Omega=Q$. Then there is $\delta=\delta(\Lambda)>0$ such that, for
+$0<|p-2|<\delta$,
+\[
+\sigma_p(Q)\cap(0,\Lambda)=\{\lambda_1(p;Q)<\lambda_2(p;Q)<\dots<\lambda_N(p;Q)\}.
+\]
+In particular $\sigma_p(Q)\cap(0,\Lambda)$ is a finite set, all its elements
+are LS eigenvalues, and each of them is simple.
+\end{corollary}
+\status{\SDraft}{It is Theorem~\ref{thm:cond}\,(i)--(ii) for $\Omega=Q$,
+which holds without further assumptions by Theorem~\ref{thm:box}; same
+source and same review as Theorem~\ref{thm:box} (\fte{B}, Theorem~1.5). In a
+general domain with property (L) the same conclusion holds under (N), by
+Theorem~\ref{thm:cond}. The statement is local in $p$: $\delta$ depends on
+$\Lambda$, it is not effective, and nothing is said about the discreteness
+of the whole spectrum for a fixed $p\ne2$.}
 
 \begin{proposition}[All the eigenfunctions of a cluster, in the plane]\label{prop:plane}
 Let $n=2$, let $Q$ be a rectangle and assume \eqref{S}. There are
@@ -1573,10 +1594,10 @@ Already for $N=2$ the result is new: in boxes whose largest side is attained
 only once, $\lambda_2(p)$ is simple and isolated for $p$ close to $2$, and
 its eigenfunctions are odd with respect to the hyperplane which bisects the
 largest side (in general it is not known whether $\lambda_2(p)$ is isolated
-from above; Section~\ref{ss:bajo}). For the second eigenvalue of a rectangle
+from above; Section~\ref{sec:intro}). For the second eigenvalue of a rectangle
 which is not a square, Corollary~\ref{cor:refl} is the local part, near
 $p=2$, of the conjecture of Hor\'ak~\cite{Hor11} on the nodal domains of the
-second eigenfunction (Section~\ref{ss:estado}). There is no contradiction
+second eigenfunction (Section~\ref{sec:intro}). There is no contradiction
 with Theorem~\ref{thm:bobkov}: the quantifiers are in the opposite order
 (there $p$ is fixed and the rectangle tends to the square; here the
 rectangle is fixed and $p\to2$), and Theorem~\ref{thm:bobkov} forces
@@ -1866,7 +1887,7 @@ $\lambda_2(p;R_a)<\lambda_1(p;\text{half rectangle})$, because
 $\lambda_2(p)^{1/p}\to1/r_2$ with $r_2=(a+1-\sqrt{2a})/2>a/4$
 \unverified{the notes \fte{L} quote here from memory, ``to be verified'',
 two papers of Juutinen, Lindqvist and Manfredi on the limit $p\to\infty$;
-compare \cite{JLM99,JL05} in Section~\ref{ss:otros}}. Then the conclusion of
+compare \cite{JLM99,JL05} in Section~\ref{sec:intro}}. Then the conclusion of
 Corollary~\ref{cor:refl} on the nodal domains fails for $p$ large (this does
 not prove by itself that there is a non-LS eigenvalue).
 \item Hor\'ak~\cite{Hor11} observes thresholds $p_0\approx2.44$--$2.48$,
@@ -1925,8 +1946,12 @@ threshold. The conjecture of Kawohl~\cite{Kaw11} in the square for every
 $p$.
 \item Non-LS eigenvalues for $p$ far from $2$; Conjecture~\ref{conj:cont};
 the ball of $\R^n$, $n\ge3$.
-\item Is $\sigma_p(\Omega)$ discrete? Our opinion is that there should be no
-examples of the contrary: near $2$ ``everything points to discreteness''.
+\item Is $\sigma_p(\Omega)$ discrete? Below any level $\Lambda$ satisfying
+\eqref{S} and for $p$ close to $2$ (depending on $\Lambda$) the answer is
+yes in boxes (Corollary~\ref{cor:discrete}), and in general domains under
+(N) (Theorem~\ref{thm:cond}). For a fixed $p\ne2$ the question for the whole
+spectrum remains open. Our opinion is that there should be no examples of
+the contrary: near $2$ ``everything points to discreteness''.
 \end{enumerate}
 
 %=====================================================================
@@ -2038,6 +2063,12 @@ Theorem~1.5); referee report
 \todoproof{\repo{trabajo_en_curso/borrador_conjetura_local.tex},
 Section~1.3, proof of Corollary~1.6.}
 
+\pfhead{Corollary}{cor:discrete}{discreteness below Lambda}
+\todoproof{It follows from Theorem~\ref{thm:cond}\,(i)--(ii) and
+Theorem~\ref{thm:box}; same source as Theorem~\ref{thm:box}:
+\repo{trabajo_en_curso/borrador_conjetura_local.tex}, Section~7 and
+Theorem~1.5.}
+
 \pfhead{Proposition}{prop:plane}{the plane without symmetry}
 \todoproof{\repo{trabajo_en_curso/borrador_conjetura_local.tex}, Appendix~A
 (Proposition~A.1).}
@@ -2146,7 +2177,7 @@ the pure $p$-Laplacian exist}, preprint (2026).
 \href{https://arxiv.org/abs/2604.01138v2}{arXiv:2604.01138v2}.
 \discrepancynote{``accepted in / to appear in Algebra i Analiz'' according
 to the history file, \fte{A} and \fte{B}; not verified, see
-Section~\ref{ss:bobkov}} \nv{a}
+Section~\ref{sec:intro}} \nv{a}
 
 \bibitem{Bob26b} V.~Bobkov, \emph{On Pleijel-type nodal domain bounds for the
 $p$-Laplacian}, preprint (2026).
@@ -2700,13 +2731,13 @@ disagree, the weaker claim was written and the place was marked.
 \item \emph{Status of \cite{Bob26a}.} ``Accepted in Algebra i Analiz''
 (history file; ``to appear'' in \fte{A} and \fte{B}) against ``preprint''
 (results file: the automatic referee could not verify the acceptance). It is
-cited as a preprint; see Section~\ref{ss:bobkov}.
+cited as a preprint; see Section~\ref{sec:intro}.
 \item \emph{Unique continuation for the $p$-Laplacian.} ``Not known, not
 even for the second eigenfunction'' (history file, after \cite{Bob26b})
 against ``open if $n\ge3$ \cite{GM14}; in the plane only recent qualitative
 results, not refereed \cite{Mer26a,Mer26b}'' (results file) and ``proved in
 the plane only very recently'' (\fte{B}). Both formulations are kept, each
-in its place, with a mark; see Section~\ref{ss:otros} and the status note of
+in its place, with a mark; see Section~\ref{sec:intro} and the status note of
 Theorem~\ref{thm:cond}.
 \item \emph{The disk} (Remark~\ref{rem:disk}). \fte{N} states that the first
 order does not separate the LS eigenvalues from the sector eigenvalue under
