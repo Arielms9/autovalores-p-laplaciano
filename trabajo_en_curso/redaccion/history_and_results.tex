@@ -778,8 +778,8 @@ near $p=4$ to Conjecture~\ref{conj:p4}. Finally, in
 Section~\ref{sec:local} we discuss which of these phenomena are genuinely
 local in $p$, arguing that for the existence of non-LS eigenvalues the
 restriction to $p$ close to $2$ should be technical while for the positive
-result it is not, and we close with a list of open problems. Each
-statement is followed by the main ideas of its proof; the proofs are
+result it is not, and we close with a discussion of the open problems. The main
+ideas of the proofs are explained along the way; the proofs are
 collected, in the same order, in
 Sections~\ref{sec:pf-prelim}--\ref{sec:pf-p4}. Appendix~\ref{sec:verif}
 records the verification status of the citations of this introduction.
@@ -788,15 +788,16 @@ records the verification status of the citations of this introduction.
 \section{Notation and preliminaries}\label{sec:prelim}
 %=====================================================================
 
-\subsection{LS eigenvalues}
-Throughout, $\Omega\subset\R^n$ is a bounded open set, $1<p<\infty$,
-$\sigma_p(\Omega)$ is the set of eigenvalues of~\eqref{eq:P}, $R_p$ is the
-Rayleigh quotient, and $\lambda_k(p;\Omega)$ are the LS
-eigenvalues~\eqref{eq:LS}. We use the following facts.
+In this section we fix the notation and recall some facts which will be
+needed in the rest of the paper. Throughout, $\Omega\subset\R^n$ is a
+bounded open set, $1<p<\infty$, $\sigma_p(\Omega)$ is the set of eigenvalues
+of~\eqref{eq:P}, $R_p$ is the Rayleigh quotient and $\lambda_k(p;\Omega)$
+are the LS eigenvalues~\eqref{eq:LS}. We use the following four facts. The
+first one is classical, and the other three follow directly from the
+definition of the genus.
 \begin{enumerate}[label=\textup{(F\arabic*)},leftmargin=*]
 \item\label{F1} $\lambda_k(2;\Omega)$ is the $k$-th eigenvalue of the
-Dirichlet Laplacian, counted with multiplicity; see
-e.g.~\cite{Cue00,Bob26a}.
+Dirichlet Laplacian, counted with multiplicity. See~\cite{Cue00,Bob26a}.
 \item\label{F2} If $Z\subset W^{1,p}_0(\Omega)$ is a subspace of dimension
 $k$, then
 $\lambda_k(p;\Omega)\le\max\{R_p(u):u\in Z\setminus\{0\}\}$: a sphere of $Z$
@@ -812,35 +813,39 @@ Hence an eigenvalue $\mu$ with
 $\lambda_j(p;\Omega)<\mu<\lambda_{j+1}(p;\Omega)$ for some $j$ is not an LS
 eigenvalue.
 \end{enumerate}
-In a bounded Lipschitz domain the LS eigenvalues are continuous functions of
-$p$ \cite{Par11,DM15}; see Section~\ref{sec:intro}.
+Also, in a bounded Lipschitz domain the LS eigenvalues are continuous
+functions of $p$. See~\cite{Par11,DM15} and Section~\ref{sec:intro}.
 
-\subsection{The functional \texorpdfstring{$G$}{G}}
-Let $u\ne0$ be a Lipschitz function on $\overline\Omega$ vanishing on
-$\partial\Omega$. Then $p\mapsto R_p(u)$ is smooth on $(1,\infty)$, and we
-set
+Our main tool is the derivative of the Rayleigh quotient with respect to
+$p$ at $p=2$. Let $u\ne0$ be a Lipschitz function on $\overline\Omega$
+vanishing on $\partial\Omega$. Then $p\mapsto R_p(u)$ is smooth on
+$(1,\infty)$, and we set
 \begin{equation}\label{eq:G}
 G(u)=G_\Omega(u):=\partial_pR_p(u)\big|_{p=2}
-=\frac{\int_\Omega|\nabla u|^2\ln|\nabla u|-R_2(u)\int_\Omega u^2\ln|u|}{\int_\Omega u^2}
+=\frac{\int_\Omega|\nabla u|^2\ln|\nabla u|-R_2(u)\int_\Omega u^2\ln|u|}{\int_\Omega u^2},
 \end{equation}
-(with $s^2\ln s=0$ at $s=0$). $G$ is even and homogeneous of degree $0$.
-Since $R_p(u(\cdot/t);t\Omega)=t^{-p}R_p(u;\Omega)$,
+with $s^2\ln s=0$ at $s=0$. Observe that $G$ is even and homogeneous of
+degree $0$. Moreover, since $R_p(u(\cdot/t);t\Omega)=t^{-p}R_p(u;\Omega)$,
 \begin{equation}\label{eq:Gscale}
 G_{t\Omega}\big(u(\cdot/t)\big)=t^{-2}\big(G_\Omega(u)-R_2(u)\ln t\big),\qquad t>0.
 \end{equation}
 
-\subsection{Boxes, cells and reflections}
-A \emph{box} is a set $Q=\prod_{i=1}^n(0,a_i)$. For a box
-$T=\prod_{i=1}^n(0,b_i)$ and $l\in\N^n$ let
-$s_l(x)=\prod_i\sin(l_i\pi x_i/b_i)$, $x\in\R^n$; the functions $s_l$ are
-the Dirichlet eigenfunctions of the Laplacian in $T$ (the \emph{modes} of
-$T$), and each of them is odd with respect to the reflection across any face
-of $T$ or of a translate $T+(m_1b_1,\dots,m_nb_n)$, $m\in\mathbb Z^n$. If
-$j\in\N^n$ and $Q=\prod_i(0,a_i)$, the box $T=\prod_i(0,a_i/j_i)$ is the
-\emph{cell} of the mode $\prod_i\sin(j_i\pi x_i/a_i)$ of $Q$. We write
-$R_a=(0,a)\times(0,1)$; in $R_a$ the mode $(j,k)$, i.e.\ the eigenfunction
+Let us now fix the notation for boxes. Recall that a \emph{box} is a set
+$Q=\prod_{i=1}^n(0,a_i)$. For a box $T=\prod_{i=1}^n(0,b_i)$ and $l\in\N^n$
+let $s_l(x)=\prod_i\sin(l_i\pi x_i/b_i)$, $x\in\R^n$. The functions $s_l$
+are the Dirichlet eigenfunctions of the Laplacian in $T$, which we call the
+\emph{modes} of $T$, and each of them is odd with respect to the reflection
+across any face of $T$ or of a translate $T+(m_1b_1,\dots,m_nb_n)$,
+$m\in\mathbb Z^n$. If $j\in\N^n$ and $Q=\prod_i(0,a_i)$, the box
+$T=\prod_i(0,a_i/j_i)$ is the \emph{cell} of the mode
+$\prod_i\sin(j_i\pi x_i/a_i)$ of $Q$. We write $R_a=(0,a)\times(0,1)$. In
+$R_a$ the mode $(j,k)$, that is, the eigenfunction
 $\sin(j\pi x/a)\sin(k\pi y)$, has eigenvalue $\pi^2(j^2/a^2+k^2)$ and cell
 $(0,a/j)\times(0,1/k)$.
+
+Boxes are convenient because odd reflections preserve the equation, even
+with a right-hand side made of modes. This is the content of the following
+lemma.
 
 \begin{lemma}[Reflection]\label{lem:reflection}
 Let $T=\prod_i(0,b_i)$, $p\in(1,\infty)$, $\lambda\in\R$, let $f$ be a finite
@@ -859,11 +864,15 @@ for which the quotients are defined.
 \end{lemma}
 \status{\SProved}{Source: \fte{A}, Lemma~2.1. It does not depend on the computation.}
 
-Thus $\lambda_1(p;T)$ is an eigenvalue of $Q$ for \emph{every} $p$; for
-$p=2$ it is the eigenvalue of the corresponding mode. These numbers are the
-\emph{reflection eigenvalues} of $Q$. Moreover, if $u$ is the odd reflection
-to $Q$ of a function $\varphi$ defined on a cell $T$, then
-$G_Q(u)=G_T(\varphi)$.
+Hence $\lambda_1(p;T)$ is an eigenvalue of $Q$ for \emph{every} $p$, and for
+$p=2$ it is the eigenvalue of the corresponding mode. As in the
+Introduction, we call these numbers the \emph{reflection eigenvalues} of
+$Q$. Observe also that if $u$ is the odd reflection to $Q$ of a function
+$\varphi$ defined on a cell $T$, then $G_Q(u)=G_T(\varphi)$.
+
+The second fact on boxes that we need is a gradient bound which does not
+depend on $p$ near $2$. It is what allows us to pass to the limit $p\to2$
+in the constrained problems of Section~\ref{sec:noLS}.
 
 \begin{lemma}[A gradient bound uniform in $p$]\label{lem:gradient}
 Let $T\subset\R^n$ be a box and $\Lambda>0$. There is $M=M(T,\Lambda)$ with
@@ -887,7 +896,16 @@ computation.}
 \section{Non-LS eigenvalues near \texorpdfstring{$p=2$}{p=2} in boxes}\label{sec:noLS}
 %=====================================================================
 
-\subsection{The two ends of a cluster, to first order}
+In this section we prove that in some fixed boxes there are non-LS
+eigenvalues for every $p\ne2$ close to $2$. The argument has two parts.
+First we compute, to first order in $p-2$, the lowest and the highest LS
+eigenvalues that emanate from a multiple eigenvalue of the Laplacian; this
+holds in every box and involves no computation. Then we find boxes with a
+double eigenvalue for which a reflection eigenvalue moves with an
+intermediate slope. This second part rests on six values of $G$, which we
+enclose with interval arithmetic.
+
+\subsection{The two ends of a cluster, and the criterion}
 
 \begin{theorem}[First-order expansion]\label{thm:expansion}
 Let $Q\subset\R^n$ be a box and let $\lambda^*$ be an eigenvalue of the
@@ -906,10 +924,10 @@ for some $k$ \textup{(}with $\lambda_0:=-\infty$\textup{)}. Then, as $p\to2$,
 In other words, if $G_{\min}\le G_{\max}$ denote the extreme values of $G$ on
 $V\setminus\{0\}$, the lowest LS eigenvalue of the cluster leaves $\lambda^*$
 with slope $G_{\min}$ to the right of $p=2$ and with slope $G_{\max}$ to the
-left, and the highest one does the opposite
-(Figure~\ref{fig:mechanism}). For $m=1$ this says that $\lambda_k(p)$ is
-differentiable at $p=2$; for $m=2$ it describes, to first order, both LS
-eigenvalues near $\lambda^*$.
+left, and the highest one does the opposite. See
+Figure~\ref{fig:mechanism}. For $m=1$ this says that $\lambda_k(p)$ is
+differentiable at $p=2$, and for $m=2$ it describes, to first order, both
+LS eigenvalues near $\lambda^*$.
 
 \begin{corollary}\label{cor:deriv}
 The following hold.
@@ -930,6 +948,34 @@ For $C^{1,\alpha}$ domains, the differentiability of $\lambda_1$ in $p$ and
 the formula for its derivative are due to Barbatis and Lamberti
 {\cite{BL16}}, and Bobkov extended them to rectangles and to the triangle
 {\cite{Bob26a}}.}
+
+The proof of Theorem~\ref{thm:expansion} uses linear competitors for the
+upper bounds and linear constraints for the lower bounds. Let
+$e_1,\dots,e_{k-1}$ be the eigenfunctions of the Laplacian below
+$\lambda^*$. For the upper bound we use in~\eqref{eq:LS} the unit sphere of
+$\operatorname{span}\{e_1,\dots,e_{k-1},v\}$, where $v\in V$ is arbitrary.
+This set has genus $k$ for every $p$; on it $R_2\le\lambda^*$, with a
+quadratic decay away from $\pm v$; and $R_p=R_2+(p-2)G+O(|p-2|^2)$
+uniformly on it. This gives $\lambda_k(p)\le\lambda^*+(p-2)\,G(v)+o(|p-2|)$.
+The only delicate point is that $G$ is not Lipschitz but merely
+log-Lipschitz, which costs an error $O(t^2\ln^2t)$, $t=|p-2|$. Let us
+remark that $v$ is just a test function: no third branch of eigenvalues is
+needed. The sphere of $\operatorname{span}\{e_1,\dots,e_{k-1}\}\oplus V$
+gives in the same way the upper bound for $\lambda_{k+m-1}(p)$.
+
+For the lower bound, by~\ref{F3}, $\lambda_k(p)\ge\inf_YR_p$, where $Y$ is
+the subspace of the functions which are $L^2$-orthogonal to
+$e_1,\dots,e_{k-1}$. A minimizer $u_p$ is not an eigenfunction, since
+Lagrange multipliers appear. However, in a box its odd reflection solves the
+same equation in $\R^n$ (Lemma~\ref{lem:reflection}), and the interior
+gradient estimate gives a Lipschitz bound which is uniform in $p$
+(Lemma~\ref{lem:gradient}). Since $u_p$ is admissible in the linear problem
+with the same constraints, $R_2(u_p)\ge\lambda^*$, and therefore
+$\lambda_k(p)-\lambda^*\ge R_p(u_p)-R_2(u_p)=(p-2)\big(G(u)+o(1)\big)$, where
+$u\in V$ is a limit of $u_p$ as $p\to2$. Adding to the constraints $m-1$
+directions of $V$ one bounds $\lambda_{k+m-1}(p)$ from below in the same
+way. For $p>2$ the lower bound can be obtained without any regularity, by
+convexity in the exponent.
 
 \begin{figure}[ht]
 \centering
@@ -954,7 +1000,12 @@ strictly between $G_{\min}$ and $G_{\max}$ stays inside the region for
 $p\ne2$, so it is not LS.}\label{fig:mechanism}
 \end{figure}
 
-\subsection{The criterion}
+Hence, to first order, the LS eigenvalues of a cluster fill a wedge with
+vertex at $(2,\lambda^*)$, and a branch of eigenvalues which leaves
+$\lambda^*$ with a slope strictly inside the wedge is trapped between two
+of them. In a box we always have candidates for such a branch, namely the
+reflection eigenvalues, whose slopes are given by
+Corollary~\ref{cor:deriv}. This gives the following criterion.
 
 \begin{theorem}[Criterion]\label{thm:criterion}
 Let $Q\subset\R^n$ be a box and
@@ -977,44 +1028,44 @@ every $p\ne2$ with $|p-2|<\delta$.
 either. To verify \eqref{eq:between} it suffices to exhibit $v',v''\in V$
 with $G(v')<G(v)<G(v'')$.}
 
-\subsection{Rectangles with accidental degeneracies, and boxes in dimension \texorpdfstring{$n$}{n}}
-In $R_a$ two modes $(j,k)\ne(j',k')$ have the same eigenvalue when
-$a^2=(j'^2-j^2)/(k^2-k'^2)$, and their cells are not congruent: there is no
-symmetry forcing the two values of $G$ to coincide. We use two cases.
-\begin{itemize}[leftmargin=*]
-\item \emph{Case A}: $a^2=8/3$,
+\subsection{Two rectangles, and boxes in every dimension}
+In order to apply Theorem~\ref{thm:criterion} we need a double eigenvalue
+whose two product eigenfunctions are not related by a symmetry. In $R_a$ two
+modes $(j,k)\ne(j',k')$ have the same eigenvalue when
+$a^2=(j'^2-j^2)/(k^2-k'^2)$, and their cells are not congruent, so there is
+no symmetry forcing the two values of $G$ to coincide. We use two such
+accidental degeneracies. In \emph{case A} we take $a^2=8/3$ and
 $\lambda^*=\frac{35}{8}\pi^2=\lambda_3(2)=\lambda_4(2)$, with modes
-$v_1=(1,2)$ and $v_2=(3,1)$.
-\item \emph{Case B}: $a^2=7/5$,
+$v_1=(1,2)$ and $v_2=(3,1)$. In \emph{case B} we take $a^2=7/5$ and
 $\lambda^*=\frac{108}{7}\pi^2=\lambda_{10}(2)=\lambda_{11}(2)$, with modes
-$v_1=(3,3)$ and $v_2=(4,2)$.
-\end{itemize}
+$v_1=(3,3)$ and $v_2=(4,2)$. Each value of $G$ is a combination of two
+integrals of elementary functions, which we enclose rigorously.
 
 \begin{proposition}[Enclosures of $G$; computer-assisted]\label{prop:validation}
 Let $v_1,v_2$ be the modes above, normalized as
 $\frac{2}{\sqrt a}\sin(j\pi x/a)\sin(k\pi y)$, and
 $v^*=\cos\theta^*v_1+\sin\theta^*v_2$, with $\theta^*=1.00094$ in case A and
-$\theta^*=0.92875$ in case B \textup{(}exact decimal numbers\textup{)}. Then
-\begin{center}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Case & $G(v_1)$ & $G(v_2)$ & $G(v^*)$\\
-\midrule
-A & $[77.281,\,77.284]$ & $[73.561,\,73.563]$ & $[72.448,\,72.451]$\\
-B & $[347.597,\,347.600]$ & $[353.478,\,353.480]$ & $[357.027,\,357.030]$\\
-\bottomrule
-\end{tabular}
-\end{center}
+$\theta^*=0.92875$ in case B \textup{(}exact decimal numbers\textup{)}. Then,
+in case A,
+\[
+G(v_1)\in[77.281,\,77.284],\qquad G(v_2)\in[73.561,\,73.563],\qquad G(v^*)\in[72.448,\,72.451],
+\]
+and in case B,
+\[
+G(v_1)\in[347.597,\,347.600],\qquad G(v_2)\in[353.478,\,353.480],\qquad G(v^*)\in[357.027,\,357.030].
+\]
 In particular $G(v^*)<G(v_2)<G(v_1)$ in case A and $G(v_1)<G(v_2)<G(v^*)$
 in case B: in both cases $G(v_2)$ is strictly intermediate.
 \end{proposition}
-\status{\SProved}{Source: \fte{A}, Proposition~5.1 and Section~7. Each value of $G$ is
-a combination of two integrals of elementary functions; the twelve integrals
+\status{\SProved}{Source: \fte{A}, Proposition~5.1 and Section~7. The twelve integrals
 are enclosed by an adaptive midpoint rule with a rigorous remainder, in the
 ball arithmetic of Arb {\cite{Joh17}} (output in \repo{validacion_G.log}:
 ``all the inequalities certified''). As in every computer-assisted proof,
 the conclusion presupposes the correctness of the program and of the
 library.}
+
+With Theorem~\ref{thm:criterion} and Proposition~\ref{prop:validation} we
+obtain the main negative results of the paper.
 
 \begin{theorem}[Two rectangles]\label{thm:rect}
 Let $R_a=(0,a)\times(0,1)$.
@@ -1051,47 +1102,17 @@ neither is how large $c$ must be (\fte{A}, Remark~6.2).}
 In (A) the cell in the statement is the one of the mode $(3,1)$, and in (B)
 the one of the mode $(4,2)$. The value $a=\sqrt{8/3}$ is where the mode
 $(3,1)$ catches up with the mode $(1,2)$, whose reflection eigenvalue is
-$\lh(p;R_a)$; the non-LS eigenvalue of Theorem~\ref{thm:rect}(A) is neither
-$\lv$ nor $\lh$.
-
-\subsection{Main ideas}\label{ss:ideas-noLS}
-Let $\lambda^*$, $V$ and $k$ be as in Theorem~\ref{thm:expansion}, and let
-$e_1,\dots,e_{k-1}$ be the eigenfunctions of the Laplacian below
-$\lambda^*$.
-\begin{itemize}[leftmargin=*]
-\item \emph{Upper bounds: linear competitors.} In \eqref{eq:LS} we use the
-unit sphere of $\operatorname{span}\{e_1,\dots,e_{k-1},v\}$, where $v\in V$
-is arbitrary. This set has genus $k$ for every $p$; on it $R_2\le\lambda^*$,
-with a quadratic decay away from $\pm v$; and
-$R_p=R_2+(p-2)G+O(|p-2|^2)$ uniformly on it. This gives
-$\lambda_k(p)\le\lambda^*+(p-2)\,G(v)+o(|p-2|)$. The only delicate point is
-that $G$ is not Lipschitz but merely log-Lipschitz, which costs an error
-$O(t^2\ln^2t)$, $t=|p-2|$. The function $v$ is just a test function: no
-third branch of eigenvalues is needed. The sphere of
-$\operatorname{span}\{e_1,\dots,e_{k-1}\}\oplus V$ gives in the same way the
-upper bound for $\lambda_{k+m-1}(p)$.
-\item \emph{Lower bounds: linear constraints.} By \ref{F3},
-$\lambda_k(p)\ge\inf_YR_p$, where $Y$ is the subspace of the functions which
-are $L^2$-orthogonal to $e_1,\dots,e_{k-1}$. A minimizer $u_p$ is not an
-eigenfunction (Lagrange multipliers appear), but in a box its odd reflection
-solves the same equation in $\R^n$ (Lemma~\ref{lem:reflection}), and the
-interior gradient estimate gives a Lipschitz bound which is uniform in $p$
-(Lemma~\ref{lem:gradient}). Since $u_p$ is admissible in the linear problem
-with the same constraints, $R_2(u_p)\ge\lambda^*$, and therefore
-$\lambda_k(p)-\lambda^*\ge R_p(u_p)-R_2(u_p)=(p-2)\big(G(u)+o(1)\big)$, where
-$u\in V$ is a limit of $u_p$ as $p\to2$. Adding to the constraints $m-1$
-directions of $V$ one bounds $\lambda_{k+m-1}(p)$ from below in the same
-way. For $p>2$ the lower bound can be obtained without any regularity, by
-convexity in the exponent.
-\item \emph{Accidental degeneracies and lifting.} Using accidental
-degeneracies instead of a symmetry, the domain stays fixed and no second
-parameter is required. To pass to dimension $n\ge3$ one multiplies the
-rectangle by a large cube: the inequalities between values of $G$ pass from
-a rectangle $R$ to $R\times(0,c)^{d}$ for $c$ large; the condition
-$c^2\notin\Q$ only serves to keep the eigenspace two-dimensional.
-\end{itemize}
+$\lh(p;R_a)$. Observe that the non-LS eigenvalue of
+Theorem~\ref{thm:rect}(A) is neither $\lv$ nor $\lh$. Since the degeneracy
+is accidental, the domain stays fixed and no second parameter is required.
+To pass to dimension $n\ge3$ we multiply the rectangle by a large cube: the
+inequalities between values of $G$ pass from a rectangle $R$ to
+$R\times(0,c)^{d}$ for $c$ large, and the condition $c^2\notin\Q$ only
+serves to keep the eigenspace two-dimensional.
 
 \subsection{Complements}\label{ss:compl}
+Let us collect some consequences and variants of the previous results. The
+first one is that a single rectangle has several non-LS eigenvalues.
 
 \begin{proposition}[Several non-LS eigenvalues]\label{prop:many}
 For $p\ne2$ sufficiently close to $2$, the rectangle $R_{\sqrt{8/3}}$ has at
@@ -1104,6 +1125,10 @@ by \eqref{eq:Gscale} the map $v\mapsto v(s\,\cdot)$ transforms $G$ by one
 and the same increasing affine function; when $s^2\lambda^*$ is still double
 ($s\in\{1,2,3,4,6,8,9,12\}$ in case A, $s\in\{1,2,4,5,7,8,10\}$ in case B)
 the criterion applies again.}
+
+Also, the phenomenon is stable with respect to the side of the rectangle.
+This gives non-LS eigenvalues in rectangles where every eigenvalue of the
+Laplacian is simple, although not for $p$ arbitrarily close to $2$.
 
 \begin{proposition}[Stability with respect to the side]\label{prop:stability}
 The set of pairs $(p,a)$ for which a reflection eigenvalue of $R_a$ lies
@@ -1119,6 +1144,11 @@ which does not reach $2$.
 $(p,a)\mapsto\lambda_j(p;R_a)$, {\cite[Lemma~2.3]{Bob26a}}; compare
 {\cite[Proposition~3.1]{Bob26a}}.}
 
+When the multiplicity is larger than two, Theorem~\ref{thm:criterion} only
+places the reflection eigenvalue inside the cluster, and this does not
+exclude that it coincides with an intermediate LS eigenvalue. Still, the
+following holds.
+
 \begin{proposition}[Higher multiplicity]\label{prop:higher}
 In the setting of Theorem~\ref{thm:criterion}, let $m\ge3$ and let
 $v_1,\dots,v_m$ be the products of sines in $V$, with reflection
@@ -1127,6 +1157,9 @@ that $G_{\min}<\min_iG(v_i)$ or $G_{\max}>\max_iG(v_i)$. Then, for $p\ne2$
 close to $2$, at least one of the $\mu^i(p)$ is not LS.
 \end{proposition}
 \status{\SProved}{Source: \fte{A}, Remark~4.3. It does not use the computation.}
+
+The genus enters the proofs only through~\ref{F2}, so the results also
+apply to the other minimax sequences of~\eqref{eq:otras}.
 
 \begin{proposition}[Other minimax sequences]\label{prop:other}
 Theorems~\ref{thm:expansion} and~\ref{thm:criterion} hold for any
@@ -1142,6 +1175,10 @@ Theorem~\ref{thm:criterion} belongs to none of them.
 \status{\SProved}{Source: \fte{A}, Remark~4.4. It does not use the computation: the
 upper bounds use the genus only through \ref{F2}, and the lower bounds are
 inherited from $\lambda_j$. Compare {\cite[Remark~3.3]{Bob26a}}.}
+
+The following three remarks explain why the square and the disk do not fit
+into Theorem~\ref{thm:criterion}, and how often the criterion applies in
+rectangles.
 
 \begin{remark}[The square]\label{rem:square}
 In the unit square, $V=\operatorname{span}\{v_1,v_2\}$ with
@@ -1209,56 +1246,59 @@ $1<i<m$: the competitors and the constraints used in the proof of
 Theorem~\ref{thm:expansion} are linear, while the sets $A$ in the definition
 of $c_i$ need not be spheres of subspaces of $V$.}
 
-\subsection{Comparison with Bobkov's theorem}\label{ss:comparacion}
-Table~\ref{tab:comp} summarizes the comparison between
-Theorem~\ref{thm:bobkov} and
-Theorems~\ref{thm:expansion}--\ref{thm:dim}. Neither result gives an
-effective interval of values of $p$. The method of this section has two
-limitations: $\delta$ is not explicit, because the lower bounds are obtained
-by compactness; and it is restricted to boxes, where reflections are used
-both to produce the additional eigenvalue and to obtain the regularity,
-uniform in $p$, of the constrained minimizers.
+We close this section by comparing Theorems~\ref{thm:expansion}--\ref{thm:dim}
+with Theorem~\ref{thm:bobkov}. Bobkov's theorem is planar and holds for
+$p>2$ close to $2$, in rectangles $R_a$ with $1<a<a^*(p)$, that is, close
+to the square and in a range which depends on $p$. Our results hold in
+every dimension $n\ge2$, on both sides of $p=2$, in the fixed rectangles
+$R_a$ with $a^2=8/3$ or $a^2=7/5$ and in the boxes $R_a\times(0,c)^{n-2}$.
+The degeneracy used by Bobkov is the one of the square,
+$\lambda_2=\lambda_3$, which comes from a symmetry, while ours are
+accidental, $\lambda_3=\lambda_4$ in case A and $\lambda_{10}=\lambda_{11}$
+in case B. Also, in the domains of Theorem~\ref{thm:bobkov} the low
+spectrum of the Laplacian is simple, while ours have a double eigenvalue at
+$\lambda^*$; however, by Proposition~\ref{prop:stability} we also obtain
+rectangles with simple spectrum, for $p$ in a range which does not reach
+$2$.
 
-\begin{table}[ht]
-\centering\small
-\renewcommand{\arraystretch}{1.18}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{6.3cm}@{}}
-\toprule
- & Bobkov \cite[Theorem~1.1]{Bob26a} & Theorems~\ref{thm:expansion}--\ref{thm:dim}\\
-\midrule
-Dimension & $n=2$ & every $n\ge2$\\
-Side of $p=2$ & $p>2$, close to $2$ & both: $0<|p-2|<\delta$\\
-Domain & rectangles $R_a$ with $1<a<a^*(p)$: close to the square, in a range depending on $p$ & fixed: $R_a$ with $a^2=8/3$ or $7/5$; $R_a\times(0,c)^{n-2}$\\
-Degeneracy at $p=2$ & by symmetry (square, $\lambda_2=\lambda_3$) & accidental: $\lambda_3=\lambda_4$ (A), $\lambda_{10}=\lambda_{11}$ (B)\\
-Conclusion & ``one of two'': $\lv$ or $\lh$ is not LS, without telling which & identified eigenvalue, strictly between two consecutive LS eigenvalues\\
-Control of the LS eigenvalues & third branch ($\lambda_2\le\ld$) and characterization of $\lambda_2$, specific to $k=2$ & linear competitors and linear constraints; any index ($k=3$ and $k=10$)\\
-Interval of $p$ & not explicit & not explicit ($\delta$ by compactness)\\
-Numerical step & $2$ values of $G$, quadrature without validation & $6$ values of $G$ ($12$ integrals) with interval arithmetic; it also certifies the $2$ values of Bobkov\\
-Laplacian in the domain & simple low spectrum & double eigenvalue at $\lambda^*$ (and, by stability, rectangles with simple spectrum for $p$ in a range which does not reach $2$)\\
-\bottomrule
-\end{tabular}
+The conclusions are different as well. Bobkov shows that one of $\lv$,
+$\lh$ is not LS, without telling which, and he controls the LS eigenvalues
+with a third branch ($\lambda_2\le\ld$) and a characterization which is
+specific to $\lambda_2$. We identify the non-LS eigenvalue and place it
+strictly between two consecutive LS eigenvalues, and we control the LS
+eigenvalues with linear competitors and linear constraints, which work for
+any index ($k=3$ and $k=10$ above). The numerical step of
+Theorem~\ref{thm:bobkov} consists of two values of $G$, computed by
+quadrature without validation; ours consists of six values of $G$, that is,
+twelve integrals, enclosed with interval arithmetic, and the same method
+certifies the two values of Bobkov (Remark~\ref{rem:square}).
 
-\smallskip
-\caption{Comparison of Theorem~\ref{thm:bobkov} with the results of
-Section~\ref{sec:noLS}.}\label{tab:comp}
-\end{table}
+Neither result gives an effective interval of values of $p$. Let us remark
+that the method of this section has two limitations. The number $\delta$ is
+not explicit, because the lower bounds are obtained by compactness. And the
+method is restricted to boxes, where reflections are used both to produce
+the additional eigenvalue and to obtain the regularity, uniform in $p$, of
+the constrained minimizers.
 
 %=====================================================================
 \section{Domains with an axial symmetry}\label{sec:sim}
 %=====================================================================
 
-Nothing in this section is proved outside boxes: we formulate the statement
-which we expect, and we say what is proved and what is missing.
+In this section we discuss what should remain of Section~\ref{sec:noLS} in
+domains which are not boxes but have a reflection symmetry. Let us say from
+the start that nothing in this section is proved outside boxes: we
+formulate the statement which we expect, as a conjecture, and we explain
+what is proved and what is missing.
 \statusnote{Everything specific to this section comes from \fte{S},
 Section~3, which the file itself declares ``neither verified nor written''.}
 
-Let $\Omega$ be a bounded regular domain
-which is invariant under a reflection $\sigma$, and let $\lambda^*$ be a
-double eigenvalue of the Laplacian with
-$V=\operatorname{span}\{e,o\}$, where $e$ is even and $o$ is odd with
-respect to $\sigma$. Let $\mu(p)$ be the LS eigenvalue of the odd class
-(the Dirichlet problem in a half of $\Omega$) which passes through
-$\lambda^*$; it is an eigenvalue of $\Omega$ by symmetric criticality.
+Let $\Omega$ be a bounded regular domain which is invariant under a
+reflection $\sigma$, and let $\lambda^*$ be a double eigenvalue of the
+Laplacian with $V=\operatorname{span}\{e,o\}$, where $e$ is even and $o$ is
+odd with respect to $\sigma$. Let $\mu(p)$ be the LS eigenvalue of the odd
+class (the Dirichlet problem in a half of $\Omega$) which passes through
+$\lambda^*$. By symmetric criticality, $\mu(p)$ is an eigenvalue of
+$\Omega$.
 
 \begin{conjecture}[Expected statement]\label{conj:sim}
 If $\min_VG<G(o)<\max_VG$, then $\mu(p)$ is a non-LS eigenvalue of $\Omega$
@@ -1268,95 +1308,91 @@ any class defined by a character with values in $\{\pm1\}$.
 \end{conjecture}
 \status{\SOpen}{Source: \fte{S}, Section~3. There is no written proof and no
 certified case outside boxes. The idea is to repeat the two-sided argument
-of Section~\ref{ss:ideas-noLS} \emph{inside} the symmetry class, where the
-eigenvalue is simple, to obtain that the slope of $\mu$ is exactly $G(o)$;
-cells are no longer needed, nor that $o$ be the first eigenfunction of a
-subdomain.}
+of the proof of Theorem~\ref{thm:expansion} (Section~\ref{sec:noLS})
+\emph{inside} the symmetry class, where the eigenvalue is simple, to obtain
+that the slope of $\mu$ is exactly $G(o)$; cells are no longer needed, nor
+that $o$ be the first eigenfunction of a subdomain.}
 
-\subsection{What is proved}
-\begin{itemize}[leftmargin=*]
-\item The case of boxes (Theorem~\ref{thm:criterion}). The rectangles A and
-B are instances of the symmetric statement: their two modes have different
-parities. Neither of the two frameworks contains the other: the symmetric
-one does not cover degeneracies between modes of the same parity, for which
-the rectangle still has its cells. \stag{\SProved, only for boxes}
-\item The Lipschitz bound, uniform in $p$, for the \emph{eigenfunctions} in
-domains of class $C^{1,\alpha}$ (property (L),
-Proposition~\ref{prop:L}). \stag{\SDraft} It does not cover the constrained
-minimizers, which are what the two-sided argument uses.
-\end{itemize}
+Let us first say what is proved. For boxes the conjecture is
+Theorem~\ref{thm:criterion}, and the rectangles of cases A and B are
+instances of the symmetric statement, since their two modes have different
+parities \stag{\SProved, only for boxes}. However, neither of the two
+frameworks contains the other: the symmetric one does not cover
+degeneracies between modes of the same parity, for which the rectangle
+still has its cells. Also, the Lipschitz bound, uniform in $p$, for the
+\emph{eigenfunctions} holds in domains of class $C^{1,\alpha}$ (property
+(L), Proposition~\ref{prop:L}) \stag{\SDraft}. But it does not cover the
+constrained minimizers, which are what the two-sided argument uses.
 
-\subsection{What has been pointed out but not written in this generality}
-The following is not written in the generality of this section.
-\stag{\SOpen}
-\begin{itemize}[leftmargin=*]
-\item Two ingredients of the proof of Theorem~\ref{thm:expansion} should
-carry over to domains other than boxes: the upper bound, whose proof only
-uses that the eigenfunctions of the Laplacian involved are Lipschitz up to
-the boundary; and, for $p>2$, the lower bound obtained by convexity, which
-does not use any regularity of the minimizers \stag{indicated in \fte{A},
-Section~3.1 and Remark~3.5}.
-\item By the symmetry, $G(\cos\theta\,e+\sin\theta\,o)$ is even with respect
-to $\theta=0$ and to $\theta=\pi/2$: $e$ and $o$ would always be critical
-points of $G$ on the circle, and the question is whether they are global
-extrema. This is consistent with Theorem~\ref{thm:slopes}.
-\end{itemize}
+Some ingredients should carry over, although they are not written in this
+generality \stag{\SOpen}. The upper bound in the proof of
+Theorem~\ref{thm:expansion} only uses that the eigenfunctions of the
+Laplacian involved are Lipschitz up to the boundary; and, for $p>2$, the
+lower bound obtained by convexity does not use any regularity of the
+minimizers \stag{indicated in \fte{A}, Section~3.1 and Remark~3.5}.
+Moreover, by the symmetry, $G(\cos\theta\,e+\sin\theta\,o)$ is even with
+respect to $\theta=0$ and to $\theta=\pi/2$. Hence $e$ and $o$ are always
+critical points of $G$ on the circle, and the question is whether they are
+global extrema. This is consistent with Theorem~\ref{thm:slopes}.
 
-\subsection{What is missing}
-\begin{itemize}[leftmargin=*]
-\item To write and verify the two-sided argument in the symmetry class.
-\item \emph{Regularity for $p<2$:} a bound, uniform in $p$, for the
-constrained minimizers (a bounded gradient up to the boundary or, possibly,
-just a uniform higher integrability of the gradient); the references for
-this are still ``to be verified''. For $p>2$ it would be enough that $G$ be
-finite and continuous on the spheres of the eigenspaces (a claim which is
-``not written in detail'').
-\item \emph{An example:} one needs an accidental even/odd degeneracy, which
-is not generic, not even among symmetric domains. In ellipses the crossing
-would exist by the intermediate value theorem but it is not explicit, and
-then the strict inequality for $G$ at the crossing has to be verified
-(Mathieu eigenfunctions: ``exploring is easy, certifying is heavy''). There
-is no numerical evidence yet. Other candidate families: cylinders (disk
-times interval), sectors and annuli.
-\item \emph{Degeneracies forced by the symmetry} (the square; presumably
-dihedral symmetry and the ball): one expects that the symmetric branches
-fall on the extrema of $G$ and are not separated at first order; this is
-``an expectation, not a computation''. In balls of dimension
-$n\ge3$, $G$ may vary on the eigenspaces (unexplored;
-Remark~\ref{rem:disk}).
-\item \emph{Without symmetry:} for an open set of domains around a rectangle
-one would have to produce the additional branch by a local minimax; we do
-not see how to close this, and it is the same as an open question
-of~\cite{Bob26a} (Section~\ref{sec:intro}).
-\end{itemize}
+What is missing is, first, to write and verify the two-sided argument in
+the symmetry class. Second, regularity for $p<2$: one needs a bound,
+uniform in $p$, for the constrained minimizers, namely a bounded gradient
+up to the boundary or, possibly, just a uniform higher integrability of the
+gradient. The references for this are still ``to be verified''. For $p>2$
+it would be enough that $G$ be finite and continuous on the spheres of the
+eigenspaces, a claim which is ``not written in detail''. Third, an example.
+One needs an accidental even/odd degeneracy, which is not generic, not even
+among symmetric domains. In ellipses the crossing would exist by the
+intermediate value theorem, but it is not explicit, and then the strict
+inequality for $G$ at the crossing has to be verified; for Mathieu
+eigenfunctions ``exploring is easy, certifying is heavy''. There is no
+numerical evidence yet. Other candidate families are cylinders (a disk
+times an interval), sectors and annuli.
+
+Degeneracies forced by the symmetry, as in the square and presumably for
+dihedral symmetry and in the ball, are a different matter. There one
+expects that the symmetric branches fall on the extrema of $G$ and are not
+separated at first order, but this is ``an expectation, not a
+computation''. In balls of dimension $n\ge3$, $G$ may vary on the
+eigenspaces, and this is unexplored (Remark~\ref{rem:disk}). Finally,
+without any symmetry, for an open set of domains around a rectangle, one
+would have to produce the additional branch by a local minimax. We do not
+see how to close this, and it is the same as an open question
+of~\cite{Bob26a} recalled in Section~\ref{sec:intro}.
 
 %=====================================================================
-\section{A positive result: below \texorpdfstring{$\Lambda$}{Lambda} and near \texorpdfstring{$p=2$}{p=2}, every eigenvalue is LS}\label{sec:pos}
+\section{Below \texorpdfstring{$\Lambda$}{Lambda} and near \texorpdfstring{$p=2$}{p=2}, every eigenvalue is of LS type}\label{sec:pos}
 %=====================================================================
 
+In this section we go in the opposite direction. We show that, near $p=2$,
+non-LS eigenvalues can only come from multiple eigenvalues of the
+Laplacian: below a level up to which the eigenvalues of the Laplacian are
+simple, the spectrum of the $p$-Laplacian is finite and consists of simple
+LS eigenvalues. We prove this in boxes of every dimension, and in more
+general domains under a non-degeneracy hypothesis.
 \statusnote{Everything in this section comes from \fte{B}, whose last
 sentence about its own state is: ``Nothing has yet been checked by a human
 reader''.}
 
-\subsection{Setting}
 In this section $n\ge2$ and $\Omega\subset\R^n$ is a bounded domain with
-Lipschitz boundary; $(e_j)_{j\ge1}$ is an $L^2$-orthonormal basis of
-Dirichlet eigenfunctions of the Laplacian in $\Omega$ with eigenvalues
-$\lambda_1<\lambda_2\le\dots$ (so $\lambda_j=\lambda_j(2;\Omega)$), and
-$\sigma(-\Delta)$ is the set of these eigenvalues. An \emph{eigenpair} is a
+Lipschitz boundary. We denote by $(e_j)_{j\ge1}$ an $L^2$-orthonormal basis
+of Dirichlet eigenfunctions of the Laplacian in $\Omega$ with eigenvalues
+$\lambda_1<\lambda_2\le\dots$ (so $\lambda_j=\lambda_j(2;\Omega)$), and by
+$\sigma(-\Delta)$ the set of these eigenvalues. An \emph{eigenpair} is a
 pair $(\lambda,u)$ with $u\in W^{1,p}_0(\Omega)$ an eigenfunction with
-eigenvalue $\lambda$; it is \emph{normalized} if $\|u\|_p=1$. We consider
-the following property of $\Omega$.
+eigenvalue $\lambda$, and it is \emph{normalized} if $\|u\|_p=1$. We
+consider the following property of $\Omega$.
 \begin{enumerate}[label=\textup{(L)},leftmargin=*]
 \item \emph{Uniform Lipschitz bound.} For every $\Lambda'>0$ there is $M$
 such that every normalized eigenpair $(\lambda,u)$ of the $p$-Laplacian in
 $\Omega$ with $p\in[\frac32,3]$ and $\lambda\le\Lambda'$ satisfies
 $\|\nabla u\|_\infty\le M$.
 \end{enumerate}
-Boxes have property (L), by Lemma~\ref{lem:gradient} with $f=0$. Property
-(L) is a restriction on the domain: for $p=2$ it says that the
+Boxes have property (L), by Lemma~\ref{lem:gradient} with $f=0$. Let us
+remark that (L) is a restriction on the domain: for $p=2$ it says that the
 eigenfunctions of the Laplacian are Lipschitz, which fails, for instance, in
-polygons with a re-entrant corner.
+polygons with a re-entrant corner. In regular domains we have the following.
 
 \begin{proposition}[Property (L) in $C^{1,\alpha}$ domains]\label{prop:L}
 Every bounded domain of class $C^{1,\alpha}$, $0<\alpha\le1$, has property
@@ -1368,6 +1404,8 @@ $p\in[\frac32,3]$, plus a barrier at the boundary. The automatic referee
 (\fte{R}, \repo{informe_L.md}) found no error, tested the barrier
 numerically and compared the statement of Lieberman's theorem ``as
 printed''; it did not re-examine the proof of that theorem.}
+
+The statement that we have in mind is the following.
 
 \begin{conjecture}[Local positive conjecture]\label{conj:local}
 Let $\Lambda>0$ be such that all the eigenvalues of the Dirichlet Laplacian
@@ -1396,6 +1434,9 @@ and we denote by $g_k$ the distance from $\lambda_k$ to
 $\sigma(-\Delta)\setminus\{\lambda_k\}$.
 
 \subsection{General domains}
+We first show that, under (L), every eigenvalue near $p=2$ moves with a
+slope which is a critical value of $G$, and that below $\Lambda$ the
+eigenvalues are extremely close to LS eigenvalues.
 
 \begin{theorem}[Slopes are critical values of $G$]\label{thm:slopes}
 Assume that $\Omega$ has property \textup{(L)}. Let $\lambda^*$ be an
@@ -1434,12 +1475,28 @@ domains of class $C^{1,\alpha}$ through Proposition~\ref{prop:L}. Read by
 two automatic referees, which found no error (\fte{R}). They also use the
 continuity in $p$ of the LS eigenvalues {\cite{Par11}}.}
 
+The idea of the proof is that, with (L), the $p$-Laplacian is a
+perturbation of size $|p-2|$ of the Laplacian in $H^{-1}$, since the
+residual $\xi-|\xi|^{p-2}\xi$ is $O(|p-2|)$ on bounded gradients. From the
+identity for the residual one gets that every bounded eigenvalue is at
+distance $O(|p-2|)$ from the linear spectrum and that its eigenfunction is
+at distance $O(|p-2|)$ from the eigenspace. Projecting on $V$ gives
+Theorem~\ref{thm:slopes}.
+
 Thus, under \eqref{S} and for $p$ close to $2$, the spectrum below $\Lambda$
 consists of the LS eigenvalues $\lambda_1(p),\dots,\lambda_N(p)$ and,
-possibly, of ``satellites'' at an exponentially small distance from them. We
-call \emph{cluster of $\lambda_k$} the set of the normalized eigenpairs
-$(\lambda,u)$ with $|\lambda-\lambda_k|\le g_k/2$. To exclude the satellites
-it is enough to know the following.
+possibly, of ``satellites'' at an exponentially small distance from them.
+The satellites cannot be excluded in this way. The nonlinear part is only
+log-Lipschitz: the derivative of the residual has size
+$|p-2|\,|\ln|\xi||$, which is unbounded at $\xi=0$. Comparing two
+eigenfunctions of the same cluster, at distance $D$ from each other, gives
+$D\le C|p-2|\,D(1+|\ln D|)$, that is, $D\le e^{-c/|p-2|}$, but not $D=0$.
+To conclude one has to control how small the gradient can be. It is enough
+to do this for \emph{one} eigenfunction of each cluster, because the
+coefficients of the linearization between two eigenfunctions are
+controlled by the maximum of the two gradients. We call \emph{cluster of
+$\lambda_k$} the set of the normalized eigenpairs $(\lambda,u)$ with
+$|\lambda-\lambda_k|\le g_k/2$, and we consider the following hypothesis.
 \begin{enumerate}[label=\textup{(N)},leftmargin=*]
 \item \emph{Non-degeneracy of one eigenfunction in each cluster, uniformly
 in $p$.} There are $\gamma\in(0,1]$, $\delta_0>0$ and $C_N$ such that, for
@@ -1480,7 +1537,8 @@ Section~\ref{sec:intro}).}
 \subsection{Boxes}
 In a box each cluster contains an eigenfunction which is known explicitly
 up to the first eigenfunction of a smaller box, and whose symmetries
-determine its critical set near the nodal set.
+determine its critical set near the nodal set. This is what allows us to
+verify (N).
 
 \begin{theorem}[Boxes]\label{thm:box}
 Let $Q=\prod_{i=1}^n(0,a_i)$, $n\ge2$, and assume \eqref{S} in $\Omega=Q$. For
@@ -1520,9 +1578,18 @@ bound, the estimate of {\cite{Lie91}} and the lemmas of \fte{A}. The
 constants are not effective (compactness): there is no estimate of
 $\delta(\Lambda)$.}
 
-Let us state separately a consequence which deserves to be highlighted. As
-recalled in the Introduction, for $p\ne2$ and $n\ge2$ it was not even known
-whether $\sigma_p(\Omega)$ is countable.
+The eigenfunction used to verify (N) is the reflected one, $\Phi_{k,p}$. It
+is odd with respect to the grid of nodal hyperplanes, and near the points
+where several hyperplanes meet its critical set and its profiles
+($y_1\cdots y_j$ at all scales) are fixed by the symmetry. This is
+exploited by an improvement of flatness by compactness, with an induction
+on $j$. Away from the grid we use a local version of the estimate of
+Damascelli and Sciunzi~\cite{DS04}. Let us remark that no unique
+continuation is used.
+
+Let us state separately the consequence on the discreteness of the
+spectrum. As recalled in the Introduction, for $p\ne2$ and $n\ge2$ it was
+not even known whether $\sigma_p(\Omega)$ is countable.
 
 \begin{corollary}[Discreteness below $\Lambda$]\label{cor:discrete}
 Let $Q=\prod_{i=1}^n(0,a_i)$, $n\ge2$, and let $\Lambda$ satisfy \eqref{S}
@@ -1542,6 +1609,9 @@ Theorem~\ref{thm:cond}. The statement is local in $p$: $\delta$ depends on
 $\Lambda$, it is not effective, and nothing is said about the discreteness
 of the whole spectrum for a fixed $p\ne2$.}
 
+In the plane, the estimate of Theorem~\ref{thm:box} can be obtained for
+every eigenfunction of a cluster, and not only for the reflected one.
+
 \begin{proposition}[All the eigenfunctions of a cluster, in the plane]\label{prop:plane}
 Let $n=2$, let $Q$ be a rectangle and assume \eqref{S}. There are
 $\delta_0>0$ and $C$ such that every normalized eigenpair $(\lambda,u)$ of
@@ -1557,77 +1627,46 @@ not use the reflected eigenfunction, and near an interior crossing of nodal
 lines it uses no symmetry at all. It is kept as a model for planar domains
 without reflections.}
 
-\subsection{Main ideas}
-\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
-\item With (L), the $p$-Laplacian is a perturbation of size $|p-2|$ of the
-Laplacian in $H^{-1}$: the residual $\xi-|\xi|^{p-2}\xi$ is $O(|p-2|)$ on
-bounded gradients. From the identity for the residual one gets that every
-bounded eigenvalue is at distance $O(|p-2|)$ from the linear spectrum and
-its eigenfunction at distance $O(|p-2|)$ from the eigenspace; projecting on
-$V$ gives Theorem~\ref{thm:slopes}.
-\item The nonlinear part is only log-Lipschitz (the derivative of the
-residual has size $|p-2|\,|\ln|\xi||$, which is unbounded at $\xi=0$):
-comparing two eigenfunctions of the same cluster, at distance $D$ from each
-other, gives $D\le C|p-2|\,D(1+|\ln D|)$, that is, $D\le e^{-c/|p-2|}$, but
-not $D=0$. To conclude one has to control how small the gradient can be:
-this is (N), and it is enough to require it for \emph{one} eigenfunction of
-each cluster, because the coefficients of the linearization between two
-eigenfunctions are controlled by the maximum of the two gradients.
-\item In a box one chooses as that eigenfunction the reflected one,
-$\Phi_{k,p}$: it is odd with respect to the grid of nodal hyperplanes, and
-near the points where several hyperplanes meet its critical set and its
-profiles ($y_1\cdots y_j$ at all scales) are fixed by the symmetry
-(improvement of flatness by compactness, induction on $j$); away from the
-grid one uses a local version of the estimate of Damascelli and
-Sciunzi~\cite{DS04}. No unique continuation is used.
-\end{enumerate}
-
-\subsection{What the result adds, and its relation with the literature}
-Already for $N=2$ the result is new: in boxes whose largest side is attained
-only once, $\lambda_2(p)$ is simple and isolated for $p$ close to $2$, and
-its eigenfunctions are odd with respect to the hyperplane which bisects the
-largest side (in general it is not known whether $\lambda_2(p)$ is isolated
-from above; Section~\ref{sec:intro}). For the second eigenvalue of a rectangle
-which is not a square, Corollary~\ref{cor:refl} is the local part, near
-$p=2$, of the conjecture of Hor\'ak~\cite{Hor11} on the nodal domains of the
-second eigenfunction (Section~\ref{sec:intro}). There is no contradiction
-with Theorem~\ref{thm:bobkov}: the quantifiers are in the opposite order
-(there $p$ is fixed and the rectangle tends to the square; here the
-rectangle is fixed and $p\to2$), and Theorem~\ref{thm:bobkov} forces
-$\delta\to0$ as the rectangle tends to the square.
-
-\subsection{What remains open on this topic}
-Hypothesis (N) in domains without a reflection structure (in the plane the
-version up to the boundary is missing; in dimension $n\ge3$ we do not know
-how to treat, without symmetry, the interior crossings of nodal
-hyperplanes); effective constants; and multiple eigenvalues, for which we
-expect, without proof, that near $\lambda^*$ every eigenvalue is LS if and
-only if the critical values of $G|_{S_V}$ are minimax values (in case A
-there would be, numerically, three of them: the maximum, the minimum and a
-local maximum at the mode $(3,1)$, which gives the non-LS eigenvalue).
-\stag{\SOpen}
+Already for $N=2$ these results are new. In boxes whose largest side is
+attained only once, $\lambda_2(p)$ is simple and isolated for $p$ close to
+$2$, and its eigenfunctions are odd with respect to the hyperplane which
+bisects the largest side. Recall that in general it is not known whether
+$\lambda_2(p)$ is isolated from above. Also, for the second eigenvalue of a
+rectangle which is not a square, Corollary~\ref{cor:refl} is the local
+part, near $p=2$, of the conjecture of Hor\'ak~\cite{Hor11} on the nodal
+domains of the second eigenfunction. See Section~\ref{sec:intro}. It is
+worth noticing that there is no contradiction with
+Theorem~\ref{thm:bobkov}: the quantifiers are in the opposite order. There
+$p$ is fixed and the rectangle tends to the square; here the rectangle is
+fixed and $p\to2$. In fact, Theorem~\ref{thm:bobkov} forces $\delta\to0$ as
+the rectangle tends to the square.
 
 %=====================================================================
 \section{Away from \texorpdfstring{$p=2$}{p=2}: a program, and a first step at \texorpdfstring{$p=4$}{p=4}}\label{sec:p0}
 %=====================================================================
 
-\textbf{What this section describes is a program, not a theorem}, except for
-the two certified inequalities of Theorem~\ref{thm:p4} and for
-Lemma~\ref{lem:brack}.
+Away from $p=2$ we do not solve the problem. In this section we describe a
+program for perturbing around a base point $p_0\ne2$, and we take a first
+step at $p=4$. Let us be clear that what follows is a program and not a
+theorem, except for the two certified inequalities of
+Theorem~\ref{thm:p4} and for Lemma~\ref{lem:brack}.
 \statusnote{Sources: \fte{L}, Sections~6--7 (which presents its content as
 ``an opinion; none of this is written or verified'') and \fte{P4}.}
 
-\subsection{Perturbing around a base point \texorpdfstring{$p_0\ne2$}{p0 different from 2}: what carries over and what becomes a hypothesis}
+\subsection{Perturbing around a base point \texorpdfstring{$p_0\ne2$}{p0 different from 2}}
 The structure of the proofs of Section~\ref{sec:pos} is not specific to
-$p=2$. Two things would pass from $p_0$ to nearby $p$ without work: (i) the
-\emph{localization} (by compactness, if $\lambda_n\in\sigma_{p_n}$,
-$p_n\to p_0$ and $\lambda_n\to\lambda$, then $\lambda\in\sigma_{p_0}$: if the
-spectrum at $p_0$ is discrete below $\Lambda$, the spectrum for $p$ close to
-$p_0$ lives in clusters around it); and (ii) \emph{being non-LS is an open
-condition in $p$} when the branch exists for every $p$, like the reflected
-ones in boxes, because the LS levels and the branch are continuous in $p$.
-On the other hand, what is free at $p=2$ becomes a hypothesis at $p_0$:
-\begin{enumerate}[label=\textup{\arabic*.},leftmargin=*]
+$p=2$. Two things would pass from $p_0$ to nearby $p$ without work. The
+first is the localization: by compactness, if $\lambda_n\in\sigma_{p_n}$,
+$p_n\to p_0$ and $\lambda_n\to\lambda$, then $\lambda\in\sigma_{p_0}$. Hence,
+if the spectrum at $p_0$ is discrete below $\Lambda$, the spectrum for $p$
+close to $p_0$ lives in clusters around it. The second is that being non-LS
+is an open condition in $p$ when the branch exists for every $p$, like the
+reflected ones in boxes, because the LS levels and the branch are
+continuous in $p$.
+
+However, what is free at $p=2$ becomes a hypothesis at $p_0$. We need the
+following three.
+\begin{enumerate}[label=\textup{(H\arabic*)},leftmargin=*]
 \item \emph{To know the whole spectrum below $\Lambda$ at $p_0$.} At $p=2$
 this is given by the linear theory; at $p_0\ne2$ it is available only where
 it has already been proved (boxes with simple spectrum and
@@ -1644,7 +1683,7 @@ with that profile.
 \end{enumerate}
 
 \begin{conjecture}[Program: the expected continuation theorem]\label{conj:cont}
-Under \textup{1--3}, the argument of uniqueness by linearization and
+Under \textup{(H1)--(H3)}, the argument of uniqueness by linearization and
 compactness can be repeated: the property ``below $\Lambda$ there are only
 the reflected branches, each of them unique up to sign'' \textup{(}which
 holds near $p=2$ in the boxes of Theorem~\ref{thm:box}\textup{)} holds in a
@@ -1657,26 +1696,26 @@ be the threshold observed by Hor\'ak.
 verified, and ``it is still not quantitative''.}
 
 The point $p=2$ is special for the following reason: it is the only $p$ for
-which the critical sets are whole spheres (those of the multiple
-eigenspaces), and the non-LS eigenvalues near $2$ are born from the
-unfolding of that degeneracy. At $p_0\ne2$ we expect that two non-degenerate
-branches ``cross without creating anything'', and that new non-LS
-eigenvalues are born at secondary bifurcations. \stag{\SOpen}
+which the critical sets are whole spheres, those of the multiple
+eigenspaces, and the non-LS eigenvalues near $2$ are born from the
+unfolding of that degeneracy. At $p_0\ne2$ we expect that two
+non-degenerate branches ``cross without creating anything'', and that new
+non-LS eigenvalues are born at secondary bifurcations. \stag{\SOpen}
 
-\subsection{Why an even \texorpdfstring{$p$}{p} is a natural base point}
-That $p_0=2k$ is even does \emph{not} improve the perturbative step, nor the
-regularity, nor (N), and it does not give analyticity in $p$. What it
-improves is \emph{obtaining the information at the base point}: for $p=2k$
-the Rayleigh quotient is a quotient of homogeneous polynomials; in boxes,
-with a basis of sines, the Galerkin integrals are exact (rational numbers
-times powers of $\pi$); and the inequalities to be proved are polynomial,
-hence certifiable by computer. This suggests a concrete program: \emph{a
-non-LS eigenvalue at $p=4$, in a fixed rectangle, with a computer-assisted
-proof}. Since being non-LS is an open condition in $p$, this would give
-non-LS eigenvalues for $p$ close to $4$, which would be the first result far
-from $2$. For a statement of the type ``everything is LS below $\Lambda$''
-near $2k$ one would need the whole spectrum at $2k$, and for this we only
-see ``a hope, not a clear path''. \stag{\SOpen}
+Even integers are natural base points, but not for the reasons one might
+expect. That $p_0=2k$ is even does \emph{not} improve the perturbative
+step, nor the regularity, nor (N), and it does not give analyticity in $p$.
+What it improves is \emph{obtaining the information at the base point}.
+For $p=2k$ the Rayleigh quotient is a quotient of homogeneous polynomials;
+in boxes, with a basis of sines, the Galerkin integrals are exact (rational
+numbers times powers of $\pi$); and the inequalities to be proved are
+polynomial, hence certifiable by computer. This suggests a concrete
+program: \emph{a non-LS eigenvalue at $p=4$, in a fixed rectangle, with a
+computer-assisted proof}. Since being non-LS is an open condition in $p$,
+this would give non-LS eigenvalues for $p$ close to $4$, which would be the
+first result far from $2$. For a statement of the type ``everything is LS
+below $\Lambda$'' near $2k$ one would need the whole spectrum at $2k$, and
+for this we only see ``a hope, not a clear path''. \stag{\SOpen}
 
 \subsection{The state at \texorpdfstring{$p=4$}{p=4}}\label{ss:p4}
 Let $R=(0,a)\times(0,1)$ with $a=\sqrt{8/3}$ (the rectangle of case A), let
@@ -1686,13 +1725,14 @@ Let $R=(0,a)\times(0,1)$ with $a=\sqrt{8/3}$ (the rectangle of case A), let
 \]
 be the reflection eigenvalues of the modes $(3,1)$ and $(1,2)$ for the
 $4$-Laplacian, and let $K=3\pi^4/4\approx73.06$ be the first eigenvalue of
-the $4$-Laplacian in $(0,1)$. The objective is
+the $4$-Laplacian in $(0,1)$. Our objective is
 \begin{equation}\label{eq:obj}
 \lambda_3(4;R)<\mu_{31}<\lambda_4(4;R),
 \end{equation}
 which would give a non-LS eigenvalue at $p=4$ and, by the continuity in $p$
 of $\lambda_k(p;R)$ and of $\lambda_1(p;(0,\frac a3)\times(0,1))$, in a
-neighbourhood of $p=4$.
+neighbourhood of $p=4$. The first inequality can be established with a
+computer-assisted proof.
 
 \begin{theorem}[Computer-assisted]\label{thm:p4}
 With the notation above:
@@ -1726,6 +1766,9 @@ $\lambda_4(4;R)<\mu_{31}$, the inequalities (I) and (II) do not exclude that
 $\mu_{31}$ lies strictly between two higher consecutive LS eigenvalues. The
 equivalence is therefore stated for \eqref{eq:obj} only.}
 
+The second inequality in~\eqref{eq:obj} is what we could not prove, and we
+state it as a conjecture.
+
 \begin{conjecture}\label{conj:p4}
 $\lambda_4(4;R)>\mu_{31}$. Therefore $\mu_{31}$ is a non-LS eigenvalue of the
 $4$-Laplacian in $R$ and, by continuity in $p$, the reflection eigenvalue of
@@ -1736,40 +1779,28 @@ $4$.
 evidence''. There is not yet a rigorous method for the lower bound of
 $\lambda_4(4;R)$.}
 
-\subsubsection*{Numerical evidence for the order}
-Table~\ref{tab:p4} comes from an uncertified exploration with Galerkin
-approximations in a basis of sines. The fourth column \emph{is not a bound}:
-it is a numerical local minimum with three linear constraints in a truncated
-basis, and it decreases under refinement. Among the reflected branches no
-crossings are observed in $(2,4]$ near these levels. At $p=4$ the reference
-values are $\mu_{31}\approx1010.5$, $\mu_{12}\approx1225$,
-$\lambda_4(4;R)\approx1212$--$1225$ (estimated), and the best numerical upper
-bound for $\lambda_3(4;R)$ is $\approx928.4$. \stag{\SNum}
-
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{@{}ccccc@{}}
-\toprule
-$p$ & upper bound for $\lambda_3$ & $\mu_{31}$ & estimate of the lower bound for $\lambda_4$ & $\mu_{12}$\\
-\midrule
-$2.2$ & $60.12$ & $60.45$ & $61.53$ & $61.53$\\
-$2.5$ & $97.59$ & $98.84$ & $103.5$ & $103.4$\\
-$3$ & $212.2$ & $218.8$ & $240.9$ & $240.3$\\
-$4$ & $928.4$ & $1010.5$ & $\approx1212$--$1220$ & $\approx1225$\\
-\bottomrule
-\end{tabular}
-
-\smallskip
-\caption{Floating-point values, without error control; here $\mu_{31}$ and
+The numerical evidence for the order is the following. It comes from an
+uncertified exploration with Galerkin approximations in a basis of sines,
+in floating point and without error control \stag{\SNum; values for $p<4$:
+\fte{L}, Section~7; values for $p=4$: \fte{P4}}. Here $\mu_{31}$ and
 $\mu_{12}$ denote the reflection eigenvalues of the modes $(3,1)$ and
-$(1,2)$ for the given $p$. The rows $p<4$ come from the first exploration.
-In the row $p=4$ the bound for $\lambda_3$ is the best one available (basis
-$16\times10$; the basis $12\times8$ gives $940.1$, and the certified bound
-of Theorem~\ref{thm:p4} is $928.80$). \stag{\SNum; rows $p<4$: \fte{L},
-Section~7; row $p=4$: \fte{P4}}}\label{tab:p4}
-\end{table}
+$(1,2)$ for the given $p$. For $p=2.2$ we find an upper bound $60.12$ for
+$\lambda_3$, $\mu_{31}\approx60.45$, and $61.53$ both for the estimate of
+the lower bound for $\lambda_4$ and for $\mu_{12}$. For $p=2.5$ the same
+four numbers are $97.59$, $98.84$, $103.5$ and $103.4$, and for $p=3$ they
+are $212.2$, $218.8$, $240.9$ and $240.3$. Let us remark that the estimate
+for $\lambda_4$ \emph{is not a bound}: it is a numerical local minimum with
+three linear constraints in a truncated basis, and it decreases under
+refinement. At $p=4$ the best numerical upper bound for $\lambda_3(4;R)$ is
+$\approx928.4$ (basis $16\times10$; the basis $12\times8$ gives $940.1$,
+and the certified bound of Theorem~\ref{thm:p4} is $928.80$), while
+$\mu_{31}\approx1010.5$ and $\mu_{12}\approx1225$. The constrained
+numerical minimum for $\lambda_4$ is $\approx1212$--$1220$, and we estimate
+$\lambda_4(4;R)\approx1212$--$1225$. Among the reflected branches no
+crossings are observed in $(2,4]$ near these levels.
 
-\subsubsection*{The reduction to two-phase problems in strips}
+In order to bound $\lambda_4(4;R)$ from below we reduce the problem to
+two-phase problems in strips, by means of the following lemma.
 
 \begin{lemma}[Balanced bracketing]\label{lem:brack}
 Let $k\ge2$ and $\Omega=\Omega_1\cup\dots\cup\Omega_{k-1}$ up to a set of
@@ -1786,166 +1817,166 @@ $u\mapsto(\int_{\Omega_i}|u|^{p-1}u)_i\in\R^{k-1}$ vanishes at some point of
 every set of genus at least $k$). No person has checked it.}
 
 The constraint says that in each piece the positive and the negative part
-have the same $L^p$ mass: $\nu_i$ is a two-phase problem (a point of the
-first Fučík curve of the mixed problem), with \emph{one} constraint per
+have the same $L^p$ mass. Hence $\nu_i$ is a two-phase problem (a point of
+the first Fučík curve of the mixed problem), with \emph{one} constraint per
 piece. For $k=4$ we take three vertical strips of widths $\ell,w,\ell$, with
-$2\ell+w=a$ and $w<a/3$ (the central one with Neumann conditions on the two
-cuts, the lateral ones with the Dirichlet condition on the outer side; the
-pure mode $(3,1)$ has constant sign on each third, which is why $w<a/3$ is
-needed). Table~\ref{tab:franjas} gives numerical values; they are
-\emph{upper bounds} for the $\nu$, under-resolved by about $1$--$2\,\%$.
-\stag{\SNum}
+$2\ell+w=a$ and $w<a/3$. The central strip has Neumann conditions on the two
+cuts, and the lateral ones have the Dirichlet condition on the outer side.
+The condition $w<a/3$ is needed because the pure mode $(3,1)$ has constant
+sign on each third.
 
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{@{}cccccccc@{}}
-\toprule
-$w$ & $0.20$ & $0.25$ & $0.30$ & $0.35$ & $0.40$ & $0.45$ & $0.50$\\
-\midrule
-$\nu_{\mathrm{central}}$ & $16K$ & $16K$ & $16K$ & $16K$ & $\approx1156$ & $\approx1065$ & $\approx946$\\
-$\ell$ & $0.7165$ & $0.6915$ & $0.6665$ & $0.6415$ & $0.6165$ & $0.5915$ & $0.5665$\\
-$\nu_{\mathrm{lateral}}$ & $\approx1153$ & $\approx1208$ & $\approx1256$ & $\approx1288$ & $\approx1299$ & $\approx1312$ & $\approx1327$\\
-\bottomrule
-\end{tabular}
+The numerical values, computed with a Galerkin basis $12\times14$ in
+floating point, are \emph{upper bounds} for the $\nu$, under-resolved by
+about $1$--$2\,\%$ \stag{\SNum}. For the central strip, when
+$w=0.20$, $0.25$, $0.30$ and $0.35$ we find exactly $16K=1168.9$: the
+corresponding minimizer has a horizontal cut, and it is one-dimensional and
+exact. For $w=0.40$, $0.45$ and $0.50$ the interface is tilted and the
+value drops to about $1156$, $1065$ and $946$. For the lateral strips, of
+width $\ell=(a-w)/2$, from $0.7165$ to $0.5665$, the values increase with
+$w$: about $1153$ for $w=0.20$; $1208$, $1256$ and $1288$ for $w=0.25$,
+$0.30$ and $0.35$; and $1299$, $1312$ and $1327$ for $w=0.40$, $0.45$ and
+$0.50$.
 
-\smallskip
-\caption{Two-phase problems in the three strips at $p=4$ (Galerkin
-$12\times14$, floating point). Here $16K=1168.9$; the corresponding
-minimizer has a horizontal cut, and it is one-dimensional and exact. For
-$w\ge0.40$ the interface is tilted.}\label{tab:franjas}
-\end{table}
-
-With $w\approx0.25$--$0.35$ one would get
+Hence, with $w\approx0.25$--$0.35$ one would get
 $\lambda_4(4;R)\gtrsim1169>\mu_{31}\approx1010.5$ (a margin of $15\,\%$),
-compatible with the estimate $\lambda_4(4;R)\approx1212$--$1225$.
-\textbf{What is missing} is a \emph{rigorous} lower bound for the numbers
-$\nu$ above $\mu_{31}$ (one needs more than $13.83K$). The following do not
-suffice: anisotropic slicing ($|\nabla v|^4\ge v_x^4+v_y^4$: the cross term
+compatible with the estimate $\lambda_4(4;R)\approx1212$--$1225$. What is
+missing is a \emph{rigorous} lower bound for the numbers $\nu$ above
+$\mu_{31}$, and one needs more than $13.83K$. The following do not suffice:
+anisotropic slicing ($|\nabla v|^4\ge v_x^4+v_y^4$: the cross term
 $2v_x^2v_y^2$ is essential), Lagrangian duality, two dual fields (one for
-each phase), and the convex relaxation in densities. A further attack on the
-Neumann strip adds two reductions (a Faber--Krahn
-inequality in the flat cylinder through the isoperimetric profile, and a
-reduction in $x$ which retains the cross term), which are ``complete except
-for the bound of the final one-dimensional problem, which for the moment is
-numerical'': they would suffice for Neumann strips of width $w\lesssim0.2$
-(perhaps $0.25$), and they give nothing for the lateral strip, of width
+each phase), and the convex relaxation in densities. A further attack on
+the Neumann strip adds two reductions, a Faber--Krahn inequality in the
+flat cylinder through the isoperimetric profile and a reduction in $x$
+which retains the cross term. They are ``complete except for the bound of
+the final one-dimensional problem, which for the moment is numerical''.
+They would suffice for Neumann strips of width $w\lesssim0.2$ (perhaps
+$0.25$), and they give nothing for the lateral strip, of width
 $\approx0.72$. \stag{\SNum}
 
-With five pieces (two boundary pieces without constraint, of width $e<a/6$,
-whose first mixed eigenvalue is larger than $\mu_{31}$ by domain
-monotonicity, and three equal Neumann strips of width
-$(a-2e)/3\approx0.364$) there would remain \emph{a single lemma}:
-$\nu(0.364)>\mu_{31}$, where $\nu(w)$ is the balanced infimum in the strip
-$(0,w)\times(0,1)$ with Neumann conditions on the vertical sides and
-Dirichlet conditions on the horizontal ones (numerically
-$\nu(0.364)\approx1168$). The gap to be covered is to go from width
-$0.2$--$0.25$ to width $0.364$ in the two-phase bound for the Neumann strip;
-the missing lemma can be formulated as a sharpened Faber--Krahn inequality
-in the flat cylinder for the $4$-Laplacian. \stag{\SOpen}
+With five pieces there would remain \emph{a single lemma}. Take two
+boundary pieces without constraint, of width $e<a/6$, whose first mixed
+eigenvalue is larger than $\mu_{31}$ by domain monotonicity, and three
+equal Neumann strips of width $(a-2e)/3\approx0.364$. Let $\nu(w)$ be the
+balanced infimum in the strip $(0,w)\times(0,1)$ with Neumann conditions on
+the vertical sides and Dirichlet conditions on the horizontal ones. Then
+what remains is $\nu(0.364)>\mu_{31}$, and numerically
+$\nu(0.364)\approx1168$. The gap to be covered is to go from width
+$0.2$--$0.25$ to width $0.364$ in the two-phase bound for the Neumann
+strip. The missing lemma can be formulated as a sharpened Faber--Krahn
+inequality in the flat cylinder for the $4$-Laplacian. \stag{\SOpen}
 
 %=====================================================================
-\section{What is local in \texorpdfstring{$p$}{p} and what is not; open problems}\label{sec:local}
+\section{Final remarks}\label{sec:local}
 %=====================================================================
 
-We discuss which of the restrictions to $p$ close to $2$ in the previous
-sections should be technical and which are genuine. Most of what follows is
-heuristic.
+We close the paper with a discussion of which restrictions to $p$ close to
+$2$ in the previous sections should be technical and which are genuine, and
+with the open problems that we find most interesting. Most of what follows
+is heuristic.
 \statusnote{Summary of \fte{L}; the qualifications which those notes attach
 to their own claims are quoted.}
 
-\subsection{Existence of non-LS eigenvalues: the restriction to \texorpdfstring{$p$}{p} close to 2 should be technical}
-We expect non-LS eigenvalues to exist for every $p\ne2$ in dimension
-$n\ge2$, at least in boxes \stag{\SOpen}; this is proved only near $2$, and
-we do not expect the non-LS eigenvalue to be always the same branch. The
-reasons are the following. In boxes the candidate branch is already global
-(the reflected function is an eigenfunction for every $p$,
-Lemma~\ref{lem:reflection}); what is missing far from $2$ is to locate the
-LS levels, and there are no lower bounds for the minimax values $\lambda_k$,
-$k\ge3$ (only $\lambda_2$ has a global characterization). An indication in
-the square (``literature plus our own computation'', not reviewed): the
-order between the parallel mode and the diagonal mode in the limits $p\to1$
-(Cheeger constants) and $p\to\infty$ (inradii) agrees with that of the
-slopes at $p=2$.
+Clearly, the main open problem in this subject is whether
+$\sigma_p(\Omega)$ is discrete. Below any level $\Lambda$ satisfying
+\eqref{S} and for $p$ close to $2$, depending on $\Lambda$, the answer is
+yes in boxes (Corollary~\ref{cor:discrete}), and in general domains under
+(N) (Theorem~\ref{thm:cond}). For a fixed $p\ne2$ the question for the
+whole spectrum remains open. Our opinion is that there should be no
+examples of the contrary: near $2$ ``everything points to discreteness''.
 
-\subsection{``Every eigenvalue below \texorpdfstring{$\Lambda$}{Lambda} is LS'': the locality is genuine}
-This holds only for $|p-2|<\delta(\Lambda,\Omega)$, and one cannot take
-$\delta=\infty$.
-\begin{itemize}[leftmargin=*]
-\item $\delta\to0$ as the rectangle tends to the square: this is forced by
-Theorem~\ref{thm:bobkov}, for $p>2$. \stag{\SDraft: it presupposes
-Theorem~\ref{thm:box}}
-\item $\delta$ is finite even with large gaps (``literature plus our own
-computation''): in $R_a$ with $1<a<2$, for $p$ large,
-$\lambda_2(p;R_a)<\lambda_1(p;\text{half rectangle})$, because
+For the existence of non-LS eigenvalues, we believe that the restriction to
+$p$ close to $2$ is technical. We expect non-LS eigenvalues to exist for
+every $p\ne2$ in dimension $n\ge2$, at least in boxes \stag{\SOpen}. This
+is proved only near $2$, and we do not expect the non-LS eigenvalue to be
+always the same branch. The reasons are the following. In boxes the
+candidate branch is already global, since the reflected function is an
+eigenfunction for every $p$ (Lemma~\ref{lem:reflection}). What is missing
+far from $2$ is to locate the LS levels, and there are no lower bounds for
+the minimax values $\lambda_k$, $k\ge3$; only $\lambda_2$ has a global
+characterization. There is also an indication in the square (``literature
+plus our own computation'', not reviewed): the order between the parallel
+mode and the diagonal mode in the limits $p\to1$ (Cheeger constants) and
+$p\to\infty$ (inradii) agrees with that of the slopes at $p=2$.
+
+On the other hand, for the statement ``every eigenvalue below $\Lambda$ is
+of LS type'' the locality is genuine. It holds only for
+$|p-2|<\delta(\Lambda,\Omega)$, and one cannot take $\delta=\infty$. First,
+$\delta\to0$ as the rectangle tends to the square: this is forced by
+Theorem~\ref{thm:bobkov}, for $p>2$ \stag{\SDraft: it presupposes
+Theorem~\ref{thm:box}}. Second, $\delta$ is finite even with large gaps
+(``literature plus our own computation''). In $R_a$ with $1<a<2$, for $p$
+large, $\lambda_2(p;R_a)<\lambda_1(p;\text{half rectangle})$, because
 $\lambda_2(p)^{1/p}\to1/r_2$ with $r_2=(a+1-\sqrt{2a})/2>a/4$
 \unverified{the notes \fte{L} quote here from memory, ``to be verified'',
 two papers of Juutinen, Lindqvist and Manfredi on the limit $p\to\infty$;
-compare \cite{JLM99,JL05} in Section~\ref{sec:intro}}. Then the conclusion of
-Corollary~\ref{cor:refl} on the nodal domains fails for $p$ large (this does
-not prove by itself that there is a non-LS eigenvalue).
-\item Hor\'ak~\cite{Hor11} observes thresholds $p_0\approx2.44$--$2.48$,
+compare \cite{JLM99,JL05} in Section~\ref{sec:intro}}. Then the conclusion
+of Corollary~\ref{cor:refl} on the nodal domains fails for $p$ large,
+although this does not prove by itself that there is a non-LS eigenvalue.
+Third, Hor\'ak~\cite{Hor11} observes thresholds $p_0\approx2.44$--$2.48$,
 $3.6$--$3.7$ and $5.6$--$6.0$ for the side ratios $2/1.9$, $2/1.75$ and
-$2/1.6$; below $p_0$ the second eigenfunction is the reflected one.
-\stag{\SNum}
-\item A heuristic two-parameter model near the square (side
-$1+\varepsilon$, $p=2+t$): on the circle of the modes $(2,1)$, $(1,2)$,
+$2/1.6$, and below $p_0$ the second eigenfunction is the reflected one
+\stag{\SNum}. Finally, there is a heuristic two-parameter model near the
+square, with side $1+\varepsilon$ and $p=2+t$. On the circle of the modes
+$(2,1)$, $(1,2)$ it reads
 $F(\theta)=\text{const}-3\pi^2\varepsilon\cos2\theta+t\,G(\theta)$, with a
 pitchfork bifurcation at $|t|\approx7.1\,\varepsilon$. Past the threshold,
-for $p>2$ the lower reflected mode would be non-LS (in essence,
-Theorem~\ref{thm:bobkov}) and for $p<2$ the upper mode would be, which would
-be new. \stag{\SOpen}
-\end{itemize}
-The conclusion we draw is that in domains with simple spectrum non-LS
-eigenvalues would also appear, by secondary bifurcation, when $|p-2|$
-exceeds a threshold comparable to the gap; ``everything is LS for every
-$p$'' is expected only in rigid cases ($n=1$, radial). \stag{\SOpen}
+for $p>2$ the lower reflected mode would be non-LS, which is in essence
+Theorem~\ref{thm:bobkov}, and for $p<2$ the upper mode would be, which
+would be new \stag{\SOpen}. The conclusion we draw is that in domains with
+simple spectrum non-LS eigenvalues would also appear, by secondary
+bifurcation, when $|p-2|$ exceeds a threshold comparable to the gap.
+``Everything is LS for every $p$'' is expected only in rigid cases ($n=1$,
+radial) \stag{\SOpen}.
 
-\subsection{Why continuation in \texorpdfstring{$p$}{p} is not enough}
-(1) For $p\ne2$ and $n\ge2$ it is not known whether the spectrum is
-discrete: there is no isolated curve to follow. (2) The linearized operator
-degenerates where the gradient vanishes: one would need (N) along the whole
-branch. (3) Being LS is not preserved under continuation: at the secondary
-bifurcations the minimax level changes branch. One would need lower bounds,
-far from $2$, for the minimax values of high order.
+Let us also explain why continuation in $p$ is not enough to go further.
+For $p\ne2$ and $n\ge2$ it is not known whether the spectrum is discrete,
+so there is no isolated curve to follow. The linearized operator
+degenerates where the gradient vanishes, so one would need (N) along the
+whole branch. And being LS is not preserved under continuation: at the
+secondary bifurcations the minimax level changes branch. One would need
+lower bounds, far from $2$, for the minimax values of high order. Hence the
+existence of non-LS eigenvalues for $p$ far from $2$, as well as
+Conjecture~\ref{conj:cont} and the ball of $\R^n$, $n\ge3$, remain open.
+At $p=4$ the question reduces to Conjecture~\ref{conj:p4}.
 
-\subsection{Open problems}\label{ss:open}
-\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
-\item An explicit $\delta$ in Theorem~\ref{thm:rect} (the lower bound is
-obtained by compactness), an explicit $c$ in Theorem~\ref{thm:dim}, and an
-explicit $\delta(\Lambda)$ in Theorem~\ref{thm:box}.
-\item The intermediate indices of a cluster with $m\ge3$
-(Conjecture~\ref{conj:first}).
-\item Does $R_{\sqrt{8/3}}$ have non-LS eigenvalues for every $p\ne2$? Does
-the eigenvalue of Theorem~\ref{thm:rect} remain strictly between two
-consecutive LS eigenvalues for all $p\ne2$? At $p=4$ this is
-Conjecture~\ref{conj:p4}.
-\item The other reflection eigenvalue (the mode $(1,2)$ in case A, $(3,3)$
-in case B), at which $G$ is numerically extremal: does it coincide with an
-LS eigenvalue?
-\item Is the number of non-LS eigenvalues of a fixed rectangle unbounded as
-$p\to2$? Is the set of eigenvalues between $\lambda_k(p)$ and
-$\lambda_{k+m-1}(p)$ finite?
-\item To extend Theorem~\ref{thm:expansion} to other domains:
-Conjecture~\ref{conj:sim} and an example (ellipses); every rational $a^2$
-(asymptotics of $G$ at high modes); domains without symmetry and generic
-domains, for which we see no path.
-\item Hypothesis (N) in domains without a reflection structure, and
-Conjecture~\ref{conj:local} in general; the spectrum near a multiple
-eigenvalue when $G|_{S_V}$ is a Morse function.
-\item A two-parameter version, in $(a,p)$, of Theorem~\ref{thm:expansion}
-near the square: it would identify the non-LS eigenvalue of
-Theorem~\ref{thm:bobkov} and give the side $p<2$ and the law of the
-threshold. The conjecture of Kawohl~\cite{Kaw11} in the square for every
-$p$.
-\item Non-LS eigenvalues for $p$ far from $2$; Conjecture~\ref{conj:cont};
-the ball of $\R^n$, $n\ge3$.
-\item Is $\sigma_p(\Omega)$ discrete? Below any level $\Lambda$ satisfying
-\eqref{S} and for $p$ close to $2$ (depending on $\Lambda$) the answer is
-yes in boxes (Corollary~\ref{cor:discrete}), and in general domains under
-(N) (Theorem~\ref{thm:cond}). For a fixed $p\ne2$ the question for the whole
-spectrum remains open. Our opinion is that there should be no examples of
-the contrary: near $2$ ``everything points to discreteness''.
-\end{enumerate}
+Still, there are many interesting problems near $p=2$. A first one is to
+make the constants explicit: $\delta$ in Theorem~\ref{thm:rect}, where the
+lower bound is obtained by compactness, $c$ in Theorem~\ref{thm:dim}, and
+$\delta(\Lambda)$ in Theorem~\ref{thm:box}. Another question is the
+behaviour of the intermediate indices of a cluster with $m\ge3$
+(Conjecture~\ref{conj:first}). We also do not know whether
+$R_{\sqrt{8/3}}$ has non-LS eigenvalues for every $p\ne2$, nor whether the
+eigenvalue of Theorem~\ref{thm:rect} remains strictly between two
+consecutive LS eigenvalues for all $p\ne2$; at $p=4$ this is
+Conjecture~\ref{conj:p4}. Also, we do not know whether the other reflection eigenvalue of the
+cluster (the mode $(1,2)$ in case A, $(3,3)$ in case B), at which $G$ is
+numerically extremal, coincides with an LS eigenvalue. It
+would also be interesting to know whether the number of non-LS eigenvalues
+of a fixed rectangle is unbounded as $p\to2$, and whether the set of
+eigenvalues between $\lambda_k(p)$ and $\lambda_{k+m-1}(p)$ is finite.
+
+Another question is how to extend Theorem~\ref{thm:expansion} to other
+domains. This includes Conjecture~\ref{conj:sim} together with an example
+(ellipses), every rational $a^2$ (which requires the asymptotics of $G$ at
+high modes), and domains without symmetry and generic domains, for which we
+see no path. In the same spirit, hypothesis (N) in domains without a
+reflection structure, and hence Conjecture~\ref{conj:local} in general,
+remains open. In the plane the version up to the boundary is missing, and
+in dimension $n\ge3$ we do not know how to treat, without symmetry, the
+interior crossings of nodal hyperplanes. We also lack effective constants
+in Section~\ref{sec:pos}. For multiple eigenvalues of the Laplacian we
+expect, without proof, that near $\lambda^*$ every eigenvalue is of LS type
+if and only if the critical values of $G|_{S_V}$ are minimax values. In
+case A there would be, numerically, three of them: the maximum, the minimum
+and a local maximum at the mode $(3,1)$, which gives the non-LS eigenvalue
+\stag{\SOpen}. A related problem is to describe the spectrum near a
+multiple eigenvalue when $G|_{S_V}$ is a Morse function.
+
+Finally, a two-parameter version, in $(a,p)$, of
+Theorem~\ref{thm:expansion} near the square would identify the non-LS
+eigenvalue of Theorem~\ref{thm:bobkov} and give the side $p<2$ and the law
+of the threshold. The conjecture of Kawohl~\cite{Kaw11} in the square for
+every $p$ is also open.
 
 %=====================================================================
 %=====================================================================
@@ -2747,7 +2778,7 @@ $\lambda_3(4;R)$ $\approx928.4$ (the results file has $940.1$, which is the
 value for the smaller basis); $\mu_{12}\approx1225$ (also $1224.7$ and
 $1226$ in the notes); $\lambda_4(4;R)\approx1212$--$1225$ (also
 $1212$--$1220$, which is the value of the constrained numerical minimum
-shown in Table~\ref{tab:p4}); threshold $13.83K$ (also $13.84K$).
+given in Section~\ref{ss:p4}); threshold $13.83K$ (also $13.84K$).
 \end{itemize}
 \par}
 
