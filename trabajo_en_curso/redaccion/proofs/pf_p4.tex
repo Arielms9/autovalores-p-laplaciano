@@ -1,0 +1,406 @@
+%=====================================================================
+\section{Proofs of the results of Section~\ref{sec:p0}}\label{sec:pf-p4}
+%=====================================================================
+
+The two inequalities of Theorem~\ref{thm:p4} are proved in the same way. A
+lemma, proved on paper, reduces each of them to a finite statement about
+rational numbers, and a short program checks that statement in exact
+arithmetic, with Python integers and fractions and without any rounding. We
+give the lemmas with complete proofs and describe the data and the checks
+in enough detail for the reader to see exactly what the computer is asked
+to do. The programs and the data are in the folder
+\repo{trabajo_en_curso/demostracion_p4/} of the repository.
+
+Throughout, $R=(0,a)\times(0,1)$ with $a^2=8/3$, $c=\frac{1907}{200}$, and
+$R_4(u)=\int|\nabla u|^4/\int u^4$ is the Rayleigh quotient on the domain
+under consideration.
+
+\pfhead{Theorem}{thm:p4}{the certified inequalities at p=4}
+
+\smallskip\noindent\emph{Part~(I): an upper bound for $\lambda_3(4;R)$.}
+The starting point is \ref{F2} for $k=3$. Since it is the only place where
+the genus enters this part, we state it again and include its short proof.
+
+\begin{lemma}\label{pfC:lem-sub}
+Let $V\subset W^{1,4}_0(R)$ be a subspace of dimension $3$. Then
+$\lambda_3(4;R)\le\max\{R_4(u):u\in V\setminus\{0\}\}$.
+\end{lemma}
+
+\begin{proof}
+Let $A=\{u\in V:\int_Ru^4=1\}$. Since $V$ is finite dimensional and
+$u\mapsto(\int_Ru^4)^{1/4}$ is a norm on $V$, the set $A$ is the unit sphere
+of $V$ for that norm. Hence $A$ is compact, symmetric, does not contain $0$,
+and the radial projection is an odd homeomorphism between $A$ and the
+Euclidean sphere $S^2$ of $V\cong\R^3$. By the Borsuk--Ulam theorem
+$\gen(S^2)=3$, so $\gen(A)=3$ and $A\in\Sigma_3$ (see \cite{Kra64,Rab86}).
+By~\eqref{eq:LS} and the homogeneity of $R_4$,
+$\lambda_3(4;R)\le\max_AR_4=\max_{V\setminus\{0\}}R_4$; the maximum exists
+because $R_4$ is continuous on the compact set $A$.
+\end{proof}
+
+We apply the lemma to sine polynomials. For a finite family of integers
+$b_{mn}$ let
+\[
+u(x,y)=\sum_{m,n}b_{mn}\sin\!\Big(\frac{m\pi x}{a}\Big)\sin(n\pi y).
+\]
+These functions are smooth in $\overline R$ and vanish on $\partial R$, so
+they belong to $W^{1,4}_0(R)$. Their quotient $R_4$ can be computed exactly,
+and this is the reason to work at $p=4$.
+
+\begin{lemma}\label{pfC:lem-exact}
+Let $u_1,u_2,u_3$ be sine polynomials as above, with integer coefficients,
+and for $s\in\R^3$ let $u_s=s_1u_1+s_2u_2+s_3u_3$. There are two quartic
+forms $\mathcal N$ and $\mathcal D$ on $\R^3$, with rational coefficients,
+such that
+\[
+\int_R|\nabla u_s|^4=a\pi^4\,\mathcal N(s),\qquad\int_Ru_s^4=a\,\mathcal D(s)
+\qquad\text{for every }s\in\R^3.
+\]
+In particular $R_4(u_s)/\pi^4=\mathcal N(s)/\mathcal D(s)$ is a rational
+number whenever $s\in\Q^3$ and $u_s\ne0$.
+\end{lemma}
+
+\begin{proof}
+Put $X=\pi x/a$ and $Y=\pi y$, so that $(X,Y)$ ranges over $[0,\pi]^2$,
+$dx\,dy=(a/\pi^2)\,dX\,dY$ and
+$|\nabla u|^2=\pi^2(a^{-2}u_X^2+u_Y^2)$ with $a^{-2}=3/8$. Hence
+\[
+\int_R|\nabla u_s|^4=a\pi^2\int_{[0,\pi]^2}\big(\tfrac38(\partial_Xu_s)^2+(\partial_Yu_s)^2\big)^2,
+\qquad
+\int_Ru_s^4=\frac a{\pi^2}\int_{[0,\pi]^2}u_s^4 .
+\]
+Let $F_{ij}=\frac38\partial_Xu_i\,\partial_Xu_j+\partial_Yu_i\,\partial_Yu_j$
+and $H_{ij}=u_iu_j$. Then
+$\frac38(\partial_Xu_s)^2+(\partial_Yu_s)^2=\sum_{i,j}s_is_jF_{ij}$ and
+$u_s^2=\sum_{i,j}s_is_jH_{ij}$, so that
+\[
+\int_R|\nabla u_s|^4=a\pi^2\sum_{i,j,k,l}s_is_js_ks_l\int_{[0,\pi]^2}F_{ij}F_{kl},
+\qquad
+\int_Ru_s^4=\frac a{\pi^2}\sum_{i,j,k,l}s_is_js_ks_l\int_{[0,\pi]^2}H_{ij}H_{kl}.
+\]
+By the formulas $2\sin\alpha\sin\beta=\cos(\alpha-\beta)-\cos(\alpha+\beta)$ and
+$2\cos\alpha\cos\beta=\cos(\alpha-\beta)+\cos(\alpha+\beta)$, each $F_{ij}$ and
+each $H_{ij}$ is a finite sum $\sum_{k,l\ge0}d_{kl}\cos(kX)\cos(lY)$ with
+rational coefficients $d_{kl}$. For two such sums, orthogonality gives
+\[
+\int_{[0,\pi]^2}\Big(\sum d_{kl}\cos kX\cos lY\Big)\Big(\sum d'_{kl}\cos kX\cos lY\Big)
+=\pi^2\sum_{k,l}e_ke_l\,d_{kl}d'_{kl},
+\]
+where $e_0=1$ and $e_k=\frac12$ for $k\ge1$. This is $\pi^2$ times a rational
+number, and the lemma follows with
+\[
+\mathcal N(s)=\pi^{-2}\sum_{i,j,k,l}s_is_js_ks_l\int_{[0,\pi]^2}F_{ij}F_{kl},\qquad
+\mathcal D(s)=\pi^{-2}\sum_{i,j,k,l}s_is_js_ks_l\int_{[0,\pi]^2}H_{ij}H_{kl}.
+\]
+\end{proof}
+
+The proof is an algorithm, and \repo{exacto.py} implements it literally:
+the products are expanded into cosine polynomials with integer
+coefficients, the integrals are taken by orthogonality, and the fifteen
+coefficients of each of the forms $\mathcal N$ and $\mathcal D$ come out as
+fractions.
+
+The subspace is spanned by three sine polynomials $u_1,u_2,u_3$ with modes
+$1\le m\le16$ and $1\le n\le10$. Their coefficients are integers, of absolute
+value at most $74\,936$, and all but two of the $480$ coefficients are
+nonzero; they are stored in \repo{subespacio_16x10.json}. They were obtained
+by rounding to integers $10^5$ times a basis of a subspace which minimizes
+numerically, in floating point, the maximum of $R_4$ over the subspace in the
+Galerkin basis $16\times10$. How they were found plays no role in the proof:
+the file is a datum, and everything that follows is a statement about that
+datum.
+
+Let $\mathcal P(s)=c\,\mathcal D(s)-\mathcal N(s)$, a quartic form with
+rational coefficients. The heart of Part~(I) is that $\mathcal P>0$ on
+$\R^3\setminus\{0\}$. Let us first see why this suffices. If $u_s=0$ for some
+$s\ne0$, then $\mathcal N(s)=\mathcal D(s)=0$ and $\mathcal P(s)=0$, which is
+impossible; hence $u_1,u_2,u_3$ are linearly independent and
+$V=\operatorname{span}\{u_1,u_2,u_3\}$ has dimension $3$. Moreover
+$\mathcal D(s)>0$ for $s\ne0$, and $\mathcal P(s)>0$ means
+$R_4(u_s)<c\pi^4$. The maximum in Lemma~\ref{pfC:lem-sub} is attained, so
+it is also smaller than $c\pi^4$, and
+\[
+\lambda_3(4;R)\le\max_{V\setminus\{0\}}R_4<c\pi^4=\tfrac{1907}{200}\pi^4\approx928.80 .
+\]
+Let us remark that we do not need to check separately that the three
+functions are independent: it comes out of the certificate.
+
+It remains to prove that $\mathcal P>0$ on $\R^3\setminus\{0\}$. Since
+$\mathcal P$ is homogeneous of degree $4$, hence even, it suffices to prove
+it on the three faces $\{s_k=1,\ |s_i|\le1\ (i\ne k)\}$ of the cube
+$[-1,1]^3$: every $s\ne0$ is a positive multiple of $\pm$ a point of one of
+them. Fix a face, and let $Q\subset[-1,1]^3$ be a square in it, with centre
+$s^0$ and half side $r$ in the two free coordinates. For $s\in Q$, Taylor's
+formula with the Lagrange remainder gives
+\[
+\mathcal P(s)=\mathcal P(s^0)+\sum_{i\ne k}\partial_i\mathcal P(s^0)(s_i-s^0_i)
++\frac12\sum_{i,j\ne k}\partial_i\partial_j\mathcal P(\xi)(s_i-s^0_i)(s_j-s^0_j)
+\]
+for some $\xi$ in the segment $[s^0,s]$, which lies in the cube. On the cube
+every monomial has absolute value at most $1$, so
+$|\partial_i\partial_j\mathcal P(\xi)|$ is at most the sum of the absolute
+values of the coefficients of $\partial_i\partial_j\mathcal P$. Calling $H$
+the sum of these bounds over $i,j\ne k$, we obtain
+\begin{equation}\label{pfC:taylor}
+\mathcal P(s)\ \ge\ \mathcal P(s^0)-r\sum_{i\ne k}|\partial_i\mathcal P(s^0)|-\frac{r^2}2H
+\qquad\text{for all }s\in Q.
+\end{equation}
+The right-hand side is a rational number which can be computed exactly. The
+program \repo{certifica.py} starts with the whole face ($s^0$ with free
+coordinates $0$, $r=1$) and processes a stack of squares: if the right-hand
+side of~\eqref{pfC:taylor} is positive the square is done; if not, it is
+divided into four squares of half the size. If $\mathcal P(s^0)\le0$ at some
+centre, or a depth of $40$ halvings is reached, the program stops and
+reports failure. All the arithmetic is done with integers, after
+multiplying $\mathcal P$ by the common denominator of its coefficients, and
+with dyadic centres, so there is no rounding at any step. For
+$c=\frac{1907}{200}$ the program succeeds after $539$ squares on the three
+faces, with at most $7$ halvings, in a fraction of a second. This proves
+$\mathcal P>0$ and Part~(I).
+
+The bound is not far from the best one which this subspace can give. The
+same program also succeeds with $c=9.531048$, and an exact evaluation of
+$\mathcal N/\mathcal D$ at a rational point gives a value above $9.531047$,
+so that
+\[
+9.531047<\max_{V\setminus\{0\}}R_4/\pi^4<9.531048,
+\]
+that is, $\max_VR_4\approx928.41$. This agrees with the floating point value
+$928.4$ quoted in Section~\ref{ss:p4}. We keep the round value $c=9.535$,
+which leaves a relative margin of $4\cdot10^{-4}$.
+
+\medskip\noindent\emph{Part~(II): a lower bound for $\mu_{31}$.}
+Let $L_1=a/3$ and $T=(0,L_1)\times(0,1)$, so that
+$\mu_{31}=\lambda_1(4;T)$. Upper bounds for a first eigenvalue are cheap, and
+lower bounds are not. We obtain one from a dual inequality of Barta type, in
+which a vector field plays the role that a positive supersolution plays in
+the classical one.
+
+\begin{lemma}\label{pfC:lem-barta}
+Let $U\subset\R^2$ be a bounded open set, let $\tau:U\to\R^2$ be a Lipschitz
+field and let $m\in\R$ be such that
+\[
+\operatorname{div}\tau-3|\tau|^{4/3}\ge m\qquad\text{a.e. in }U.
+\]
+Then $\lambda_1(4;U)\ge m$.
+\end{lemma}
+
+\begin{proof}
+Since $U$ is bounded, $\tau$ is bounded and extends to a Lipschitz field on
+$\R^2$. Let $u\in C^\infty_c(U)$. The field $u^4\tau$ is Lipschitz with
+compact support in $U$, so the integral of its divergence vanishes, that is,
+\[
+\int_U\operatorname{div}\tau\,u^4=-4\int_Uu^3\,\tau\cdot\nabla u
+\le4\int_U|\nabla u|\,|u|^3|\tau| .
+\]
+By Young's inequality with exponents $4$ and $4/3$,
+$4AB\le A^4+3B^{4/3}$ for $A,B\ge0$. With $A=|\nabla u|$ and
+$B=|u|^3|\tau|$, so that $B^{4/3}=u^4|\tau|^{4/3}$, we get
+\[
+\int_U\operatorname{div}\tau\,u^4\le\int_U|\nabla u|^4+3\int_U|\tau|^{4/3}u^4,
+\]
+and hence
+\[
+m\int_Uu^4\le\int_U\big(\operatorname{div}\tau-3|\tau|^{4/3}\big)u^4\le\int_U|\nabla u|^4 .
+\]
+Both sides are continuous in $W^{1,4}(U)$ (recall that $\operatorname{div}\tau$
+and $\tau$ are bounded), and $C^\infty_c(U)$ is dense in $W^{1,4}_0(U)$. So
+$R_4(u)\ge m$ for every $u\in W^{1,4}_0(U)\setminus\{0\}$, and
+$\lambda_1(4;U)\ge m$.
+\end{proof}
+
+Let us observe that the lemma is sharp: if $\varphi>0$ is a first
+eigenfunction of $U$, the field $\tau=-|\nabla\varphi|^2\nabla\varphi/\varphi^3$
+gives equality, by the equation. That field blows up at $\partial U$,
+but for lower bounds bounded fields suffice, and we look for one of a very
+simple form.
+
+\begin{lemma}\label{pfC:lem-sep}
+Let $G>0$, let $\Phi_1,\Phi_2:[-G,G]\to(0,\infty)$ be even Lipschitz
+functions, and let $m\in\R$. Assume that
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\Phi_1(s)+\Phi_2(t)-m\ge3(s^2+t^2)^{2/3}$ for $0\le s,t\le G$;
+\item $\int_0^G\frac{ds}{\Phi_1(s)}\ge\frac{L_1}2$ and
+$\int_0^G\frac{dt}{\Phi_2(t)}\ge\frac12$.
+\end{enumerate}
+Then $\mu_{31}=\lambda_1(4;T)\ge m$.
+\end{lemma}
+
+\begin{proof}
+Let $\Psi_1(\sigma)=\int_0^\sigma ds/\Phi_1(s)$ for $|\sigma|\le G$. It is a
+strictly increasing $C^1$ function, odd because $\Phi_1$ is even, and by~(b)
+its range contains $[-L_1/2,L_1/2]$. Hence
+$\xi(x)=\Psi_1^{-1}(x-L_1/2)$ is well defined for $x\in[0,L_1]$, with
+$|\xi|\le G$, $\xi(L_1/2)=0$, and it solves $\xi'=\Phi_1(\xi)$. In the same
+way, $\eta(y)=\Psi_2^{-1}(y-\frac12)$ is defined for $y\in[0,1]$, with
+$|\eta|\le G$, and solves $\eta'=\Phi_2(\eta)$. The functions $\xi$ and
+$\eta$ are $C^1$ with bounded derivatives, so the field
+$\tau(x,y)=(\xi(x),\eta(y))$ is Lipschitz in $T$, and
+\[
+\operatorname{div}\tau-3|\tau|^{4/3}=\Phi_1(|\xi|)+\Phi_2(|\eta|)-3\big(\xi^2+\eta^2\big)^{2/3}\ge m
+\]
+everywhere in $T$, by~(a) with $s=|\xi(x)|$ and $t=|\eta(y)|$. Lemma~\ref{pfC:lem-barta} concludes the proof.
+\end{proof}
+
+A first example explains the role of the two conditions. In dimension one,
+$\Phi(s)=K+3|s|^{4/3}$ with $K=3\pi^4/4$ satisfies
+$\int_0^\infty ds/\Phi(s)=\frac12$ exactly. Taking
+$\Phi_1(s)=K/L_1^4+3|s|^{4/3}$ and $\Phi_2(t)=K+3|t|^{4/3}$, condition~(a)
+holds with $m=K(1+L_1^{-4})$ because $\sigma\mapsto\sigma^{2/3}$ is
+subadditive, and~(b) holds formally with $G=\infty$. This gives (after a
+limiting argument) the anisotropic bound
+$\mu_{31}\ge K(1+\frac{81\cdot9}{64})=\frac{2379}{256}\pi^4\approx905.2$,
+which is not enough. The certified bound is obtained by optimizing
+$\Phi_1$ and $\Phi_2$ in the class of piecewise linear functions, for which
+both conditions can be checked exactly.
+
+So let $0=t_0<t_1<\dots<t_N=G$ be rational nodes, let $P_i,Q_i>0$ be
+rational, and let $\Phi_1,\Phi_2$ be the piecewise linear interpolants with
+$\Phi_1(t_i)=P_i$, $\Phi_2(t_i)=Q_i$, extended evenly to $[-G,G]$. They are
+positive and Lipschitz. We check the hypotheses of Lemma~\ref{pfC:lem-sep}
+as follows.
+
+\emph{Condition~(a) reduces to the pairs of nodes.} On each cell
+$[t_i,t_{i+1}]\times[t_j,t_{j+1}]$ the function $\Phi_1(s)+\Phi_2(t)$ is affine,
+and $(s,t)\mapsto3(s^2+t^2)^{2/3}=3|(s,t)|^{4/3}$ is convex, as the
+composition of the Euclidean norm with the convex nondecreasing function
+$\rho\mapsto\rho^{4/3}$. Hence $\Phi_1(s)+\Phi_2(t)-m-3(s^2+t^2)^{2/3}$ is
+concave on the cell, and its minimum on the cell is attained at a vertex.
+Since the cells cover $[0,G]^2$, condition~(a) holds if and only if, for all
+$0\le i,j\le N$,
+\[
+\delta_{ij}:=P_i+Q_j-m\ge0\qquad\text{and}\qquad\delta_{ij}^3\ge27\,(t_i^2+t_j^2)^2,
+\]
+which is the inequality $\delta_{ij}\ge3(t_i^2+t_j^2)^{2/3}$ written
+between rational numbers.
+
+\emph{Condition~(b) is checked through a rational lower bound.} On a cell
+$[t_i,t_{i+1}]$ of length $\Delta$, let $\ell$ and $h$ be the smaller and the
+larger of the two values of $\Phi_1$ at its ends, and $x=(h-\ell)/\ell\ge0$.
+Since $\Phi_1$ is linear there,
+\[
+\int_{t_i}^{t_{i+1}}\frac{ds}{\Phi_1(s)}=\frac{\Delta}{h-\ell}\ln\frac h\ell
+=\frac{\Delta\ln(1+x)}{\ell\,x}\ \ge\ \frac{\Delta\,(6+3x)}{\ell\,(6+6x+x^2)},
+\]
+with equality, and the value $\Delta/\ell$, when $x=0$. The inequality is
+the bound
+\begin{equation}\label{pfC:pade}
+\ln(1+x)\ge\frac{x(6+3x)}{6+6x+x^2}\qquad(x\ge0),
+\end{equation}
+which holds because the difference of the two sides vanishes at $x=0$ and
+its derivative is
+\[
+\frac1{1+x}-\frac{12x^2+36x+36}{(6+6x+x^2)^2}=\frac{x^4}{(1+x)(6+6x+x^2)^2}\ge0 .
+\]
+The right-hand side of~\eqref{pfC:pade} is the $[2/2]$ Pad\'e approximant of
+$\ln(1+x)$ at $0$. Adding over the cells we get a rational number
+$S(\Phi_1)\le\int_0^G ds/\Phi_1$, and similarly $S(\Phi_2)$. Since
+$(L_1/2)^2=a^2/36=2/27$, condition~(b) follows from the two rational
+inequalities $27\,S(\Phi_1)^2\ge2$ and $2\,S(\Phi_2)\ge1$.
+
+\emph{The value of $m$.} Finally, since $\frac{355}{113}=3.1415929\ldots>\pi$,
+the rational inequality $m\ge c\,(355/113)^4$ implies $m>c\pi^4$.
+
+The data are in \repo{campo_separable.json}: $N+1=641$ nodes from $t_0=0$
+to $t_{640}=G=10^{18}$, the values $P_i$ and $Q_i$, and
+$m=\frac{467061987}{500000}=934.123974$. Near the origin $\Phi_1\approx918.21$
+and $\Phi_2\approx126.93$, and for large $s$ both grow like $3s^{4/3}$, as in
+the example above. They were produced in floating point by a subgradient
+ascent (\repo{genera_campo.py}), which again plays no role in the proof. The
+program \repo{certificado_II.py} checks, with integers and fractions only,
+that the nodes increase from $0$, that all $P_i$ and $Q_i$ are positive, the
+inequalities for $\delta_{ij}$ at the $641^2=410\,881$ pairs of nodes, the two
+inequalities for $S(\Phi_1)$ and $S(\Phi_2)$, and $m\ge c(355/113)^4$. All of
+them hold. The two lengths are $S(\Phi_1)=0.272165581\ldots$, against
+$L_1/2=0.272165527\ldots$, and $S(\Phi_2)=0.500002563\ldots$. The smallest
+slack in~(a) is about $0.004$, and the slack in the first length is only
+about $5\cdot10^{-8}$; let us remark that this is harmless, since the
+comparison is exact. As a test of the program, raising $m$ by $0.01$ makes
+it reject~(a). By Lemma~\ref{pfC:lem-sep},
+\[
+\mu_{31}\ge m=934.123974=9.5897\ldots\,\pi^4>\tfrac{1907}{200}\,\pi^4,
+\]
+which is Part~(II). The separable fields lose about $7.5\,\%$, since
+numerically $\mu_{31}\approx1010.5$, but they are enough for our purpose.
+
+\medskip\noindent\emph{End of the proof.} By (I) and (II), $\lambda_3(4;R)<c\pi^4<\mu_{31}$. Hence the first inequality
+of~\eqref{eq:obj} holds, and~\eqref{eq:obj} is equivalent to
+$\lambda_4(4;R)>\mu_{31}$. \qed
+
+\smallskip
+\emph{How to reproduce the computations.} In the folder
+\repo{trabajo_en_curso/demostracion_p4/} run
+\[
+\texttt{python3 certificado\_I.py 1907/200}\qquad\text{and}\qquad
+\texttt{python3 certificado\_II.py 1907/200}
+\]
+(in either order). The first prints \texttt{certified: True} together with the number of
+squares ($539$) and the maximal depth ($7$); the second prints the three
+checks and \texttt{CERTIFIED}, and exits with status $1$ if any check fails
+(the checks are explicit and do not rely on \texttt{assert}, so they also run
+under \texttt{python3 -O}). Each takes about a second. Only the standard
+library is used, except for an informative floating point sampling of the
+maximum in \repo{certificado_I.py}, which uses \texttt{numpy} and is not part
+of the proof. The scripts \repo{prueba_exacto.py} and
+\repo{prueba_certifica.py} compare the exact arithmetic with floating point
+quadrature.
+
+\statusnote{Two independent automatic referees redid (I) and (II) by other
+methods (\repo{revision/informe_I.md} and \repo{revision/informe_II.md},
+20 December 2026). For (I), the forms were recomputed with Laurent
+polynomials, giving the same thirty rational coefficients, and the
+positivity of $\mathcal P$ was certified again by a positive definite
+rational $6\times6$ matrix (a sum of squares); the enclosure of the maximum
+quoted above is theirs. For (II), conditions (a) and (b) were rechecked with
+another implementation and with interval arithmetic. Both reports conclude
+that the claims hold, with no critical or major errors. No person has
+checked the certificates or the reports, and the confidence rests on the
+integer and fraction arithmetic of CPython.}
+
+\pfhead{Lemma}{lem:brack}{balanced bracketing}
+
+Let $A\subset W^{1,p}_0(\Omega)\setminus\{0\}$ be compact, symmetric, with
+$\gen(A)\ge k$. Consider
+\[
+h:A\to\R^{k-1},\qquad h(u)=\Big(\int_{\Omega_i}|u|^{p-1}u\Big)_{i=1,\dots,k-1}.
+\]
+The map $h$ is odd. It is continuous, because $u\mapsto|u|^{p-1}u$ is
+continuous from $L^p(\Omega)$ to $L^1(\Omega)$ and $W^{1,p}_0(\Omega)$
+embeds continuously in $L^p(\Omega)$. If $h$ did not vanish on $A$, it
+would be an odd continuous map from $A$ to $\R^{k-1}\setminus\{0\}$, and by
+the definition of the genus we would have $\gen(A)\le k-1$
+(see \cite{Kra64,Rab86}). Hence there is $u\in A$ with
+\[
+\int_{\Omega_i}|u|^{p-1}u=\int_{\Omega_i}(u^+)^p-\int_{\Omega_i}(u^-)^p=0
+\qquad\text{for }i=1,\dots,k-1 .
+\]
+
+We claim that, for each $i$, the restriction $u|_{\Omega_i}$ is admissible
+in the definition of $\nu_i$ unless it vanishes. It belongs to
+$W^{1,p}(\Omega_i)$ and satisfies the constraint. As for the boundary
+condition, which we understand in the sense of traces, let
+$\varphi_j\in C^\infty_c(\Omega)$ converge to $u$ in $W^{1,p}(\Omega)$. Each
+$\varphi_j$ vanishes in a neighbourhood of $\partial\Omega$, so its trace on
+$\partial\Omega_i$ vanishes on $\partial\Omega_i\cap\partial\Omega$. Since
+$\Omega_i$ is Lipschitz, the trace operator is continuous from
+$W^{1,p}(\Omega_i)$ to $L^p(\partial\Omega_i)$, and the trace of
+$u|_{\Omega_i}$ also vanishes on $\partial\Omega_i\cap\partial\Omega$. This
+proves the claim, and therefore
+$\int_{\Omega_i}|\nabla u|^p\ge\nu_i\int_{\Omega_i}|u|^p$ for every $i$
+(trivially if $u=0$ in $\Omega_i$).
+
+Since the $\Omega_i$ are disjoint and cover $\Omega$ up to a set of measure
+zero,
+\[
+\int_\Omega|\nabla u|^p=\sum_{i=1}^{k-1}\int_{\Omega_i}|\nabla u|^p
+\ge\sum_{i=1}^{k-1}\nu_i\int_{\Omega_i}|u|^p\ge\Big(\min_i\nu_i\Big)\int_\Omega|u|^p .
+\]
+Thus $\max_AR_p\ge R_p(u)\ge\min_i\nu_i$ for every $A\in\Sigma_k$, and taking
+the infimum over $A$ in~\eqref{eq:LS} we get
+$\lambda_k(p;\Omega)\ge\min_i\nu_i$. \qed
+
+Let us remark that this is the same mechanism as in~\ref{F3}, with the
+linear functionals replaced by the odd, $p$-homogeneous ones
+$u\mapsto\int_{\Omega_i}|u|^{p-1}u$, one for each piece. The price is that
+the pieces only see the constraint, and not each other: the lemma is useful
+when each $\nu_i$ is a problem simple enough to be bounded from below.

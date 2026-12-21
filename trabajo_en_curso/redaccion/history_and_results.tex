@@ -1983,137 +1983,16 @@ every $p$ is also open.
 \part*{Proofs}
 %=====================================================================
 
-\noindent The proofs of the results stated in
-Sections~\ref{sec:prelim}--\ref{sec:p0} are to be inserted here, in the
-order of the statements. Sections~\ref{sec:sim} and~\ref{sec:local} contain
-no proved statement. Each placeholder indicates where the material currently
-is in the repository. The auxiliary results of the sources (for instance
-Lemma~3.1 and Propositions~3.2 and~3.3 of \repo{articulo.tex}, and Section~2
-of \repo{trabajo_en_curso/borrador_conjetura_local.tex}) are to be brought
-in together with the proofs which use them.
+\noindent In this part we give the proofs of the results stated in
+Sections~\ref{sec:prelim}--\ref{sec:p0}, in the order of the statements.
+Sections~\ref{sec:sim} and~\ref{sec:local} contain no proved statement.
+The auxiliary results are stated and proved where they are first needed.
 
-%=====================================================================
-\section{Proofs of the preliminaries}\label{sec:pf-prelim}
-%=====================================================================
+\input{proofs/pf_noLS}
 
-\pfhead{Lemma}{lem:reflection}{reflection}
-\todoproof{\repo{articulo.tex}, Section~2.2, proof of Lemma~2.1.}
+\input{proofs/pf_pos}
 
-\pfhead{Lemma}{lem:gradient}{gradient bound uniform in p}
-\todoproof{\repo{articulo.tex}, Section~2.3, proof of Lemma~2.2.}
-
-%=====================================================================
-\section{Proofs of the results of Section~\ref{sec:noLS}}\label{sec:pf-noLS}
-%=====================================================================
-
-\pfhead{Theorem}{thm:expansion}{first-order expansion}
-\todoproof{\repo{articulo.tex}, Section~3 (Lemma~3.1; Proposition~3.2, upper
-bounds; Proposition~3.3, lower bound under linear constraints; Remark~3.5,
-the case $p>2$ by convexity) and the proof of Theorem~1.4 at the beginning
-of Section~4. An older, one-sided version is in
-\repo{autovalores_p_laplaciano.tex}, section ``An\'alisis de primer orden en
-$p=2$'' (label \texttt{sec:primerorden}); it is superseded by
-\repo{articulo.tex}.}
-
-\pfhead{Corollary}{cor:deriv}{derivatives at p=2}
-\todoproof{\repo{articulo.tex}, Corollary~3.4 (part~(ii)), Corollary~4.1
-(part~(i)), and the first lines of the proof of Theorem~4.2 (the expansion
-of the reflection eigenvalue).}
-
-\pfhead{Theorem}{thm:criterion}{criterion}
-\todoproof{\repo{articulo.tex}, Section~4, proof of Theorem~4.2.}
-
-\pfhead{Proposition}{prop:validation}{enclosures of G}
-\todoproof{\repo{articulo.tex}, Section~7 (reduction to two integrals,
-Lemma~7.1, refinement and arithmetic, Table~3, consistency checks); program
-\repo{validacion_G.py} and output \repo{validacion_G.log}.}
-
-\pfhead{Theorem}{thm:rect}{two rectangles}
-\todoproof{\repo{articulo.tex}, Section~5 (multiplicity and index of the two
-eigenvalues; proof of Theorem~1.2). The body of
-\repo{autovalores_p_laplaciano.tex} contains the older ``one of two'',
-one-sided version of this theorem, which is superseded.}
-
-\pfhead{Theorem}{thm:dim}{boxes in every dimension}
-\todoproof{\repo{articulo.tex}, Section~6 (Lemma~6.1, lifting; proof of
-Theorem~1.3; Remark~6.2).}
-
-\pfhead{Proposition}{prop:many}{several non-LS eigenvalues}
-\todoproof{\repo{articulo.tex}, Remark~5.3.}
-
-\pfhead{Proposition}{prop:stability}{stability with respect to the side}
-\todoproof{\repo{articulo.tex}, Remark~4.5.}
-
-\pfhead{Proposition}{prop:higher}{higher multiplicity}
-\todoproof{\repo{articulo.tex}, Remark~4.3.}
-
-\pfhead{Proposition}{prop:other}{other minimax sequences}
-\todoproof{\repo{articulo.tex}, Remark~4.4.}
-
-%=====================================================================
-\section{Proofs of the results of Section~\ref{sec:pos}}\label{sec:pf-pos}
-%=====================================================================
-
-\pfhead{Proposition}{prop:L}{property (L) in C1,alpha domains}
-\todoproof{\repo{trabajo_en_curso/borrador_conjetura_local.tex}, Appendix~B
-(Proposition~B.1 and Lemmas~B.2--B.4); referee report
-\repo{trabajo_en_curso/revision_demostracion/informe_L.md}.}
-
-\pfhead{Theorem}{thm:slopes}{slopes are critical values of G}
-\todoproof{\repo{trabajo_en_curso/borrador_conjetura_local.tex}, Section~2
-(tools, the residual identity, localization and structure) and Section~3
-(proof of Theorem~1.2).}
-
-\pfhead{Theorem}{thm:weak}{clusters are thin}
-\todoproof{\repo{trabajo_en_curso/borrador_conjetura_local.tex}, Section~4
-(proof of Theorem~1.3, parts (i) and (ii)).}
-
-\pfhead{Theorem}{thm:cond}{conditional theorem}
-\todoproof{\repo{trabajo_en_curso/borrador_conjetura_local.tex}, Section~5
-(the estimate (N): what is used, what is known) and Section~6 (proof of
-Theorem~1.4). The reports \repo{informe_condicional.md} and
-\repo{informe_plano.md} in
-\repo{trabajo_en_curso/revision_demostracion/} refer to the third version of
-the draft, whose numbering is different.}
-
-\pfhead{Theorem}{thm:box}{boxes}
-\todoproof{\repo{trabajo_en_curso/borrador_conjetura_local.tex}, Section~7
-(convergence in $C^1$, the reflected eigenfunctions, odd profiles and
-improvement of flatness, right-hand sides bounded away from zero, proof of
-Theorem~1.5); referee report
-\repo{trabajo_en_curso/revision_demostracion/informe_cajas.md}.}
-
-\pfhead{Corollary}{cor:refl}{LS eigenvalues of a box near p=2}
-\todoproof{\repo{trabajo_en_curso/borrador_conjetura_local.tex},
-Section~1.3, proof of Corollary~1.6.}
-
-\pfhead{Corollary}{cor:discrete}{discreteness below Lambda}
-\todoproof{It follows from Theorem~\ref{thm:cond}\,(i)--(ii) and
-Theorem~\ref{thm:box}; same source as Theorem~\ref{thm:box}:
-\repo{trabajo_en_curso/borrador_conjetura_local.tex}, Section~7 and
-Theorem~1.5.}
-
-\pfhead{Proposition}{prop:plane}{the plane without symmetry}
-\todoproof{\repo{trabajo_en_curso/borrador_conjetura_local.tex}, Appendix~A
-(Proposition~A.1).}
-
-%=====================================================================
-\section{Proofs of the results of Section~\ref{sec:p0}}\label{sec:pf-p4}
-%=====================================================================
-
-\pfhead{Theorem}{thm:p4}{the certified inequalities at p=4}
-\todoproof{\repo{trabajo_en_curso/demostracion_p4/NOTAS.md}, sections
-``Pieza~(I)'' and ``Pieza~(II)'' (the two lemmas proved on paper and the
-description of the finite verifications); scripts \repo{certificado_I.py},
-\repo{certificado_II.py}, \repo{exacto.py}, \repo{certifica.py} and data
-\repo{subespacio_16x10.json}, \repo{campo_separable.json} in the same
-folder; reports \repo{revision/informe_I.md} and
-\repo{revision/informe_II.md}.}
-
-\pfhead{Lemma}{lem:brack}{balanced bracketing}
-\todoproof{\repo{trabajo_en_curso/demostracion_p4/NOTAS.md}, in the section
-on ``Pieza~(III)'', the paragraph ``Reducci\'on nueva: bracketing
-balanceado''.}
+\input{proofs/pf_p4}
 
 %=====================================================================
 % Bibliography.  The 98 entries which come from historia.tex keep their
@@ -2573,6 +2452,8 @@ Comm. Pure Appl. Math. \textbf{9} (1956), 543--550.
 Theory with Applications to Differential Equations}, CBMS Reg. Conf. Ser.
 Math. \textbf{65}, Amer. Math. Soc., 1986.
 \href{https://doi.org/10.1090/cbms/065}{doi:10.1090/cbms/065}. \nv{b}
+
+\bibitem{Ser64} J.~Serrin, \emph{Local behavior of solutions of quasi-linear equations}, Acta Math. \textbf{111} (1964), 247--302.
 
 \bibitem{Ray77} J.~W.~Strutt (Lord Rayleigh), \emph{The Theory of Sound},
 Macmillan, London, 1877--1878 (reprinted by Cambridge Univ. Press, 2011, two

@@ -1,0 +1,756 @@
+%=====================================================================
+% Proofs of Sections 2 and 3.  This file replaces, in
+% history_and_results.tex, the range from "\section{Proofs of the
+% preliminaries}" up to (not including) "\section{Proofs of the results of
+% Section~\ref{sec:pos}}".  Source of all the proofs: articulo.tex [A].
+% New labels carry the prefix "pfA:".
+%=====================================================================
+\section{Proofs of the preliminaries}\label{sec:pf-prelim}
+%=====================================================================
+
+In this section we prove the two lemmas on boxes of
+Section~\ref{sec:prelim}. We use the notation introduced there: for a box
+$T=\prod_i(0,b_i)$ and $l\in\N^n$, $s_l(x)=\prod_i\sin(l_i\pi x_i/b_i)$.
+
+\pfhead{Lemma}{lem:reflection}{reflection}
+\begin{proof}
+For $m\in\mathbb Z^n$ let $\tau_m=T+(m_1b_1,\dots,m_nb_n)$, let
+$g_m\colon T\to\tau_m$ be the isometry which, in the $i$-th coordinate, is the
+translation by $m_ib_i$ if $m_i$ is even and the reflection
+$x_i\mapsto(m_i+1)b_i-x_i$ if $m_i$ is odd, and let
+$\varepsilon_m=(-1)^{m_1+\dots+m_n}$. Then $U=\varepsilon_m\,u\circ g_m^{-1}$
+on $\tau_m$, and $s_l\circ g_m=\varepsilon_ms_l$ on $T$, so that
+$f\circ g_m=\varepsilon_mf$. Since $u\in W^{1,p}_0(T)$, we have
+$U\in W^{1,p}_{\mathrm{loc}}(\R^n)$.
+
+Let $v\in C^\infty_c(\R^n)$ and put $w=\sum_m\varepsilon_m\,v\circ g_m$ on
+$\overline T$; the sum is finite. Changing variables in each cell we get
+\[
+\int_{\R^n}|\nabla U|^{p-2}\nabla U\cdot\nabla v=\int_T|\nabla u|^{p-2}\nabla u\cdot\nabla w,
+\quad\int_{\R^n}|U|^{p-2}Uv=\int_T|u|^{p-2}uw,
+\quad\int_{\R^n}fv=\int_Tfw.
+\]
+The function $w$ is Lipschitz, and we claim that it vanishes on $\partial T$.
+Indeed, let $\xi$ be in the relative interior of a face of $T$. For each
+$m$, the point $g_m(\xi)$ lies on a face of $\tau_m$, and the cell
+$\tau_{m'}$ on the other side of that face satisfies $g_{m'}(\xi)=g_m(\xi)$
+and $\varepsilon_{m'}=-\varepsilon_m$. Hence the terms of the sum cancel in
+pairs. Therefore $w\in W^{1,p}_0(T)$, and the equation of $u$ tested with
+$w$ is exactly the equation of $U$ tested with $v$.
+
+For the last statement, observe that the restriction of $U$ to
+$Q=\prod_i(0,j_ib_i)$ belongs to $W^{1,p}_0(Q)$ and solves the eigenvalue
+equation in $Q$ with $\lambda=\lambda_1(p;T)$ and $f=0$. Moreover $Q$ is the
+union of $j_1\cdots j_n$ cells $\tau_m$, up to a null set, and on each of
+them $|U|$ and $|\nabla U|$ are copies of $|\varphi|$ and $|\nabla\varphi|$.
+Hence $R_q(U;Q)=R_q(\varphi;T)$.
+\end{proof}
+
+\pfhead{Lemma}{lem:gradient}{gradient bound uniform in p}
+\begin{proof}
+For eigenfunctions in rectangles this is contained in
+\cite[Lemma~2.1]{Bob26a}, which gives a uniform $C^{1,\beta}$ bound for all
+normalized eigenfunctions with bounded eigenvalue. We follow the same
+argument, making explicit where the uniformity in $p$ comes from and
+checking that it allows the right-hand side $f$.
+
+Let $U$ be the extension of $u$ given by Lemma~\ref{lem:reflection}. It is
+periodic and solves $-\Delta_pU=\lambda|U|^{p-2}U+f$ in $\R^n$. First, $U$
+is bounded: for $p>n$ by Morrey's embedding, and for $p\le n$ by the local
+maximum estimates of Serrin \cite{Ser64} for equations of this form (the
+truncation argument of \cite[Lemma~4.1]{Lin93} can also be adapted). Only
+the qualitative statement is used here. Since $\|u\|_p=1$, we have
+$\|u\|_\infty\ge|T|^{-1/p}$. Let $\Psi=U/\|u\|_\infty$, so that $|\Psi|\le1$
+and
+\[
+-\Delta_p\Psi=\lambda|\Psi|^{p-2}\Psi+\|u\|_\infty^{1-p}f\qquad\text{in }\R^n,
+\]
+where the right-hand side is bounded by
+$\Lambda_1:=\Lambda\big(1+\max\{1,|T|\}\big)$.
+
+Now we use the interior gradient estimate \cite{DiB83,Tol84}, which gives
+$|\nabla\Psi|\le C$ in every unit ball. What matters is that $C$ does not
+depend on $p\in[\frac32,3]$. In the form given by Lieberman
+\cite[Theorem~1.7]{Lie91} for bounded solutions of
+$\operatorname{div}A(x,u,\nabla u)+B(x,u,\nabla u)=0$, the constant depends
+only on $n$, on the bound for the solution and on the constants
+$\delta,g_0,L,\Lambda_1$ and $g(1)$ in the structure conditions (with
+summation over repeated indices)
+\[
+\delta\le\frac{tg'(t)}{g(t)}\le g_0,\qquad
+\frac{\partial A^i}{\partial\xi_j}\eta_i\eta_j\ge\frac{g(|\xi|)}{|\xi|}|\eta|^2,\qquad
+\Big|\frac{\partial A}{\partial\xi}\Big|\le L\,\frac{g(|\xi|)}{|\xi|},\qquad
+|B|\le\Lambda_1\big(1+g(|\xi|)|\xi|\big).
+\]
+For $A=|\xi|^{p-2}\xi$, $|B|\le\Lambda_1$ and $p\in[\frac32,3]$ these
+conditions hold with $g(t)=\frac12t^{p-1}$, $\delta=\frac12$, $g_0=2$ and
+$L=4\sqrt n$, which do not depend on $p$. Thus $\|\nabla\Psi\|_\infty\le C$
+with $C=C(n,\Lambda_1)$.
+
+Finally, let $x_0\in T$ be a maximum point of $|\Psi|$ on $\overline T$.
+Since $\Psi$ is $C$-Lipschitz and vanishes on $\partial T$, the ball
+$B=B_{1/(2C)}(x_0)$ is contained in $T$ and $|\Psi|\ge\frac12$ on $B$. Hence
+$\|\Psi\|_{L^p(T)}\ge\frac12|B|^{1/p}\ge c_0>0$, with $c_0$ independent of
+$p\in[\frac32,3]$, and since $\|\Psi\|_{L^p(T)}=1/\|u\|_\infty$,
+\[
+\|\nabla u\|_\infty=\|u\|_\infty\|\nabla\Psi\|_\infty\le C/c_0.
+\]
+For the first eigenfunction we have $f=0$ and
+$\lambda=\lambda_1(p;T)\le R_p(\varphi_2)$, which is bounded for
+$p\in[\frac32,3]$.
+\end{proof}
+
+%=====================================================================
+\section{Proofs of the results of Section~\ref{sec:noLS}}\label{sec:pf-noLS}
+%=====================================================================
+
+The proof of Theorem~\ref{thm:expansion} needs three auxiliary results: an
+elementary lemma on $G$ in finite-dimensional spaces, the upper bounds given
+by linear competitors, and the first-order expansion of a minimum under
+linear constraints. We prove them first. The rest of the section follows
+the order of the statements of Section~\ref{sec:noLS}.
+
+\pfhead{Theorem}{thm:expansion}{first-order expansion}
+
+Let $u\ne0$ be a Lipschitz function on $\overline\Omega$ vanishing on
+$\partial\Omega$. Differentiating $|s|^p=e^{p\ln|s|}$ under the integral
+sign we get, for $p\in(1,\infty)$,
+\begin{equation}\label{pfA:dR}
+\partial_pR_p(u)=\frac{\int_\Omega|\nabla u|^p\ln|\nabla u|-R_p(u)\int_\Omega|u|^p\ln|u|}{\int_\Omega|u|^p}
+\end{equation}
+(with $s^p\ln s=0$ at $s=0$), and~\eqref{eq:G} is the value of this
+derivative at $p=2$.
+
+\begin{lemma}\label{pfA:finite}
+Let $Q$ be a box and $W$ a finite-dimensional space of functions which are
+Lipschitz on $\overline Q$ and vanish on $\partial Q$. There is $C$ such
+that, for all $u,u'\in W$ with $\|u\|_2=\|u'\|_2=1$ and all
+$p\in[\frac32,3]$,
+\[
+\big|R_p(u)-R_2(u)-(p-2)\,G(u)\big|\le C(p-2)^2,\qquad
+|G(u)-G(u')|\le C\,\omega(\|u-u'\|_2),
+\]
+where $\omega(r)=r(1+|\ln r|)$, $\omega(0)=0$.
+\end{lemma}
+\status{\SProved}{Source: \fte{A}, Lemma~3.1. No computation involved.}
+
+\begin{proof}
+Since $W$ is finite-dimensional, there is $C_W$ with
+\begin{equation}\label{pfA:equiv}
+\|\nabla u\|_\infty+\|u\|_\infty\le C_W\|u\|_2\qquad(u\in W).
+\end{equation}
+On the compact set $\{u\in W:\|u\|_2=1\}\times[\frac32,3]$ the function
+$(u,p)\mapsto\int|u|^p$ is continuous and positive, and
+by~\eqref{pfA:equiv} the integrals of $|\nabla u|^p|\ln|\nabla u||^i$ and
+$|u|^p|\ln|u||^i$, $i\le2$, are bounded. Hence $|\partial_p^2R_p(u)|\le C$
+there, and Taylor's formula gives the first inequality.
+
+For the second one, let $f(\rho)=\frac12\rho\ln\rho$, so that
+$G(u)=\int f(|\nabla u|^2)-R_2(u)\int f(u^2)$ when $\|u\|_2=1$. As
+$f'(\rho)=\frac12(1+\ln\rho)$, on bounded intervals we have
+$|f(\rho)-f(\rho')|\le C\omega(|\rho-\rho'|)$. For $u,u'\in W$ of norm one,
+\eqref{pfA:equiv} gives
+$\big||\nabla u|^2-|\nabla u'|^2\big|+|u^2-u'^2|\le C\|u-u'\|_2$ pointwise
+and $|R_2(u)-R_2(u')|\le C\|u-u'\|_2$, and the inequality follows because
+$\omega$ is increasing.
+\end{proof}
+
+In particular, $G$ is continuous on the unit sphere of such a space $W$.
+The upper bounds use linear competitors in~\eqref{eq:LS}. We state them for
+boxes, but the proof only uses that the eigenfunctions of the Laplacian
+involved are Lipschitz up to the boundary.
+
+\begin{proposition}[Upper bounds]\label{pfA:upper}
+Let $Q$ be a box, $(e_j)_{j\ge1}$ an $L^2$-orthonormal basis of
+eigenfunctions of the Dirichlet Laplacian in $Q$ with eigenvalues
+$\lambda_j(2)$, and $\lambda^*=\lambda_k(2)=\dots=\lambda_{k+m-1}(2)$ an
+eigenvalue of multiplicity $m$ with eigenspace $V$, where
+$\lambda_{k-1}(2)<\lambda^*$. Then there are $C,t_0>0$ such that, for
+$0<|p-2|<t_0$,
+\begin{align}
+\lambda_k(p;Q)&\le\lambda^*+(p-2)\,G(v)+C\,|p-2|^2\ln^2|p-2|\qquad\text{for every }v\in V\setminus\{0\},\label{pfA:upper1}\\
+\lambda_{k+m-1}(p;Q)&\le\lambda^*+\max_{v\in V\setminus\{0\}}(p-2)\,G(v)+C\,|p-2|^2\ln^2|p-2|.\label{pfA:upper2}
+\end{align}
+\end{proposition}
+\status{\SProved}{Source: \fte{A}, Proposition~3.2. No computation involved.}
+
+\begin{proof}
+Let $W=\operatorname{span}\{e_1,\dots,e_{k-1}\}\oplus V$, a space of
+dimension $k+m-1$ of functions which are smooth on $\overline Q$ and vanish
+on $\partial Q$. In particular $W\subset W^{1,p}_0(Q)$ for every $p$. Every
+$u\in W$ with $\|u\|_2=1$ can be written as
+\[
+u=\sum_{j<k}c_je_j+c\,v,\qquad v\in V,\ \|v\|_2=1,\ c\ge0,\ \sum_{j<k}c_j^2+c^2=1.
+\]
+We claim that, with $t=|p-2|$ small and $C$ depending only on $W$,
+\begin{equation}\label{pfA:claim}
+R_p(u)\le\lambda^*+(p-2)\,G(v)+C\,t^2\ln^2t .
+\end{equation}
+Put $s^2=1-c^2$. Since $v\perp e_j$,
+$R_2(u)=\sum_{j<k}\lambda_j(2)c_j^2+\lambda^*c^2\le\lambda^*-\delta_0s^2$ with
+$\delta_0=\lambda^*-\lambda_{k-1}(2)>0$ (if $k=1$ there are no $e_j$ and
+$s=0$). Moreover $\|u-v\|_2^2=s^2+(1-c)^2\le2s^2$, because
+$1-c\le1-c^2=s^2\le s$. By Lemma~\ref{pfA:finite},
+\[
+R_p(u)\le R_2(u)+(p-2)\,G(u)+Ct^2\le\lambda^*+(p-2)\,G(v)-\delta_0s^2+C\,t\,\omega(s)+Ct^2 .
+\]
+If $s\le t$, then $t\,\omega(s)\le t^2(1+|\ln t|)$. If $s\ge t$, then
+$\omega(s)\le s(1+|\ln t|)$ and
+$-\delta_0s^2+Ct(1+|\ln t|)s\le C^2t^2(1+|\ln t|)^2/(4\delta_0)$. This
+proves~\eqref{pfA:claim}.
+
+Now~\eqref{pfA:upper2} follows from~\ref{F2} with $Z=W$
+and~\eqref{pfA:claim}. For~\eqref{pfA:upper1} we may assume $\|v\|_2=1$ and
+we take $Z=\operatorname{span}\{e_1,\dots,e_{k-1},v\}$ in~\ref{F2}: the
+elements of norm one of $Z$ have the above form with $\pm v$ in place of
+$v$, and $G$ is even.
+\end{proof}
+
+The lower bounds will come from~\ref{F3}, with constraints given by
+eigenfunctions of the Laplacian. The next proposition computes, to first
+order, the corresponding constrained minimum. This is the only place where
+Lemmas~\ref{lem:reflection} and~\ref{lem:gradient} are used.
+
+\begin{proposition}[A lower bound under linear constraints]\label{pfA:lower}
+Let $Q\subset\R^n$ be a box and let $w_1,\dots,w_N$
+\textup{(}$N\ge0$\textup{)} be $L^2$-orthonormal eigenfunctions of the
+Dirichlet Laplacian in $Q$. For $p\in(1,\infty)$ let
+\[
+Y_p=\Big\{u\in W^{1,p}_0(Q):\int_Quw_j=0,\ j=1,\dots,N\Big\},\qquad
+\Lambda(p)=\inf\{R_p(u):u\in Y_p\setminus\{0\}\}.
+\]
+Complete $w_1,\dots,w_N$ to an orthonormal basis of eigenfunctions, let
+$\lambda_0$ be the least eigenvalue of the remaining ones and $E$ the span
+of the remaining ones with eigenvalue $\lambda_0$; thus
+$\Lambda(2)=\lambda_0$, and $E\setminus\{0\}$ is the set of minimizers of
+$R_2$ in $Y_2$. Then, as $p\to2$,
+\[
+\Lambda(p)=\lambda_0+\min_{v\in E\setminus\{0\}}(p-2)\,G(v)+o(|p-2|).
+\]
+\end{proposition}
+\status{\SProved}{Source: \fte{A}, Proposition~3.3. No computation involved.}
+
+\begin{proof}
+The space $E$ is finite-dimensional and consists of finite linear
+combinations of products of sines; in particular $E\subset Y_p$ for every
+$p$. By Lemma~\ref{pfA:finite}, for $v\in E$ with $\|v\|_2=1$ and
+$p\in[\frac32,3]$,
+\begin{equation}\label{pfA:Lup}
+\Lambda(p)\le R_p(v)\le\lambda_0+(p-2)\,G(v)+C(p-2)^2 .
+\end{equation}
+This gives the upper bound, and shows that $\Lambda(p)\le\Lambda_0$ for some
+constant $\Lambda_0$ and all $p\in[\frac32,3]$. In the rest of the proof
+$p\in[\frac32,3]$.
+
+\emph{Minimizers and their equation.} By the direct method there is
+$u_p\in Y_p$ with $\|u_p\|_p=1$ and $\int|\nabla u_p|^p=\Lambda(p)$: the set
+$Y_p$ is weakly closed in $W^{1,p}_0(Q)$, which is compactly embedded in
+$L^p(Q)$. Let $\varphi\in W^{1,p}_0(Q)$ and
+$\tilde\varphi=\varphi-\sum_j\big(\int\varphi w_j\big)w_j\in Y_p$. The
+function $t\mapsto R_p(u_p+t\tilde\varphi)$ has a minimum at $t=0$, so
+$\int|\nabla u_p|^{p-2}\nabla u_p\cdot\nabla\tilde\varphi=\Lambda(p)\int|u_p|^{p-2}u_p\tilde\varphi$.
+In terms of $\varphi$ this reads
+\[
+\int_Q|\nabla u_p|^{p-2}\nabla u_p\cdot\nabla\varphi=\Lambda(p)\int_Q|u_p|^{p-2}u_p\varphi+\sum_{j=1}^N\alpha_j\int_Qw_j\varphi,
+\]
+with
+$\alpha_j=\int|\nabla u_p|^{p-2}\nabla u_p\cdot\nabla w_j-\Lambda(p)\int|u_p|^{p-2}u_pw_j$.
+That is, $u_p$ is a weak solution of
+\begin{equation}\label{pfA:EL}
+-\Delta_pu_p=\Lambda(p)|u_p|^{p-2}u_p+\sum_{j=1}^N\alpha_jw_j\qquad\text{in }Q,
+\end{equation}
+and by H\"older's inequality
+$|\alpha_j|\le\Lambda(p)^{(p-1)/p}\|\nabla w_j\|_p+\Lambda(p)\|w_j\|_p$,
+which is bounded independently of $p$. Observe that $u_p$ is not an
+eigenfunction: the Lagrange multipliers $\alpha_j$ appear on the right-hand
+side.
+
+\emph{A Lipschitz bound uniform in $p$.} The right-hand side
+of~\eqref{pfA:EL} has the form required in Lemma~\ref{lem:gradient}, because
+each $w_j$ is a finite linear combination of products of sines and
+$\|\sum_j\alpha_jw_j\|_\infty$ is bounded independently of $p$. Hence there
+is $M$ with $\|\nabla u_p\|_\infty\le M$ for all $p\in[\frac32,3]$. As $u_p$
+vanishes on $\partial Q$, the functions $u_p$ are also equibounded, and they
+belong to $H^1_0(Q)\cap Y_2$. Since $|s^p-s^2|\le C|p-2|$ for $s$ in a
+bounded interval, $\int|\nabla u_p|^2=\Lambda(p)+O(|p-2|)$ and
+$\int u_p^2=1+O(|p-2|)$.
+
+\emph{Convergence.} Let $p_n\to2$, $p_n\ne2$. By Arzel\`a--Ascoli a
+subsequence of $u_{p_n}$ converges uniformly to some $u$ with $\int u^2=1$
+and $\int uw_j=0$ for all $j$; moreover $u\in H^1_0(Q)$ and the gradients
+converge weakly in $L^2$. By~\eqref{pfA:Lup},
+$\limsup\Lambda(p_n)\le\lambda_0$, so
+\[
+\lambda_0\le\int|\nabla u|^2\le\liminf\int|\nabla u_{p_n}|^2
+\le\limsup\Lambda(p_n)\le\lambda_0.
+\]
+Hence $u\in E$, the norms $\|\nabla u_{p_n}\|_2$ converge to
+$\|\nabla u\|_2$, and therefore $\nabla u_{p_n}\to\nabla u$ in $L^2$ and,
+for a further subsequence, almost everywhere.
+
+\emph{The lower bound.} Since $u_p\in H^1_0(Q)\cap Y_2$, we have
+$R_2(u_p)\ge\lambda_0$, and therefore
+\begin{equation}\label{pfA:key}
+\Lambda(p)-\lambda_0\ \ge\ R_p(u_p)-R_2(u_p)=\int_2^p\partial_rR_r(u_p)\,dr.
+\end{equation}
+By~\eqref{pfA:dR}, $\partial_rR_r(u)$ is a combination of the integrals of
+$|\nabla u|^r\ln|\nabla u|$, $|\nabla u|^r$, $|u|^r\ln|u|$ and $|u|^r$.
+Along the subsequence of the previous step, for any $r_n$ between $2$ and
+$p_n$ the integrands are uniformly bounded and converge almost everywhere
+to those of $u$ with $r=2$. By dominated convergence,
+$\partial_rR_r(u_{p_n})\to G(u)$ uniformly for $r$ between $2$ and $p_n$,
+and~\eqref{pfA:key} gives
+\[
+\Lambda(p_n)-\lambda_0\ \ge\ (p_n-2)\,G(u)-o(|p_n-2|)\ \ge\ \min_{v\in E\setminus\{0\}}(p_n-2)\,G(v)-o(|p_n-2|).
+\]
+Since every sequence $p_n\to2$ has a subsequence with this property, the
+lower bound follows.
+\end{proof}
+
+\begin{remark}[The case $p>2$]\label{pfA:convex}
+For $p>2$ the lower bound in Proposition~\ref{pfA:lower} can be proved
+without Lemma~\ref{lem:gradient}, by convexity in the exponent. For
+$u\in W^{1,p}_0(Q)\setminus\{0\}$ the functions
+$r\mapsto\ln\int|\nabla u|^r$ and $r\mapsto\ln\int|u|^r$ are convex on
+$[2,p]$, so
+\[
+\ln R_p(u)-\ln R_2(u)\ \ge\ (p-2)\bigg[\frac{\int|\nabla u|^2\ln|\nabla u|}{\int|\nabla u|^2}-\frac{\int|u|^p\ln|u|}{\int|u|^p}\bigg].
+\]
+For $u=u_p$ the left-hand side is at most $\ln\Lambda(p)-\ln\lambda_0$. As
+$p\downarrow2$, along subsequences $u_p\to u\in E$ strongly in $H^1_0(Q)$
+(as in the convergence step above, with H\"older's inequality in place of
+the Lipschitz bound), and the lower limit of the bracket is at least
+$G(u)/\lambda_0$: for the first term by Fatou's lemma, because $s^2\ln s$
+is bounded below, and for the second one by the Sobolev embedding. This
+uses no regularity of $u_p$. Let us remark that this argument is given in
+\fte{A} at this level of detail, and that we do not use it below. For $p<2$
+the same convexity gives an inequality in the opposite direction, and an
+upper bound for $\int|\nabla u_p|^2\ln|\nabla u_p|$ is needed; this requires
+some uniform integrability of the gradients, and in boxes
+Lemma~\ref{lem:gradient} gives much more.
+\end{remark}
+\status{\SProved}{Source: \fte{A}, Remark~3.5. Not used in the proofs.}
+
+\begin{proof}[Proof of Theorem~\ref{thm:expansion}]
+Let $(e_j)$ be an $L^2$-orthonormal basis of eigenfunctions of the
+Laplacian in $Q$, with eigenvalues $\lambda_j(2)$, such that
+$e_k,\dots,e_{k+m-1}$ span $V$. The upper bounds are~\eqref{pfA:upper1},
+applied to a $v$ which minimizes $(p-2)G$ on $V\setminus\{0\}$,
+and~\eqref{pfA:upper2}. Such a $v$ exists because $G$ is continuous on the
+unit sphere of $V$ (Lemma~\ref{pfA:finite}) and homogeneous of degree $0$.
+The error term $|p-2|^2\ln^2|p-2|$ is $o(|p-2|)$.
+
+\emph{Lower bound for $\lambda_k$.} We apply~\ref{F3} and
+Proposition~\ref{pfA:lower} with $N=k-1$ and $w_j=e_j$, $j<k$. Here
+$\lambda_0=\lambda^*$ and $E=V$, so
+\[
+\lambda_k(p)\ \ge\ \Lambda(p)=\lambda^*+\min_{v\in V\setminus\{0\}}(p-2)\,G(v)+o(|p-2|).
+\]
+
+\emph{Lower bound for $\lambda_{k+m-1}$.} Fix $v_0\in V$ with
+$\|v_0\|_2=1$ and let $w_1,\dots,w_N$, $N=k+m-2$, be the functions
+$e_1,\dots,e_{k-1}$ together with an orthonormal basis of the orthogonal
+complement of $v_0$ in $V$. The remaining eigenfunctions are $v_0$ and
+$e_j$, $j\ge k+m$. Since $\lambda_{k+m}(2)>\lambda^*$, we have
+$\lambda_0=\lambda^*$ and $E=\R v_0$. By~\ref{F3} and
+Proposition~\ref{pfA:lower},
+\[
+\lambda_{k+m-1}(p)\ \ge\ \lambda^*+(p-2)\,G(v_0)+o(|p-2|).
+\]
+Choosing $v_0$ as a maximizer of $G$ on the unit sphere of $V$ we get the
+lower bound for $p>2$, and choosing a minimizer we get it for $p<2$.
+\end{proof}
+
+\pfhead{Corollary}{cor:deriv}{derivatives at p=2}
+\begin{proof}
+Part~(i) is Theorem~\ref{thm:expansion} with $m=1$: then $V=\R e_k$, and the
+minimum and the maximum of $G$ on $V\setminus\{0\}$ are both equal to
+$G(e_k)$, so $\lambda_k(p)=\lambda_k(2)+(p-2)G(e_k)+o(|p-2|)$.
+
+For part~(ii) we apply Proposition~\ref{pfA:lower} in the box $T$ with
+$N=0$. Then $Y_p=W^{1,p}_0(T)$ and $\Lambda(p)=\lambda_1(p;T)$, while
+$\lambda_0=\lambda_1(2;T)$ and $E=\R\varphi_2$, since the first eigenvalue
+of the Laplacian in $T$ is simple. Hence
+$\lambda_1(p;T)=\lambda_1(2;T)+(p-2)\,G_T(\varphi_2)+o(|p-2|)$, which is the
+differentiability at $p=2$ with derivative $G_T(\varphi_2)$.
+
+Let now $T$ be the cell of a mode $v$ of $Q$ with eigenvalue $\lambda^*$.
+The restriction of $v$ to $T$ is a product of sines with one half-period
+in each variable, so it is a first eigenfunction of $T$ for $p=2$, and
+$\lambda_1(2;T)=\lambda^*$. Moreover $v$ is the odd reflection of this
+restriction, so $G_Q(v)=G_T(v|_T)$ by the observation that follows
+Lemma~\ref{lem:reflection}. Since $G$ is homogeneous of degree $0$, we may
+take $\varphi_2=v|_T$, and the expansion of $\mu(p)=\lambda_1(p;T)$ follows.
+By Lemma~\ref{lem:reflection}, $\mu(p)$ is an eigenvalue of $Q$ for every
+$p$.
+\end{proof}
+
+For $C^{1,\alpha}$ domains, Barbatis and Lamberti proved that
+$p\mapsto\lambda_1(p;\Omega)$ is of class $C^1$ and computed its
+derivative~\cite[Theorem~9]{BL16}; Bobkov extended this to rectangles and
+to the triangle~\cite[Lemma~2.4]{Bob26a}. Part~(ii) only gives
+differentiability at $p=2$, but in boxes of every dimension.
+
+\pfhead{Theorem}{thm:criterion}{criterion}
+\begin{proof}
+By Corollary~\ref{cor:deriv}(ii), $\mu(p)$ is an eigenvalue of $Q$ and
+\[
+\mu(p)=\lambda^*+(p-2)\,G(v)+o(|p-2|).
+\]
+Let $\gamma=\min\{G(v)-G_{\min},\,G_{\max}-G(v)\}$, which is positive
+by~\eqref{eq:between}. For $p>2$, Theorem~\ref{thm:expansion} gives
+$\lambda_k(p)=\lambda^*+(p-2)G_{\min}+o(p-2)$ and
+$\lambda_{k+m-1}(p)=\lambda^*+(p-2)G_{\max}+o(p-2)$; for $p<2$ the roles of
+$G_{\min}$ and $G_{\max}$ are exchanged. In both cases
+\[
+\mu(p)-\lambda_k(p)\ge\gamma|p-2|-o(|p-2|),\qquad
+\lambda_{k+m-1}(p)-\mu(p)\ge\gamma|p-2|-o(|p-2|),
+\]
+and both right-hand sides are positive for $|p-2|$ small. If $m=2$, then
+$\lambda_k(p)<\mu(p)<\lambda_{k+1}(p)$, and $\mu(p)$ is not LS by~\ref{F4}.
+\end{proof}
+
+Let us remark that the proof only uses the upper bound for $\lambda_k$ and
+the lower bound for $\lambda_{k+m-1}$ given by Theorem~\ref{thm:expansion}.
+
+\pfhead{Proposition}{prop:validation}{enclosures of G}
+
+The proof is computer-assisted. We first reduce each value of $G$ to two
+integrals of explicit functions, then we enclose each integral with a
+quadrature rule with a rigorous remainder, evaluated in ball arithmetic.
+
+\emph{Reduction to two integrals.} Let
+$w_i=\frac{2}{\sqrt a}\sin(j_i\pi x/a)\sin(k_i\pi y)$ be distinct modes of
+$R_a$ with the same eigenvalue $\lambda^*$, and $u=\sum_ic_iw_i$ with
+$\sum_ic_i^2=1$. The $w_i$ are orthonormal in $L^2(R_a)$, so $\int u^2=1$
+and $R_2(u)=\lambda^*$, and by~\eqref{eq:G}
+\[
+G(u)=I_1(u)-\lambda^*I_2(u),\qquad
+I_1(u)=\int_{R_a}\phi\big(|\nabla u|^2\big),\quad I_2(u)=\int_{R_a}\psi(u),
+\]
+where $\phi(s)=\frac12s\ln s$ and $\psi(t)=t^2\ln|t|$, with
+$\phi(0)=\psi(0)=0$. The six functions of the statement give twelve
+integrals, and the two functions of Remark~\ref{rem:square} give four more.
+
+\emph{Quadrature with a rigorous remainder.} On boxes where the integrand
+is smooth we use the midpoint rule with the following two-sided remainder.
+
+\begin{lemma}\label{pfA:midpoint}
+Let $B=[c_1-r_1,c_1+r_1]\times[c_2-r_2,c_2+r_2]$, $c=(c_1,c_2)$, and
+$F\in C^2(B)$ with $m_i\le\partial_{ii}F\le M_i$ on $B$, $i=1,2$. Then
+\[
+|B|\Big(F(c)+\frac{r_1^2}6m_1+\frac{r_2^2}6m_2\Big)\ \le\ \int_BF\ \le\
+|B|\Big(F(c)+\frac{r_1^2}6M_1+\frac{r_2^2}6M_2\Big).
+\]
+\end{lemma}
+\status{\SProved}{Source: \fte{A}, Lemma~7.1.}
+
+\begin{proof}
+By Taylor's formula, first in $x_1$ and then in $x_2$,
+\begin{align*}
+F(x)&=F(c_1,x_2)+\partial_1F(c_1,x_2)(x_1-c_1)+\tfrac12\partial_{11}F(\xi,x_2)(x_1-c_1)^2,\\
+F(c_1,x_2)&=F(c)+\partial_2F(c)(x_2-c_2)+\tfrac12\partial_{22}F(c_1,\eta)(x_2-c_2)^2.
+\end{align*}
+Integrating over $B$, the linear terms vanish by symmetry, and
+$\int_B\frac12(x_i-c_i)^2\,dx=|B|r_i^2/6$.
+\end{proof}
+
+On a box $B$ we compute, in interval arithmetic, enclosures of $u$ and of
+its derivatives up to order three, which are explicit trigonometric
+polynomials. From them we obtain enclosures of $g=|\nabla u|^2$,
+$\partial_ig$, $\partial_{ii}g$ and of
+\[
+\partial_{ii}\phi(g)=\phi'(g)\,\partial_{ii}g+\phi''(g)(\partial_ig)^2,\qquad
+\partial_{ii}\psi(u)=\psi'(u)\,\partial_{ii}u+\psi''(u)(\partial_iu)^2,
+\]
+where $\phi'(s)=\frac12(1+\ln s)$, $\phi''(s)=\frac1{2s}$,
+$\psi'(t)=t(1+2\ln|t|)$ and $\psi''(t)=3+2\ln|t|$. If the enclosure of $g$
+(respectively of $u$) does not contain $0$, the integrand $F$ is of class
+$C^2$ on $B$ and Lemma~\ref{pfA:midpoint} applies. In any case we have the
+trivial bound $|B|\min_BF\le\int_BF\le|B|\max_BF$, and the range of $F$ on
+$B$ is obtained from that of $g$ (respectively $|u|$), because $\phi$ is
+decreasing on $[0,e^{-1}]$ and increasing afterwards, $\psi$ is decreasing
+on $[0,e^{-1/2}]$ and increasing afterwards, and both have minimum
+$-\frac1{2e}$. Of the two enclosures we keep the narrower one. Observe that
+the trivial bound is the only one available on the boxes which meet the
+critical points of $u$ (for $I_1$) or its nodal lines (for $I_2$). There
+the integrand is not $C^2$, but it is small.
+
+\emph{Refinement and arithmetic.} We start from a grid of $8\times8$ boxes
+in the variables $(x/a,y)\in(0,1)^2$, so that centres and half-sides are
+exact dyadic numbers. Then we repeatedly split into four the boxes with the
+largest uncertainty, until the sum of the radii of all the enclosures is
+below $10^{-3}$ for $I_1$ and below $10^{-6}$ for $I_2$. The integral is
+enclosed by the sum of the enclosures of all the boxes; each integral uses
+between $5\cdot10^4$ and $1.7\cdot10^6$ boxes. All the computations use the
+ball arithmetic of Arb~\cite{Joh17}, through \texttt{python-flint}, with
+$64$ bits of precision: every operation returns a ball containing the exact
+result, including rounding errors and the errors in $\pi$, $a$,
+$\cos\theta^*$, $\sin\theta^*$ and in the elementary functions. The
+inequalities of the statement are checked between endpoints of enclosures.
+The program is \repo{validacion_G.py} (about $300$ lines of Python), its
+output is \repo{validacion_G.log}, and the whole computation takes a few
+minutes.
+
+\emph{The results.} Rounding outwards, in case A we obtain
+$I_1(v_1)\in[79.943,79.946]$, $I_1(v_2)\in[76.223,76.225]$ and
+$I_1(v^*)\in[77.125,77.127]$, while $I_2(v_1)$ and $I_2(v_2)$ lie in
+$[0.061644,0.061647]$ and $I_2(v^*)\in[0.108305,0.108307]$; here
+$\lambda^*=\frac{35}8\pi^2$. In case B, with $\lambda^*=\frac{108}7\pi^2$,
+we obtain $I_1(v_1)\in[381.514,381.517]$, $I_1(v_2)\in[387.394,387.397]$
+and $I_1(v^*)\in[395.100,395.102]$, while $I_2(v_1)$ and $I_2(v_2)$ lie in
+$[0.222734,0.222736]$ and $I_2(v^*)\in[0.250022,0.250025]$. Enclosing
+$I_1-\lambda^*I_2$ in ball arithmetic gives the six intervals of the
+statement. In the unit square, with $\lambda^*=5\pi^2$, the same program
+gives $I_1(v_1)\in[103.162,103.164]$, $I_2(v_1)\in[0.306852,0.306854]$,
+$I_1\big((v_1+v_2)/\sqrt2\big)\in[104.529,104.531]$ and
+$I_2\big((v_1+v_2)/\sqrt2\big)\in[0.376945,0.376947]$, hence the enclosures
+of Remark~\ref{rem:square}. In all cases the inequalities are separated by
+a margin larger than $1$: in case A, $G(v_2)-G(v^*)\in[1.1110,1.1142]$ and
+$G(v_1)-G(v_2)\in[3.7187,3.7221]$; in case B,
+$G(v^*)-G(v_2)\in[3.5482,3.5515]$ and $G(v_2)-G(v_1)\in[5.8786,5.8818]$.
+
+\emph{Two consistency checks.} First, for a pure mode
+$u=\frac2{\sqrt a}\sin(j\pi x/a)\sin(k\pi y)$ the integral $I_2$ is
+elementary. Since $\frac2\pi\int_0^\pi\sin^2t\,\ln\sin t\,dt=\frac12-\ln2$,
+\[
+I_2(u)=1-\ln2-\tfrac12\ln a,
+\]
+independently of the mode. This gives $0.0616455\ldots$ in case A,
+$0.2227347\ldots$ in case B and $0.3068528\ldots$ in the square, all inside
+the computed enclosures; the program verifies this. Second, floating-point
+values of $G$ obtained with an independent code by composite
+Gauss--Legendre quadrature (\repo{calculo_G.py}), namely $77.28253$,
+$73.56215$, $72.44957$ in case A and $347.59866$, $353.47883$, $357.02865$
+in case B, lie inside the enclosures.
+
+As in every computer-assisted proof, the conclusion presupposes the
+correctness of the program and of the library. \qed
+
+\pfhead{Theorem}{thm:rect}{two rectangles}
+
+We first check the multiplicity and the index of the two eigenvalues. In
+$R_a$ with $a^2=8/3$ the mode $(j,k)$ has eigenvalue
+$\frac{\pi^2}8(3j^2+8k^2)$. The equation $3j^2+8k^2=35$ has only the
+solutions $(1,2)$ and $(3,1)$, and the smaller values of $3j^2+8k^2$ are
+$11$ and $20$, attained once each. Hence $\lambda^*=\frac{35}8\pi^2$ is
+double and $\lambda^*=\lambda_3(2)=\lambda_4(2)$. With $a^2=7/5$ the
+eigenvalue of the mode $(j,k)$ is $\frac{\pi^2}7(5j^2+7k^2)$. The equation
+$5j^2+7k^2=108$ has only the solutions $(3,3)$ and $(4,2)$, and the smaller
+values of $5j^2+7k^2$ are $12,27,33,48,52,68,73,83,87$, attained once each.
+Hence $\lambda^*=\frac{108}7\pi^2=\lambda_{10}(2)=\lambda_{11}(2)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rect}]
+In both cases $m=2$ and, by Proposition~\ref{prop:validation},
+\begin{align*}
+G_{\min}&\le G(v^*)<G(v_2)<G(v_1)\le G_{\max}&&\text{in case A},\\
+G_{\min}&\le G(v_1)<G(v_2)<G(v^*)\le G_{\max}&&\text{in case B}.
+\end{align*}
+Thus~\eqref{eq:between} holds for $v=v_2$, the mode $(3,1)$ in case A and
+the mode $(4,2)$ in case B, whose cells are $(0,\frac a3)\times(0,1)$ and
+$(0,\frac a4)\times(0,\frac12)$ respectively. Theorem~\ref{thm:criterion}
+applies with $k=3$ and with $k=10$, and gives the two chains of
+inequalities. By~\ref{F4}, the eigenvalue in the middle is not LS.
+\end{proof}
+
+\pfhead{Theorem}{thm:dim}{boxes in every dimension}
+
+To pass to dimension $n\ge3$ we multiply the rectangle by a large cube. Let
+$d\ge1$ and
+\[
+w_c(z)=\prod_{i=1}^d\sqrt{2/c}\,\sin(\pi z_i/c),\qquad z\in(0,c)^d,
+\]
+the normalized first eigenfunction of the cube $(0,c)^d$. The next lemma
+says that, up to an additive constant, $G$ on $V\otimes w_c$ converges to
+$G$ on $V$, uniformly.
+
+\begin{lemma}[Lifting]\label{pfA:lift}
+Let $R\subset\R^2$ be a rectangle and $V$ an eigenspace of the Dirichlet
+Laplacian in $R$, with eigenvalue $\lambda_V$. Then there are numbers $K_c$
+such that
+\[
+\sup\big\{\big|G_{R\times(0,c)^d}(v\otimes w_c)-G_R(v)-K_c\big|:\ v\in V,\ \|v\|_2=1\big\}\longrightarrow0
+\qquad(c\to\infty).
+\]
+\end{lemma}
+\status{\SProved}{Source: \fte{A}, Lemma~6.1. No computation involved.}
+
+\begin{proof}
+Let $w=w_c$, $u=v\otimes w$ and $f(\rho)=\frac12\rho\ln\rho$. Then
+$\int u^2=1$ and $R_2(u)=\lambda_V+\varepsilon_c$, with
+$\varepsilon_c=d\pi^2/c^2$. First,
+$\int u^2\ln|u|=\int_Rv^2\ln|v|+\int w^2\ln w$. Second,
+$|\nabla u|^2=w^2\big(|\nabla v|^2+v^2q\big)$ with $q=|\nabla w|^2/w^2$, so
+\[
+\int|\nabla u|^2\ln|\nabla u|=\frac12\int\big(w^2|\nabla v|^2+v^2|\nabla w|^2\big)\ln w^2
++\int w^2f\big(|\nabla v|^2+v^2q\big).
+\]
+The first term equals
+$\frac12\lambda_V\int w^2\ln w^2+\frac12\int|\nabla w|^2\ln w^2$ and does
+not depend on $v$. We compare the second one with
+$\int w^2f(|\nabla v|^2)=\int_R|\nabla v|^2\ln|\nabla v|$. There is $M$
+with $|\nabla v|^2,v^2\le M$ on the unit sphere of $V$, and for
+$0\le\rho\le M$, $r\ge0$ we have $|f(\rho+r)-f(\rho)|\le C\omega_1(r)$ with
+the increasing function $\omega_1(r)=r(1+|\ln r|)+r\ln(1+r)$. With
+$\zeta=z/c$,
+\[
+\Big|\int w^2f\big(|\nabla v|^2+v^2q\big)-\!\int_R|\nabla v|^2\ln|\nabla v|\Big|
+\le C\!\int_{(0,1)^d}\prod_i\sin^2(\pi\zeta_i)\,\omega_1\Big(\frac{M\pi^2}{c^2}\sum_i\cot^2(\pi\zeta_i)\Big)d\zeta .
+\]
+The integrand tends to $0$ pointwise as $c\to\infty$, and for $c\ge1$ it
+is dominated by
+$C\prod_i\sin^2(\pi\zeta_i)\,\big(1+\sum_i\cot^2(\pi\zeta_i)\big)^{1+\beta}$,
+which is integrable if $0<\beta<\frac12$. By dominated convergence the
+difference tends to $0$, uniformly in $v$. Finally,
+$R_2(u)\int u^2\ln|u|=(\lambda_V+\varepsilon_c)\big(\int_Rv^2\ln|v|+\int w^2\ln w\big)$,
+and its part depending on $v$ is $\lambda_V\int_Rv^2\ln|v|+O(\varepsilon_c)$,
+uniformly on the unit sphere of $V$. Collecting the terms which do not
+depend on $v$ into $K_c$ gives the statement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dim}]
+For $n=2$ this is Theorem~\ref{thm:rect}. Let $n\ge3$, $d=n-2$, let
+$R=R_a$ be one of the two rectangles of Theorem~\ref{thm:rect}, and let
+$V=\operatorname{span}\{v_1,v_2\}$, $\lambda_V=\lambda^*$ and $v^*$ be as in
+Proposition~\ref{prop:validation}. Let $c^2\notin\Q$ and
+$Q=R\times(0,c)^d$.
+
+The eigenvalues of $Q$ are $\pi^2(j^2/a^2+k^2)+\pi^2c^{-2}\sum_il_i^2$ with
+$j,k,l_i\in\N$. If such a number equals $\lambda^*_c:=\lambda_V+d\pi^2/c^2$,
+then $(\sum_il_i^2-d)/c^2$ is rational, because $a^2\in\Q$ and
+$\lambda_V/\pi^2\in\Q$. Since $c^2\notin\Q$, this forces $\sum_il_i^2=d$,
+that is, all $l_i=1$, and then $(j,k)$ is one of the two modes of $V$.
+Thus the eigenspace of $\lambda^*_c$ is exactly $V\otimes w_c$. It has
+dimension $2$, it is spanned by the products of sines $v_i\otimes w_c$, and
+the cell of $v_i\otimes w_c$ is the product of the cell of $v_i$ with
+$(0,c)^d$.
+
+By Lemma~\ref{pfA:lift}, the differences
+$G(v_2\otimes w_c)-G(v_1\otimes w_c)$ and
+$G(v_2\otimes w_c)-G(v^*\otimes w_c)$ converge, as $c\to\infty$, to the
+corresponding differences for $G_R$. By
+Proposition~\ref{prop:validation} the latter are nonzero and have opposite
+signs. So for $c$ large, with $c^2\notin\Q$, \eqref{eq:between} holds in
+$Q$ for $v=v_2\otimes w_c$, and Theorem~\ref{thm:criterion} applies with
+$m=2$. The non-LS eigenvalue is $\lambda_1(p;T\times(0,c)^d)$, where $T$ is
+the cell of $v_2$.
+\end{proof}
+
+The proof does not give an explicit value of $c$; this would require a
+quantitative version of Lemma~\ref{pfA:lift}. For $n=3$ we checked
+numerically, without error bounds, that the gaps
+$|G(v_i\otimes w_c)-G(v^*\otimes w_c)|$ approach their two-dimensional
+values ($4.83$ and $1.11$ in case A, $9.43$ and $3.55$ in case B) as $c$
+grows \stag{\SNum}. The irrationality of $c^2$ is used only to keep the
+eigenspace two-dimensional.
+
+\pfhead{Proposition}{prop:many}{several non-LS eigenvalues}
+\begin{proof}
+Let $V$ be the eigenspace of $\lambda^*$ in $R_a$, in case A or B, and let
+$s\in\N$. If $v\in V$, the function $v(s\,\cdot)$, restricted to $R_a$, is
+a combination of the modes $(sj,sk)$ with $(j,k)$ a mode of $V$, so it
+belongs to the eigenspace $V_s$ of $s^2\lambda^*$. Moreover $v(s\,\cdot)$
+on $R_a$ is the odd reflection of its restriction to $s^{-1}R_a$, so
+by~\eqref{eq:Gscale} with $t=1/s$ and the observation that follows
+Lemma~\ref{lem:reflection},
+\[
+G_{R_a}\big(v(s\,\cdot)\big)=G_{s^{-1}R_a}\big(v(s\,\cdot)\big)=s^2G_{R_a}(v)+s^2\lambda^*\ln s .
+\]
+This is the same increasing affine transformation for all $v\in V$, so the
+inequalities of Proposition~\ref{prop:validation} are inherited by the
+functions $v_1(s\,\cdot)$, $v_2(s\,\cdot)$, $v^*(s\,\cdot)$.
+
+If $s^2\lambda^*$ is still a double eigenvalue, then $V_s$, which has
+dimension $2$ and contains the two-dimensional space
+$\{v(s\,\cdot):v\in V\}$, coincides with it. Hence~\eqref{eq:between} holds
+in $V_s$ for the product of sines $v_2(s\,\cdot)$, and
+Theorem~\ref{thm:criterion} with $m=2$ gives a non-LS eigenvalue
+$\mu_s(p)$, with $\mu_s(p)\to s^2\lambda^*$ as $p\to2$. A direct count of
+the solutions of $3j^2+8k^2=35s^2$ and of $5j^2+7k^2=108s^2$ shows that
+$s^2\lambda^*$ is double for $s\in\{1,2,3,4,6,8,9,12\}$ in case A and for
+$s\in\{1,2,4,5,7,8,10\}$ in case B (and for no other $s\le12$). For $p\ne2$
+close enough to $2$ the conclusion holds simultaneously for these finitely
+many values of $s$, and the eigenvalues $\mu_s(p)$ are distinct, because
+their limits $s^2\lambda^*$ are. This gives eight non-LS eigenvalues of
+$R_{\sqrt{8/3}}$ and seven of $R_{\sqrt{7/5}}$.
+\end{proof}
+
+\pfhead{Proposition}{prop:stability}{stability with respect to the side}
+\begin{proof}
+By~\cite[Lemma~2.3]{Bob26a}, the map $(p,a)\mapsto\lambda_j(p;R_a)$ is
+continuous for every $j$. The reflection eigenvalue of the mode $(j,l)$ of
+$R_a$ is, by scaling,
+\[
+\lambda_1\big(p;(0,\tfrac aj)\times(0,\tfrac1l)\big)=l^{\,p}\lambda_1(p;R_{al/j}),
+\]
+which is also a continuous function of $(p,a)$. Hence, for fixed $j$, $l$
+and $i$, the set of pairs $(p,a)$ for which
+$\lambda_i(p;R_a)<l^{\,p}\lambda_1(p;R_{al/j})<\lambda_{i+1}(p;R_a)$ is
+open, and so is the union of these sets, which is the set of the statement.
+By Theorem~\ref{thm:rect} it contains the punctured segments
+$\big((2-\delta,2+\delta)\setminus\{2\}\big)\times\{a_0\}$ for
+$a_0=\sqrt{8/3}$ and $a_0=\sqrt{7/5}$.
+
+Given $p_0$ in such a segment, the open set contains a neighbourhood of
+$(p_0,a_0)$, and this neighbourhood contains pairs $(p,a)$ with
+$a^2\notin\Q$. For such $a$ all the eigenvalues of the Laplacian in $R_a$
+are simple, and by~\ref{F4} the reflection eigenvalue in question is not
+LS. For fixed $a\ne a_0$ the argument only gives the values of $p$ in a
+section of the open set, which need not reach $p=2$. Compare
+\cite[Proposition~3.1]{Bob26a}.
+\end{proof}
+
+\pfhead{Proposition}{prop:higher}{higher multiplicity}
+\begin{proof}
+Let $(e_j)$ be as in the proof of Theorem~\ref{thm:expansion}. First we
+check that, for $p$ close to $2$, the only LS eigenvalues near $\lambda^*$
+are $\lambda_k(p),\dots,\lambda_{k+m-1}(p)$. If $k>1$, by~\ref{F2} with
+$Z=\operatorname{span}\{e_1,\dots,e_{k-1}\}$ and Lemma~\ref{pfA:finite},
+$\limsup_{p\to2}\lambda_{k-1}(p)\le\lambda_{k-1}(2)<\lambda^*$. By~\ref{F3}
+with $w_j=e_j$, $j\le k+m-1$, and Proposition~\ref{pfA:lower},
+$\liminf_{p\to2}\lambda_{k+m}(p)\ge\lambda_{k+m}(2)>\lambda^*$. Since the
+sequence is nondecreasing, there is $\eta>0$ such that, for $p$ close to
+$2$, the LS eigenvalues in $(\lambda^*-\eta,\lambda^*+\eta)$ are among
+$\lambda_k(p),\dots,\lambda_{k+m-1}(p)$; in particular there are at most
+$m$ distinct ones.
+
+Assume that $G_{\min}<\min_iG(v_i)$. By Corollary~\ref{cor:deriv}(ii),
+$\mu^i(p)=\lambda^*+(p-2)G(v_i)+o(|p-2|)$ is an eigenvalue of $Q$. Since the
+numbers $G(v_i)$ are distinct, for $p\ne2$ close to $2$ the eigenvalues
+$\mu^1(p),\dots,\mu^m(p)$ are distinct and lie in
+$(\lambda^*-\eta,\lambda^*+\eta)$. By Theorem~\ref{thm:expansion}, for
+$p>2$ we have $\lambda_k(p)=\lambda^*+(p-2)G_{\min}+o(p-2)<\mu^i(p)$ for
+every $i$, and for $p<2$ we have
+$\lambda_{k+m-1}(p)=\lambda^*+(p-2)G_{\min}+o(|p-2|)>\mu^i(p)$ for every
+$i$. In both cases we obtain $m+1$ distinct eigenvalues in
+$(\lambda^*-\eta,\lambda^*+\eta)$, one of which is LS. If all the
+$\mu^i(p)$ were LS, there would be $m+1$ distinct LS eigenvalues in that
+interval, which is impossible. The case $G_{\max}>\max_iG(v_i)$ is
+symmetric: the roles of $p>2$ and $p<2$ are exchanged.
+\end{proof}
+
+\pfhead{Proposition}{prop:other}{other minimax sequences}
+\begin{proof}
+Let $(\nu_j(p))_j$ be as in the statement. The upper bounds of
+Proposition~\ref{pfA:upper} use the genus only through~\ref{F2}, so they
+hold for $\nu_k$ and $\nu_{k+m-1}$ in place of $\lambda_k$ and
+$\lambda_{k+m-1}$. The lower bounds are inherited from $\lambda_j$, since
+$\nu_j(p)\ge\lambda_j(p)$. Hence $\nu_k(p)$ and $\nu_{k+m-1}(p)$ have the
+expansions of Theorem~\ref{thm:expansion}. The proof of
+Theorem~\ref{thm:criterion} uses only these expansions and the expansion of
+$\mu(p)$, so it gives $\nu_k(p)<\mu(p)<\nu_{k+m-1}(p)$, and for $m=2$ the
+monotonicity of the sequence shows that $\mu(p)$ is not one of the
+$\nu_j(p)$.
+
+Both properties hold for the sequence $\lambda_j^{DR}$ defined by odd
+continuous images of spheres~\cite{DR99,Dra12}, which is the cogenus
+sequence~\cite[Lemma~1.4]{Bob26b}. Indeed, an odd continuous image of
+$S^{j-1}$ belongs to $\Sigma_j$, which gives $\lambda_j^{DR}\ge\lambda_j$,
+and the unit spheres of $j$-dimensional subspaces are among these images,
+which gives the upper bound by $\max_ZR_p$. Hence they also hold for the
+sequence $\lambda_j^{P}$ defined by the cohomological index, which lies
+between the two by~\eqref{eq:otras} \cite[(1.7)]{Bob26b}. Let us remark
+that \fte{A} takes for granted that these two sequences are nondecreasing,
+as the statement requires, and so do we. Compare
+\cite[Remark~3.3]{Bob26a}.
+\end{proof}
