@@ -1,0 +1,546 @@
+% Charla de 40 minutos.  Diapositivas: pdflatex charla.tex
+% Versión con notas para el orador: pdflatex -jobname=charla_notas "\def\connotas{1}\input{charla.tex}"
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=.95]{helvet}
+\usefonttheme{professionalfonts}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\ifdefined\connotas \setbeameroption{show notes}\setbeamertemplate{note page}{\vskip6mm\hskip6mm\begin{minipage}{.88\textwidth}\small\textbf{Notas: \insertframetitle}\par\medskip\insertnote\end{minipage}}\fi
+
+\definecolor{ink}{RGB}{28,36,48} \definecolor{az}{RGB}{24,86,140} \definecolor{ro}{RGB}{190,50,40} \definecolor{gr}{RGB}{110,118,128}
+\setbeamercolor{normal text}{fg=ink} \setbeamercolor{frametitle}{fg=az} \setbeamercolor{structure}{fg=az} \setbeamercolor{alerted text}{fg=ro}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries} \setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{\vskip4mm\insertframetitle\par}
+\setbeamertemplate{footline}{\hbox to\paperwidth{\hfill\color{gr}\scriptsize\insertframenumber\hskip7mm}\vskip3mm}
+\setbeamertemplate{itemize item}{\color{az}\raisebox{.25ex}{\tiny$\blacksquare$}}
+\setlength{\leftmargini}{1.3em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\res}[2]{\begin{center}\setlength{\fboxsep}{8pt}\fcolorbox{az}{az!6}{\begin{minipage}{.9\textwidth}\textbf{\color{az}#1}\par\smallskip #2\end{minipage}}\end{center}}
+\newcommand{\parte}[2]{{\setbeamercolor{background canvas}{bg=az}\begin{frame}[plain]\vfill\hskip8mm{\color{white}\begin{minipage}{.85\textwidth}{\large #1}\par\medskip{\huge\bfseries #2}\end{minipage}}\vfill\end{frame}}}
+\newcommand{\pie}[1]{{\footnotesize\color{gr}#1}}
+
+% dibujos
+\newcommand{\modo}[4]{\begin{scope}[shift={(#1,#2)}]
+\foreach \i in {1,...,#3} \foreach \j in {1,...,#4} {\pgfmathtruncatemacro{\q}{mod(\i+\j,2)}
+\ifnum\q=0 \fill[az!35] ({(\i-1)*2.2/#3},{(\j-1)*1.35/#4}) rectangle ({\i*2.2/#3},{\j*1.35/#4});
+\else \fill[ro!30] ({(\i-1)*2.2/#3},{(\j-1)*1.35/#4}) rectangle ({\i*2.2/#3},{\j*1.35/#4});\fi}
+\draw[thick] (0,0) rectangle (2.2,1.35);\end{scope}}
+\newcommand{\zd}{\begin{scope}\clip (0,0) circle (1.05);
+\fill[black!4] (0,0) rectangle (1.1,1.1) (0,0) rectangle (-1.1,-1.1); \fill[black!15] (0,0) rectangle (-1.1,1.1) (0,0) rectangle (1.1,-1.1);
+\foreach \c in {.05,.18,.36} \foreach \u/\w in {1/1,1/-1,-1/1,-1/-1} \draw[black!55,domain=.045:1.1,samples=60,variable=\t] plot ({\u*\t},{\w*\c/\t});
+\draw[thick] (-1.1,0)--(1.1,0) (0,-1.1)--(0,1.1);\end{scope}\draw[ro,very thick] (0,0) circle (1.05);}
+\newcommand{\superel}{plot[domain=0:360,samples=160,variable=\t] ({1.65*sign(cos(\t))*sqrt(abs(cos(\t)))},{1.0*sign(sin(\t))*sqrt(abs(sin(\t)))})}
+
+\title{Sobre el espectro del $p$-laplaciano con condición de Dirichlet}
+\author{Julián Fernández Bonder}
+\date{}
+
+\begin{document}
+
+\begin{frame}[plain]
+\vfill
+{\color{az}\huge\bfseries Sobre el espectro del\\[2pt] $p$-laplaciano de Dirichlet\par}
+\bigskip\bigskip
+{\large Julián Fernández Bonder}\par
+\pie{Universidad de Buenos Aires -- Instituto de Cálculo, UBA-CONICET}\par
+\bigskip
+Trabajo en conjunto con \textbf{Ariel Salort}\par
+\pie{Universidad San Pablo-CEU, Madrid}
+\vfill
+\end{frame}
+\note{(1 min) Presentar el trabajo y a Ariel. Adelantar que la charla es sobre una pregunta vieja y fácil de enunciar, y que no va a haber estimaciones, sólo ideas.}
+
+%---------------------------------------------------------------- I
+\begin{frame}{El punto de partida: cómo suena un tambor}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.53\textwidth}
+\[ -\Delta u=\lambda u\ \text{ en }\Omega,\qquad u=0\ \text{ en }\partial\Omega \]
+El teorema espectral lo dice \textbf{todo}:
+\begin{itemize}
+\item los autovalores son una sucesión $\lambda_1<\lambda_2\le\lambda_3\le\dots\to\infty$;
+\item se obtienen \textbf{todos} con un minimax sobre subespacios (Courant--Fischer);
+\item las autofunciones forman una base.
+\end{itemize}
+\end{column}
+\begin{column}{.43\textwidth}
+\centering
+\begin{tikzpicture}[scale=.98]
+
+\modo{0}{1.75}{1}{1}\modo{2.6}{1.75}{2}{1}\modo{0}{0}{1}{2}\modo{2.6}{0}{3}{1}
+\end{tikzpicture}\par\smallskip
+\pie{Modos de vibración de un rectángulo.\\ Azul y rojo: signos opuestos.}
+\end{column}
+\end{columns}
+\end{frame}
+\note{(2 min) Frecuencias = raíces de los autovalores. Insistir en la palabra TODOS: es lo que se pierde después. Los modos del rectángulo van a volver: (3,1) y (1,2) son los protagonistas del primer resultado.}
+
+\begin{frame}{Por qué importa conocer \emph{todo} el espectro}
+¿Cuándo se puede resolver
+\[ -\Delta u=\lambda u+f\ ? \]
+\begin{itemize}
+\item Si $\lambda$ \textbf{no} es autovalor: siempre, para toda $f$.
+\item Si $\lambda$ \textbf{es} autovalor: resonancia. Sólo para algunas $f$.
+\end{itemize}
+\bigskip
+También manda en la bifurcación y en la multiplicidad de soluciones.
+\bigskip
+\res{}{\vskip-5mm\centering El espectro es el mapa de los lugares donde las cosas cambian.\\ Para usarlo hay que saber \textbf{dónde están todos} los autovalores.}
+\end{frame}
+\note{(1.5 min) Motivación analítica. Alternativa de Fredholm. Si el espectro no es discreto, uno no sabe ni siquiera elegir un $\lambda$ lejos de la resonancia.}
+
+\begin{frame}{El $p$-laplaciano}
+\[ -\Delta_pu:=-\operatorname{div}\big(|\nabla u|^{p-2}\nabla u\big)=\lambda|u|^{p-2}u,\qquad u=0\ \text{ en }\partial\Omega \]
+\begin{itemize}
+\item El modelo de difusión no lineal: fluidos no newtonianos, medios porosos, procesamiento de imágenes. Con $p=2$ es el laplaciano.
+\item \textbf{Es homogéneo:} si $u$ es solución, $cu$ también. Tiene sentido hablar de autovalores.
+\item \textbf{No es lineal:} la suma de soluciones no es solución. No hay teorema espectral.
+\item Donde $\nabla u=0$ la ecuación degenera. \alert{Ésta va a ser \emph{la} dificultad.}
+\end{itemize}
+\bigskip
+Los autovalores son los \textbf{valores críticos} del cociente de Rayleigh
+\[ R_p(u)=\frac{\int_\Omega|\nabla u|^p}{\int_\Omega|u|^p}. \]
+\end{frame}
+\note{(2 min) Remarcar homogéneo pero no lineal. El último renglón es lo que permite usar métodos variacionales: buscar autovalores es buscar puntos críticos.}
+
+\begin{frame}{Cómo se fabrican autovalores: Ljusternik--Schnirelmann}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.57\textwidth}
+Sin subespacios propios, lo que sobrevive es la simetría $R_p(u)=R_p(-u)$.\par\medskip
+Se reemplazan los subespacios de dimensión $k$ por conjuntos simétricos \textbf{``tan grandes como una esfera de dimensión $k-1$''}:
+\[ \lambda_k(p)=\inf_{\text{género}(A)\ge k}\ \max_{u\in A}\,R_p(u) \]
+\begin{itemize}
+\item Son autovalores, y $\lambda_k(p)\to\infty$.
+\item Para $p=2$ son todos los de siempre.
+\end{itemize}
+Los llamamos \textbf{autovalores LS}.
+\end{column}
+\begin{column}{.39\textwidth}
+\centering
+\begin{tikzpicture}[scale=.95]
+\draw[->,gr] (-2.3,0)--(2.4,0) node[below,ink]{\footnotesize$u$};
+\draw[thick,az] plot[domain=-2.15:2.15,samples=90,smooth] (\x,{2.6-2.05*exp(-3*(\x-1.15)^2)-2.05*exp(-3*(\x+1.15)^2)-.45*exp(-6*\x*\x)*0});
+\fill[ro] (1.15,.55) circle (2pt) (-1.15,.55) circle (2pt); \fill[ro] (0,2.53) circle (2pt);
+\node[ro,below] at (1.15,.5) {\footnotesize$u_1$}; \node[ro,below] at (-1.15,.5) {\footnotesize$-u_1$};
+\node[ro,above] at (0,2.55) {\footnotesize$\lambda_2$: el paso más bajo};
+\end{tikzpicture}\par\smallskip
+\pie{Para ir de $u_1$ a $-u_1$ hay que cruzar un paso de montaña. El más bajo da $\lambda_2$.}
+\end{column}
+\end{columns}
+\end{frame}
+\note{(2 min) No definir el género en detalle: decir que mide cuántas dimensiones tiene un conjunto simétrico, a la Borsuk--Ulam. El dibujo explica k=2. Atribuir: teoría de los años 30; para el p-laplaciano, García Azorero--Peral y Anane, 1987--88.}
+
+\begin{frame}{La pregunta central}
+\vfill
+\begin{center}
+\setlength{\fboxsep}{14pt}\fcolorbox{ro}{ro!5}{\Large ¿Son \textbf{todos} los autovalores del $p$-laplaciano autovalores LS?}
+\end{center}
+\vfill
+\begin{itemize}
+\item Está en la tesis de Anane (1988) y en Friedlander (1989), y desde entonces en casi todos los trabajos sobre autovalores superiores.
+\item Detrás hay otra más básica: \textbf{¿el espectro es discreto?}
+\end{itemize}
+\vfill
+\end{frame}
+\note{(1 min) Dejarla respirar. Es la pregunta que organiza la charla: la respuesta va a ser ``no en general'' y ``sí abajo''.}
+
+\begin{frame}{Lo que se sabía}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{.47\textwidth}
+\textbf{\color{az}Se sabe}
+\begin{itemize}
+\item $\lambda_1$ es simple y aislado.
+\item No hay nada entre $\lambda_1$ y $\lambda_2$.
+\item En dimensión 1: todo es explícito, y \textbf{todo es LS}.
+\end{itemize}
+\end{column}
+\begin{column}{.47\textwidth}
+\textbf{\color{ro}No se sabía, para $n\ge2$ y $p\ne2$}
+\begin{itemize}
+\item si el espectro es discreto;
+\item si es numerable;
+\item si $\lambda_2$ es aislado.
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{7mm}
+\begin{center}
+\begin{tikzpicture}[x=1.25cm]
+\draw[->,thick] (0,0)--(8.6,0); \fill[az] (1.2,0) circle (3pt) node[above=3pt]{$\lambda_1$};
+\draw[ro,line width=4pt] (3.1,0)--(8.3,0); \fill[az] (3.1,0) circle (3pt) node[above=3pt]{$\lambda_2$};
+\node[ro,above=3pt] at (5.9,0) {¿todo esto?};
+\end{tikzpicture}
+\end{center}
+\pie{``Nobody has so far excluded the possibility that $\sigma(-\Delta_p)=\{\lambda_1\}\cup[\lambda_2,+\infty)$''\\ Cingolani, Degiovanni y Vannella, 2018}
+\end{frame}
+\note{(2 min) La cita es muy fuerte y vale la pena leerla: treinta años después no se podía descartar que TODO número mayor que lambda\_2 fuera autovalor.}
+
+\begin{frame}{2026: la primera respuesta es negativa}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.56\textwidth}
+\textbf{Bobkov (2026).} Para $p>2$ cerca de 2, en rectángulos \emph{casi cuadrados}, hay un autovalor que no es LS.
+\bigskip
+\begin{itemize}
+\item El cuadrado tiene un autovalor doble: $\lambda_2=\lambda_3$.
+\item Es sólo en el plano y sólo para $p>2$.
+\item El rectángulo depende de $p$.
+\item Hay dos candidatos: no se sabe cuál es.
+\end{itemize}
+\end{column}
+\begin{column}{.4\textwidth}
+\centering
+\begin{tikzpicture}
+\fill[az!30] (0,0) rectangle (1,1.9);\fill[ro!28] (1,0) rectangle (2,1.9);\draw[thick] (0,0) rectangle (2,1.9);
+\begin{scope}[shift={(2.6,0)}]\fill[az!30] (0,0) rectangle (2,.95);\fill[ro!28] (0,.95) rectangle (2,1.9);\draw[thick] (0,0) rectangle (2,1.9);\end{scope}
+\end{tikzpicture}\par\smallskip
+\pie{Al menos uno de los dos no es LS.}
+\end{column}
+\end{columns}
+\bigskip
+\textbf{Queda abierto:} ¿de dónde salen los no LS? ¿Y qué pasa con la discreción?
+\end{frame}
+\note{(1.5 min) Ser generoso con Bobkov: abrió la puerta. Problemas parecidos (periódico, con pesos) tenían ejemplos desde 2008, Binding--Rynne. Hasta acá, unos 13 minutos.}
+
+%---------------------------------------------------------------- II
+\begin{frame}{Nuestros resultados, en un dibujo}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.55\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.02]
+\draw[->] (-2.7,0)--(3,0) node[below]{$p$}; \draw[dashed,gr] (0,0)--(0,4.6); \node[below] at (0,0) {$2$};
+\draw[very thick,az] plot[smooth] coordinates {(-2.4,.35)(-1.2,.55)(0,.8)(1.2,1.1)(2.4,1.5)};
+\draw[very thick,az] plot[smooth] coordinates {(-2.4,1.25)(-1.2,1.55)(0,1.9)(1.2,2.3)(2.4,2.75)};
+\fill[az!12] (0,3.3)--(2.4,3.55)--(2.4,4.5)--cycle; \fill[az!12] (0,3.3)--(-2.4,3.05)--(-2.4,2.1)--cycle;
+\draw[very thick,az] (-2.4,2.1)--(2.4,4.5) (-2.4,3.05)--(2.4,3.55); \draw[very thick,ro] (-2.4,2.65)--(2.4,3.95);
+\foreach \y in {.8,1.9} \fill[az] (0,\y) circle (2.2pt); \fill (0,3.3) circle (2.8pt);
+\node[right,az] at (2.4,1.5) {\scriptsize simple}; \node[right,az] at (2.4,2.75) {\scriptsize simple};
+\node[left] at (-.05,3.62) {\scriptsize doble}; \node[right,ro] at (2.4,3.98) {\scriptsize\textbf{no LS}};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.42\textwidth}
+\textbf{\color{ro}1.} De un autovalor \textbf{múltiple} del laplaciano pueden salir autovalores \textbf{no LS}.
+\par\bigskip
+\textbf{\color{az}2.} De los \textbf{simples} no sale nada raro: el espectro bajo es \textbf{discreto} y es \textbf{todo LS}.
+\par\bigskip\bigskip
+Siempre para $p$ cerca de 2, a los dos lados.
+\end{column}
+\end{columns}
+\end{frame}
+\note{(1.5 min) Es LA diapositiva para llevarse. El eje horizontal es p, el vertical el autovalor. Por cada autovalor simple pasa una sola rama; por uno doble puede pasar una tercera.}
+
+\begin{frame}{La estrategia: mirar desde $p=2$}
+Para $p=2$ se conoce todo. ¿Con qué velocidad se mueve cada autovalor cuando $p$ se aparta de 2?
+\[ G(u)=\frac{d}{dp}\,R_p(u)\Big|_{p=2} \]
+\begin{itemize}
+\item Autovalor \textbf{simple}, autofunción $e$: la rama LS sale con pendiente $G(e)$.
+\item Autovalor \textbf{múltiple}: hay muchas autofunciones para elegir, y $G$ cambia de una a otra. \alert{Hay lugar para que las ramas se abran.}
+\end{itemize}
+\bigskip
+Lo que hay que conocer es una función $G$ en el autoespacio del \textbf{laplaciano}. En una caja, son integrales de senos y cosenos.
+\end{frame}
+\note{(1.5 min) Teoría de perturbaciones a primer orden. G es explícita: involucra integrales de |grad u|\^{}2 log|grad u|. No hace falta escribirla.}
+
+\parte{Primer resultado}{Autovalores que no son LS}
+
+\begin{frame}{Un autovalor doble se abre en abanico}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.5\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.15]
+\draw[->] (-2.3,-1.65)--(2.6,-1.65) node[below]{$p$}; \draw[dashed,gr] (0,-1.65)--(0,1.5); \node[below] at (0,-1.65) {$2$};
+\fill[az!13] (0,0)--(2,-.5)--(2,1.35)--cycle; \fill[az!13] (0,0)--(-2,.5)--(-2,-1.35)--cycle;
+\draw[very thick,az] (-2,-1.35)--(2,1.35) (-2,.5)--(2,-.5);
+\fill (0,0) circle (2.4pt); \node[above left] at (0,.05) {$\lambda^*$};
+\node[right,az] at (2,1.35) {$\lambda_{k+1}(p)$}; \node[right,az] at (2,-.5) {$\lambda_k(p)$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.47\textwidth}
+\textbf{Teorema.} Los dos autovalores LS que salen de $\lambda^*$ tienen las pendientes \textbf{extremas}:
+\[ \min G\quad\text{y}\quad\max G \]
+en el autoespacio de $\lambda^*$.
+\par\bigskip
+\textbf{Por qué.} LS es un minimax.
+\begin{itemize}
+\item \emph{Por arriba:} se prueba con las autofunciones del laplaciano.
+\item \emph{Por abajo:} se minimiza con restricciones, y un conjunto grande siempre las cumple en algún punto.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+\note{(2.5 min) Contar la dualidad: cota superior = elegir un conjunto; cota inferior = todo conjunto de género k corta a un subespacio de codimensión k-1 (Borsuk--Ulam). Lo técnico es pasar al límite p a 2: hace falta una cota del gradiente uniforme en p, que vale en convexos y en dominios C\^{}\{1,alfa\}.}
+
+\begin{frame}{Tres ramas no entran en dos lugares}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.5\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.15]
+\draw[->] (-2.3,-1.65)--(2.6,-1.65) node[below]{$p$}; \draw[dashed,gr] (0,-1.65)--(0,1.5); \node[below] at (0,-1.65) {$2$};
+\fill[az!13] (0,0)--(2,-.5)--(2,1.35)--cycle; \fill[az!13] (0,0)--(-2,.5)--(-2,-1.35)--cycle;
+\draw[very thick,az] (-2,-1.35)--(2,1.35) (-2,.5)--(2,-.5); \draw[very thick,ro] (-2,-.4)--(2,.4);
+\fill (0,0) circle (2.4pt); \node[above left] at (0,.05) {$\lambda^*$};
+\node[right,az] at (2,1.35) {$\lambda_{k+1}(p)$}; \node[right,az] at (2,-.5) {$\lambda_k(p)$}; \node[right,ro] at (2,.4) {$\mu(p)$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.47\textwidth}
+Supongamos que por $\lambda^*$ pasa \textbf{otra} rama de autovalores $\mu(p)$, con pendiente \textbf{intermedia}. Entonces
+\[ \lambda_k(p)<\mu(p)<\lambda_{k+1}(p). \]
+Entre dos LS consecutivos no hay otro LS:
+\par\smallskip
+\begin{center}\large\alert{\textbf{$\mu(p)$ no es LS.}}\end{center}
+\par\bigskip
+Falta conseguir la tercera rama.
+\end{column}
+\end{columns}
+\end{frame}
+\note{(1.5 min) El argumento central del primer resultado es éste, y es puro orden: lambda\_k y lambda\_\{k+1\} son consecutivos. Todo lo demás es encontrar la rama roja.}
+
+\begin{frame}{La tercera rama en un rectángulo: reflejar}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.5\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.3]
+\begin{scope}[shift={(0,2.05)}]
+\fill[az!30] (0,0) rectangle (1,1.65);\fill[ro!28] (1,0) rectangle (2,1.65);\fill[az!30] (2,0) rectangle (3,1.65);
+\draw[thick] (0,0) rectangle (3,1.65); \draw[line width=2pt] (0,0) rectangle (1,1.65);
+\node[right] at (3.1,.82) {$(3,1)$};\end{scope}
+\fill[az!30] (0,0) rectangle (3,.825);\fill[ro!28] (0,.825) rectangle (3,1.65);\draw[thick] (0,0) rectangle (3,1.65); \node[right] at (3.1,.82) {$(1,2)$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.47\textwidth}
+\textbf{Reflexión:} se toma la primera autofunción en un tercio y se la repite cambiando el signo. Es autofunción \textbf{para todo $p$}.
+\par\bigskip
+En el rectángulo $\sqrt{8/3}\times1$ los modos $(3,1)$ y $(1,2)$ tienen \textbf{el mismo autovalor}, por casualidad: no los relaciona ninguna simetría.
+\par\bigskip
+La rama del $(3,1)$ es la candidata. ¿Su pendiente es intermedia?
+\end{column}
+\end{columns}
+\end{frame}
+\note{(2 min) La reflexión impar preserva la ecuación: esto es exacto y vale para todo p. La casualidad es importante: en el cuadrado la multiplicidad viene de una simetría y las ramas caen en los extremos del abanico, por eso Bobkov necesita un segundo parámetro.}
+
+\begin{frame}{Se calcula: sí, es intermedia}
+\begin{center}
+\begin{tikzpicture}[x=1.75cm]
+\draw[->,thick] (71.6,0)--(78.4,0) node[right]{$G$};
+\foreach \x/\c/\n in {72.45/az/72.45,73.56/ro/73.56,77.28/az/77.28} {\fill[\c] (\x,0) circle (3.2pt); \node[\c,above=5pt] at (\x,0) {\small\bfseries\n};}
+\node[below=5pt,anchor=north east] at (72.75,-.1) {\footnotesize una combinación}; \node[anchor=north west,ro] at (73.2,-.1) {\footnotesize modo $(3,1)$}; \node[anchor=north] at (77.28,-.1) {\footnotesize modo $(1,2)$};
+\end{tikzpicture}
+\end{center}
+Son integrales explícitas, y se encierran con aritmética de intervalos: es el único paso asistido por computadora.
+\res{Teorema}{Hay dos rectángulos \textbf{fijos}, y cajas en \textbf{toda dimensión} $n\ge2$, con un autovalor no LS \textbf{identificado} para todo $p\ne2$ cerca de 2.}
+Respecto de Bobkov: el dominio no depende de $p$, vale a los dos lados de 2, en toda dimensión, y se sabe cuál es.
+\end{frame}
+\note{(1.5 min) Los intervalos tienen ancho de milésimas y las diferencias son mayores que 1: no hay ambigüedad. El otro rectángulo es a\^{}2=7/5. A dimensión n se pasa multiplicando por un cubo grande.}
+
+\begin{frame}{No hacen falta cajas: alcanza una simetría}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.55\textwidth}
+Dominio simétrico respecto de un eje, con un autovalor doble generado por una función \textbf{par} y una \textbf{impar}.
+\par\medskip
+\textbf{Idea:} si sólo miramos funciones pares (o impares), el autovalor pasa a ser \textbf{simple}. Ahí nace una rama, con pendiente conocida.
+\res{Teorema}{Si esa pendiente es intermedia, la rama no es LS. Vale en dominios convexos o $C^{1,\alpha}$, y hay ejemplos convexos y analíticos en toda dimensión.}
+\end{column}
+\begin{column}{.4\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.02]
+
+\begin{scope}[shift={(0,2.75)}]\begin{scope}\clip \superel;\fill[az!30] (-2,-1.2) rectangle (2,1.2);\fill[ro!28] (-.58,-1.2) rectangle (.58,1.2);\end{scope}\draw[thick] \superel;\draw[dashed] (-1.95,0)--(1.95,0);\node[right] at (1.7,.45) {\small par};\end{scope}
+\begin{scope}\begin{scope}\clip \superel;\fill[az!30] (-2,-1.2) rectangle (2,0);\fill[ro!28] (-2,0) rectangle (2,1.2);\end{scope}\draw[thick] \superel;\draw[dashed] (-1.95,0)--(1.95,0);\node[right] at (1.7,.45) {\small impar};\end{scope}
+\end{tikzpicture}\par\smallskip
+\pie{$|2x/s|^q+|2y|^q<1$, con $q$ grande y $s\approx\sqrt{8/3}$.\\ (El dibujo es esquemático.)}
+\end{column}
+\end{columns}
+\end{frame}
+\note{(1.5 min) Los ejemplos se obtienen deformando el rectángulo: con un parámetro (s) se mantienen iguales el autovalor par y el impar, y la desigualdad estricta de G sobrevive a la deformación. Acá termina el primer resultado: unos 25 minutos.}
+
+%---------------------------------------------------------------- III
+\parte{Segundo resultado}{Abajo, el espectro es\\[3pt] discreto y todo LS}
+
+\begin{frame}{El resultado principal}
+\res{Teorema}{Sea $Q\subset\R^n$ una caja y $\Lambda$ tal que los autovalores del \textbf{laplaciano} menores que $\Lambda$ son simples. Si $p$ está cerca de 2 (según $\Lambda$),
+\[ \sigma_p(Q)\cap[0,\Lambda)=\{\lambda_1(p)<\lambda_2(p)<\dots<\lambda_N(p)\}, \]
+y todos son simples.}
+\begin{center}
+\begin{tikzpicture}[x=1.2cm]
+\draw[->,thick] (0,0)--(9,0); \foreach \x/\n in {.9/1,2.2/2,3.1/3,4.6/4} \fill[az] (\x,0) circle (3pt) node[above=3pt]{$\lambda_{\n}$};
+\node[above=3pt,az] at (5.35,0) {$\cdots$}; \draw[thick,ro] (6.2,-.25)--(6.2,.35) node[above]{$\Lambda$}; \draw[gr,dashed,line width=2pt] (6.35,0)--(8.6,0); \node[gr,below=3pt] at (7.5,0) {\footnotesize no sabemos};
+\end{tikzpicture}
+\end{center}
+Hasta donde sabemos, es el primer resultado de discreción en $n\ge2$ más allá de que $\lambda_1$ es aislado. En otros dominios vale bajo una hipótesis que explico enseguida.
+\end{frame}
+\note{(1.5 min) Volver al dibujo de ``¿todo esto?'': en la parte baja, la respuesta es no. Decir los límites una sola vez: p cerca de 2 y el entorno depende de Lambda.}
+
+\begin{frame}{Primer paso, fácil: todo queda cerca}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.5\textwidth}
+\centering
+\begin{tikzpicture}[x=1.25cm]
+\draw[->,thick] (0,0)--(5.6,0);
+\foreach \x/\n in {.8/1,2.7/2,4.7/3} {\fill[az!18] (\x,0) circle (.62); \fill[az] (\x,0) circle (3pt); \node[az] at (\x,-.95) {$\lambda_{\n}$};}
+\foreach \x in {2.42,2.54,2.86,2.98} \fill[ro] (\x,0) circle (2pt);
+\node[ro] at (2.7,.95) {\small ¿satélites?};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.47\textwidth}
+Si $p\approx2$, el $p$-laplaciano es una perturbación chica del laplaciano. Entonces
+\begin{itemize}
+\item todo autovalor está cerca de algún $\lambda_k$;
+\item su autofunción está cerca de $e_k$.
+\end{itemize}
+\bigskip
+Pero alrededor de un $\lambda_k$ podría haber \textbf{muchos}, muy pegados.
+\par\bigskip
+\alert{El problema es la unicidad.}
+\end{column}
+\end{columns}
+\end{frame}
+\note{(1.5 min) Los huecos entre los lambda\_k ya quedan limpios. Lo que falta es que en cada racimo haya uno solo: ése sería el LS.}
+
+\begin{frame}{La unicidad, y dónde se traba}
+Supongamos que cerca de $\lambda_k$ hay \textbf{dos} autofunciones, $u$ y $w$. Se restan y se normaliza:
+\[ z=\frac{u-w}{\text{tamaño}} \quad\longrightarrow\quad \text{resuelve una ecuación \textbf{lineal} con peso}\ \approx|\nabla u|^{p-2} \]
+\begin{enumerate}
+\item Cuando $p\to2$, el peso debería tender a 1. En el límite, $-\Delta z=\lambda_kz$.
+\item Como $\lambda_k$ es simple, $z$ es múltiplo de $e_k$.
+\item Como $u$ y $w$ están normalizadas, ese múltiplo es 0.
+\item Pero $z$ tenía tamaño 1. \textbf{Contradicción:} había una sola.
+\end{enumerate}
+\bigskip
+\alert{¿Dónde se traba?} En el paso 1. Donde $\nabla u\approx0$, el peso $|\nabla u|^{p-2}$ puede estar lejos de 1, por más que $p\approx2$.
+\end{frame}
+\note{(2.5 min) Es la demostración completa del teorema general, salvo el paso 1. Ejemplo para el pizarrón: si |grad u| es e\^{}\{-1/|p-2|\}, el peso es e o 1/e, no 1.}
+
+\begin{frame}{La observación clave: alcanza con una buena}
+En la comparación, los pesos se controlan con \textbf{el mayor} de los dos gradientes.
+\par\bigskip
+\begin{center}
+\setlength{\fboxsep}{9pt}\fcolorbox{az}{az!6}{\begin{minipage}{.86\textwidth}\centering
+Si en cada racimo hay \textbf{una} autofunción cuyo gradiente no es demasiado chico en demasiado lugar, se la compara con todas las demás, y resulta que \textbf{no hay otras}.\end{minipage}}
+\end{center}
+\bigskip
+\begin{itemize}
+\item Es la hipótesis para dominios generales: una versión cuantitativa de la continuación única. No sabemos verificarla siempre.
+\item No hace falta estudiar autofunciones desconocidas: \textbf{basta encontrar una que podamos entender.}
+\end{itemize}
+\bigskip
+\centerline{\large ¿Hay alguna así en una caja?}
+\end{frame}
+\note{(1.5 min) Éste es el punto conceptual del segundo resultado. Precisión por si preguntan: se pide que la integral de |grad u|\^{}\{-gamma\} esté acotada para algún gamma>0, uniformemente en p.}
+
+\begin{frame}{En una caja: el tablero de ajedrez}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.5\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.5]
+\begin{scope}\clip (0,0) rectangle (4.2,2.4);
+\foreach \i in {0,1,2} \foreach \j in {0,1} {\pgfmathtruncatemacro{\q}{mod(\i+\j,2)}
+\ifnum\q=0 \fill[black!4] (1.4*\i,1.2*\j) rectangle ++(1.4,1.2);\else \fill[black!15] (1.4*\i,1.2*\j) rectangle ++(1.4,1.2);\fi}
+\foreach \i in {0,1,2,3} \fill[az!40] (1.4*\i-.07,0) rectangle (1.4*\i+.07,2.4);
+\foreach \j in {0,1,2} \fill[az!40] (0,1.2*\j-.07) rectangle (4.2,1.2*\j+.07);
+\foreach \i in {0,1,2,3} \foreach \j in {0,1,2} \fill[ro!60] (1.4*\i,1.2*\j) circle (.2);\end{scope}
+\draw[thick] (1.4,0)--(1.4,2.4) (2.8,0)--(2.8,2.4) (0,1.2)--(4.2,1.2); \draw[thick] (0,0) rectangle (4.2,2.4);
+\foreach \i in {0,1,2} \foreach \j in {0,1} {\pgfmathtruncatemacro{\q}{mod(\i+\j,2)} \fill (1.4*\i+.7,1.2*\j+.6) circle (1.3pt); \node at (1.4*\i+.42,1.2*\j+.83) {\small\ifnum\q=0 $+$\else $-$\fi};}
+\end{tikzpicture}
+\end{column}
+\begin{column}{.47\textwidth}
+Otra vez la \textbf{reflexión}: la primera autofunción de una casilla, repetida con signos alternados.
+\par\medskip
+¿Dónde se anula su gradiente?
+\begin{itemize}
+\item[\color{az}$\blacksquare$] \textbf{Paredes:} cruza de $+$ a $-$ con pendiente. No se anula.
+\item[$\bullet$] \textbf{Picos:} la función es grande, y \textbf{la ecuación} no deja que se aplane.
+\item[\color{ro}$\bullet$] \textbf{Cruces:} se anula todo. Acá nos salva \textbf{la simetría}.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+\note{(2 min) Picos: si el gradiente fuera casi cero en una región grande, su divergencia también lo sería, y la ecuación dice que vale lambda u\^{}\{p-1\}, que ahí es grande. Es la técnica de Damascelli--Sciunzi.}
+
+\begin{frame}{En los cruces: hacer zoom}
+\centering
+\begin{tikzpicture}[scale=1.25]
+
+\foreach \k in {0,1,2} {\begin{scope}[shift={(3.3*\k,0)}]\zd \draw[ro,thick,dashed] (0,0) circle (.3);\end{scope}}
+\foreach \k in {0,1} \draw[->,ro,very thick] (3.3*\k+1.2,0)--node[above]{\footnotesize zoom}(3.3*\k+2.1,0); \node[ro] at (8.25,0) {\Large$\cdots$};
+\end{tikzpicture}
+\par\bigskip
+\begin{minipage}{.92\textwidth}
+\begin{itemize}
+\item De cerca, la función se parece a un polinomio armónico.
+\item Tiene que ser impar respecto de las dos paredes: \textbf{el único candidato es $xy$}.
+\item Entonces se ve igual en \textbf{todas} las escalas, y su gradiente se comporta como el de $xy$: se anula, pero no rápido.
+\end{itemize}
+\pie{En dimensión $n$ se cruzan hasta $n$ paredes y aparece $x_1x_2\cdots x_j$. Se hace inducción en $j$.}
+\end{minipage}
+\end{frame}
+\note{(2 min) La simetría fuerza el perfil. Sin ella, en el siguiente zoom el polinomio podría ser otro, y por eso el argumento no pasa a dominios generales. El error no crece de una escala a otra, así que se puede iterar para siempre y sumar.}
+
+\begin{frame}{Se cierra el círculo}
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small,align=center,rounded corners=2pt,draw=az,fill=az!6,minimum height=13mm,text width=31mm},>={Stealth}]
+\node (a) at (0,0) {La reflejada tiene\\ gradiente controlado}; \node (b) at (4.6,0) {Se la compara con\\ cualquier otra}; \node (c) at (9.2,0) {No hay otra:\\ \textbf{una por racimo}};
+\node (d) at (9.2,-2.3) {Es la LS, porque\\ $\lambda_k(p)$ está ahí}; \node[draw=ro,fill=ro!6,text width=62mm] (e) at (2.3,-2.3) {\textbf{Espectro bajo: discreto y todo LS}};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c); \draw[->,thick] (c)--(d); \draw[->,thick] (d)--(e);
+\end{tikzpicture}
+\end{center}
+\bigskip
+\textbf{De regalo:} $\lambda_k(p)$ es el primer autovalor de una casilla, y sus autofunciones se anulan exactamente donde se anulan las del laplaciano.
+\end{frame}
+\note{(1 min) Resumir la lógica. Subrayar que en cada racimo siempre hay al menos un LS, por continuidad en p: si hay uno solo, es ése.}
+
+\begin{frame}{Lo que falta}
+\begin{itemize}
+\item \textbf{Un $p$ fijo.} ¿El espectro completo es discreto? Nuestro entorno de $p=2$ depende de $\Lambda$.\par\medskip
+\item \textbf{Otros dominios.} Encontrar en cada racimo una autofunción que se entienda, sin la ayuda de las reflexiones.\par\medskip
+\item \textbf{Lejos de $p=2$.} Creemos que siempre hay autovalores no LS si $n\ge2$. Faltan cotas inferiores para $\lambda_k(p)$, $k\ge3$.\par\medskip
+\item \textbf{Multiplicidad 3 o más.} Conocemos los extremos del abanico; los LS del medio, no.
+\end{itemize}
+\end{frame}
+\note{(1 min) Si sobra tiempo, contar que en triángulos isósceles hay evidencia numérica de que el criterio también se cumple.}
+
+\begin{frame}{Para llevarse}
+\vfill
+\begin{center}
+{\large ¿Todos los autovalores del $p$-laplaciano son LS?}\par\bigskip\bigskip
+\begin{minipage}[t]{.44\textwidth}\centering{\color{ro}\Large\bfseries En general, no}\par\medskip De un autovalor múltiple puede salir una rama de más.\end{minipage}\hfill
+\begin{minipage}[t]{.44\textwidth}\centering{\color{az}\Large\bfseries En la parte baja, sí}\par\medskip Si los autovalores son simples, hay uno por racimo y el espectro es discreto.\end{minipage}
+\par\bigskip\bigskip\pie{Para $p$ cerca de 2.}
+\par\vspace{9mm}{\Large\bfseries\color{az} ¡Gracias!}
+\end{center}
+\vfill
+\end{frame}
+\note{(1 min) Cerrar con las dos frases. Total: unos 39 minutos, sin contar preguntas.}
+
+%---------------------------------------------------------------- respaldo
+\appendix
+\parte{Respaldo}{Por si preguntan}
+
+\begin{frame}{La hipótesis para dominios generales}
+Para cada $\lambda_k<\Lambda$ y $p$ cerca de 2, el racimo de $\lambda_k$ contiene una autofunción $u$ con
+\[ \int_\Omega|\nabla u|^{-\gamma}\,dx\le C, \]
+con $\gamma>0$ y $C$ independientes de $p$.
+\begin{itemize}
+\item En cajas la probamos con $\gamma=1/4$.
+\item Implica en particular que $\nabla u\ne0$ en casi todo punto.
+\item Para la ecuación $-\Delta_pu=0$ en dimensión $n\ge3$, la continuación única es un problema abierto.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{La cota del gradiente uniforme en $p$}
+Para pasar al límite $p\to2$ hace falta $\|\nabla u\|_\infty\le M$, con $M$ independiente de $p$.
+\begin{itemize}
+\item Vale en dominios \textbf{convexos}, incluidos los polígonos, y en dominios $C^{1,\alpha}$.
+\item \textbf{Convexos:} el hiperplano de soporte da una barrera en una variable, así que $|u|\le C\,\mathrm{dist}(x,\partial\Omega)$. Después se usa la estimación interior de Lieberman.
+\item Es falsa con esquinas entrantes, ya para $p=2$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Por qué no hay contradicción con Bobkov}
+\begin{itemize}
+\item \textbf{Bobkov:} se fija $p>2$ y el rectángulo se acerca al cuadrado.
+\item \textbf{Nosotros:} se fija el rectángulo y $p\to2$.
+\end{itemize}
+\bigskip
+En un rectángulo casi cuadrado, $\lambda_2$ y $\lambda_3$ son simples pero están muy juntos. El teorema vale en un entorno de $p=2$ que se achica a medida que el rectángulo se acerca al cuadrado, y su teorema muestra que \textbf{tiene} que achicarse.
+\end{frame}
+\end{document}
