@@ -55,7 +55,7 @@ other hand, for any level $\Lambda$ up to which the eigenvalues of the
 Laplacian are simple, for $p$ close to $2$ the spectrum of the $p$-Laplacian
 in $[0,\Lambda)$ is finite and consists of simple LS eigenvalues; to our
 knowledge, this is the first discreteness result in dimension $n\ge2$ beyond
-the first two eigenvalues. We prove this in boxes of every dimension, and in
+the isolation of the first eigenvalue. We prove this in boxes of every dimension, and in
 more general domains under a non-degeneracy hypothesis.
 \end{abstract}
 
@@ -115,24 +115,25 @@ and since then in almost every work on higher eigenvalues. Let us mention
 
 For a long time, what was known about \eqref{eq:question} was the following.
 The first eigenvalue $\lambda_1(p)=\min\sigma_p(\Omega)$ is simple and
-isolated. See~\cite{Ana87,Lin90,Lin92}. The set $\sigma_p(\Omega)$ is closed,
-hence there is a second eigenvalue, and it is $\lambda_2(p)$.
+isolated. See~\cite{Ana87,Lin90,Lin92}. The set $\sigma_p(\Omega)$ is
+closed~\cite{Lin08}, hence there is a second eigenvalue, and it is $\lambda_2(p)$.
 See~\cite{AT96,CdFG99,DR99}. So the answer is positive at the bottom of the
 spectrum: there are no eigenvalues in $(\lambda_1(p),\lambda_2(p))$. In
 dimension $n=1$ the problem can be integrated explicitly, all the
 eigenvalues are simple, and the answer is positive for the whole spectrum.
-See~\cite{Ota84,dPEM89,DM99}. In dimension $n\ge2$, nothing else was known.
+See~\cite{FNSS73,FBP03}, and \cite{Ota84,dPEM89,DM99} for the explicit
+formulas. In dimension $n\ge2$, nothing else was known.
 In fact the ignorance was deeper than \eqref{eq:question}: for $p\ne2$ it is
 not known whether $\sigma_p(\Omega)$ is discrete, nor even whether it is
-countable~\cite{Bob26a}, and it is not known whether $\lambda_2(p)$ is
-isolated from above~\cite{BG25}. In the words of Cingolani, Degiovanni and
+countable~\cite{QE,Bob26a}, and it is not known whether $\lambda_2(p)$ is
+isolated~\cite{QE,BG25}. In the words of Cingolani, Degiovanni and
 Vannella~\cite{CDV18}, ``nobody has so far excluded the possibility that
 $\sigma(-\Delta_p)=\{\lambda_1\}\cup[\lambda_2,+\infty)$''.
 
 Eigenvalues which are not LS were first found in problems close to
 \eqref{eq:P}. Binding and Rynne~\cite{BR08} showed that they exist in the
 one-dimensional periodic problem with a suitable small potential or weight,
-and, as a consequence, in a weighted Neumann problem in an annulus. Dr\'abek
+and, as a consequence, in a weighted Neumann problem in a solid torus of $\R^n$. Dr\'abek
 and Tak\'a\v{c}~\cite{DT10} studied the same phenomenon and gave a minimax
 characterization of such an eigenvalue. See also~\cite{Dra12}, and
 \cite{BF19} for a subhomogeneous problem. For \eqref{eq:P} itself, the first
@@ -202,8 +203,8 @@ $\Lambda$), then
 and all these eigenvalues are simple. That is, in its lower part the spectrum
 is discrete and the answer to \eqref{eq:question} is positive. We consider
 this the main result of the paper. To our knowledge, nothing was known about
-the discreteness of the spectrum in dimension $n\ge2$ beyond the first two
-eigenvalues. We prove it in boxes of every dimension
+the discreteness of the spectrum in dimension $n\ge2$ beyond the isolation of
+the first eigenvalue. We prove it in boxes of every dimension
 (Theorem~\ref{thm:box}), where moreover the eigenfunctions have the same
 nodal set as those of the Laplacian. In general domains we need a hypothesis
 on how small the gradient of one eigenfunction can be
@@ -2557,6 +2558,7 @@ Equations \textbf{159} (1999), 212--238.
 \bibitem{DS04} L.~Damascelli, B.~Sciunzi, \emph{Regularity, monotonicity and
 symmetry of positive solutions of $m$-Laplace equations}, J. Differential
 Equations \textbf{206} (2004), 483--515.
+\href{https://doi.org/10.1016/j.jde.2004.05.012}{doi:10.1016/j.jde.2004.05.012}.
 
 \bibitem{dPEM89} M.~del Pino, M.~Elgueta, R.~Manásevich, \emph{A homotopic
 deformation along $p$ of a Leray--Schauder degree result and existence for
@@ -2588,6 +2590,15 @@ $p$-Laplacian which are not of Ljusternik--Schnirelmann type}, J. London Math.
 Soc. (2) \textbf{81} (2010), 625--649.
 \href{https://doi.org/10.1112/jlms/jdq006}{doi:10.1112/jlms/jdq006}.
 
+\bibitem{FBP03} J.~Fernández Bonder, J.~P.~Pinasco, \emph{Asymptotic behavior
+of the eigenvalues of the one-dimensional weighted $p$-Laplace operator},
+Ark. Mat. \textbf{41} (2003), 267--280.
+\href{https://doi.org/10.1007/BF02390815}{doi:10.1007/BF02390815}.
+
+\bibitem{QE} J.~Fernández Bonder, J.~P.~Pinasco, A.~M.~Salort,
+\emph{Quasilinear eigenvalues}, Rev. Un. Mat. Argentina \textbf{56} (2015),
+no.~1, 1--25.
+
 \bibitem{Fri89} L.~Friedlander, \emph{Asymptotic behaviour of the eigenvalues
 of the $p$-Laplacian}, Comm. Partial Differential Equations \textbf{14}
 (1989), 1059--1069.
@@ -2606,10 +2617,12 @@ Differential Equations \textbf{12} (1987), 1389--1430.
 \bibitem{GM14} S.~Granlund, N.~Marola, \emph{On the problem of unique
 continuation for the $p$-Laplace equation}, Nonlinear Anal. \textbf{101}
 (2014), 89--97.
+\href{https://doi.org/10.1016/j.na.2014.01.020}{doi:10.1016/j.na.2014.01.020}.
 
 \bibitem{Joh17} F.~Johansson, \emph{Arb: efficient arbitrary-precision
 midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017),
 1281--1292.
+\href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}.
 
 \bibitem{Kra64} M.~A.~Krasnosel'ski\u{\i}, \emph{Topological Methods in the
 Theory of Nonlinear Integral Equations}, Pergamon Press, 1964 (Russian
@@ -2623,6 +2636,7 @@ degenerate elliptic equations}, Nonlinear Anal. \textbf{12} (1988),
 \bibitem{Lie91} G.~M.~Lieberman, \emph{The natural generalization of the
 natural conditions of Ladyzhenskaya and Ural'tseva for elliptic equations},
 Comm. Partial Differential Equations \textbf{16} (1991), 311--361.
+\href{https://doi.org/10.1080/03605309108820761}{doi:10.1080/03605309108820761}.
 
 \bibitem{Lin90} P.~Lindqvist, \emph{On the equation
 $\operatorname{div}(|\nabla u|^{p-2}\nabla u)+\lambda|u|^{p-2}u=0$}, Proc.
