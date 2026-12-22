@@ -206,7 +206,8 @@ this the main result of the paper. To our knowledge, nothing was known about
 the discreteness of the spectrum in dimension $n\ge2$ beyond the isolation of
 the first eigenvalue. We prove it in boxes of every dimension
 (Theorem~\ref{thm:box}), where moreover the eigenfunctions have the same
-nodal set as those of the Laplacian. In general domains we need a hypothesis
+nodal set as those of the Laplacian. In more general domains, convex or of
+class $C^{1,\alpha}$, we need a hypothesis
 on how small the gradient of one eigenfunction can be
 (Theorem~\ref{thm:cond}), which is a quantitative form of unique continuation
 and which we do not know how to verify in general.
@@ -220,8 +221,9 @@ first result, the simplicity assumption in the second one cannot be dropped.
 \medskip
 
 The paper is organized as follows. In Section~\ref{sec:prelim} we fix the
-notation and prove a gradient bound which does not depend on $p$; the proof
-for domains of class $C^{1,\alpha}$ is in Appendix~\ref{app:L}. In
+notation and prove a gradient bound which does not depend on $p$, for convex
+domains and for domains of class $C^{1,\alpha}$; in the second case the proof is
+in Appendix~\ref{app:L}. In
 Section~\ref{sec:noLS} we prove the results on non-LS eigenvalues, first in
 boxes and then in domains with a symmetry. They depend on the numerical value
 of some explicit integrals, which we enclose rigorously in
@@ -315,17 +317,16 @@ Dirichlet eigenfunctions of the Laplacian in $T$, which we call the
 $R_a=(0,a)\times(0,1)$ the mode $(j,k)$, that is,
 $\sin(j\pi x/a)\sin(k\pi y)$, has eigenvalue $\pi^2(j^2/a^2+k^2)$ and cell
 $(0,a/j)\times(0,1/k)$. Boxes are convenient because odd reflections preserve
-the equation, even with a right-hand side made of modes.
+the equation.
 
 \begin{lemma}[Reflection]\label{lem:reflection}
-Let $T=\prod_i(0,b_i)$, $p\in(1,\infty)$, $\lambda\in\R$, let $f$ be a finite
-linear combination of the functions $s_l$, and let $u\in W^{1,p}_0(T)$ be a
-weak solution of $-\Delta_pu=\lambda|u|^{p-2}u+f$ in $T$. Let $U$ be the
+Let $T=\prod_i(0,b_i)$, $p\in(1,\infty)$, $\lambda\in\R$, and let
+$u\in W^{1,p}_0(T)$ be a weak solution of $-\Delta_pu=\lambda|u|^{p-2}u$ in $T$. Let $U$ be the
 extension of $u$ to $\R^n$ by successive odd reflections across the faces of
 $T$ and of its translates. Then $U\in W^{1,p}_{\mathrm{loc}}(\R^n)$ is a weak
 solution of
 \[
--\Delta_pU=\lambda|U|^{p-2}U+f\qquad\text{in }\R^n.
+-\Delta_pU=\lambda|U|^{p-2}U\qquad\text{in }\R^n.
 \]
 In particular, if $j\in\N^n$, $Q=\prod_i(0,j_ib_i)$ and $\varphi$ is a first
 eigenfunction of $T$, then its extension is an eigenfunction of $Q$; thus
@@ -339,16 +340,14 @@ $g_m\colon T\to\tau_m$ be the isometry which, in the $i$-th coordinate, is the
 translation by $m_ib_i$ if $m_i$ is even and the reflection
 $x_i\mapsto(m_i+1)b_i-x_i$ if $m_i$ is odd, and let
 $\varepsilon_m=(-1)^{m_1+\dots+m_n}$. Then $U=\varepsilon_m\,u\circ g_m^{-1}$
-on $\tau_m$, and $s_l\circ g_m=\varepsilon_ms_l$ on $T$, so that
-$f\circ g_m=\varepsilon_mf$. Since $u\in W^{1,p}_0(T)$, we have
+on $\tau_m$. Since $u\in W^{1,p}_0(T)$, we have
 $U\in W^{1,p}_{\mathrm{loc}}(\R^n)$.
 
 Let $v\in C^\infty_c(\R^n)$ and put $w=\sum_m\varepsilon_m\,v\circ g_m$ on
 $\overline T$; the sum is finite. Changing variables in each cell we get
 \[
 \int_{\R^n}|\nabla U|^{p-2}\nabla U\cdot\nabla v=\int_T|\nabla u|^{p-2}\nabla u\cdot\nabla w,
-\quad\int_{\R^n}|U|^{p-2}Uv=\int_T|u|^{p-2}uw,
-\quad\int_{\R^n}fv=\int_Tfw.
+\qquad\int_{\R^n}|U|^{p-2}Uv=\int_T|u|^{p-2}uw.
 \]
 The function $w$ is Lipschitz, and we claim that it vanishes on $\partial T$.
 Indeed, let $\xi$ be in the relative interior of a face of $T$. For each
@@ -360,7 +359,7 @@ $w$ is exactly the equation of $U$ tested with $v$.
 
 For the last statement, observe that the restriction of $U$ to
 $Q=\prod_i(0,j_ib_i)$ belongs to $W^{1,p}_0(Q)$ and solves the eigenvalue
-equation in $Q$ with $\lambda=\lambda_1(p;T)$ and $f=0$. Moreover $Q$ is the
+equation in $Q$ with $\lambda=\lambda_1(p;T)$. Moreover $Q$ is the
 union of $j_1\cdots j_n$ cells $\tau_m$, up to a null set, and on each of
 them $|U|$ and $|\nabla U|$ are copies of $|\varphi|$ and $|\nabla\varphi|$.
 Hence $R_q(U;Q)=R_q(\varphi;T)$.
@@ -388,8 +387,12 @@ needed because we will consider minimization problems with linear
 constraints, whose Lagrange multipliers appear in the equation.
 
 \begin{proposition}\label{prop:L}
-Boxes and bounded domains of class $C^{1,\alpha}$, $0<\alpha\le1$, have
-property \ref{L}.
+The following domains have property \ref{L}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Bounded convex domains, and in particular boxes and convex polygons. In
+this case $M$ depends only on $n$, $\Lambda'$ and the diameter of $\Omega$.
+\item Bounded domains of class $C^{1,\alpha}$, $0<\alpha\le1$.
+\end{enumerate}
 \end{proposition}
 
 The proof is based on two facts. The first one is the interior regularity
@@ -440,16 +443,54 @@ $i=0,1,2,\dots$, and starting from $N_p=1$, we obtain
 $\|u\|_\infty\le\prod_{i\ge0}(S'\kappa^i)^{\kappa^{-i}}<\infty$.
 \end{proof}
 
-\begin{proof}[Proof of Proposition~\ref{prop:L} for boxes]
-We may assume $\Lambda'\ge1$. Let $u$ be as in \eqref{eq:f} in a box and let
-$U$ be its extension given by Lemma~\ref{lem:reflection}. By
-Lemma~\ref{pfB:lem-sup}, $|U|\le M_0$, so the right-hand side of the equation of
-$U$ is bounded by $\Lambda'M_0^2+\Lambda'$ in $\R^n$. Lemma~\ref{lem:int},
-applied in balls of radius $1$, gives the bound for $\nabla U$.
+In both cases we combine these two lemmas with a barrier which bounds $u$ by the
+distance to the boundary, $d(x)=\operatorname{dist}(x,\partial\Omega)$. Let
+$\Lambda'\ge1$ and let $u$ be as in \eqref{eq:f}. We write
+\begin{equation}\label{eq:F}
+F=\Lambda'M_0^2+\Lambda',\qquad\text{so that}\qquad\big|\lambda|u|^{p-2}u+f\big|\le F .
+\end{equation}
+
+\begin{lemma}\label{pfB:lem-gradL}
+Let $u$ be as in \eqref{eq:f}, with $\Lambda'\ge1$, and assume that
+$|u(x)|\le C_b\,d(x)$ for all $x\in\Omega$. Then $\|\nabla u\|_\infty\le M$, with
+$M$ depending only on $n$, $M_0$, $F$ and $C_b$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in\Omega$, $\varrho=\frac12\min\{d(x),1\}$ and
+$w(y)=u(x+\varrho y)/\varrho$ for $y\in B_1$. If $d(x)\le1$, every point
+$z\in B_\varrho(x)$ has $d(z)\le3\varrho$, so $|w|\le3C_b$; if $d(x)>1$, then
+$|w|\le2M_0$. Moreover $|\Delta_pw|\le\varrho F\le F$ in $B_1$. By
+Lemma~\ref{lem:int}, $|\nabla u(x)|=|\nabla w(0)|\le C_{M'}$ with
+$M'=\max\{3C_b,2M_0,F\}$.
 \end{proof}
 
-In domains of class $C^{1,\alpha}$ we combine the same two lemmas with a
-barrier at the boundary. We give the proof in Appendix~\ref{app:L}.
+\begin{proof}[Proof of Proposition~\ref{prop:L}(i)]
+Let $\Omega$ be convex with diameter $D$, let $x\in\Omega$ and let $x_0$ be a
+point of $\partial\Omega$ at distance $d(x)$ from $x$. The supporting hyperplane
+of $\Omega$ at $x_0$ does not meet the ball $B_{d(x)}(x)\subset\Omega$, so it is
+orthogonal to $x-x_0$. Hence, in suitable coordinates, $x_0=0$,
+$\Omega\subset\{0<y_1<D\}$ and $x=d(x)e_1$. Let
+\[
+v(y)=\int_0^{y_1}\big(F(D-\tau)\big)^{\frac1{p-1}}d\tau ,
+\]
+which satisfies $-\Delta_pv=F$ in $\{0<y_1<D\}$ and $v\ge0$. Since
+$0\le(u-v)_+\le u_+$, the function $(u-v)_+$ belongs to $W^{1,p}_0(\Omega)$, and
+testing both equations with it we obtain
+\[
+\int_\Omega\big(|\nabla u|^{p-2}\nabla u-|\nabla v|^{p-2}\nabla v\big)\cdot\nabla(u-v)_+
+=\int_\Omega\big(\lambda|u|^{p-2}u+f-F\big)(u-v)_+\le0 .
+\]
+By the strict monotonicity of $\xi\mapsto|\xi|^{p-2}\xi$ we get $u\le v$ in
+$\Omega$, and the same argument applies to $-u$. Therefore
+$|u(x)|\le v(x)\le(FD)^{1/(p-1)}d(x)\le\max\{1,FD\}^2d(x)$, because
+$p\ge\frac32$. The result follows from Lemma~\ref{pfB:lem-gradL}, since
+$|\Omega|$ is bounded in terms of $n$ and $D$. As $\Omega$ is convex, the bound
+for the gradient implies that $u$ is Lipschitz in $\overline\Omega$.
+\end{proof}
+
+The proof of (ii) follows the same lines, but the barrier is more involved. We
+give it in Appendix~\ref{app:L}.
 
 %=====================================================================
 \section{Non-LS eigenvalues}\label{sec:noLS}
@@ -965,8 +1006,9 @@ class gives a well defined branch of eigenvalues of $\Omega$ through
 $\lambda^*$, and its slope is given by Corollary~\ref{cor:deriv}(i).
 
 \begin{theorem}[Domains with an axial symmetry]\label{thm:sym}
-Let $\Omega$ be a bounded domain of class $C^{1,\alpha}$, or more generally a
-domain with property \ref{L}, which is invariant under a reflection $\sigma$.
+Let $\Omega$ be a bounded domain which is convex or of class $C^{1,\alpha}$, or
+more generally a domain with property \ref{L}, and which is invariant under a
+reflection $\sigma$.
 Let $\lambda^*=\lambda_k(2)=\lambda_{k+1}(2)$ be a double eigenvalue of the
 Dirichlet Laplacian in $\Omega$ with eigenspace
 $V=\operatorname{span}\{e,o\}$, where $e$ is even and $o$ is odd with respect
@@ -1012,25 +1054,6 @@ $s_q\to\sqrt{8/3}$ as $q\to\infty$, such that $\Omega_{s_q,q}$ has a non-LS
 eigenvalue for every $p\ne2$ close enough to $2$ \textup{(}depending on
 $q$\textup{)}.
 \end{theorem}
-
-We need a gradient bound for the Laplacian in convex domains, which is well
-known; we include the proof because we use that it is uniform.
-
-\begin{lemma}\label{lem:convex}
-Let $\Omega$ be a bounded convex domain of diameter $D$ and let
-$u\in H^1_0(\Omega)$ be a solution of $-\Delta u=g$ with $|g|\le F$. Then
-$\|\nabla u\|_\infty\le C(n)FD$.
-\end{lemma}
-
-\begin{proof}
-Let $x\in\Omega$, $d$ its distance to $\partial\Omega$, and $x_0$ a boundary
-point at distance $d$. Since $\Omega$ is convex, in suitable coordinates
-$x_0=0$ and $\Omega\subset\{0<y_1<D\}$, with $x=de_1$. By the comparison
-principle with $\frac F2y_1(D-y_1)$ we have $|u(x)|\le\frac{FD}2d$. This holds
-for every point of $\Omega$, so $|u|\le FDd$ in $B_d(x)$, and the interior
-gradient estimate for the Laplacian gives
-$|\nabla u(x)|\le C(n)\big(d^{-1}\sup_{B_d(x)}|u|+Fd\big)\le C(n)FD$.
-\end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:convex}]
 Let $a=\sqrt{8/3}$ and let
@@ -1093,9 +1116,9 @@ the class of $\chi_e$. Hence $\bar e=\pm e$, and we choose the sign of $e_q$ so
 that $\bar e=e$. Moreover
 $\int|\nabla e_q|^2=\lambda_q^*\to\lambda^*=\int|\nabla e|^2$, so
 $\nabla e_q\to\nabla e$ in $L^2$ and, for a further subsequence, almost
-everywhere. The same holds for $o_q$. By Lemma~\ref{pfB:lem-sup} with $p=2$ and
-$f=0$, and by Lemma~\ref{lem:convex}, the functions $e_q$, $o_q$ and their
-gradients are bounded independently of $q$. Let
+everywhere. The same holds for $o_q$. By Lemma~\ref{pfB:lem-sup} and
+Proposition~\ref{prop:L}(i) with $p=2$ and $f=0$, the functions $e_q$, $o_q$ and
+their gradients are bounded independently of $q$. Let
 $v^*=\alpha e+\beta o$ and $v^*_q=\alpha e_q+\beta o_q$. By dominated
 convergence in \eqref{eq:G},
 \[
@@ -2222,11 +2245,12 @@ have explicit values of $\delta$ in our results.
 \section{The gradient bound in domains of class \texorpdfstring{$C^{1,\alpha}$}{C1,alpha}}\label{app:L}
 %=====================================================================
 
-In this appendix we prove Proposition~\ref{prop:L} for a bounded domain
+In this appendix we prove Proposition~\ref{prop:L}(ii), for a bounded domain
 $\Omega$ of class $C^{1,\alpha}$, $0<\alpha\le1$. The boundary estimates of
 Lieberman~\cite{Lie88} give more than we need, but we do not have an explicit
 statement of the dependence of their constants on $p$. Since we only need a
-Lipschitz bound, we obtain it from Lemma~\ref{lem:int} and a barrier.
+Lipschitz bound, by Lemma~\ref{pfB:lem-gradL} it is enough to bound $u$ by the
+distance to the boundary, and we do this with a barrier.
 
 We first fix the geometry. There are $r\in(0,1]$ and $L\ge1$ such that, for
 every $x_0\in\partial\Omega$, in coordinates $x=(x',x_n)$ with origin at
@@ -2244,15 +2268,11 @@ that is, $(y-x_0)\cdot e_n>-C|y-x_0|^{1+\alpha}$. In the coordinates above
 this reads $x_n>-C|x|^{1+\alpha}$. If $x_n<0$ and $Cr^\alpha\le\frac14$, this
 gives $|x_n|\le\frac14|x|$, hence $|x|\le\frac43|x'|$ and
 $x_n>-2C|x'|^{1+\alpha}$. Decreasing $r$ and increasing $L$ does not affect
-\eqref{pfB:eq-ext}. We write $d(x)=\operatorname{dist}(x,\partial\Omega)$.
+\eqref{pfB:eq-ext}.
 
 Let $\Lambda'\ge1$ and let $p$, $\lambda$, $f$ and $u$ be as in \ref{L}. The
-function $f$ is bounded by $\Lambda'$, and this is all we use of it. Let $M_0$ be
-the constant of Lemma~\ref{pfB:lem-sup}, and
-\[
-F=\Lambda'M_0^2+\Lambda',\qquad\text{so that}\qquad\big|\lambda|u|^{p-2}u+f\big|\le F .
-\]
-The function $u$ is continuous in $\Omega$ by Lemma~\ref{lem:int}.
+function $u$ is continuous in $\Omega$ by Lemma~\ref{lem:int}, and we use the
+constants $M_0$ and $F$ of Lemma~\ref{pfB:lem-sup} and \eqref{eq:F}.
 
 \begin{lemma}[Bound by the distance to the boundary]\label{pfB:lem-dist}
 There is $C_b$, depending only on $n$, $\alpha$, $L$, $r$, $\Lambda'$ and
@@ -2349,23 +2369,9 @@ $|u(x)|\le K_bs(x)\le2K_bd(x)$. If $d(x)\ge\sigma_0/2$, then
 $|u(x)|\le M_0\le K_bd(x)$. So the lemma holds with $C_b=2K_b$.
 \end{proof}
 
-\begin{lemma}[Gradient bound]\label{pfB:lem-gradL}
-$\|\nabla u\|_\infty\le M$, with $M$ depending only on $\Omega$ and
-$\Lambda'$.
-\end{lemma}
-
-\begin{proof}
-Let $x\in\Omega$, $\varrho=\frac12\min\{d(x),1\}$ and
-$w(y)=u(x+\varrho y)/\varrho$ for $y\in B_1$. If $d(x)\le1$, every point
-$z\in B_\varrho(x)$ has $d(z)\le3\varrho$, so $|w|\le3C_b$ by
-Lemma~\ref{pfB:lem-dist}; if $d(x)>1$, then $|w|\le2M_0$. Moreover
-$|\Delta_pw|\le\varrho F\le F$ in $B_1$. By Lemma~\ref{lem:int}, $|\nabla u(x)|=|\nabla w(0)|\le C_{M'}$
-with $M'=\max\{3C_b,2M_0,F\}$.
-\end{proof}
-
-Together with the regularity of $\partial\Omega$, which gives that $u$ is Lipschitz up
-to the boundary, Lemma~\ref{pfB:lem-gradL} is property \ref{L}, and this proves
-Proposition~\ref{prop:L}. \qed
+By Lemmas~\ref{pfB:lem-dist} and~\ref{pfB:lem-gradL}, $\nabla u$ is bounded
+independently of $p$ and, as $\partial\Omega$ is regular, $u$ is Lipschitz in
+$\overline\Omega$. This proves Proposition~\ref{prop:L}(ii). \qed
 
 %=====================================================================
 \section{Enclosures of \texorpdfstring{$G$}{G}}\label{app:val}
