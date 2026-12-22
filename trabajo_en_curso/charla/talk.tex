@@ -1,0 +1,546 @@
+% 40-minute talk.  Slides: pdflatex talk.tex
+% With speaker notes: pdflatex -jobname=talk_notes "\def\connotas{1}\input{talk.tex}"
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=.95]{helvet}
+\usefonttheme{professionalfonts}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\ifdefined\connotas \setbeameroption{show notes}\setbeamertemplate{note page}{\vskip6mm\hskip6mm\begin{minipage}{.88\textwidth}\small\textbf{Notes: \insertframetitle}\par\medskip\insertnote\end{minipage}}\fi
+
+\definecolor{ink}{RGB}{28,36,48} \definecolor{az}{RGB}{24,86,140} \definecolor{ro}{RGB}{190,50,40} \definecolor{gr}{RGB}{110,118,128}
+\setbeamercolor{normal text}{fg=ink} \setbeamercolor{frametitle}{fg=az} \setbeamercolor{structure}{fg=az} \setbeamercolor{alerted text}{fg=ro}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries} \setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{\vskip4mm\insertframetitle\par}
+\setbeamertemplate{footline}{\hbox to\paperwidth{\hfill\color{gr}\scriptsize\insertframenumber\hskip7mm}\vskip3mm}
+\setbeamertemplate{itemize item}{\color{az}\raisebox{.25ex}{\tiny$\blacksquare$}}
+\setlength{\leftmargini}{1.3em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\res}[2]{\begin{center}\setlength{\fboxsep}{8pt}\fcolorbox{az}{az!6}{\begin{minipage}{.9\textwidth}\textbf{\color{az}#1}\par\smallskip #2\end{minipage}}\end{center}}
+\newcommand{\parte}[2]{{\setbeamercolor{background canvas}{bg=az}\begin{frame}[plain]\vfill\hskip8mm{\color{white}\begin{minipage}{.85\textwidth}{\large #1}\par\medskip{\huge\bfseries #2}\end{minipage}}\vfill\end{frame}}}
+\newcommand{\pie}[1]{{\footnotesize\color{gr}#1}}
+
+% pictures
+\newcommand{\modo}[4]{\begin{scope}[shift={(#1,#2)}]
+\foreach \i in {1,...,#3} \foreach \j in {1,...,#4} {\pgfmathtruncatemacro{\q}{mod(\i+\j,2)}
+\ifnum\q=0 \fill[az!35] ({(\i-1)*2.2/#3},{(\j-1)*1.35/#4}) rectangle ({\i*2.2/#3},{\j*1.35/#4});
+\else \fill[ro!30] ({(\i-1)*2.2/#3},{(\j-1)*1.35/#4}) rectangle ({\i*2.2/#3},{\j*1.35/#4});\fi}
+\draw[thick] (0,0) rectangle (2.2,1.35);\end{scope}}
+\newcommand{\zd}{\begin{scope}\clip (0,0) circle (1.05);
+\fill[black!4] (0,0) rectangle (1.1,1.1) (0,0) rectangle (-1.1,-1.1); \fill[black!15] (0,0) rectangle (-1.1,1.1) (0,0) rectangle (1.1,-1.1);
+\foreach \c in {.05,.18,.36} \foreach \u/\w in {1/1,1/-1,-1/1,-1/-1} \draw[black!55,domain=.045:1.1,samples=60,variable=\t] plot ({\u*\t},{\w*\c/\t});
+\draw[thick] (-1.1,0)--(1.1,0) (0,-1.1)--(0,1.1);\end{scope}\draw[ro,very thick] (0,0) circle (1.05);}
+\newcommand{\superel}{plot[domain=0:360,samples=160,variable=\t] ({1.65*sign(cos(\t))*sqrt(abs(cos(\t)))},{1.0*sign(sin(\t))*sqrt(abs(sin(\t)))})}
+
+\title{On the spectrum of the Dirichlet $p$-Laplacian}
+\author{Julián Fernández Bonder}
+\date{}
+
+\begin{document}
+
+\begin{frame}[plain]
+\vfill
+{\color{az}\huge\bfseries On the spectrum of the\\[2pt] Dirichlet $p$-Laplacian\par}
+\bigskip\bigskip
+{\large Julián Fernández Bonder}\par
+\pie{Universidad de Buenos Aires -- Instituto de Cálculo, UBA-CONICET}\par
+\bigskip
+Joint work with \textbf{Ariel Salort}\par
+\pie{Universidad San Pablo-CEU, Madrid}
+\vfill
+\end{frame}
+\note{(1 min) Introduce the work and Ariel. Announce that the talk is about an old question which is easy to state, and that there will be no estimates, only ideas.}
+
+%---------------------------------------------------------------- I
+\begin{frame}{The starting point: the sound of a drum}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.53\textwidth}
+\[ -\Delta u=\lambda u\ \text{ in }\Omega,\qquad u=0\ \text{ on }\partial\Omega \]
+The spectral theorem tells us \textbf{everything}:
+\begin{itemize}
+\item the eigenvalues are a sequence $\lambda_1<\lambda_2\le\lambda_3\le\dots\to\infty$;
+\item \textbf{all} of them are given by a minimax over subspaces (Courant--Fischer);
+\item the eigenfunctions form a basis.
+\end{itemize}
+\end{column}
+\begin{column}{.43\textwidth}
+\centering
+\begin{tikzpicture}[scale=.98]
+
+\modo{0}{1.75}{1}{1}\modo{2.6}{1.75}{2}{1}\modo{0}{0}{1}{2}\modo{2.6}{0}{3}{1}
+\end{tikzpicture}\par\smallskip
+\pie{Vibration modes of a rectangle.\\ Blue and red: opposite signs.}
+\end{column}
+\end{columns}
+\end{frame}
+\note{(2 min) Frequencies = square roots of the eigenvalues. Stress the word ALL: this is what we lose later. The modes of the rectangle will come back: (3,1) and (1,2) are the main characters of the first result.}
+
+\begin{frame}{Why we want to know the \emph{whole} spectrum}
+When can we solve
+\[ -\Delta u=\lambda u+f\ ? \]
+\begin{itemize}
+\item If $\lambda$ is \textbf{not} an eigenvalue: always, for every $f$.
+\item If $\lambda$ \textbf{is} an eigenvalue: resonance. Only for some $f$.
+\end{itemize}
+\bigskip
+It also governs bifurcation and the number of solutions of nonlinear problems.
+\bigskip
+\res{}{\vskip-5mm\centering The spectrum is the map of the places where things change.\\ To use it, we must know \textbf{where all} the eigenvalues are.}
+\end{frame}
+\note{(1.5 min) Analytic motivation. Fredholm alternative. If the spectrum is not known to be discrete, we do not even know how to choose $\lambda$ away from resonance.}
+
+\begin{frame}{The $p$-Laplacian}
+\[ -\Delta_pu:=-\operatorname{div}\big(|\nabla u|^{p-2}\nabla u\big)=\lambda|u|^{p-2}u,\qquad u=0\ \text{ on }\partial\Omega \]
+\begin{itemize}
+\item The model of nonlinear diffusion: non-Newtonian fluids, porous media, image processing. For $p=2$ it is the Laplacian.
+\item \textbf{It is homogeneous:} if $u$ is a solution, so is $cu$. It makes sense to speak of eigenvalues.
+\item \textbf{It is not linear:} the sum of solutions is not a solution. There is no spectral theorem.
+\item Where $\nabla u=0$ the equation degenerates. \alert{This will be \emph{the} difficulty.}
+\end{itemize}
+\bigskip
+The eigenvalues are the \textbf{critical values} of the Rayleigh quotient
+\[ R_p(u)=\frac{\int_\Omega|\nabla u|^p}{\int_\Omega|u|^p}. \]
+\end{frame}
+\note{(2 min) Stress: homogeneous but not linear. The last line is what allows us to use variational methods: to look for eigenvalues is to look for critical points.}
+
+\begin{frame}{How to produce eigenvalues: Ljusternik--Schnirelmann}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.57\textwidth}
+Without eigenspaces, what survives is the symmetry $R_p(u)=R_p(-u)$.\par\medskip
+Subspaces of dimension $k$ are replaced by symmetric sets which are \textbf{``as large as a sphere of dimension $k-1$''}:
+\[ \lambda_k(p)=\inf_{\text{genus}(A)\ge k}\ \max_{u\in A}\,R_p(u) \]
+\begin{itemize}
+\item They are eigenvalues, and $\lambda_k(p)\to\infty$.
+\item For $p=2$ they are all the usual ones.
+\end{itemize}
+We call them \textbf{LS eigenvalues}.
+\end{column}
+\begin{column}{.39\textwidth}
+\centering
+\begin{tikzpicture}[scale=.95]
+\draw[->,gr] (-2.3,0)--(2.4,0) node[below,ink]{\footnotesize$u$};
+\draw[thick,az] plot[domain=-2.15:2.15,samples=90,smooth] (\x,{2.6-2.05*exp(-3*(\x-1.15)^2)-2.05*exp(-3*(\x+1.15)^2)-.45*exp(-6*\x*\x)*0});
+\fill[ro] (1.15,.55) circle (2pt) (-1.15,.55) circle (2pt); \fill[ro] (0,2.53) circle (2pt);
+\node[ro,below] at (1.15,.5) {\footnotesize$u_1$}; \node[ro,below] at (-1.15,.5) {\footnotesize$-u_1$};
+\node[ro,above] at (0,2.55) {\footnotesize$\lambda_2$: the lowest pass};
+\end{tikzpicture}\par\smallskip
+\pie{To go from $u_1$ to $-u_1$ we must cross a mountain pass. The lowest one gives $\lambda_2$.}
+\end{column}
+\end{columns}
+\end{frame}
+\note{(2 min) Do not define the genus in detail: it measures how many dimensions a symmetric set has, in the spirit of Borsuk--Ulam. The picture explains k=2. Credits: a theory of the 1930s; for the p-Laplacian, García Azorero--Peral and Anane, 1987--88.}
+
+\begin{frame}{The central question}
+\vfill
+\begin{center}
+\setlength{\fboxsep}{14pt}\fcolorbox{ro}{ro!5}{\Large Is \textbf{every} eigenvalue of the $p$-Laplacian an LS eigenvalue?}
+\end{center}
+\vfill
+\begin{itemize}
+\item It is in the thesis of Anane (1988) and in Friedlander (1989), and since then in almost every work on higher eigenvalues.
+\item Behind it there is a more basic one: \textbf{is the spectrum discrete?}
+\end{itemize}
+\vfill
+\end{frame}
+\note{(1 min) Give it time. This question organizes the talk: the answer will be ``no in general'' and ``yes at the bottom''.}
+
+\begin{frame}{What was known}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{.47\textwidth}
+\textbf{\color{az}Known}
+\begin{itemize}
+\item $\lambda_1$ is simple and isolated.
+\item There is nothing between $\lambda_1$ and $\lambda_2$.
+\item In dimension 1: everything is explicit, and \textbf{everything is LS}.
+\end{itemize}
+\end{column}
+\begin{column}{.47\textwidth}
+\textbf{\color{ro}Unknown, for $n\ge2$ and $p\ne2$}
+\begin{itemize}
+\item whether the spectrum is discrete;
+\item whether it is countable;
+\item whether $\lambda_2$ is isolated.
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{7mm}
+\begin{center}
+\begin{tikzpicture}[x=1.25cm]
+\draw[->,thick] (0,0)--(8.6,0); \fill[az] (1.2,0) circle (3pt) node[above=3pt]{$\lambda_1$};
+\draw[ro,line width=4pt] (3.1,0)--(8.3,0); \fill[az] (3.1,0) circle (3pt) node[above=3pt]{$\lambda_2$};
+\node[ro,above=3pt] at (5.9,0) {all of this?};
+\end{tikzpicture}
+\end{center}
+\pie{``Nobody has so far excluded the possibility that $\sigma(-\Delta_p)=\{\lambda_1\}\cup[\lambda_2,+\infty)$''\\ Cingolani, Degiovanni and Vannella, 2018}
+\end{frame}
+\note{(2 min) The quotation is very strong and worth reading aloud: thirty years later nobody could exclude that EVERY number above lambda\_2 is an eigenvalue.}
+
+\begin{frame}{2026: the first answer is negative}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.56\textwidth}
+\textbf{Bobkov (2026).} For $p>2$ close to 2, in rectangles \emph{close to the square}, there is an eigenvalue which is not LS.
+\bigskip
+\begin{itemize}
+\item The square has a double eigenvalue: $\lambda_2=\lambda_3$.
+\item Only in the plane, and only for $p>2$.
+\item The rectangle depends on $p$.
+\item There are two candidates: we do not know which one it is.
+\end{itemize}
+\end{column}
+\begin{column}{.4\textwidth}
+\centering
+\begin{tikzpicture}
+\fill[az!30] (0,0) rectangle (1,1.9);\fill[ro!28] (1,0) rectangle (2,1.9);\draw[thick] (0,0) rectangle (2,1.9);
+\begin{scope}[shift={(2.6,0)}]\fill[az!30] (0,0) rectangle (2,.95);\fill[ro!28] (0,.95) rectangle (2,1.9);\draw[thick] (0,0) rectangle (2,1.9);\end{scope}
+\end{tikzpicture}\par\smallskip
+\pie{At least one of the two is not LS.}
+\end{column}
+\end{columns}
+\bigskip
+\textbf{Still open:} where do non-LS eigenvalues come from? And what about discreteness?
+\end{frame}
+\note{(1.5 min) Be generous with Bobkov: he opened the door. Similar problems (periodic, with weights) had examples since 2008, Binding--Rynne. About 13 minutes so far.}
+
+%---------------------------------------------------------------- II
+\begin{frame}{Our results, in one picture}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.55\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.02]
+\draw[->] (-2.7,0)--(3,0) node[below]{$p$}; \draw[dashed,gr] (0,0)--(0,4.6); \node[below] at (0,0) {$2$};
+\draw[very thick,az] plot[smooth] coordinates {(-2.4,.35)(-1.2,.55)(0,.8)(1.2,1.1)(2.4,1.5)};
+\draw[very thick,az] plot[smooth] coordinates {(-2.4,1.25)(-1.2,1.55)(0,1.9)(1.2,2.3)(2.4,2.75)};
+\fill[az!12] (0,3.3)--(2.4,3.55)--(2.4,4.5)--cycle; \fill[az!12] (0,3.3)--(-2.4,3.05)--(-2.4,2.1)--cycle;
+\draw[very thick,az] (-2.4,2.1)--(2.4,4.5) (-2.4,3.05)--(2.4,3.55); \draw[very thick,ro] (-2.4,2.65)--(2.4,3.95);
+\foreach \y in {.8,1.9} \fill[az] (0,\y) circle (2.2pt); \fill (0,3.3) circle (2.8pt);
+\node[right,az] at (2.4,1.5) {\scriptsize simple}; \node[right,az] at (2.4,2.75) {\scriptsize simple};
+\node[left] at (-.05,3.62) {\scriptsize double}; \node[right,ro] at (2.4,3.98) {\scriptsize\textbf{non-LS}};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.42\textwidth}
+\textbf{\color{ro}1.} \textbf{Non-LS} eigenvalues can emanate from a \textbf{multiple} eigenvalue of the Laplacian.
+\par\bigskip
+\textbf{\color{az}2.} Nothing strange comes out of the \textbf{simple} ones: the low spectrum is \textbf{discrete}, and it is \textbf{all LS}.
+\par\bigskip\bigskip
+Always for $p$ close to 2, on both sides.
+\end{column}
+\end{columns}
+\end{frame}
+\note{(1.5 min) This is THE slide to remember. The horizontal axis is p, the vertical one is the eigenvalue. Through each simple eigenvalue there is only one branch; through a double one there may be a third.}
+
+\begin{frame}{The strategy: look from $p=2$}
+For $p=2$ everything is known. How fast does each eigenvalue move when $p$ moves away from 2?
+\[ G(u)=\frac{d}{dp}\,R_p(u)\Big|_{p=2} \]
+\begin{itemize}
+\item \textbf{Simple} eigenvalue, eigenfunction $e$: the LS branch leaves with slope $G(e)$.
+\item \textbf{Multiple} eigenvalue: there are many eigenfunctions to choose from, and $G$ changes from one to another. \alert{There is room for the branches to open up.}
+\end{itemize}
+\bigskip
+All we need to know is a function $G$ on the eigenspace of the \textbf{Laplacian}. In a box, these are integrals of sines and cosines.
+\end{frame}
+\note{(1.5 min) First-order perturbation theory. G is explicit: it involves integrals of |grad u|\^{}2 log|grad u|. No need to write it down.}
+
+\parte{First result}{Eigenvalues which are not LS}
+
+\begin{frame}{A double eigenvalue opens like a fan}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.5\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.15]
+\draw[->] (-2.3,-1.65)--(2.6,-1.65) node[below]{$p$}; \draw[dashed,gr] (0,-1.65)--(0,1.5); \node[below] at (0,-1.65) {$2$};
+\fill[az!13] (0,0)--(2,-.5)--(2,1.35)--cycle; \fill[az!13] (0,0)--(-2,.5)--(-2,-1.35)--cycle;
+\draw[very thick,az] (-2,-1.35)--(2,1.35) (-2,.5)--(2,-.5);
+\fill (0,0) circle (2.4pt); \node[above left] at (0,.05) {$\lambda^*$};
+\node[right,az] at (2,1.35) {$\lambda_{k+1}(p)$}; \node[right,az] at (2,-.5) {$\lambda_k(p)$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.47\textwidth}
+\textbf{Theorem.} The two LS eigenvalues that leave $\lambda^*$ have the \textbf{extreme} slopes:
+\[ \min G\quad\text{and}\quad\max G \]
+on the eigenspace of $\lambda^*$.
+\par\bigskip
+\textbf{Why.} LS is a minimax.
+\begin{itemize}
+\item \emph{From above:} test with the eigenfunctions of the Laplacian.
+\item \emph{From below:} minimize under constraints, which a large set always meets at some point.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+\note{(2.5 min) Explain the duality: upper bound = choose one set; lower bound = every set of genus k meets a subspace of codimension k-1 (Borsuk--Ulam). The technical part is the limit p to 2: we need a gradient bound uniform in p, which holds in convex domains and in C\^{}\{1,alpha\} domains.}
+
+\begin{frame}{Three branches do not fit in two places}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.5\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.15]
+\draw[->] (-2.3,-1.65)--(2.6,-1.65) node[below]{$p$}; \draw[dashed,gr] (0,-1.65)--(0,1.5); \node[below] at (0,-1.65) {$2$};
+\fill[az!13] (0,0)--(2,-.5)--(2,1.35)--cycle; \fill[az!13] (0,0)--(-2,.5)--(-2,-1.35)--cycle;
+\draw[very thick,az] (-2,-1.35)--(2,1.35) (-2,.5)--(2,-.5); \draw[very thick,ro] (-2,-.4)--(2,.4);
+\fill (0,0) circle (2.4pt); \node[above left] at (0,.05) {$\lambda^*$};
+\node[right,az] at (2,1.35) {$\lambda_{k+1}(p)$}; \node[right,az] at (2,-.5) {$\lambda_k(p)$}; \node[right,ro] at (2,.4) {$\mu(p)$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.47\textwidth}
+Suppose that \textbf{another} branch of eigenvalues $\mu(p)$ goes through $\lambda^*$, with an \textbf{intermediate} slope. Then
+\[ \lambda_k(p)<\mu(p)<\lambda_{k+1}(p). \]
+Between two consecutive LS eigenvalues there is no other one:
+\par\smallskip
+\begin{center}\large\alert{\textbf{$\mu(p)$ is not LS.}}\end{center}
+\par\bigskip
+It remains to find the third branch.
+\end{column}
+\end{columns}
+\end{frame}
+\note{(1.5 min) This is the central argument of the first result, and it is only about order: lambda\_k and lambda\_\{k+1\} are consecutive. All the rest is to find the red branch.}
+
+\begin{frame}{The third branch in a rectangle: reflect}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.5\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.3]
+\begin{scope}[shift={(0,2.05)}]
+\fill[az!30] (0,0) rectangle (1,1.65);\fill[ro!28] (1,0) rectangle (2,1.65);\fill[az!30] (2,0) rectangle (3,1.65);
+\draw[thick] (0,0) rectangle (3,1.65); \draw[line width=2pt] (0,0) rectangle (1,1.65);
+\node[right] at (3.1,.82) {$(3,1)$};\end{scope}
+\fill[az!30] (0,0) rectangle (3,.825);\fill[ro!28] (0,.825) rectangle (3,1.65);\draw[thick] (0,0) rectangle (3,1.65); \node[right] at (3.1,.82) {$(1,2)$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.47\textwidth}
+\textbf{Reflection:} take the first eigenfunction in one third and repeat it with alternating signs. It is an eigenfunction \textbf{for every $p$}.
+\par\bigskip
+In the rectangle $\sqrt{8/3}\times1$ the modes $(3,1)$ and $(1,2)$ have \textbf{the same eigenvalue}, by accident: no symmetry relates them.
+\par\bigskip
+The branch of $(3,1)$ is the candidate. Is its slope intermediate?
+\end{column}
+\end{columns}
+\end{frame}
+\note{(2 min) Odd reflections preserve the equation: this is exact and holds for every p. The accident matters: in the square the multiplicity comes from a symmetry and (numerically) the branches lie on the edges of the fan; this is why Bobkov needs a second parameter.}
+
+\begin{frame}{We compute it: yes, it is}
+\begin{center}
+\begin{tikzpicture}[x=1.75cm]
+\draw[->,thick] (71.6,0)--(78.4,0) node[right]{$G$};
+\foreach \x/\c/\n in {72.45/az/72.45,73.56/ro/73.56,77.28/az/77.28} {\fill[\c] (\x,0) circle (3.2pt); \node[\c,above=5pt] at (\x,0) {\small\bfseries\n};}
+\node[below=5pt,anchor=north east] at (72.75,-.1) {\footnotesize a combination}; \node[anchor=north west,ro] at (73.2,-.1) {\footnotesize mode $(3,1)$}; \node[anchor=north] at (77.28,-.1) {\footnotesize mode $(1,2)$};
+\end{tikzpicture}
+\end{center}
+These are explicit integrals, enclosed with interval arithmetic: this is the only computer-assisted step.
+\res{Theorem}{There are two \textbf{fixed} rectangles, and boxes in \textbf{every dimension} $n\ge2$, with an \textbf{identified} non-LS eigenvalue for every $p\ne2$ close to 2.}
+Compared with Bobkov: the domain does not depend on $p$, both sides of 2 are covered, in every dimension, and we know which eigenvalue it is.
+\end{frame}
+\note{(1.5 min) The intervals have a width of a few thousandths and the differences are larger than 1: there is no ambiguity. The other rectangle is a\^{}2=7/5. To reach dimension n we multiply by a large cube.}
+
+\begin{frame}{Boxes are not needed: a symmetry is enough}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.55\textwidth}
+A domain with an axis of symmetry, and a double eigenvalue generated by an \textbf{even} and an \textbf{odd} function.
+\par\medskip
+\textbf{Idea:} if we only look at even (or odd) functions, the eigenvalue becomes \textbf{simple}. A branch is born there, with a known slope.
+\res{Theorem}{If this slope is intermediate, the branch is not LS. It holds in convex or $C^{1,\alpha}$ domains, and there are convex analytic examples in every dimension.}
+\end{column}
+\begin{column}{.4\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.02]
+
+\begin{scope}[shift={(0,2.75)}]\begin{scope}\clip \superel;\fill[az!30] (-2,-1.2) rectangle (2,1.2);\fill[ro!28] (-.58,-1.2) rectangle (.58,1.2);\end{scope}\draw[thick] \superel;\draw[dashed] (-1.95,0)--(1.95,0);\node[right] at (1.7,.45) {\small even};\end{scope}
+\begin{scope}\begin{scope}\clip \superel;\fill[az!30] (-2,-1.2) rectangle (2,0);\fill[ro!28] (-2,0) rectangle (2,1.2);\end{scope}\draw[thick] \superel;\draw[dashed] (-1.95,0)--(1.95,0);\node[right] at (1.7,.45) {\small odd};\end{scope}
+\end{tikzpicture}\par\smallskip
+\pie{$|2x/s|^q+|2y|^q<1$, with $q$ large and $s\approx\sqrt{8/3}$.\\ (Schematic picture.)}
+\end{column}
+\end{columns}
+\end{frame}
+\note{(1.5 min) The examples are deformations of the rectangle: with one parameter (s) we keep the even and the odd eigenvalue equal, and the strict inequality for G survives the deformation. End of the first result: about 25 minutes.}
+
+%---------------------------------------------------------------- III
+\parte{Second result}{At the bottom, the spectrum\\[3pt] is discrete and all LS}
+
+\begin{frame}{The main result}
+\res{Theorem}{Let $Q\subset\R^n$ be a box and let $\Lambda$, not an eigenvalue of the \textbf{Laplacian}, be such that its eigenvalues below $\Lambda$ are simple. If $p$ is close to 2 (depending on $\Lambda$),
+\[ \sigma_p(Q)\cap[0,\Lambda)=\{\lambda_1(p)<\lambda_2(p)<\dots<\lambda_N(p)\}, \]
+and all of them are simple.}
+\begin{center}
+\begin{tikzpicture}[x=1.2cm]
+\draw[->,thick] (0,0)--(9,0); \foreach \x/\n in {.9/1,2.2/2,3.1/3,4.6/4} \fill[az] (\x,0) circle (3pt) node[above=3pt]{$\lambda_{\n}$};
+\node[above=3pt,az] at (5.35,0) {$\cdots$}; \draw[thick,ro] (6.2,-.25)--(6.2,.35) node[above]{$\Lambda$}; \draw[gr,dashed,line width=2pt] (6.35,0)--(8.6,0); \node[gr,below=3pt] at (7.5,0) {\footnotesize we do not know};
+\end{tikzpicture}
+\end{center}
+To our knowledge, the first discreteness result for $n\ge2$ beyond the isolation of $\lambda_1$. In other domains it holds under a hypothesis that I will explain in a moment.
+\end{frame}
+\note{(1.5 min) Go back to the picture ``all of this?'': in the lower part, the answer is no. State the limits once: p close to 2, and the neighbourhood depends on Lambda.}
+
+\begin{frame}{First step, easy: everything stays close}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.5\textwidth}
+\centering
+\begin{tikzpicture}[x=1.25cm]
+\draw[->,thick] (0,0)--(5.6,0);
+\foreach \x/\n in {.8/1,2.7/2,4.7/3} {\fill[az!18] (\x,0) circle (.62); \fill[az] (\x,0) circle (3pt); \node[az] at (\x,-.95) {$\lambda_{\n}$};}
+\foreach \x in {2.42,2.54,2.86,2.98} \fill[ro] (\x,0) circle (2pt);
+\node[ro] at (2.7,.95) {\small satellites?};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.47\textwidth}
+If $p\approx2$, the $p$-Laplacian is a small perturbation of the Laplacian. Hence
+\begin{itemize}
+\item every eigenvalue is close to some $\lambda_k$;
+\item its eigenfunction is close to $e_k$.
+\end{itemize}
+\bigskip
+But around one $\lambda_k$ there could be \textbf{many}, very close to each other.
+\par\bigskip
+\alert{The problem is uniqueness.}
+\end{column}
+\end{columns}
+\end{frame}
+\note{(1.5 min) The gaps between the lambda\_k are already clean. What is missing is that each cluster contains only one: that would be the LS one.}
+
+\begin{frame}{Uniqueness, and where it gets stuck}
+Suppose there are \textbf{two} eigenfunctions near $\lambda_k$, $u$ and $w$. Subtract and normalize:
+\[ z=\frac{u-w}{\text{size}} \quad\longrightarrow\quad \text{solves a \textbf{linear} equation with weight}\ \approx|\nabla u|^{p-2} \]
+\begin{enumerate}
+\item As $p\to2$, the weight should tend to 1. In the limit, $-\Delta z=\lambda_kz$.
+\item Since $\lambda_k$ is simple, $z$ is a multiple of $e_k$.
+\item Since $u$ and $w$ are normalized, this multiple is 0.
+\item But $z$ had size 1. \textbf{Contradiction:} there was only one.
+\end{enumerate}
+\bigskip
+\alert{Where does it get stuck?} In step 1. Where $\nabla u\approx0$, the weight $|\nabla u|^{p-2}$ can be far from 1, even if $p\approx2$.
+\end{frame}
+\note{(2.5 min) This is the whole proof of the general theorem, except for step 1. Example for the blackboard: if |grad u| is e\^{}\{-1/|p-2|\}, the weight is e or 1/e, not 1.}
+
+\begin{frame}{The key observation: one good one is enough}
+In the comparison, the weights are controlled by \textbf{the larger} of the two gradients.
+\par\bigskip
+\begin{center}
+\setlength{\fboxsep}{9pt}\fcolorbox{az}{az!6}{\begin{minipage}{.86\textwidth}\centering
+If each cluster contains \textbf{one} eigenfunction whose gradient is not too small in too large a set, we compare it with all the others, and it turns out that \textbf{there are no others}.\end{minipage}}
+\end{center}
+\bigskip
+\begin{itemize}
+\item This is the hypothesis for general domains: a quantitative form of unique continuation. We do not know how to verify it in general.
+\item We need not study unknown eigenfunctions: \textbf{it is enough to find one that we understand.}
+\end{itemize}
+\bigskip
+\centerline{\large Is there one like that in a box?}
+\end{frame}
+\note{(1.5 min) This is the conceptual point of the second result. Precisely, if somebody asks: the integral of |grad u|\^{}\{-gamma\} must be bounded for some gamma>0, uniformly in p.}
+
+\begin{frame}{In a box: the chessboard}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.5\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.5]
+\begin{scope}\clip (0,0) rectangle (4.2,2.4);
+\foreach \i in {0,1,2} \foreach \j in {0,1} {\pgfmathtruncatemacro{\q}{mod(\i+\j,2)}
+\ifnum\q=0 \fill[black!4] (1.4*\i,1.2*\j) rectangle ++(1.4,1.2);\else \fill[black!15] (1.4*\i,1.2*\j) rectangle ++(1.4,1.2);\fi}
+\foreach \i in {0,1,2,3} \fill[az!40] (1.4*\i-.07,0) rectangle (1.4*\i+.07,2.4);
+\foreach \j in {0,1,2} \fill[az!40] (0,1.2*\j-.07) rectangle (4.2,1.2*\j+.07);
+\foreach \i in {0,1,2,3} \foreach \j in {0,1,2} \fill[ro!60] (1.4*\i,1.2*\j) circle (.2);\end{scope}
+\draw[thick] (1.4,0)--(1.4,2.4) (2.8,0)--(2.8,2.4) (0,1.2)--(4.2,1.2); \draw[thick] (0,0) rectangle (4.2,2.4);
+\foreach \i in {0,1,2} \foreach \j in {0,1} {\pgfmathtruncatemacro{\q}{mod(\i+\j,2)} \fill (1.4*\i+.7,1.2*\j+.6) circle (1.3pt); \node at (1.4*\i+.42,1.2*\j+.83) {\small\ifnum\q=0 $+$\else $-$\fi};}
+\end{tikzpicture}
+\end{column}
+\begin{column}{.47\textwidth}
+\textbf{Reflection} again: the first eigenfunction of one cell, repeated with alternating signs.
+\par\medskip
+Where does its gradient vanish?
+\begin{itemize}
+\item[\color{az}$\blacksquare$] \textbf{Walls:} it goes from $+$ to $-$ with a slope. It does not vanish.
+\item[$\bullet$] \textbf{Peaks:} the function is large, and \textbf{the equation} does not let it be flat.
+\item[\color{ro}$\bullet$] \textbf{Crossings:} everything vanishes. Here \textbf{the symmetry} saves us.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+\note{(2 min) Peaks: if the gradient were almost zero in a large region, the divergence in the equation would be almost zero too, but it equals lambda u\^{}\{p-1\} up to its sign, which is large there. This is the technique of Damascelli--Sciunzi.}
+
+\begin{frame}{At the crossings: zoom in}
+\centering
+\begin{tikzpicture}[scale=1.25]
+
+\foreach \k in {0,1,2} {\begin{scope}[shift={(3.3*\k,0)}]\zd \draw[ro,thick,dashed] (0,0) circle (.3);\end{scope}}
+\foreach \k in {0,1} \draw[->,ro,very thick] (3.3*\k+1.2,0)--node[above]{\footnotesize zoom}(3.3*\k+2.1,0); \node[ro] at (8.25,0) {\Large$\cdots$};
+\end{tikzpicture}
+\par\bigskip
+\begin{minipage}{.92\textwidth}
+\begin{itemize}
+\item From close up, the function looks like a harmonic polynomial.
+\item It must be odd with respect to both walls: up to degree 2, \textbf{the only candidate is $xy$}.
+\item So it looks the same at \textbf{every} scale, and its gradient behaves almost like that of $xy$: it vanishes, but not fast.
+\end{itemize}
+\pie{In dimension $n$ up to $n$ walls meet and we find $x_1x_2\cdots x_j$. We use induction on $j$.}
+\end{minipage}
+\end{frame}
+\note{(2 min) The symmetry forces the profile. Without it, the polynomial could be a different one at the next zoom, and this is why the argument does not extend to general domains. The error does not grow from one scale to the next, so we can iterate forever and add up.}
+
+\begin{frame}{Closing the circle}
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small,align=center,rounded corners=2pt,draw=az,fill=az!6,minimum height=13mm,text width=31mm},>={Stealth}]
+\node (a) at (0,0) {The reflected one:\\ controlled gradient}; \node (b) at (4.6,0) {Compare it with\\ any other one}; \node (c) at (9.2,0) {There is no other:\\ \textbf{one per cluster}};
+\node (d) at (9.2,-2.3) {This is the LS one:\\ $\lambda_k(p)$ is there}; \node[draw=ro,fill=ro!6,text width=62mm] (e) at (2.3,-2.3) {\textbf{Low spectrum: discrete and all LS}};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c); \draw[->,thick] (c)--(d); \draw[->,thick] (d)--(e);
+\end{tikzpicture}
+\end{center}
+\bigskip
+\textbf{As a bonus:} $\lambda_k(p)$ is the first eigenvalue of one cell, and its eigenfunctions vanish exactly where those of the Laplacian do.
+\end{frame}
+\note{(1 min) Summarize the logic. Stress that each cluster always contains at least one LS eigenvalue, by continuity in p: if there is only one, that is it.}
+
+\begin{frame}{What is missing}
+\begin{itemize}
+\item \textbf{A fixed $p$.} Is the whole spectrum discrete? Our neighbourhood of $p=2$ depends on $\Lambda$.\par\medskip
+\item \textbf{Other domains.} Find in each cluster an eigenfunction that we understand, without the help of reflections.\par\medskip
+\item \textbf{Far from $p=2$.} We believe that non-LS eigenvalues should exist for every $p\ne2$ if $n\ge2$. Lower bounds for $\lambda_k(p)$, $k\ge3$, are missing.\par\medskip
+\item \textbf{Multiplicity 3 or more.} We know the edges of the fan, but not the LS eigenvalues in between.
+\end{itemize}
+\end{frame}
+\note{(1 min) If there is time left: in isosceles triangles there is numerical evidence that the criterion also applies.}
+
+\begin{frame}{To take home}
+\vfill
+\begin{center}
+{\large Is every eigenvalue of the $p$-Laplacian LS?}\par\bigskip\bigskip
+\begin{minipage}[t]{.44\textwidth}\centering{\color{ro}\Large\bfseries In general, no}\par\medskip An extra branch can come out of a multiple eigenvalue.\end{minipage}\hfill
+\begin{minipage}[t]{.44\textwidth}\centering{\color{az}\Large\bfseries At the bottom, yes}\par\medskip If the eigenvalues are simple, there is one per cluster and the spectrum is discrete.\end{minipage}
+\par\bigskip\bigskip\pie{For $p$ close to 2; the second one, in boxes.}
+\par\vspace{9mm}{\Large\bfseries\color{az} Thank you!}
+\end{center}
+\vfill
+\end{frame}
+\note{(1 min) Close with the two sentences. Total: about 39 minutes, without questions.}
+
+%---------------------------------------------------------------- backup
+\appendix
+\parte{Backup}{In case of questions}
+
+\begin{frame}{The hypothesis for general domains}
+For each $\lambda_k<\Lambda$ and $p$ close to 2, the cluster of $\lambda_k$ contains an eigenfunction $u$ with
+\[ \int_\Omega|\nabla u|^{-\gamma}\,dx\le C, \]
+with $\gamma>0$ and $C$ independent of $p$.
+\begin{itemize}
+\item In boxes we prove it with $\gamma=1/4$.
+\item In particular, it implies that $\nabla u\ne0$ almost everywhere.
+\item For the equation $-\Delta_pu=0$ in dimension $n\ge3$, unique continuation is an open problem.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The gradient bound, uniform in $p$}
+To pass to the limit $p\to2$ we need $\|\nabla u\|_\infty\le M$, with $M$ independent of $p$.
+\begin{itemize}
+\item It holds in \textbf{convex} domains, polygons included, and in $C^{1,\alpha}$ domains.
+\item \textbf{Convex:} the supporting hyperplane gives a barrier in one variable, so $|u|\le C\,\mathrm{dist}(x,\partial\Omega)$. Then we use the interior estimate of Lieberman.
+\item It fails with re-entrant corners, already for $p=2$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Why there is no contradiction with Bobkov}
+\begin{itemize}
+\item \textbf{Bobkov:} fix $p>2$ and let the rectangle approach the square.
+\item \textbf{Our result:} fix the rectangle and let $p\to2$.
+\end{itemize}
+\bigskip
+In a rectangle close to the square, $\lambda_2$ and $\lambda_3$ are simple but very close to each other. Our theorem holds in a neighbourhood of $p=2$ which shrinks as the rectangle approaches the square, and Bobkov's theorem shows that it \textbf{has} to shrink.
+\end{frame}
+\end{document}
