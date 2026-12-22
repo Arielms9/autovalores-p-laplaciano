@@ -370,9 +370,8 @@ In order to pass to the limit $p\to2$ we need a Lipschitz bound which does
 not depend on $p$. We state it as a property of the domain.
 \begin{enumerate}[label=\textup{(L)},ref=\textup{(L)},leftmargin=*]
 \item\label{L} For every $\Lambda'>0$ there is $M=M(\Omega,\Lambda')$ with the
-following property. Let $p\in[\frac32,3]$, $0\le\lambda\le\Lambda'$, let $f$
-be a finite linear combination of Dirichlet eigenfunctions of the Laplacian
-in $\Omega$ with $\|f\|_\infty\le\Lambda'$, and let $u\in W^{1,p}_0(\Omega)$
+following property. Let $p\in[\frac32,3]$, $0\le\lambda\le\Lambda'$, let
+$f\in L^\infty(\Omega)$ with $\|f\|_\infty\le\Lambda'$, and let $u\in W^{1,p}_0(\Omega)$
 be a weak solution of
 \begin{equation}\label{eq:f}
 -\Delta_pu=\lambda|u|^{p-2}u+f\quad\text{in }\Omega,\qquad\|u\|_p=1.
@@ -390,7 +389,8 @@ constraints, whose Lagrange multipliers appear in the equation.
 The following domains have property \ref{L}.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item Bounded convex domains, and in particular boxes and convex polygons. In
-this case $M$ depends only on $n$, $\Lambda'$ and the diameter of $\Omega$.
+this case $M$ depends only on $n$, $\Lambda'$ and an upper bound for the
+diameter of $\Omega$.
 \item Bounded domains of class $C^{1,\alpha}$, $0<\alpha\le1$.
 \end{enumerate}
 \end{proposition}
@@ -411,8 +411,8 @@ $A(\xi)=|\xi|^{p-2}\xi$, $|g|\le M$ and $p\in[\frac32,3]$ these conditions hold
 with constants independent of $p$. The second fact is a bound for $u$.
 
 \begin{lemma}[Uniform bound]\label{pfB:lem-sup}
-Let $\Omega$ be a bounded open set and let $u$ be as in \eqref{eq:f}, with $f$
-any function such that $\|f\|_\infty\le\Lambda'$, $\Lambda'\ge1$. Then
+Let $\Omega$ be a bounded open set and let $u$ be as in \eqref{eq:f}, with
+$\|f\|_\infty\le\Lambda'$ and $\Lambda'\ge1$. Then
 $\|u\|_\infty\le M_0$, with $M_0\ge1$ depending only on $n$, $|\Omega|$ and
 $\Lambda'$.
 \end{lemma}
@@ -444,8 +444,10 @@ $\|u\|_\infty\le\prod_{i\ge0}(S'\kappa^i)^{\kappa^{-i}}<\infty$.
 \end{proof}
 
 In both cases we combine these two lemmas with a barrier which bounds $u$ by the
-distance to the boundary, $d(x)=\operatorname{dist}(x,\partial\Omega)$. Let
-$\Lambda'\ge1$ and let $u$ be as in \eqref{eq:f}. We write
+distance to the boundary, $d(x)=\operatorname{dist}(x,\partial\Omega)$. We may
+assume $\Lambda'\ge1$, since \ref{L} for $\Lambda'$ follows from \ref{L} for a larger
+number. Let $u$ be as in \eqref{eq:f}; by Lemmas~\ref{pfB:lem-sup}
+and~\ref{lem:int} it is bounded and continuous in $\Omega$. We write
 \begin{equation}\label{eq:F}
 F=\Lambda'M_0^2+\Lambda',\qquad\text{so that}\qquad\big|\lambda|u|^{p-2}u+f\big|\le F .
 \end{equation}
@@ -466,7 +468,8 @@ $M'=\max\{3C_b,2M_0,F\}$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:L}(i)]
-Let $\Omega$ be convex with diameter $D$, let $x\in\Omega$ and let $x_0$ be a
+Let $\Omega$ be convex, let $D$ be an upper bound for its diameter, let
+$x\in\Omega$ and let $x_0$ be a
 point of $\partial\Omega$ at distance $d(x)$ from $x$. The supporting hyperplane
 of $\Omega$ at $x_0$ does not meet the ball $B_{d(x)}(x)\subset\Omega$, so it is
 orthogonal to $x-x_0$. Hence, in suitable coordinates, $x_0=0$,
@@ -474,8 +477,8 @@ $\Omega\subset\{0<y_1<D\}$ and $x=d(x)e_1$. Let
 \[
 v(y)=\int_0^{y_1}\big(F(D-\tau)\big)^{\frac1{p-1}}d\tau ,
 \]
-which satisfies $-\Delta_pv=F$ in $\{0<y_1<D\}$ and $v\ge0$. Since
-$0\le(u-v)_+\le u_+$, the function $(u-v)_+$ belongs to $W^{1,p}_0(\Omega)$, and
+which satisfies $-\Delta_pv=F$ in $\{0<y_1<D\}$ and $v\ge0$. Since $v$
+is Lipschitz and $0\le(u-v)_+\le u_+$, the function $(u-v)_+$ belongs to $W^{1,p}_0(\Omega)$, and
 testing both equations with it we obtain
 \[
 \int_\Omega\big(|\nabla u|^{p-2}\nabla u-|\nabla v|^{p-2}\nabla v\big)\cdot\nabla(u-v)_+
@@ -715,8 +718,8 @@ eigenfunction: the Lagrange multipliers $\alpha_j$ appear on the right-hand
 side.
 
 \emph{A Lipschitz bound uniform in $p$.} The right-hand side
-of~\eqref{pfA:EL} has the form required in \ref{L}, because the $w_j$ are
-eigenfunctions of the Laplacian and $\|\sum_j\alpha_jw_j\|_\infty$ is bounded independently of $p$. Hence there
+of~\eqref{pfA:EL} has the form required in \ref{L}, because
+$\|\sum_j\alpha_jw_j\|_\infty$ is bounded independently of $p$. Hence there
 is $M$ with $\|\nabla u_p\|_\infty\le M$ for all $p\in[\frac32,3]$. As $u_p$
 vanishes on $\partial\Omega$, the functions $u_p$ are also equibounded, and they
 belong to $H^1_0(\Omega)\cap Y_2$. Since $|s^p-s^2|\le C|p-2|$ for $s$ in a
@@ -1118,7 +1121,8 @@ $\int|\nabla e_q|^2=\lambda_q^*\to\lambda^*=\int|\nabla e|^2$, so
 $\nabla e_q\to\nabla e$ in $L^2$ and, for a further subsequence, almost
 everywhere. The same holds for $o_q$. By Lemma~\ref{pfB:lem-sup} and
 Proposition~\ref{prop:L}(i) with $p=2$ and $f=0$, the functions $e_q$, $o_q$ and
-their gradients are bounded independently of $q$. Let
+their gradients are bounded independently of $q$, since the domains $\Omega_q$
+are contained in a fixed ball and the eigenvalues $\lambda_q^*$ are bounded. Let
 $v^*=\alpha e+\beta o$ and $v^*_q=\alpha e_q+\beta o_q$. By dominated
 convergence in \eqref{eq:G},
 \[
@@ -2270,9 +2274,8 @@ gives $|x_n|\le\frac14|x|$, hence $|x|\le\frac43|x'|$ and
 $x_n>-2C|x'|^{1+\alpha}$. Decreasing $r$ and increasing $L$ does not affect
 \eqref{pfB:eq-ext}.
 
-Let $\Lambda'\ge1$ and let $p$, $\lambda$, $f$ and $u$ be as in \ref{L}. The
-function $u$ is continuous in $\Omega$ by Lemma~\ref{lem:int}, and we use the
-constants $M_0$ and $F$ of Lemma~\ref{pfB:lem-sup} and \eqref{eq:F}.
+Let $\Lambda'\ge1$ and let $p$, $\lambda$, $f$ and $u$ be as in \ref{L}. We
+use the constants $M_0$ and $F$ of Lemma~\ref{pfB:lem-sup} and \eqref{eq:F}.
 
 \begin{lemma}[Bound by the distance to the boundary]\label{pfB:lem-dist}
 There is $C_b$, depending only on $n$, $\alpha$, $L$, $r$, $\Lambda'$ and
