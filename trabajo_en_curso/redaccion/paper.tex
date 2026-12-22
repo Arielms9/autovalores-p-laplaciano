@@ -1616,6 +1616,67 @@ side of \eqref{pfB:eq-norm} tend to $0$, a contradiction. This proves
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:box}}
+By Theorem~\ref{thm:cond}, we only have to find in each cluster one
+eigenfunction whose gradient is not too small on average. We take the reflected
+eigenfunction $\Phi$, which is positive in one cell and changes its sign across
+every wall of the grid, as in a chessboard. Its gradient vanishes in two kinds
+of places, and we treat them with different arguments. See
+Figure~\ref{fig:zones}. In the interior of the cells $\Phi$ is far from zero, and
+it is the equation that prevents the gradient from being small in a large set. At
+the points where several walls meet $\Phi$ vanishes, and it is the symmetry that
+helps us: when we zoom in at such a point, $\Phi$ looks like $y_1y_2\cdots y_j$ at
+every scale because, up to a constant factor, this is the only polynomial of
+degree at most $j$ which is odd with respect to the $j$ walls. The reader may assume $n=2$ in a first
+reading; then the only crossings are those of two walls.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.35]
+% --- the chessboard
+\begin{scope}
+\clip (0,0) rectangle (4.2,2.4);
+\foreach \i in {0,1,2} \foreach \j in {0,1} {
+  \pgfmathtruncatemacro{\q}{mod(\i+\j,2)}
+  \ifnum\q=0 \fill[black!4] (1.4*\i,1.2*\j) rectangle ++(1.4,1.2);
+  \else \fill[black!13] (1.4*\i,1.2*\j) rectangle ++(1.4,1.2);\fi}
+\foreach \i in {0,1,2,3} \fill[MidnightBlue!28] (1.4*\i-.07,0) rectangle (1.4*\i+.07,2.4);
+\foreach \j in {0,1,2} \fill[MidnightBlue!28] (0,1.2*\j-.07) rectangle (4.2,1.2*\j+.07);
+\foreach \i in {0,1,2,3} \foreach \j in {0,1,2} \fill[red!45] (1.4*\i,1.2*\j) circle (.2);
+\end{scope}
+\foreach \i in {1,2} \draw[thick] (1.4*\i,0)--(1.4*\i,2.4);
+\draw[thick] (0,1.2)--(4.2,1.2);
+\draw[thick] (0,0) rectangle (4.2,2.4);
+\foreach \i in {0,1,2} \foreach \j in {0,1} {
+  \pgfmathtruncatemacro{\q}{mod(\i+\j,2)}
+  \fill (1.4*\i+.7,1.2*\j+.6) circle (1pt);
+  \node at (1.4*\i+.42,1.2*\j+.83) {\footnotesize\ifnum\q=0 $+$\else $-$\fi};}
+\node at (2.1,-.35) {\small (a) the zones in $Q$};
+% --- the zoom
+\newcommand{\zoomdisc}{%
+  \begin{scope}
+  \clip (0,0) circle (1.05);
+  \fill[black!4] (0,0) rectangle (1.1,1.1); \fill[black!4] (0,0) rectangle (-1.1,-1.1);
+  \fill[black!13] (0,0) rectangle (-1.1,1.1); \fill[black!13] (0,0) rectangle (1.1,-1.1);
+  \foreach \c in {.05,.18,.36} \foreach \u/\w in {1/1,1/-1,-1/1,-1/-1}
+    \draw[black!60,domain=.045:1.1,samples=70,variable=\t] plot ({\u*\t},{\w*\c/\t});
+  \draw[thick] (-1.1,0)--(1.1,0); \draw[thick] (0,-1.1)--(0,1.1);
+  \end{scope}
+  \draw[red!70!black,thick] (0,0) circle (1.05);}
+\begin{scope}[shift={(5.75,1.2)}]\zoomdisc
+  \draw[red!70!black,thick,dashed] (0,0) circle (.3);\end{scope}
+\draw[->,red!70!black,thick] (6.92,1.2)--node[above]{\footnotesize zoom}(7.72,1.2);
+\begin{scope}[shift={(8.88,1.2)}]\zoomdisc\end{scope}
+\node at (7.32,-.35) {\small (b) at a crossing, every scale looks like $y_1y_2$};
+\end{tikzpicture}
+\caption{The proof of \ref{N} in a box, for the mode $(3,2)$ in the plane.
+In~(a), near the walls (blue) the gradient of $\Phi$ does not vanish; around the
+extrema (dots) it is controlled by the equation (Lemma~\ref{pfB:lem-DS}); around
+the crossings (red) it is controlled by the symmetry
+(Proposition~\ref{pfB:prop-odd}). In~(b), the dashed disc is enlarged, and we
+find the same picture with the same error (Lemma~\ref{pfB:lem-flat}). Hence we can
+iterate, and add the contributions of all the scales.}\label{fig:zones}
+\end{figure}
+
 Let $\Omega=Q=\prod_{i=1}^n(0,a_i)$ be a box, and assume \eqref{S}. We denote by $B_r(x)$ the ball of $\R^n$ with centre $x$ and
 radius $r$, and $B_r=B_r(0)$. For a function $u$ on $Q$ vanishing on
 $\partial Q$ we denote by the corresponding capital letter $U$ its extension
@@ -1626,12 +1687,7 @@ $(\lambda,u)$ is an eigenpair of the $p$-Laplacian in $Q$, then
 -\Delta_pU=f(U)\quad\text{in }\R^n,\qquad f(s)=\lambda|s|^{p-2}s .
 \end{equation}
 Here $C$ denotes constants depending only on $Q$ and $\Lambda$, and $M_0\ge1$
-is the constant of the previous subsections. The proof has four
-ingredients: the convergence in $C^1$ of the eigenfunctions of a cluster,
-the structure of the reflected eigenfunction, an improvement of flatness for
-odd profiles, which takes care of the grid of nodal hyperplanes, and a local
-version of an estimate of Damascelli and Sciunzi, which takes care of the
-points where the eigenfunction is away from zero.
+is the constant of the previous subsections.
 
 \begin{lemma}[Convergence in $C^1$]\label{pfB:lem-C1}
 For every $\eta>0$ there is $\delta_\eta>0$ such that, if
