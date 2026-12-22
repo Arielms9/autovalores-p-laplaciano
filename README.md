@@ -46,4 +46,5 @@ Archivos:
 - `validacion_G.log` — salida de `validacion_G.py` con las tolerancias por defecto.
 
 - `trabajo_en_curso/demostracion_p4/`: demostración asistida en `p = 4` (rectángulo `a = √(8/3)`). Certificado en aritmética exacta: `λ_3(4) < μ_31`. Abierto: `λ_4(4) > μ_31`. Ver `NOTAS.md` ahí.
+- `trabajo_en_curso/redaccion/paper.tex` (y `.pdf`): **versión corta del paper** (la vigente): autovalores no LS desde autovalores múltiples, en cajas y en dominios con simetría axial, y discreción del espectro debajo de Λ. Ninguna persona revisó todavía las demostraciones. No incluye el programa desde `p_0` ni `p = 4`, que quedan en la versión larga.
 - `trabajo_en_curso/redaccion/history_and_results.tex` (y `.pdf`): esqueleto del paper largo, en inglés. Historia del problema, enunciados de todos los resultados con su estado (demostrado, en borrador, condicional, certificado por computadora, evidencia numérica, conjetura) y secciones de demostraciones vacías que apuntan a dónde está cada una en el repo. Las marcas de estado y de citas sin verificar se apagan con dos interruptores en el preámbulo.
