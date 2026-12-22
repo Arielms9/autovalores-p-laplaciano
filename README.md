@@ -28,11 +28,11 @@ Archivos:
   rectángulos con degeneraciones accidentales, cajas en toda dimensión y validación con aritmética de
   intervalos. Es la versión más actualizada de los resultados; las notas largas solo resumen la mejora en una
   actualización al final de la sección de problemas abiertos.
-- `trabajo_en_curso/` — material no revisado por los autores: nota de ideas (dominios con simetría, dominios
+- `trabajo_en_curso/` — material de trabajo, no revisado por los autores salvo `redaccion/paper.tex`: nota de ideas (dominios con simetría, dominios
   genéricos); borrador `borrador_conjetura_local.tex` (conjetura local positiva: pendientes = valores críticos de G,
   racimos exponencialmente delgados, teorema condicional en dominios generales de dimensión `n` bajo (S) y la
   hipótesis (N) —no degeneración de *una* autofunción por racimo—, y **demostración de (N) en cajas de cualquier
-  dimensión**, con lo cual la conjetura queda demostrada en cajas (en borrador: ninguna persona revisó esas demostraciones); apéndice con el argumento plano sin simetría, y apéndice que prueba la cota Lipschitz uniforme (L) en
+  dimensión**, con lo cual la conjetura queda demostrada en cajas (la versión vigente y validada de esas demostraciones es la de `trabajo_en_curso/redaccion/paper.tex`); apéndice con el argumento plano sin simetría, y apéndice que prueba la cota Lipschitz uniforme (L) en
   dominios `C^{1,α}`, de modo que el teorema condicional vale ahí);
   nota `notas_p_lejos_de_2.md` (qué parte de la hipótesis «p cerca de 2» es técnica y cuál no);
   informe de la revisión bibliográfica (`informe_bibliografia.md`, con los informes individuales en
@@ -46,5 +46,5 @@ Archivos:
 - `validacion_G.log` — salida de `validacion_G.py` con las tolerancias por defecto.
 
 - `trabajo_en_curso/demostracion_p4/`: demostración asistida en `p = 4` (rectángulo `a = √(8/3)`). Certificado en aritmética exacta: `λ_3(4) < μ_31`. Abierto: `λ_4(4) > μ_31`. Ver `NOTAS.md` ahí.
-- `trabajo_en_curso/redaccion/paper.tex` (y `.pdf`): **versión corta del paper** (la vigente): autovalores no LS desde autovalores múltiples, en cajas y en dominios con simetría axial, y discreción del espectro debajo de Λ. Ninguna persona revisó todavía las demostraciones. No incluye el programa desde `p_0` ni `p = 4`, que quedan en la versión larga.
-- `trabajo_en_curso/redaccion/history_and_results.tex` (y `.pdf`): esqueleto del paper largo, en inglés. Historia del problema, enunciados de todos los resultados con su estado (demostrado, en borrador, condicional, certificado por computadora, evidencia numérica, conjetura) y secciones de demostraciones vacías que apuntan a dónde está cada una en el repo. Las marcas de estado y de citas sin verificar se apagan con dos interruptores en el preámbulo.
+- `trabajo_en_curso/redaccion/paper.tex` (y `.pdf`): **versión corta del paper** (la vigente): autovalores no LS desde autovalores múltiples, en cajas y en dominios con simetría axial, y discreción del espectro debajo de Λ. Paper completo leído y validado por J. Fernández Bonder (diciembre de 2026). No incluye el programa desde `p_0` ni `p = 4`, que quedan en la versión larga.
+- `trabajo_en_curso/redaccion/history_and_results.tex` (y `.pdf`): versión larga anterior, en inglés, conservada como archivo. Historia del problema, enunciados de todos los resultados con su estado (demostrado, en borrador, condicional, certificado por computadora, evidencia numérica, conjetura) y demostraciones en `redaccion/proofs/`. Las notas de estado que imprime son anteriores a la validación del paper vigente. Las marcas de estado y de citas sin verificar se apagan con dos interruptores en el preámbulo.
