@@ -1,0 +1,291 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage[hmargin=2.7cm,vmargin=2.6cm]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Om}{\Omega}\newcommand{\abs}[1]{|#1|}
+\newcommand{\step}[1]{\medskip\noindent\emph{#1.}\ }
+\title[Doubling of the gradient]{Working note: hypothesis (N) holds in every smooth domain}
+\date{December 2026. Draft, not checked by the authors}
+\begin{document}
+\maketitle
+
+\noindent We use the notation of the paper (\texttt{spectrum-plaplacian-v2}). Hypothesis (S) says that the
+eigenvalues $\lambda_1<\dots<\lambda_N<\Lambda$ of the Laplacian below $\Lambda$ are simple. The aim of
+this note is to prove the following.
+
+\begin{theorem}\label{t:N}
+Let $\Om\subset\R^n$, $n\ge2$, be a box or a bounded domain of class $C^3$, and assume (S). Then there are
+$\gamma>0$, $\delta_0>0$ and $C$ such that, if $0<|p-2|<\delta_0$, $k\le N$ and $(\lambda,u)$ is any
+normalized eigenpair of the cluster of $\lambda_k$, then $\int_\Om|\nabla u|^{-\gamma}\le C$. In
+particular (N) holds.
+\end{theorem}
+
+\begin{corollary}
+The conclusion of Theorem~4.3 of the paper holds in every bounded domain of class $C^3$ which satisfies
+(S). Conditions (a) and (b) on the eigenfunctions of the Laplacian are not needed.
+\end{corollary}
+
+The idea is the following. Garofalo and Lin~\cite{GL86} showed that a doubling inequality for
+solutions of a linear equation makes them Muckenhoupt weights. For the $p$-Laplacian no monotone frequency is
+available. But
+for $p$ close to $2$ we can compare with the Laplacian at each scale. The errors do not accumulate,
+because harmonic functions satisfy a \emph{strict} three balls inequality when the exponent is not an
+integer. This way of propagating a doubling inequality by compactness was used by Lin and Shen
+\cite[Lemma~3.2]{LS19} in periodic homogenization. We work with $\nabla u$ and not with $u$. In this way we also cover the critical points where
+$u\ne0$.
+
+\subsection*{Conventions} $p\in[\frac32,3]$, $\rho=\frac14$, and $0\le\lambda\le\Lambda'$. We call
+\emph{admissible} the numbers $\nu>n$ such that $\frac{\nu-n}2$ is not an integer. For a function $w$ defined
+in $\Om$ and $y\in\overline\Om$ let
+\[
+D_w(y,r)=\int_{B_r(y)\cap\Om}|\nabla w|^2 .
+\]
+By $C$ we denote constants which do not depend on $p$, on the solution, on the point or on the scale. If
+$\Om$ is a box we replace $u$ by its odd reflection $U$, which solves $-\Delta_pU=\lambda|U|^{p-2}U$ in
+$\R^n$, and $\Om$ by $\R^n$ in the definition of $D$. Then there is no boundary, and only the interior
+part of the proof is used.
+
+\section{Harmonic functions}
+
+\begin{lemma}\label{l:harm}
+Let $F:B_1\to\R^m$ have harmonic components, $F\in L^2(B_1)$, $F\not\equiv0$, and let
+$\Phi(r)=\int_{B_r}|F|^2$. If $\nu$ is admissible and $\Phi(\rho)\ge\rho^{\nu}\Phi(1)$, then
+$\Phi(\rho^2)>\rho^{\nu}\Phi(\rho)$.
+\end{lemma}
+\begin{proof}
+Expanding in homogeneous harmonic polynomials, $\Phi(r)=\sum_{j\ge0}a_jr^{2j+n}$ with $a_j\ge0$. By the
+Cauchy--Schwarz inequality $\Phi(\rho)^2\le\Phi(1)\Phi(\rho^2)$, with equality only if there is just one
+$a_j\ne0$. If $\Phi(\rho^2)\le\rho^{\nu}\Phi(\rho)$, then
+$\Phi(\rho)^2\le\Phi(1)\Phi(\rho^2)\le\rho^{\nu}\Phi(1)\Phi(\rho)\le\Phi(\rho)^2$. So there is equality, and
+$\Phi(\rho)=\rho^{2j+n}\Phi(1)=\rho^{\nu}\Phi(1)$ for some integer $j$, which is not possible.
+\end{proof}
+
+\section{One scale, in the interior}
+
+\begin{lemma}\label{l:resc}
+There are $\sigma_0,\delta_*>0$ and $C$ such that the following holds for $|p-2|<\delta_*$ and
+$0<r\le\sigma_0$. Let $w\in C^1(B_r(y))$ be a solution of $-\Delta_pw=\lambda|w|^{p-2}w$ in $B_r(y)$ with
+$0<\int_{B_r(y)}|\nabla w|^2<\infty$, let $a$ be its average, and
+\[
+v(x)=\frac{w(y+rx)-a}A,\qquad A^2=r^{2-n}\int_{B_r(y)}|\nabla w|^2 .
+\]
+Then $\int_{B_1}|\nabla v|^2=1$, and $\sup_{B_{1/2}}|\nabla v|\le C$. Moreover, if $p_i\to2$, $r_i\to0$ and
+$v_i$ are such functions, a subsequence converges in $C^1_{\mathrm{loc}}(B_1)$ to a function $h$ such that
+$\Delta h$ is constant in $B_1$. In particular $\nabla h$ is harmonic.
+\end{lemma}
+\begin{proof}
+The first equality is clear, and $\|v\|_{L^2(B_1)}\le C$ by the Poincar\'e inequality. With $b=a/A$,
+\[
+-\Delta_pv=g:=r^p\lambda\,|b+v|^{p-2}(b+v)\quad\text{in }B_1 .
+\]
+We have to control $b$, which can be very large. Let $\beta=r^p\lambda|b|^{p-1}$. By the elementary
+inequalities for $s\mapsto|s|^{p-2}s$,
+\begin{equation}\label{e:g}
+\big|g-\beta\operatorname{sgn}b\big|\le Cr^p\lambda\big(E+|v|^{p-1}\big),\qquad
+E=\begin{cases}|b|^{p-2}|v|,&p>2,\\0,&p\le2.\end{cases}
+\end{equation}
+Let $\varphi\in C^\infty_c(B_1)$, $0\le\varphi\le1$, $\varphi=1$ in $B_{1/2}$. As $p-1\le2$,
+$\big|\int g\varphi\big|\le C\int|\nabla v|^{p-1}\le C$. Hence, by \eqref{e:g},
+$\beta\le C+Cr^p\lambda|b|^{(p-2)_+}$. If $p>2$, by Young's inequality
+$|b|^{p-2}\le\epsilon|b|^{p-1}+C_\epsilon$, and with $\epsilon$ small we get $\beta\le C$ in all cases (for $p$
+close to $2$ the constants are uniform). Therefore, if $p>2$,
+\begin{equation}\label{e:small}
+r^p\lambda|b|^{p-2}=(r^p\lambda)^{\frac1{p-1}}\beta^{\frac{p-2}{p-1}}\le Cr^{\frac p{p-1}} .
+\end{equation}
+(If $\lambda=0$ there is nothing to prove.) So $|g|\le C(1+|v|^{p-1})$ in all cases, because $|v|\le1+|v|^{p-1}$ if $p>2$.
+We fix $\delta_*$ such that $W^{1,2}(B_1)\subset L^p(B_1)$ for $|p-2|<\delta_*$; then $v$ is bounded in $L^p(B_1)$. As
+$v\in C^1(B_1)$, the usual test functions are admissible, and the local boundedness of Serrin and Moser,
+whose constants are uniform for $p$ in compact sets, bounds $v$ in $L^\infty(B_s)$ for each $s<1$. By
+Lemma~2.3 of the paper, in small balls, $v$ is bounded in $C^{1,\alpha}(B_s)$ for each $s<1$, with constants
+independent of $p$. Given sequences as in
+the statement, a subsequence satisfies $v_i\to h$ in $C^1_{\mathrm{loc}}(B_1)$ and
+$\beta_i\operatorname{sgn}b_i\to\beta_0$. By \eqref{e:g} and \eqref{e:small}, $g_i\to\beta_0$ locally
+uniformly. As $|\xi|^{p_i-2}\xi\to\xi$ locally uniformly, $-\Delta h=\beta_0$.
+\end{proof}
+
+\begin{lemma}\label{l:int}
+For each admissible $\nu$ there are $\sigma(\nu),\delta(\nu)>0$ such that, if $|p-2|<\delta(\nu)$,
+$0<r\le\sigma(\nu)$, $w$ is as in Lemma~\ref{l:resc} and $D_w(y,\rho r)\ge\rho^{\nu}D_w(y,r)$, then
+$D_w(y,\rho^2r)\ge\rho^{\nu}D_w(y,\rho r)$. Hence $D_w(y,\rho^{i+1}r)\ge\rho^{\nu}D_w(y,\rho^ir)>0$ for all $i\ge0$.
+\end{lemma}
+\begin{proof}
+If the first statement is false, there are $p_i\to2$, $r_i\to0$ and functions $v_i$ as in
+Lemma~\ref{l:resc} with $\int_{B_\rho}|\nabla v_i|^2\ge\rho^{\nu}$ and
+$\int_{B_{\rho^2}}|\nabla v_i|^2<\rho^{\nu}\int_{B_\rho}|\nabla v_i|^2$. Let $h$ be the limit of a subsequence and
+$\Phi(r)=\int_{B_r}|\nabla h|^2$. Then $\Phi(1)\le1$, $\Phi(\rho)\ge\rho^{\nu}\ge\rho^{\nu}\Phi(1)$ and
+$\Phi(\rho^2)\le\rho^{\nu}\Phi(\rho)$, which contradicts Lemma~\ref{l:harm} for $F=\nabla h$. The last statement
+follows by induction, because the hypotheses hold for $\rho r$.
+\end{proof}
+
+\section{One scale, at the boundary}
+
+Here $\Om$ is of class $C^3$, and $u\in C^1(\overline\Om)$ is an eigenfunction with eigenvalue
+$\lambda\le\Lambda'$.
+
+\begin{lemma}\label{l:bdry}
+For each admissible $\nu$ there are $\sigma'(\nu),\delta'(\nu),\theta(\nu)>0$ with the following property. Let
+$|p-2|<\delta'(\nu)$, $0<r\le\sigma'(\nu)$, $c\in\partial\Om$, $D_u(c,r)>0$ and
+$D_u(c,\rho r)\ge\rho^{\nu}D_u(c,r)$. Then
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $D_u(c,\rho^2r)\ge\rho^{\nu}D_u(c,\rho r)$;
+\item if $y\in\Om$, $c$ is a point of $\partial\Om$ at minimal distance $d$ from $y$, and
+$\frac{\rho^2}8\le\frac dr\le\frac\rho8$, then $D_u(y,\rho d)\ge\theta(\nu)\,D_u(c,r)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $v(x)=u(c+rx)/A$ in $\Om_{c,r}\cap B_1$, with $A^2=r^{2-n}D_u(c,r)$, so that
+$\int_{\Om_{c,r}\cap B_1}|\nabla v|^2=1$. Now we do not subtract a constant. The function $v$, extended by
+zero, vanishes in $B_1\setminus\Om_{c,r}$, whose measure is bounded below, so $\|v\|_{L^2(B_1)}\le C$ by
+the Poincar\'e inequality. It satisfies $-\Delta_pv=r^p\lambda|v|^{p-2}v$ and $v=0$ on
+$\partial\Om_{c,r}\cap B_1$. Local boundedness holds up to the boundary, because the extensions of $v^\pm$ are
+subsolutions, and Lemma~4.14 of the paper, in balls with centre on the boundary and radius comparable to $1-s$, together
+with the interior estimate, bounds $v$ in $C^{1,\alpha}$ in
+$\overline{\Om_{c,r}\cap B_s}$ for each $s<1$. If $p_i\to2$ and $r_i\to0$, the domains converge to a
+half-space, say $\{x_n>0\}$, and for a subsequence $v_i\to h$ in $C^1$, up to the boundary, in every $B_s$, $s<1$,
+where $h$ is harmonic in $B_1\cap\{x_n>0\}$ and $h=0$ on $\{x_n=0\}$. We extend $h$ to $B_1$ as an odd
+function of $x_n$; it is harmonic. The integrals of $|\nabla h|^2$ in $B_s$ and in $B_s\cap\{x_n>0\}$ differ
+by the factor $2$, and for $s<1$
+\[
+\int_{\Om_{c_i,r_i}\cap B_s}|\nabla v_i|^2\to\int_{B_s\cap\{x_n>0\}}|\nabla h|^2 .
+\] So (i) follows
+as in Lemma~\ref{l:int}.
+
+If there are no $\sigma'$, $\delta'$ and $\theta$ for which (ii) holds, there are sequences as above, and
+points $y_i$ with
+$\int_{B_{\rho d_i/r_i}(y_i')}|\nabla v_i|^2\to0$, where $y_i'=(y_i-c_i)/r_i$. As $y_i-c_i$ is normal to
+$\partial\Om$ and $B_{d_i}(y_i)\subset\Om$, for a subsequence $y_i'\to te_n$ with $\frac{\rho^2}8\le t\le\frac\rho8$. Then $\nabla h=0$ in
+$B_{\rho t}(te_n)$, and $h$ is constant, hence $h=0$. But
+$\int_{B_\rho\cap\{x_n>0\}}|\nabla h|^2\ge\rho^{\nu}$.
+\end{proof}
+
+\section{All scales}
+
+Let $d(y)=\operatorname{dist}(y,\partial\Om)$, and $d(y)=1$ if $\Om$ is a box.
+
+\begin{proposition}\label{p:doub}
+There are $\nu$, $c_0>0$ and $\delta_0>0$ such that, if $|p-2|<\delta_0$, $k\le N$ and $(\lambda,u)$ is a
+normalized eigenpair of the cluster of $\lambda_k$, for every $y\in\Om$ there is $r_y$ with
+$c_0d(y)\le r_y\le d(y)$, $r_y\le\sigma_0$, such that $D_u(y,r_y)\ge c_0\,d(y)^{\nu}$ and
+\[
+D_u(y,\rho^{i+1}r_y)\ge\rho^{\nu}D_u(y,\rho^ir_y)\qquad\text{for all }i\ge0 .
+\]
+\end{proposition}
+\begin{proof}
+Changing the sign, we may assume $\int ue_k\ge0$. As $p\to2$, $u\to e:=e_k$ in $C^1(\overline\Om)$,
+uniformly over the eigenpairs of the cluster (in a box, $U\to E_k$ in $C^1(\R^n)$): by (25) of the paper $u\to e$ in $H^1_0(\Om)$, and $u$ is bounded in
+$C^{1,\alpha}(\overline\Om)$ by Lemmas~2.3 and~4.14 there. In a box we use that $U$ is an eigenfunction in $\R^n$, by Lemma~2.1, that it is
+periodic and that $|U|\le M_0$. Then Lemma~2.3 in balls of $\R^n$ is enough, and nothing has to be done at
+the corners. By compactness
+of $\overline\Om$ (of a period, in a box), it is enough to prove the statement for $y$ in a neighbourhood of
+each point of $\overline\Om$. Observe that if the last inequality holds for some $\nu$, it holds for all the
+larger ones.
+
+First, \emph{$e$ has finite order at each $y_0\in\overline\Om$}: there are $m$ and $c>0$ such that
+$D_e(y_0,r)\ge cr^m$ for infinitely many $r=\rho^j$. In the interior this is so because $e$ is analytic
+and not constant. If $y_0\in\partial\Om$ and it were false for every $m$, then $\nabla e$, and also $e$ because
+$e=0$ on $\partial\Om$, would vanish to infinite order in $L^2$ at $y_0$. (Here we use the Poincar\'e inequality in $B_r(y_0)\cap\Om$.) As in Appendix~A of the paper, in normal
+coordinates the odd reflection of $e$ solves a linear equation with Lipschitz leading coefficients, and
+$e\equiv0$ by strong unique continuation \cite{AKS62,GL86}. Consequently, for each admissible $\nu>m$,
+\begin{equation}\label{e:start}
+D_e(y_0,\rho r)>\rho^{\nu}D_e(y_0,r)\qquad\text{for arbitrarily small }r .
+\end{equation}
+Otherwise $D_e(y_0,\rho^ir)\le\rho^{i\nu}D_e(y_0,r)$ for all $i$ and some $r=\rho^{j}$, and
+$D_e(y_0,s)\le C s^{\nu}$ for all small $s=\rho^{i}$, a contradiction.
+
+\step{Interior points} Let $y_0$ be a point of $\Om$, let $\nu$ be as in \eqref{e:start}, and take $r_0$ satisfying
+\eqref{e:start} with 
+$r_0\le\min\{\sigma(\nu),\sigma_0,\frac12d(y_0)\}$. As \eqref{e:start} is strict and
+$r_0$ is fixed, there are a neighbourhood $W$ of $y_0$ and $\delta\in(0,\min\{\delta_*,\delta(\nu)\})$ such that
+$D_u(y,\rho r_0)\ge\rho^{\nu}D_u(y,r_0)$, $D_u(y,r_0)\ge\frac12D_e(y_0,r_0)>0$ and $r_0\le d(y)$ if $y\in W$ and
+$|p-2|<\delta$. By Lemma~\ref{l:int} the result follows in $W$ with $r_y=r_0$.
+
+\step{Boundary points} Let $c_0'\in\partial\Om$. We choose, in this order: $\nu_1$ as in \eqref{e:start} at
+$y_0=c_0'$; then $\theta=\theta(\nu_1)$; then an admissible $\nu_2\ge \nu_1$ with $\rho^{\nu_2}\le\theta$; then $r_0$
+satisfying \eqref{e:start} with exponent $\nu_1$ and $r_0\le\min\{\sigma'(\nu_1),\sigma(\nu_2),\sigma_0\}$; and
+then $s\le\frac{\rho r_0}8$ and $\delta\le\min\{\delta_*,\delta'(\nu_1),\delta(\nu_2)\}$, so small that, if $|p-2|<\delta$ and $c\in\partial\Om\cap B_{2s}(c_0')$,
+\[
+D_u(c,\rho r_0)\ge\rho^{\nu_1}D_u(c,r_0),\qquad D_u(c,r_0)\ge\tfrac12D_e(c_0',r_0)>0 .
+\]
+By Lemma~\ref{l:bdry}(i) and induction, $D_u(c,\rho^{i+1}r_0)\ge\rho^{\nu_1}D_u(c,\rho^ir_0)$ for all $i\ge0$. Let
+$y\in\Om\cap B_s(c_0')$, $d=d(y)<s$, and let $c\in\partial\Om$ with $|y-c|=d$. Then $c\in B_{2s}(c_0')$. We
+take $i\ge0$ such that $R=\rho^ir_0$ satisfies $\frac{\rho^2}8\le\frac dR\le\frac\rho8$. By
+Lemma~\ref{l:bdry}(ii), and since $B_d(y)\subset B_{2d}(c)\subset B_R(c)$,
+\[
+D_u(y,\rho d)\ge\theta D_u(c,R)\ge\theta D_u(y,d)\ge\rho^{\nu_2}D_u(y,d).
+\]
+As $B_d(y)\subset\Om$ and $d\le\sigma(\nu_2)$, Lemma~\ref{l:int} gives the inequalities of the statement with
+$r_y=d$ and exponent $\nu_2$. Finally
+$D_u(y,d)\ge D_u(y,\rho d)\ge\theta D_u(c,\rho^ir_0)\ge\theta\rho^{i\nu_1}D_u(c,r_0)\ge c\,d^{\nu_1}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{t:N}}
+
+Let $u$ be as in Proposition~\ref{p:doub} and $W=|\nabla u|^2$, a continuous function.
+
+\step{Step 1: reverse H\"older} There are $\kappa\in(0,1)$ and $C$ such that, for $y\in\Om$ and
+$0<s\le\kappa d(y)$,
+\begin{equation}\label{e:rh}
+\sup_{B_s(y)}W\le C\,\frac1{|B_s|}\int_{B_s(y)}W,\qquad \sup_{B_{4\sqrt n\,s}(y)}W\le C\sup_{B_s(y)}W .
+\end{equation}
+Indeed, by Lemma~\ref{l:resc}, $\sup_{B_{r/2}(y)}W\le Cr^{-n}D_u(y,r)$ for $r=\rho^ir_y$. Given $s$ we choose
+$i$ with $8\sqrt n\,s\le\rho^ir_y<\rho^{-1}8\sqrt n\,s$, which is possible if $8\sqrt n\,\kappa\le c_0$. Applying
+Proposition~\ref{p:doub} a number of times which depends only on $n$, we get
+$D_u(y,\rho^ir_y)\le CD_u(y,s)$, and both inequalities follow.
+
+\step{Step 2: a cube} Let $Q_0$ be a cube of side $\ell_0\le\kappa'd(y)$ for all $y\in Q_0$, with
+$\kappa'$ small depending on $\kappa$ and $n$. For every cube $Q\subset Q_0$, \eqref{e:rh} applied at its centre
+gives $\sup_QW\le C_1\frac1{|Q|}\int_QW$, and $\sup_{P}W\le C_1\sup_QW$ if $P\subset Q_0$ is the dyadic parent of
+$Q$. Let $\tau=\frac1{2C_1}$ and $S_Q=\sup_QW>0$. From
+\[
+\tfrac1{C_1}S_Q\le\frac1{|Q|}\int_QW\le\tau S_Q+S_Q\,\frac{|\{W\ge\tau S_Q\}\cap Q|}{|Q|}
+\]
+we get $|\{W<\tau S_Q\}\cap Q|\le(1-\tau)|Q|$. Let $\mathcal F_1$ be the family of the maximal dyadic subcubes $Q$ of
+$Q_0$ with $S_Q<\tau S_{Q_0}$. They are disjoint, they cover $\{W<\tau S_{Q_0}\}\cap Q_0$ up to a null set
+because $W$ is continuous, their total measure is at most $(1-\tau)|Q_0|$, and
+$S_Q\ge C_1^{-1}\tau S_{Q_0}$, because the parent of $Q$ does not belong to the family. We repeat the
+construction in each $Q\in\mathcal F_1$, and so on. With $\tau_1=\tau/C_1$ we obtain
+\[
+|\{W<\tau_1^{\,j}S_{Q_0}\}\cap Q_0|\le(1-\tau)^j|Q_0|,\qquad j\ge0 .
+\]
+Hence, if $\gamma>0$ is so small that $\tau_1^{-\gamma/2}(1-\tau)<1$,
+\[
+\int_{Q_0}|\nabla u|^{-\gamma}=\int_{Q_0}W^{-\gamma/2}\le C\,|Q_0|\,S_{Q_0}^{-\gamma/2} .
+\]
+
+\step{Step 3: conclusion} We decompose $\Om$ in Whitney cubes $Q_j$ as in Step~2, with sides comparable to
+$d$. By Proposition~\ref{p:doub}, applied a bounded number of times at the centre $y$ of $Q_j$, there is a ball
+$B_{c'd(y)}(y)\subset Q_j$ with $D_u(y,r_y)\le CD_u(y,c'd(y))$. Hence
+$S_{Q_j}\ge c\,d(y)^{-n}D_u(y,r_y)\ge c\,d(y)^{\nu}$. Therefore
+\[
+\int_\Om|\nabla u|^{-\gamma}\le C\sum_j|Q_j|\,d(y_j)^{-\gamma \nu/2}\le C\int_\Om d^{-\gamma \nu/2}\le C
+\]
+if also $\gamma \nu<2$. In a box we use a finite number of cubes. Finally, (N) follows, with
+$\gamma\le1$, because $\lambda_k(p)$ belongs to the cluster of $\lambda_k$ for $p$ close to $2$, by Corollary~3.2(i) of
+the paper. \qed
+
+\begin{remark}
+There is no contradiction with the fact that unique continuation for the $p$-Laplacian is open if $n\ge3$.
+The numbers $\sigma(\nu)$ and $\delta(\nu)$ of Lemma~\ref{l:int} are not explicit and depend on $\nu$, that is, on a bound for
+the doubling at \emph{one} scale. Here this bound comes from $e_k$. If a solution vanishes in an open set, at the
+boundary points of this set there is no such bound at small scales, and for a fixed $p\ne2$ the argument says nothing.
+\end{remark}
+
+\begin{remark}
+The equation is only used through its scaling: after subtracting a constant and normalizing the gradient, the
+right-hand side tends to a constant. In boxes the result covers every eigenfunction of the cluster, and not
+only the reflected one.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{AKS62} N.~Aronszajn, A.~Krzywicki, J.~Szarski, \emph{A unique continuation theorem for exterior
+differential forms on Riemannian manifolds}, Ark. Mat. \textbf{4} (1962), 417--453.
+\bibitem{GL86} N.~Garofalo, F.-H.~Lin, \emph{Monotonicity properties of variational integrals, $A_p$ weights and
+unique continuation}, Indiana Univ. Math. J. \textbf{35} (1986), 245--268.
+\bibitem{LS19} F.~Lin, Z.~Shen, \emph{Nodal sets and doubling conditions in elliptic homogenization}, Acta Math.
+Sin. (Engl. Ser.) \textbf{35} (2019), 815--831.
+\end{thebibliography}
+\end{document}
