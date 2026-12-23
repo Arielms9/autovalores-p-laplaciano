@@ -53,14 +53,13 @@ the case for $p>2$ close to $2$ in planar rectangles close to the square. We
 show that non-LS eigenvalues can emanate, for every $p\neq2$ close to $2$, from
 multiple eigenvalues of the Laplacian. This happens in some fixed boxes of every
 dimension $n\ge2$, no symmetry is needed, and for each $p$ it holds in an open set
-of domains. On the other hand, for any level $\Lambda$ up to which the eigenvalues
-of the Laplacian are simple, for $p$ close to $2$ the spectrum of the $p$-Laplacian
-in $[0,\Lambda)$ is finite and consists of simple LS eigenvalues; to our knowledge,
-this is the first discreteness result in dimension $n\ge2$ beyond the isolation of
-the first eigenvalue. We prove this in boxes of every dimension, and in smooth
-domains where the zeros of the eigenfunctions of the Laplacian are nondegenerate,
-which is the generic situation. As a consequence, for $p$ close to $2$ the second
-eigenvalue is isolated in smooth planar convex domains where it is simple for $p=2$.
+of domains. On the other hand, in boxes of every dimension and in
+generic smooth domains, for any level $\Lambda$ up to which the eigenvalues of the
+Laplacian are simple and for $p$ close to $2$, the spectrum of the $p$-Laplacian in
+$[0,\Lambda)$ is finite and consists of simple LS eigenvalues; to our knowledge, this
+is the first discreteness result in dimension $n\ge2$ beyond the isolation of the first
+eigenvalue. Also, for $p$ close to $2$ the second eigenvalue is isolated in
+smooth planar convex domains where it is simple for $p=2$.
 \end{abstract}
 
 \maketitle
@@ -166,7 +165,8 @@ the two eigenvalues is the non-LS one.
 In this paper we study \eqref{eq:question} for $p$ close to $2$, in both
 directions. Our results say, roughly speaking, that near $p=2$ the non-LS
 eigenvalues come from the multiple eigenvalues of the Laplacian and, at least
-in boxes and in generic smooth domains, only from them.
+in boxes, only from them. In a generic smooth domain there are no multiple
+eigenvalues, and we find no non-LS eigenvalues below any fixed level.
 
 \medskip
 
@@ -201,8 +201,8 @@ a double eigenvalue need not be simple (Proposition~\ref{prop:nonsimple}).
 \noindent\textbf{Below $\Lambda$ the spectrum is discrete.} In the other
 direction, let $\Lambda$, which is not an eigenvalue of the Laplacian, be such
 that the eigenvalues of the Laplacian below $\Lambda$ are simple, and let $N$
-be their number. We show that, if $p$ is close to $2$ (depending on
-$\Lambda$), then
+be their number. We show that, in the situations described below, if $p$ is close to
+$2$ (depending on $\Lambda$), then
 \[
 \sigma_p(\Omega)\cap[0,\Lambda)=\{\lambda_1(p)<\lambda_2(p)<\dots<\lambda_N(p)\},
 \]
@@ -216,8 +216,8 @@ same nodal set as those of the Laplacian. The second one is that of smooth domai
 such that the nodal sets of the eigenfunctions of the Laplacian are regular and meet
 the boundary transversally (Theorem~\ref{thm:smooth}). This is a condition on the
 Laplacian only, and it holds for a generic domain (Corollary~\ref{cor:generic}). For
-instance, it follows that in a smooth convex domain of the plane, where the second
-eigenvalue of the Laplacian is simple, $\lambda_2(p)$ is isolated for $p$ close to $2$
+instance, it follows that $\lambda_2(p)$ is isolated for $p$ close to $2$ in every smooth
+convex domain of the plane whose second Laplacian eigenvalue is simple
 (Corollary~\ref{cor:lambda2}). Both
 results follow from a general theorem which needs a hypothesis on how small the
 gradient of one eigenfunction can be (Theorem~\ref{thm:cond}).
@@ -1470,25 +1470,30 @@ and each of these eigenvalues is simple.
 
 Conditions (a) and (b) only involve the eigenfunctions of the Laplacian. They say
 that the nodal set of $e_k$ is a regular hypersurface which meets the boundary
-transversally. For a generic domain the eigenvalues of the Laplacian are simple and
-all its eigenfunctions satisfy (a) and (b). This goes back to
+transversally. For a generic domain of class $C^q$, $q>n$, the eigenvalues of the
+Laplacian are simple and all its eigenfunctions satisfy (a) and (b). This goes back to
 Uhlenbeck~\cite{Uhl76}, and a complete proof was given recently by Payne and
 Zhao~\cite[Theorem~3.1]{PZ26}. Hence we obtain the following.
 
 \begin{corollary}[Generic domains]\label{cor:generic}
-Let $k\ge3$, $k>n$, let $\mathcal M$ be a smooth compact connected $n$-manifold with
+Let $q>n\ge2$, let $\mathcal M$ be a smooth compact connected $n$-manifold with
 boundary which can be embedded in $\R^n$, and let
-$\operatorname{Emb}^k(\mathcal M,\R^n)$ be the space of its embeddings of class
-$C^k$. There is a residual subset of $\operatorname{Emb}^k(\mathcal M,\R^n)$ such that,
+$\operatorname{Emb}^q(\mathcal M,\R^n)$ be the space of its embeddings of class
+$C^q$. There is a residual subset of $\operatorname{Emb}^q(\mathcal M,\R^n)$ such that,
 if $\Omega$ is the interior of the image of one of its elements, then for every
 $\Lambda>0$ which is not an eigenvalue of the Laplacian in $\Omega$ there is
 $\delta=\delta(\Lambda,\Omega)>0$ such that, for $0<|p-2|<\delta$, the set
 $\sigma_p(\Omega)\cap[0,\Lambda)$ is finite and consists of simple LS eigenvalues.
 \end{corollary}
 
+Indeed, for the domains given by \cite{PZ26} conditions (a) and (b) hold for all the
+eigenfunctions, and so does \eqref{S} for every $\Lambda>\lambda_1$ which is not an
+eigenvalue. If $\Lambda<\lambda_1$ the set is empty for $p$ close to $2$, because
+$\lambda_1(p)\to\lambda_1$.
+
 So, roughly speaking, for a generic domain the lower part of the spectrum is discrete
 and all its elements are LS eigenvalues. In the plane, the second eigenfunction of a
-convex domain always satisfies (a) and (b), and no genericity is needed.
+smooth convex domain always satisfies (a) and (b), and no genericity is needed.
 
 \begin{corollary}\label{cor:lambda2}
 Let $\Omega\subset\R^2$ be a bounded convex domain of class $C^\infty$ such that the
@@ -2590,12 +2595,13 @@ $2$ and only Step~4 is needed. Otherwise, by (b), $Z$ is a compact submanifold o
 $\partial\Omega$ of dimension $n-2$, and $\partial_\nu e$ changes its sign across
 it. By the $C^1$ convergence, $Z_u\to Z$ in the Hausdorff distance. We choose the
 constants in the following order. First
-$\rho\le\min\{\rho_0,\frac12,1/K\}$, where $K=K(n)$ is the constant of Step~3; then
+$\rho\le\min\{\rho_0,1/K\}$, where $K=K(n)$ is the constant of Step~3; then
 $\varepsilon<\rho/16$ with $C_1\varepsilon\le\frac12$; then $\mu_0$ is given by
 Lemma~\ref{lem:flatb}; then $s<\mu_0$ with $s^p\Lambda'\le\mu_0$ for
-$p\in[\frac32,3]$, and small in the sense of Step~1; and finally $p$ close to $2$. All the constants below are independent of $p$.
+$p\in[\frac32,3]$, and small in the sense of Steps~1, 2 and 3; and finally $p$ close to $2$. All the constants below are independent of $p$.
 
-\step{Step 1: all scales} Let $z\in Z$, and take coordinates with origin at $z$ and
+\step{Step 1: all scales} Since $\partial\Omega$ is of class $C^3$, $e$ has
+continuous second derivatives in $\overline\Omega$. Let $z\in Z$, and take coordinates with origin at $z$ and
 inner normal $e_n$. All the second derivatives of $e$ at $z$ vanish except
 $\partial_{jn}e(z)$, $j<n$: the tangential ones because $e=0$ on $\partial\Omega$
 and $\nabla e(z)=0$, and $\partial_{nn}e(z)$ by the equation. After a rotation of
@@ -2626,7 +2632,7 @@ $|\nabla u(x)|\ge sA_0\rho^ia_i(\frac\rho8-\varepsilon)\ge c\,d^2$, because
 $1-C_1\varepsilon\ge\frac12\ge\rho$. Otherwise, for $|\varsigma|\le2\varepsilon$ consider the
 point $y^\varsigma\in\partial\Omega_{\bar c,s\rho^i}$ whose first $n-1$ coordinates are
 $y'-(\epsilon_i\cdot y')\epsilon_i+\varsigma\epsilon_i$. It belongs to $B_1$, and its
-last coordinate is at most $Cs\rho^i$. By \eqref{eq:scales}, the
+last coordinate is at most $Cs\rho^i$ in absolute value. By \eqref{eq:scales}, the
 derivative in the direction $e_n$ of the rescaled function at $y^\varsigma$ differs
 from $\varsigma$ by at most $\varepsilon$, so it changes sign and vanishes for some
 $\varsigma$. Since on the boundary the gradient is normal, and the normal is close to
@@ -2647,7 +2653,7 @@ $C(K\rho^{2-n})^i$ balls of radius $s\rho^i$, and
 \big|\{x\in\Omega:\ \operatorname{dist}(x,Z_u)<s\rho^i\}\big|\le C\rho^{ni}(K\rho^{2-n})^i=C(K\rho^2)^i\le C\rho^i ,
 \]
 since $\rho\le1/K$. With Step~2, adding over the sets where
-$s\rho^{i+1}\le\operatorname{dist}(x,Z_u)<s\rho^i$, $i\ge i_0$,
+$s\rho^{i+1}\le\operatorname{dist}(x,Z_u)<s\rho^i$, $i\ge i_0:=1$,
 \[
 \int_{\{\operatorname{dist}(x,Z_u)<s\rho^{i_0}\}}|\nabla u|^{-1/4}\,dx\le C\sum_{i\ge i_0}\rho^{\,i}\rho^{-\frac{i+1}2}\le C .
 \]
@@ -2672,8 +2678,8 @@ Proposition~\ref{prop:L}, the result follows from Theorem~\ref{thm:cond}.
 \begin{proof}[Proof of Corollary~\ref{cor:lambda2}]
 We take $\lambda_2<\Lambda<\lambda_3$ and $N=2$. The function $e_1$ satisfies (a) and
 (b), because it does not vanish in $\Omega$ and $\partial_\nu e_1\ne0$ on
-$\partial\Omega$ by Hopf's lemma. By Courant's theorem $e_2$ has exactly two nodal
-domains $\Omega_+$ and $\Omega_-$, where it is positive and negative. By a theorem of
+$\partial\Omega$ by Hopf's lemma. By Courant's theorem, and since it is
+orthogonal to $e_1$, $e_2$ has exactly two nodal domains $\Omega_+$ and $\Omega_-$, where it is positive and negative. By a theorem of
 Melas~\cite{Mel92}, its nodal line meets $\partial\Omega$ at exactly two points.
 
 Suppose that $\nabla e_2=0$ at a zero $x_0\in\Omega$, of order $m\ge2$. Near $x_0$ the
@@ -2685,12 +2691,15 @@ separates two negative sectors. Then $\Omega_-$ is not connected, a contradictio
 Suppose now that (b) fails at $x_0\in\partial\Omega$. Then all the second derivatives
 of $e_2$ vanish at $x_0$, as in Step~1 above. After a reflection as in
 Appendix~\ref{app:L}, $x_0$ is a zero of a solution of an elliptic equation with
-Lipschitz coefficients, so its order $m$ is finite, and $m\ge3$. Near $x_0$, the set
+Lipschitz coefficients, so its order $m$ is finite by the strong unique continuation
+property~\cite{Aro57}, and $m\ge3$. Since $e_2$ is smooth up to the boundary, its
+leading part at $x_0$ is a multiple of $r^m\sin(m\vartheta)$. Near $x_0$, the set
 $\{e_2\ne0\}$ has $m\ge3$ sectors of alternating sign in $\Omega$. We take three
 consecutive ones, which we may assume to have the signs $+$, $-$, $+$, and we join the
 two positive ones by a Jordan curve contained in $\Omega_+\cup\{x_0\}$. Let $D$ be the
-region that it encloses. As $\Omega$ is simply connected, $D\subset\Omega$, and $D$
-contains the negative sector. Since $\Omega_-$ is connected and does not meet the
+region that it encloses. As $\Omega$ is convex, $D\subset\Omega$, and $D$
+contains the negative sector, since near $x_0$ the other side of the curve contains
+points outside $\Omega$. Since $\Omega_-$ is connected and does not meet the
 curve, $\Omega_-\subset D$. By (a), the nodal line is contained in the boundary of
 $\Omega_-$, hence in $\overline D$, and it can meet $\partial\Omega$ only at $x_0$. This
 contradicts the theorem of Melas.
@@ -2707,16 +2716,17 @@ Once the answer to \eqref{eq:question} is known to be negative in general,
 clearly the main open problem in this subject is whether $\sigma_p(\Omega)$ is
 discrete for a fixed $p\ne2$. Theorems~\ref{thm:box} and~\ref{thm:smooth} give a
 positive answer below $\Lambda$, when the eigenvalues of the Laplacian are simple
-there, but the neighbourhood of $p=2$ depends on $\Lambda$, and we do not see how to
+there and, in smooth domains, their eigenfunctions are nondegenerate, but the neighbourhood of $p=2$ depends on $\Lambda$, and we do not see how to
 avoid it. In fact the locality in $p$ is genuine, at least for its dependence on the
 domain, since $\delta\to0$ as a rectangle tends to the square, for $\Lambda$ fixed.
 
-A second problem is to verify hypothesis \ref{N} in other situations. We do not know
-how to treat two of them. The first one is that of the nodal crossings in the
-interior of the domain. If the crossing is not fixed by a symmetry, then it can be
-resolved when $p$ moves away from $2$. In the plane every harmonic quadratic form is a
-multiple of a rotation of $y_1y_2$, and we expect that our method can be adapted, but
-this is not so if $n\ge3$. The second one is that of the corners which do not come
+A second problem is to verify hypothesis \ref{N} in other situations. Two of them
+remain open. The first one is that of the nodal crossings in the interior of the domain,
+which do not appear in generic domains. If the crossing is not fixed by a symmetry, then
+it can be resolved when $p$ moves away from $2$. In the plane every harmonic quadratic
+form is a multiple of a rotation of $y_1y_2$, and we expect that our method can be
+adapted. If $n\ge3$ there are many more quadratic profiles, and we do not know how to
+proceed. The second one is that of the corners which do not come
 from a reflection.
 
 As for the non-LS eigenvalues, we believe that the restriction to $p$ close
@@ -2881,8 +2891,8 @@ with constants which depend on $\mathcal A$ and $p$ only through $\Lambda_0$. Se
 conditions (1.10a)--(1.10d) there, where we take $g(\tau)=\tau^{p-1}$ after multiplying
 the equation by $\Lambda_0$.
 
-Let $c\in\partial\Omega$ and $0<s\le s_0$, and let $\nu$ be the inner unit normal. Let
-$\bar y\in\partial\Omega_{c,s}\cap\overline B_{4/5}$. We use normal coordinates around
+Let $c\in\partial\Omega$ and $0<s\le s_0$, and let $\nu$ be the inner unit normal of
+$\partial\Omega_{c,s}$. Let $\bar y\in\partial\Omega_{c,s}\cap\overline B_{4/5}$. We use normal coordinates around
 $\bar y$: let $X\colon\{|z'|<1\}\to\partial\Omega_{c,s}$, $X(0)=\bar y$, be a
 parametrization of $\partial\Omega_{c,s}$ near $\bar y$, as a graph over its tangent
 space, and
@@ -2900,9 +2910,10 @@ m_{nn}=1,\qquad m_{jn}=0\quad(j<n).
 \end{equation}
 The function $W=w\circ\Psi$ is a weak solution of
 \[
--\operatorname{div}\mathcal A(z,\nabla W)=\sqrt{\det m}\;(g\circ\Psi)\quad\text{in }\{z_n>0\},\qquad
-\mathcal A(z,\xi)=\sqrt{\det m}\,\big(m^{-1}\xi\cdot\xi\big)^{\frac{p-2}2}m^{-1}\xi ,
+-\operatorname{div}\mathcal A(z,\nabla W)=\sqrt{\det m}\;(g\circ\Psi)\quad\text{in }B_{1/8}\cap\{z_n>0\},
 \]
+where
+$\mathcal A(z,\xi)=\sqrt{\det m}\,\big(m^{-1}\xi\cdot\xi\big)^{\frac{p-2}2}m^{-1}\xi$,
 and it vanishes on $\{z_n=0\}$. We extend $W$ and the right-hand side as odd
 functions of $z_n$, and the metric as an even one. Let $S(z',z_n)=(z',-z_n)$. By
 \eqref{eq:fermi} the matrix $m^{-1}$ commutes with $S$, and
@@ -3082,6 +3093,10 @@ pour l'opérateur $p$-laplacien}, doctoral thesis, 1988.
 \bibitem{AT96} A.~Anane, N.~Tsouli, \emph{On the second eigenvalue of the
 $p$-Laplacian}, in: Nonlinear Partial Differential Equations (Fès, 1994),
 Pitman Res. Notes Math. Ser. \textbf{343}, Longman, Harlow, 1996, 1--9.
+
+\bibitem{Aro57} N.~Aronszajn, \emph{A unique continuation theorem for solutions of
+elliptic partial differential equations or inequalities of second order}, J. Math. Pures
+Appl. (9) \textbf{36} (1957), 235--249.
 
 \bibitem{ABP18} B.~Audoux, V.~Bobkov, E.~Parini, \emph{On multiplicity of
 eigenvalues and symmetry of eigenfunctions of the $p$-Laplacian}, Topol.
