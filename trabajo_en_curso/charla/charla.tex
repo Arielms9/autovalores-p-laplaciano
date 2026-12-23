@@ -46,11 +46,11 @@
 {\large Julián Fernández Bonder}\par
 \pie{Universidad de Buenos Aires -- Instituto de Cálculo, UBA-CONICET}\par
 \bigskip
-Trabajo en conjunto con \textbf{Ariel Salort}\par
-\pie{Universidad San Pablo-CEU, Madrid}
+Trabajo en conjunto con \textbf{Juan Pablo Pinasco} y \textbf{Ariel Salort}\par
+\pie{Universidad de Buenos Aires -- IMAS, UBA-CONICET \quad y \quad Universidad San Pablo-CEU, Madrid}
 \vfill
 \end{frame}
-\note{(1 min) Presentar el trabajo y a Ariel. Adelantar que la charla es sobre una pregunta vieja y fácil de enunciar, y que no va a haber estimaciones, sólo ideas.}
+\note{(1 min) Presentar el trabajo, a Juan Pablo y a Ariel. Adelantar que la charla es sobre una pregunta vieja y fácil de enunciar, y que no va a haber estimaciones, sólo ideas.}
 
 %---------------------------------------------------------------- I
 \begin{frame}{El punto de partida: cómo suena un tambor}
@@ -74,7 +74,7 @@ El teorema espectral lo dice \textbf{todo}:
 \end{column}
 \end{columns}
 \end{frame}
-\note{(2 min) Frecuencias = raíces de los autovalores. Insistir en la palabra TODOS: es lo que se pierde después. Los modos del rectángulo van a volver: (3,1) y (1,2) son los protagonistas del primer resultado.}
+\note{(1.5 min) Frecuencias = raíces de los autovalores. Insistir en la palabra TODOS: es lo que se pierde después. Los modos del rectángulo van a volver: (3,1) y (1,2) son los protagonistas del primer resultado.}
 
 \begin{frame}{Por qué importa conocer \emph{todo} el espectro}
 ¿Cuándo se puede resolver
@@ -102,7 +102,7 @@ También manda en la bifurcación y en la multiplicidad de soluciones.
 Los autovalores son los \textbf{valores críticos} del cociente de Rayleigh
 \[ R_p(u)=\frac{\int_\Omega|\nabla u|^p}{\int_\Omega|u|^p}. \]
 \end{frame}
-\note{(2 min) Remarcar homogéneo pero no lineal. El último renglón es lo que permite usar métodos variacionales: buscar autovalores es buscar puntos críticos.}
+\note{(1.5 min) Remarcar homogéneo pero no lineal. El último renglón es lo que permite usar métodos variacionales: buscar autovalores es buscar puntos críticos.}
 
 \begin{frame}{Cómo se fabrican autovalores: Ljusternik--Schnirelmann}
 \begin{columns}[c,onlytextwidth]
@@ -200,7 +200,7 @@ Los llamamos \textbf{autovalores LS}.
 \bigskip
 \textbf{Queda abierto:} ¿de dónde salen los no LS? ¿Y qué pasa con la discreción?
 \end{frame}
-\note{(1.5 min) Ser generoso con Bobkov: abrió la puerta. Problemas parecidos (periódico, con pesos) tenían ejemplos desde 2008, Binding--Rynne. Hasta acá, unos 13 minutos.}
+\note{(1.5 min) Ser generoso con Bobkov: abrió la puerta. Problemas parecidos (periódico, con pesos) tenían ejemplos desde 2008, Binding--Rynne. Hasta acá, unos 12 minutos.}
 
 %---------------------------------------------------------------- II
 \begin{frame}{Nuestros resultados, en un dibujo}
@@ -332,33 +332,34 @@ Respecto de Bobkov: el dominio no depende de $p$, vale a los dos lados de 2, en 
 \end{frame}
 \note{(1.5 min) Los intervalos tienen ancho de milésimas y las diferencias son mayores que 1: no hay ambigüedad. El otro rectángulo es a\^{}2=7/5. A dimensión n se pasa multiplicando por un cubo grande.}
 
-\begin{frame}{No hacen falta cajas: alcanza una simetría}
+\begin{frame}{No hacen falta ni cajas ni simetría}
 \begin{columns}[c,onlytextwidth]
-\begin{column}{.55\textwidth}
-Dominio simétrico respecto de un eje, con un autovalor doble generado por una función \textbf{par} y una \textbf{impar}.
+\begin{column}{.5\textwidth}
+Miremos $G$ en las direcciones del autoespacio: toda pendiente es un \textbf{valor crítico} de $G$. Y al revés:
 \par\medskip
-\textbf{Idea:} si sólo miramos funciones pares (o impares), el autovalor pasa a ser \textbf{simple}. Ahí nace una rama, con pendiente conocida.
-\res{Teorema}{Si esa pendiente es intermedia, la rama no es LS. Vale en dominios convexos o $C^{1,\alpha}$, y hay ejemplos convexos y analíticos en toda dimensión.}
+\textbf{Idea:} entre dos valles hay un \textbf{paso}. Los mínimos son la rama LS. El paso más bajo entre ellos es una rama nueva.
+\res{Teorema}{Si el autovalor es doble, cada extremo local aislado de $G$ da una rama. Si no es global, la rama \textbf{no es LS}. Para cada $p$, esto pasa en un \textbf{abierto de dominios}.}
 \end{column}
-\begin{column}{.4\textwidth}
+\begin{column}{.46\textwidth}
 \centering
-\begin{tikzpicture}[scale=1.02]
-
-\begin{scope}[shift={(0,2.75)}]\begin{scope}\clip \superel;\fill[az!30] (-2,-1.2) rectangle (2,1.2);\fill[ro!28] (-.58,-1.2) rectangle (.58,1.2);\end{scope}\draw[thick] \superel;\draw[dashed] (-1.95,0)--(1.95,0);\node[right] at (1.7,.45) {\small par};\end{scope}
-\begin{scope}\begin{scope}\clip \superel;\fill[az!30] (-2,-1.2) rectangle (2,0);\fill[ro!28] (-2,0) rectangle (2,1.2);\end{scope}\draw[thick] \superel;\draw[dashed] (-1.95,0)--(1.95,0);\node[right] at (1.7,.45) {\small impar};\end{scope}
+\begin{tikzpicture}[x=1.75cm,y=.5cm]
+\draw[->] (-.05,0)--(3.35,0) node[below]{\footnotesize$\theta$}; \draw[->] (0,-.3)--(0,6.4) node[left]{\footnotesize$G$};
+\draw[very thick,az] plot[domain=0:3.1416,samples=120,smooth] (\x,{74.12+1.86*cos(2*deg(\x))+1.3*cos(4*deg(\x))-71.6});
+\fill[az] (0,5.68) circle (2pt) (3.1416,5.68) circle (2pt) (.968,.89) circle (2pt) (2.174,.89) circle (2pt); \fill[ro] (1.5708,1.96) circle (2.8pt);
+\node[az,below] at (.968,.85) {\scriptsize min}; \node[az,below] at (2.174,.85) {\scriptsize min}; \node[az,right] at (.08,5.9) {\scriptsize max}; \node[ro,above=2pt] at (1.5708,1.96) {\footnotesize\textbf{no LS}};
 \end{tikzpicture}\par\smallskip
-\pie{$|2x/s|^q+|2y|^q<1$, con $q$ grande y $s\approx\sqrt{8/3}$.\\ (El dibujo es esquemático.)}
+\pie{$G$ en el autoespacio, para el rectángulo $\sqrt{8/3}\times1$. El punto rojo es el modo $(3,1)$.}
 \end{column}
 \end{columns}
 \end{frame}
-\note{(1.5 min) Los ejemplos se obtienen deformando el rectángulo: con un parámetro (s) se mantienen iguales el autovalor par y el impar, y la desigualdad estricta de G sobrevive a la deformación. Acá termina el primer resultado: unos 25 minutos.}
+\note{(1.5 min) Es un argumento de enlace: minimax sobre caminos que unen dos valles. No usa simetría. Para p fijo la construcción es estable, así que sobrevive a deformaciones chicas que rompen la simetría y el autovalor doble. Si hay tiempo: acá el mínimo se alcanza en dos direcciones, así que el propio autovalor LS no es simple. Fin del primer resultado: unos 24 minutos.}
 
 %---------------------------------------------------------------- III
 \parte{Segundo resultado}{Abajo, el espectro es\\[3pt] discreto y todo LS}
 
 \begin{frame}{El resultado principal}
-\res{Teorema}{Sea $Q\subset\R^n$ una caja y $\Lambda$ tal que los autovalores del \textbf{laplaciano} menores que $\Lambda$ son simples. Si $p$ está cerca de 2 (según $\Lambda$),
-\[ \sigma_p(Q)\cap[0,\Lambda)=\{\lambda_1(p)<\lambda_2(p)<\dots<\lambda_N(p)\}, \]
+\res{Teorema}{Sea $\Omega\subset\R^n$ una \textbf{caja} o un \textbf{dominio regular genérico}. Sea $\Lambda$, que no es autovalor del \textbf{laplaciano}, tal que sus autovalores menores que $\Lambda$ son simples. Si $p$ está cerca de 2 (según $\Lambda$),
+\[ \sigma_p(\Omega)\cap[0,\Lambda)=\{\lambda_1(p)<\lambda_2(p)<\dots<\lambda_N(p)\}, \]
 y todos son simples.}
 \begin{center}
 \begin{tikzpicture}[x=1.2cm]
@@ -366,9 +367,9 @@ y todos son simples.}
 \node[above=3pt,az] at (5.35,0) {$\cdots$}; \draw[thick,ro] (6.2,-.25)--(6.2,.35) node[above]{$\Lambda$}; \draw[gr,dashed,line width=2pt] (6.35,0)--(8.6,0); \node[gr,below=3pt] at (7.5,0) {\footnotesize no sabemos};
 \end{tikzpicture}
 \end{center}
-Hasta donde sabemos, es el primer resultado de discreción en $n\ge2$ más allá de que $\lambda_1$ es aislado. En otros dominios vale bajo una hipótesis que explico enseguida.
+Hasta donde sabemos, es el primer resultado de discreción en $n\ge2$ más allá de que $\lambda_1$ es aislado.
 \end{frame}
-\note{(1.5 min) Volver al dibujo de ``¿todo esto?'': en la parte baja, la respuesta es no. Decir los límites una sola vez: p cerca de 2 y el entorno depende de Lambda.}
+\note{(1.5 min) Volver al dibujo de ``¿todo esto?'': en la parte baja, la respuesta es no. Decir los límites una sola vez: p cerca de 2 y el entorno depende de Lambda. En un dominio genérico todos los autovalores del laplaciano son simples, así que Lambda es arbitrario.}
 
 \begin{frame}{Primer paso, fácil: todo queda cerca}
 \begin{columns}[c,onlytextwidth]
@@ -419,11 +420,11 @@ Si en cada racimo hay \textbf{una} autofunción cuyo gradiente no es demasiado c
 \end{center}
 \bigskip
 \begin{itemize}
-\item Es la hipótesis para dominios generales: una versión cuantitativa de la continuación única. No sabemos verificarla siempre.
+\item Es una versión cuantitativa de la continuación única. La podemos verificar en \textbf{cajas} y en \textbf{dominios regulares genéricos}.
 \item No hace falta estudiar autofunciones desconocidas: \textbf{basta encontrar una que podamos entender.}
 \end{itemize}
 \bigskip
-\centerline{\large ¿Hay alguna así en una caja?}
+\centerline{\large Empecemos por una caja.}
 \end{frame}
 \note{(1.5 min) Éste es el punto conceptual del segundo resultado. Precisión por si preguntan: se pide que la integral de |grad u|\^{}\{-gamma\} esté acotada para algún gamma>0, uniformemente en p.}
 
@@ -467,36 +468,65 @@ Otra vez la \textbf{reflexión}: la primera autofunción de una casilla, repetid
 \begin{minipage}{.92\textwidth}
 \begin{itemize}
 \item De cerca, la función se parece a un polinomio armónico.
-\item Tiene que ser impar respecto de las dos paredes: \textbf{el único candidato es $xy$}.
+\item Tiene que ser impar respecto de las dos paredes: hasta grado 2, \textbf{el único candidato es $xy$}.
 \item Entonces se ve igual en \textbf{todas} las escalas, y su gradiente se comporta como el de $xy$: se anula, pero no rápido.
 \end{itemize}
 \pie{En dimensión $n$ se cruzan hasta $n$ paredes y aparece $x_1x_2\cdots x_j$. Se hace inducción en $j$.}
 \end{minipage}
 \end{frame}
-\note{(2 min) La simetría fuerza el perfil. Sin ella, en el siguiente zoom el polinomio podría ser otro, y por eso el argumento no pasa a dominios generales. El error no crece de una escala a otra, así que se puede iterar para siempre y sumar.}
+\note{(2 min) La simetría fuerza el perfil. Sin ella, en el siguiente zoom el polinomio podría ser otro, y por eso los cruces interiores sin simetría siguen abiertos. El error no crece de una escala a otra, así que se puede iterar para siempre y sumar.}
+
+\begin{frame}{En un dominio regular: el borde hace el trabajo}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.52\textwidth}
+\centering
+\begin{tikzpicture}[scale=.92]
+\newcommand{\dom}{plot[smooth cycle,tension=.75] coordinates {(-1.9,0)(-1.2,1.15)(.3,1.25)(1.9,.7)(2,-.6)(.6,-1.25)(-1.1,-1.1)}}
+\begin{scope}\clip \dom; \fill[black!4] (-3,-2) rectangle (3,2); \fill[black!15] (.25,-2)--(.1,-.6)..controls (.4,.2)..(.2,2)--(3,2)--(3,-2)--cycle; \draw[thick] (.25,-2)--(.1,-.6)..controls (.4,.2)..(.2,2);\end{scope}
+\draw[very thick] \dom; \node at (-.9,.1) {$+$}; \node at (1.2,0) {$-$};
+\draw[ro,very thick] (.27,1.26) circle (.27); \draw[ro,very thick] (.2,-1.29) circle (.27);
+\draw[->,ro,very thick] (.6,1.5) to[bend left=20] node[above]{\scriptsize zoom} (3,1.1);
+\begin{scope}[shift={(4,-.35)}]
+\begin{scope}\clip (-1.25,0) rectangle (1.25,1.25);\clip (0,0) circle (1.25);\fill[black!4] (-1.3,0) rectangle (0,1.3);\fill[black!15] (0,0) rectangle (1.3,1.3);
+\foreach \c in {.07,.24,.5} \foreach \u in {1,-1} \draw[black!55,domain=.05:1.3,samples=60,variable=\t] plot ({\u*\t},{\c/\t}); \draw[thick] (0,0)--(0,1.3);\end{scope}
+\draw[ro,very thick] (1.25,0) arc (0:180:1.25); \draw[line width=1.6pt] (-1.35,0)--(1.35,0); \node[below] at (0,0) {\scriptsize$\partial\Omega$};
+\end{scope}
+\end{tikzpicture}
+\end{column}
+\begin{column}{.45\textwidth}
+En un dominio genérico las líneas nodales \textbf{no se cruzan}. Aparte de los picos, el gradiente sólo se anula donde llegan al borde.
+\par\medskip
+Ahí $u=0$ en $\partial\Omega$ hace el papel de la simetría: al hacer zoom, el único candidato es otra vez \textbf{$xy$}.
+\res{Teorema}{Para un dominio regular \textbf{genérico}, el espectro bajo es discreto y todo LS.}
+\end{column}
+\end{columns}
+\smallskip
+\pie{Genérico: Uhlenbeck (1976), Payne--Zhao (2026). En convexos planos regulares, $\lambda_2(p)$ es aislado para $p$ cerca de 2, si $\lambda_2$ es simple para $p=2$.}
+\end{frame}
+\note{(2 min) La única hipótesis es sobre las autofunciones del LAPLACIANO: conjuntos nodales regulares que llegan al borde transversalmente. Se toma cualquier autofunción del p-laplaciano en el racimo, no una especial. Genérico en el sentido de Baire. Que lambda\_2 sea aislado era una de las preguntas abiertas del comienzo.}
 
 \begin{frame}{Se cierra el círculo}
 \begin{center}
 \begin{tikzpicture}[every node/.style={font=\small,align=center,rounded corners=2pt,draw=az,fill=az!6,minimum height=13mm,text width=31mm},>={Stealth}]
-\node (a) at (0,0) {La reflejada tiene\\ gradiente controlado}; \node (b) at (4.6,0) {Se la compara con\\ cualquier otra}; \node (c) at (9.2,0) {No hay otra:\\ \textbf{una por racimo}};
+\node (a) at (0,0) {Una autofunción con\\ gradiente controlado}; \node (b) at (4.6,0) {Se la compara con\\ cualquier otra}; \node (c) at (9.2,0) {No hay otra:\\ \textbf{una por racimo}};
 \node (d) at (9.2,-2.3) {Es la LS, porque\\ $\lambda_k(p)$ está ahí}; \node[draw=ro,fill=ro!6,text width=62mm] (e) at (2.3,-2.3) {\textbf{Espectro bajo: discreto y todo LS}};
 \draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c); \draw[->,thick] (c)--(d); \draw[->,thick] (d)--(e);
 \end{tikzpicture}
 \end{center}
 \bigskip
-\textbf{De regalo:} $\lambda_k(p)$ es el primer autovalor de una casilla, y sus autofunciones se anulan exactamente donde se anulan las del laplaciano.
+\textbf{De regalo, en cajas:} $\lambda_k(p)$ es el primer autovalor de una casilla, y sus autofunciones se anulan exactamente donde se anulan las del laplaciano.
 \end{frame}
 \note{(1 min) Resumir la lógica. Subrayar que en cada racimo siempre hay al menos un LS, por continuidad en p: si hay uno solo, es ése.}
 
 \begin{frame}{Lo que falta}
 \begin{itemize}
 \item \textbf{Un $p$ fijo.} ¿El espectro completo es discreto? Nuestro entorno de $p=2$ depende de $\Lambda$.\par\medskip
-\item \textbf{Otros dominios.} Encontrar en cada racimo una autofunción que se entienda, sin la ayuda de las reflexiones.\par\medskip
-\item \textbf{Lejos de $p=2$.} Creemos que siempre hay autovalores no LS si $n\ge2$. Faltan cotas inferiores para $\lambda_k(p)$, $k\ge3$.\par\medskip
-\item \textbf{Multiplicidad 3 o más.} Conocemos los extremos del abanico; los LS del medio, no.
+\item \textbf{Dominios no genéricos.} Cruces interiores que no estén fijados por una simetría, y esquinas.\par\medskip
+\item \textbf{Lejos de $p=2$.} Creemos que hay autovalores no LS para todo $p\ne2$ si $n\ge2$. Faltan cotas inferiores para $\lambda_k(p)$, $k\ge3$.\par\medskip
+\item \textbf{Autovalores múltiples.} ¿Hay exactamente una rama por cada punto crítico de $G$?
 \end{itemize}
 \end{frame}
-\note{(1 min) Si sobra tiempo, contar que en triángulos isósceles hay evidencia numérica de que el criterio también se cumple.}
+\note{(1 min) La última pregunta uniría los dos resultados: autovalor simple, un punto crítico, una rama.}
 
 \begin{frame}{Para llevarse}
 \vfill
@@ -504,12 +534,12 @@ Otra vez la \textbf{reflexión}: la primera autofunción de una casilla, repetid
 {\large ¿Todos los autovalores del $p$-laplaciano son LS?}\par\bigskip\bigskip
 \begin{minipage}[t]{.44\textwidth}\centering{\color{ro}\Large\bfseries En general, no}\par\medskip De un autovalor múltiple puede salir una rama de más.\end{minipage}\hfill
 \begin{minipage}[t]{.44\textwidth}\centering{\color{az}\Large\bfseries En la parte baja, sí}\par\medskip Si los autovalores son simples, hay uno por racimo y el espectro es discreto.\end{minipage}
-\par\bigskip\bigskip\pie{Para $p$ cerca de 2.}
+\par\bigskip\bigskip\pie{Para $p$ cerca de 2; la segunda, en cajas y en dominios regulares genéricos.}
 \par\vspace{9mm}{\Large\bfseries\color{az} ¡Gracias!}
 \end{center}
 \vfill
 \end{frame}
-\note{(1 min) Cerrar con las dos frases. Total: unos 39 minutos, sin contar preguntas.}
+\note{(1 min) Cerrar con las dos frases. Total: unos 40 minutos, sin contar preguntas.}
 
 %---------------------------------------------------------------- respaldo
 \appendix
@@ -520,7 +550,7 @@ Para cada $\lambda_k<\Lambda$ y $p$ cerca de 2, el racimo de $\lambda_k$ contien
 \[ \int_\Omega|\nabla u|^{-\gamma}\,dx\le C, \]
 con $\gamma>0$ y $C$ independientes de $p$.
 \begin{itemize}
-\item En cajas la probamos con $\gamma=1/4$.
+\item La probamos con $\gamma=1/4$ en cajas, y en dominios regulares donde los conjuntos nodales de las autofunciones del laplaciano son regulares y transversales al borde.
 \item Implica en particular que $\nabla u\ne0$ en casi todo punto.
 \item Para la ecuación $-\Delta_pu=0$ en dimensión $n\ge3$, la continuación única es un problema abierto.
 \end{itemize}
