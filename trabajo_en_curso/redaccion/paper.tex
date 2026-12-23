@@ -33,8 +33,11 @@
 \address{Departamento de Matem\'atica, Facultad de Ciencias Exactas y Naturales, Universidad de Buenos Aires, Buenos Aires, Argentina, and Instituto de C\'alculo UBA-CONICET, Buenos Aires, Argentina}
 \email{jfbonder@dm.uba.ar}
 
-% TODO (autores): si acepta, agregar a Juan Pablo Pinasco como autor (nombre,
-% afiliacion, correo) y revisar los encabezados, los subsidios y la declaracion de IA.
+\author[J. P. Pinasco]{Juan Pablo Pinasco}
+\address{Departamento de Matem\'atica, Facultad de Ciencias Exactas y Naturales, Universidad de Buenos Aires, Buenos Aires, Argentina, and IMAS, UBA-CONICET, Buenos Aires, Argentina}
+% TODO: falta el correo de J. P. Pinasco
+%\email{}
+
 \author[A. Salort]{Ariel Salort}
 \address{Departamento de Matem\'aticas Aplicadas y Ciencia de Datos, Universidad San Pablo-CEU, CEU Universities, Juli\'an Romea 2, 28003 Madrid, Spain}
 \email{ariel.salort@ceu.es}
@@ -162,43 +165,15 @@ $p>2$; the rectangle depends on $p$; and the theorem does not tell which of
 the two eigenvalues is the non-LS one.
 
 In this paper we study \eqref{eq:question} for $p$ close to $2$, in both
-directions. Our results say, roughly speaking, that near $p=2$ the non-LS
-eigenvalues come from the multiple eigenvalues of the Laplacian and, at least
-in boxes, only from them. In a generic smooth domain there are no multiple
-eigenvalues, and we find no non-LS eigenvalues below any fixed level.
+directions. Our results say, roughly speaking, that the answer depends on the
+multiplicity of the eigenvalues of the Laplacian. If they are simple, as it happens in
+a generic smooth domain, then for $p$ close to $2$ there are no non-LS eigenvalues
+below any fixed level. The non-LS eigenvalues come from the multiple eigenvalues of the
+Laplacian and, at least in boxes, only from them.
 
 \medskip
 
-\noindent\textbf{Non-LS eigenvalues.} Let $\lambda^*$ be a multiple
-eigenvalue of the Laplacian. When $p$ moves away from $2$, several branches
-of eigenvalues emanate from $\lambda^*$. We show that the lowest and the
-highest LS branches have slopes given by the minimum and the maximum, on the
-eigenspace of $\lambda^*$, of the functional
-\[
-G(u)=\frac{d}{dp}R_p(u)\Big|_{p=2}.
-\]
-See Theorem~\ref{thm:expansion}. If $\lambda^*$ is double, there are only two
-LS branches, so any other branch whose slope is strictly between these two
-values consists of non-LS eigenvalues. See Theorem~\ref{thm:criterion}. In
-boxes such a branch can be found by reflecting the first eigenfunction of a
-smaller box, and in this way we improve Theorem~\ref{thm:bobkov}: there are
-two rectangles, which do not depend on $p$, with an identified non-LS
-eigenvalue for every $p\ne2$ close to $2$ (Theorem~\ref{thm:rect}), and the
-same happens in boxes of every dimension $n\ge2$ (Theorem~\ref{thm:dim}).
-
-Neither the boxes nor the symmetry are essential. We show that the slopes of all the
-branches that emanate from $\lambda^*$ are critical values of $G$ on its eigenspace
-(Proposition~\ref{prop:slopes}) and, conversely, that if $\lambda^*$ is double then
-each isolated local extremum of $G$ gives a branch of eigenvalues
-(Theorem~\ref{thm:link}). If its slope is not extreme, these eigenvalues are not LS.
-As a consequence, for each $p\ne2$ close to $2$ there is an open set of domains with a
-non-LS eigenvalue (Theorem~\ref{thm:open}). Also, the LS eigenvalues that emanate from
-a double eigenvalue need not be simple (Proposition~\ref{prop:nonsimple}).
-
-\medskip
-
-\noindent\textbf{Below $\Lambda$ the spectrum is discrete.} In the other
-direction, let $\Lambda$, which is not an eigenvalue of the Laplacian, be such
+\noindent\textbf{Below $\Lambda$ the spectrum is discrete.} Let $\Lambda$, which is not an eigenvalue of the Laplacian, be such
 that the eigenvalues of the Laplacian below $\Lambda$ are simple, and let $N$
 be their number. We show that, in the situations described below, if $p$ is close to
 $2$ (depending on $\Lambda$), then
@@ -221,17 +196,46 @@ convex domain of the plane whose second Laplacian eigenvalue is simple
 results follow from a general theorem which needs a hypothesis on how small the
 gradient of one eigenfunction can be (Theorem~\ref{thm:cond}).
 
-Let us say clearly what these results do not cover. They are perturbative:
-the size of the neighbourhood of $p=2$ comes from compactness arguments and
-is not explicit, and in the second result it depends on $\Lambda$. So we do
-not prove that the whole spectrum is discrete for any fixed $p\ne2$. By the
-first result, the simplicity assumption in the second one cannot be dropped: without
-it, there can be eigenvalues which are not LS, and LS eigenvalues which are not
-simple.
+\medskip
+
+\noindent\textbf{Non-LS eigenvalues.} The simplicity assumption in the previous
+result cannot be dropped. Let $\lambda^*$ be a multiple eigenvalue of the Laplacian. When $p$ moves away from $2$, several branches
+of eigenvalues emanate from $\lambda^*$. We show that the lowest and the
+highest LS branches have slopes given by the minimum and the maximum, on the
+eigenspace of $\lambda^*$, of the functional
+\[
+G(u)=\frac{d}{dp}R_p(u)\Big|_{p=2}.
+\]
+See Theorem~\ref{thm:expansion}. If $\lambda^*$ is double, there are only two
+LS branches, so any other branch whose slope is strictly between these two
+values consists of non-LS eigenvalues. See Theorem~\ref{thm:criterion}. In
+boxes such a branch can be found by reflecting the first eigenfunction of a
+smaller box, and in this way we improve Theorem~\ref{thm:bobkov}: there are
+two rectangles, which do not depend on $p$, with an identified non-LS
+eigenvalue for every $p\ne2$ close to $2$ (Theorem~\ref{thm:rect}), and the
+same happens in boxes of every dimension $n\ge2$ (Theorem~\ref{thm:dim}).
+
+Neither the boxes nor the symmetry are essential. We show that the slopes of all the
+branches that emanate from $\lambda^*$ are critical values of $G$ on its eigenspace
+(Proposition~\ref{prop:slopes}) and, conversely, that if $\lambda^*$ is double then
+each isolated local extremum of $G$ gives a branch of eigenvalues
+(Theorem~\ref{thm:link}). If its slope is not extreme, these eigenvalues are not LS.
+As a consequence, for each $p\ne2$ close to $2$ there is an open set of domains with a
+non-LS eigenvalue (Theorem~\ref{thm:open}). Also, the LS eigenvalues that emanate from
+a double eigenvalue need not be simple (Proposition~\ref{prop:nonsimple}). So, without
+the simplicity assumption, both conclusions of the first result can fail.
 
 \medskip
 
-The paper is organized as follows. In Section~\ref{sec:prelim} we fix the
+Let us say clearly what these results do not cover. They are perturbative:
+the size of the neighbourhood of $p=2$ comes from compactness arguments and
+is not explicit, and in the first result it depends on $\Lambda$. So we do
+not prove that the whole spectrum is discrete for any fixed $p\ne2$.
+
+\medskip
+
+The paper is organized as follows. We present the results in the order in which they
+are proved. In Section~\ref{sec:prelim} we fix the
 notation and prove a gradient bound which does not depend on $p$. In
 Section~\ref{sec:noLS} we prove the results on non-LS eigenvalues, first in
 boxes, then in domains with a symmetry, and finally without any symmetry. They depend
@@ -3068,9 +3072,9 @@ The research was directed by the authors, who set its course, its main ideas and
 the results. The AI models Fable (version 5.2) and Opus (versions 5.5 and 5.6),
 of the Claude family (Anthropic), were used in 2026 as follows. The proofs were
 obtained with their assistance. The computer-assisted proof of
-Appendix~\ref{app:val}, including the program, was carried out by AI agents
-running on Fable; its method is described in detail in that appendix, and the
-program and its output are ancillary files, so that it can be reproduced
+Appendix~\ref{app:val}, including the programs, was carried out by AI agents
+running on Fable and Opus; its method is described in detail in that appendix, and the
+programs and their output are ancillary files, so that it can be reproduced
 independently. AI was also used to search the literature and to look for errors
 in the proofs. The first draft of the manuscript was generated by AI, and it was
 then reviewed, edited and validated by the authors, who are accountable for the
