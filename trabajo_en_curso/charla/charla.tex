@@ -88,7 +88,7 @@ También manda en la bifurcación y en la multiplicidad de soluciones.
 \bigskip
 \res{}{\vskip-5mm\centering El espectro es el mapa de los lugares donde las cosas cambian.\\ Para usarlo hay que saber \textbf{dónde están todos} los autovalores.}
 \end{frame}
-\note{(1.5 min) Motivación analítica. Alternativa de Fredholm. Si el espectro no es discreto, uno no sabe ni siquiera elegir un $\lambda$ lejos de la resonancia.}
+\note{(1 min) Motivación analítica. Alternativa de Fredholm. Volvemos a esto para el $p$-laplaciano, después de la pregunta central.}
 
 \begin{frame}{El $p$-laplaciano}
 \[ -\Delta_pu:=-\operatorname{div}\big(|\nabla u|^{p-2}\nabla u\big)=\lambda|u|^{p-2}u,\qquad u=0\ \text{ en }\partial\Omega \]
@@ -129,7 +129,7 @@ Los llamamos \textbf{autovalores LS}.
 \end{column}
 \end{columns}
 \end{frame}
-\note{(2 min) No definir el género en detalle: decir que mide cuántas dimensiones tiene un conjunto simétrico, a la Borsuk--Ulam. El dibujo explica k=2. Atribuir: teoría de los años 30; para el p-laplaciano, García Azorero--Peral y Anane, 1987--88.}
+\note{(1.5 min) No definir el género en detalle: decir que mide cuántas dimensiones tiene un conjunto simétrico, a la Borsuk--Ulam. El dibujo explica k=2. Atribuir: teoría de los años 30; para el p-laplaciano, García Azorero--Peral y Anane, 1987--88.}
 
 \begin{frame}{La pregunta central}
 \vfill
@@ -144,6 +144,18 @@ Los llamamos \textbf{autovalores LS}.
 \vfill
 \end{frame}
 \note{(1 min) Dejarla respirar. Es la pregunta que organiza la charla: la respuesta va a ser ``no en general'' y ``sí abajo''.}
+
+\begin{frame}{Por qué importa, también para $p\ne2$}
+\[ -\Delta_pu=\lambda|u|^{p-2}u+f \]
+\begin{itemize}
+\item Si $\lambda$ \textbf{no} es autovalor: hay solución para toda $f$, como en el caso lineal. Puede no ser única.
+\item Si $\lambda$ \textbf{es} autovalor: resonancia. Puede no haber solución.
+\item Con un término de orden superior $g(u)$ en lugar de $f$: sólo pueden bifurcar soluciones no triviales desde $0$ \textbf{en los autovalores}. Para probar que bifurcan, se cruza el autovalor de un lado al otro.
+\end{itemize}
+\medskip
+\res{}{\vskip-5mm\centering Todo esto necesita lugar entre los autovalores.\\ Si llenaran un intervalo, ahí \textbf{no habría $\lambda$ no resonantes}, ni lados desde donde cruzar.}
+\end{frame}
+\note{(1.5 min) Volver a la diapositiva del caso lineal. Existencia fuera del espectro: el operador es impar y homogéneo, así que el grado es impar (Borsuk) y por lo tanto no es cero. No hace falta un teorema espectral, pero sí un lambda que no sea autovalor. La bifurcación desde lambda\_1 se conoce justamente porque lambda\_1 es aislado. Si preguntan: en resonancia, con p distinto de 2, no hay una alternativa de Fredholm tan simple como la lineal.}
 
 \begin{frame}{Lo que se sabía}
 \begin{columns}[t,onlytextwidth]
@@ -174,7 +186,7 @@ Los llamamos \textbf{autovalores LS}.
 \end{center}
 \pie{``Nobody has so far excluded the possibility that $\sigma(-\Delta_p)=\{\lambda_1\}\cup[\lambda_2,+\infty)$''\\ Cingolani, Degiovanni y Vannella, 2018}
 \end{frame}
-\note{(2 min) La cita es muy fuerte y vale la pena leerla: treinta años después no se podía descartar que TODO número mayor que lambda\_2 fuera autovalor.}
+\note{(1.5 min) La cita es muy fuerte y vale la pena leerla: treinta años después no se podía descartar que TODO número mayor que lambda\_2 fuera autovalor.}
 
 \begin{frame}{2026: la primera respuesta es negativa}
 \begin{columns}[c,onlytextwidth]
@@ -522,7 +534,7 @@ Ahí $u=0$ en $\partial\Omega$ hace el papel de la simetría: al hacer zoom, el 
 \begin{itemize}
 \item \textbf{Un $p$ fijo.} ¿El espectro completo es discreto? Nuestro entorno de $p=2$ depende de $\Lambda$.\par\medskip
 \item \textbf{Dominios no genéricos.} Cruces interiores que no estén fijados por una simetría, y esquinas.\par\medskip
-\item \textbf{Lejos de $p=2$.} Creemos que hay autovalores no LS para todo $p\ne2$ si $n\ge2$. Faltan cotas inferiores para $\lambda_k(p)$, $k\ge3$.\par\medskip
+\item \textbf{Lejos de $p=2$.} Para todo $p\ne2$ hay un dominio regular, que depende de $p$, con un autovalor no LS (con J. P. Pinasco, en preparación). ¿Hay un dominio fijo, por ejemplo un rectángulo, para todo $p\ne2$?\par\medskip
 \item \textbf{Autovalores múltiples.} ¿Hay exactamente una rama por cada punto crítico de $G$?
 \end{itemize}
 \end{frame}

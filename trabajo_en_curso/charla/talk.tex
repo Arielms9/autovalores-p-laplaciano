@@ -88,7 +88,7 @@ It also governs bifurcation and the number of solutions of nonlinear problems.
 \bigskip
 \res{}{\vskip-5mm\centering The spectrum is the map of the places where things change.\\ To use it, we must know \textbf{where all} the eigenvalues are.}
 \end{frame}
-\note{(1.5 min) Analytic motivation. Fredholm alternative. If the spectrum is not known to be discrete, we do not even know how to choose $\lambda$ away from resonance.}
+\note{(1 min) Analytic motivation. Fredholm alternative. We come back to this for the $p$-Laplacian, after the central question.}
 
 \begin{frame}{The $p$-Laplacian}
 \[ -\Delta_pu:=-\operatorname{div}\big(|\nabla u|^{p-2}\nabla u\big)=\lambda|u|^{p-2}u,\qquad u=0\ \text{ on }\partial\Omega \]
@@ -129,7 +129,7 @@ We call them \textbf{LS eigenvalues}.
 \end{column}
 \end{columns}
 \end{frame}
-\note{(2 min) Do not define the genus in detail: it measures how many dimensions a symmetric set has, in the spirit of Borsuk--Ulam. The picture explains k=2. Credits: a theory of the 1930s; for the p-Laplacian, García Azorero--Peral and Anane, 1987--88.}
+\note{(1.5 min) Do not define the genus in detail: it measures how many dimensions a symmetric set has, in the spirit of Borsuk--Ulam. The picture explains k=2. Credits: a theory of the 1930s; for the p-Laplacian, García Azorero--Peral and Anane, 1987--88.}
 
 \begin{frame}{The central question}
 \vfill
@@ -144,6 +144,18 @@ We call them \textbf{LS eigenvalues}.
 \vfill
 \end{frame}
 \note{(1 min) Give it time. This question organizes the talk: the answer will be ``no in general'' and ``yes at the bottom''.}
+
+\begin{frame}{Why it matters, also for $p\ne2$}
+\[ -\Delta_pu=\lambda|u|^{p-2}u+f \]
+\begin{itemize}
+\item If $\lambda$ is \textbf{not} an eigenvalue: there is a solution for every $f$, as in the linear case. It need not be unique.
+\item If $\lambda$ \textbf{is} an eigenvalue: resonance. Existence may fail.
+\item With a higher order term $g(u)$ instead of $f$: nontrivial solutions can bifurcate from $0$ \textbf{only at eigenvalues}. To prove that they do, one crosses the eigenvalue from one side to the other.
+\end{itemize}
+\medskip
+\res{}{\vskip-5mm\centering All this needs room between the eigenvalues.\\ If they filled an interval, there would be \textbf{no non-resonant $\lambda$} in it, and no sides to cross from.}
+\end{frame}
+\note{(1.5 min) Go back to the slide on the linear case. Existence off the spectrum: the operator is odd and homogeneous, so the degree is odd (Borsuk) and hence not zero. This does not need a spectral theorem, but it needs a lambda which is not an eigenvalue. Bifurcation from lambda\_1 is known precisely because lambda\_1 is isolated. If asked: at resonance with p different from 2 there is no Fredholm alternative as simple as the linear one.}
 
 \begin{frame}{What was known}
 \begin{columns}[t,onlytextwidth]
@@ -174,7 +186,7 @@ We call them \textbf{LS eigenvalues}.
 \end{center}
 \pie{``Nobody has so far excluded the possibility that $\sigma(-\Delta_p)=\{\lambda_1\}\cup[\lambda_2,+\infty)$''\\ Cingolani, Degiovanni and Vannella, 2018}
 \end{frame}
-\note{(2 min) The quotation is very strong and worth reading aloud: thirty years later nobody could exclude that EVERY number above lambda\_2 is an eigenvalue.}
+\note{(1.5 min) The quotation is very strong and worth reading aloud: thirty years later nobody could exclude that EVERY number above lambda\_2 is an eigenvalue.}
 
 \begin{frame}{2026: the first answer is negative}
 \begin{columns}[c,onlytextwidth]
@@ -522,7 +534,7 @@ There $u=0$ on $\partial\Omega$ plays the role of the symmetry: when we zoom in,
 \begin{itemize}
 \item \textbf{A fixed $p$.} Is the whole spectrum discrete? Our neighbourhood of $p=2$ depends on $\Lambda$.\par\medskip
 \item \textbf{Non-generic domains.} Interior crossings which are not fixed by a symmetry, and corners.\par\medskip
-\item \textbf{Far from $p=2$.} We believe that non-LS eigenvalues should exist for every $p\ne2$ if $n\ge2$. Lower bounds for $\lambda_k(p)$, $k\ge3$, are missing.\par\medskip
+\item \textbf{Far from $p=2$.} For every $p\ne2$ there is a smooth domain, which depends on $p$, with a non-LS eigenvalue (with J. P. Pinasco, in preparation). Is there a fixed domain, for instance a rectangle, for every $p\ne2$?\par\medskip
 \item \textbf{Multiple eigenvalues.} Is there exactly one branch for each critical point of $G$?
 \end{itemize}
 \end{frame}
