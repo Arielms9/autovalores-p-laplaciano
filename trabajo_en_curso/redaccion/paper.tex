@@ -50,7 +50,7 @@ In this work we study the Dirichlet eigenvalue problem for the
 $p$-Laplacian and the question of whether every eigenvalue is of
 Ljusternik--Schnirelmann (LS) type. Bobkov recently showed that this is not
 the case for $p>2$ close to $2$ in planar rectangles close to the square. We
-show that non-LS eigenvalues emanate, for every $p\neq2$ close to $2$, from
+show that non-LS eigenvalues can emanate, for every $p\neq2$ close to $2$, from
 multiple eigenvalues of the Laplacian. This happens in some fixed boxes of every
 dimension $n\ge2$, no symmetry is needed, and for each $p$ it holds in an open set
 of domains. On the other hand, for any level $\Lambda$ up to which the eigenvalues
@@ -58,9 +58,9 @@ of the Laplacian are simple, for $p$ close to $2$ the spectrum of the $p$-Laplac
 in $[0,\Lambda)$ is finite and consists of simple LS eigenvalues; to our knowledge,
 this is the first discreteness result in dimension $n\ge2$ beyond the isolation of
 the first eigenvalue. We prove this in boxes of every dimension, and in smooth
-domains where the zeros of the eigenfunctions of the Laplacian are nondegenerate. In
-particular, the second eigenvalue is isolated in smooth planar convex domains where
-it is simple for $p=2$.
+domains where the zeros of the eigenfunctions of the Laplacian are nondegenerate,
+which is the generic situation. As a consequence, for $p$ close to $2$ the second
+eigenvalue is isolated in smooth planar convex domains where it is simple for $p=2$.
 \end{abstract}
 
 \maketitle
@@ -166,7 +166,7 @@ the two eigenvalues is the non-LS one.
 In this paper we study \eqref{eq:question} for $p$ close to $2$, in both
 directions. Our results say, roughly speaking, that near $p=2$ the non-LS
 eigenvalues come from the multiple eigenvalues of the Laplacian and, at least
-in boxes and in many smooth domains, only from them.
+in boxes and in generic smooth domains, only from them.
 
 \medskip
 
@@ -215,9 +215,10 @@ every dimension (Theorem~\ref{thm:box}), where moreover the eigenfunctions have 
 same nodal set as those of the Laplacian. The second one is that of smooth domains
 such that the nodal sets of the eigenfunctions of the Laplacian are regular and meet
 the boundary transversally (Theorem~\ref{thm:smooth}). This is a condition on the
-Laplacian only, and it is expected to hold for a generic domain. For instance, it
-follows that in a smooth convex domain of the plane, where the second eigenvalue of
-the Laplacian is simple, $\lambda_2(p)$ is isolated (Corollary~\ref{cor:lambda2}). Both
+Laplacian only, and it holds for a generic domain (Corollary~\ref{cor:generic}). For
+instance, it follows that in a smooth convex domain of the plane, where the second
+eigenvalue of the Laplacian is simple, $\lambda_2(p)$ is isolated for $p$ close to $2$
+(Corollary~\ref{cor:lambda2}). Both
 results follow from a general theorem which needs a hypothesis on how small the
 gradient of one eigenfunction can be (Theorem~\ref{thm:cond}).
 
@@ -512,8 +513,7 @@ give it in Appendix~\ref{app:L}.
 
 In this section we compute, to first order in $p-2$, the lowest and the
 highest LS eigenvalues that emanate from a multiple eigenvalue of the
-Laplacian. Then we look for eigenvalues which are trapped between them, first
-in boxes and then in domains with a symmetry.
+Laplacian. Then we look for eigenvalues which are trapped between them, first in boxes, then in domains with a symmetry, and finally without any symmetry.
 
 \subsection{The two ends of a cluster}
 Let $\Gamma$ and $\chi$ be as in Section~\ref{ss:sym}. The reader interested
@@ -823,10 +823,12 @@ G(v)=B(v,v),\qquad G'(v)[w]=2\Big(B(v,w)-G(v)\int_\Omega vw\Big)\quad(w\in V).
 
 Let $t_i=p_i-2$. By \ref{L} the functions $u_i$ and $\nabla u_i$ are bounded
 independently of $i$, and for $\xi$ in a bounded set
-$|(|\xi|^{t_i}-1)\xi|\le C|t_i|$. As in the convergence step of
-Proposition~\ref{pfA:lower}, for a subsequence $u_i\to v$ uniformly, strongly in
-$H^1_0(\Omega)$ and with $\nabla u_i\to\nabla v$ almost everywhere, where
-$v\in V$ and $\|v\|_2=1$. Let $w\in V$. We test the equation of $u_i$ with $w$
+$|(|\xi|^{t_i}-1)\xi|\le C|t_i|$. For a subsequence, $u_i\to v$ uniformly and
+weakly in $H^1_0(\Omega)$, and $\|v\|_2=1$. Passing to the limit in the equation,
+$-\Delta v=\lambda^*v$, so $v\in V$. Moreover
+$\int|\nabla u_i|^2=\lambda_i+O(|t_i|)\to\lambda^*=\int|\nabla v|^2$, so the
+convergence is strong in $H^1_0(\Omega)$ and, for a further subsequence,
+$\nabla u_i\to\nabla v$ almost everywhere. Let $w\in V$. We test the equation of $u_i$ with $w$
 and subtract $\int\nabla u_i\cdot\nabla w=\lambda^*\int u_iw$. Dividing by $t_i$,
 \[
 \int_\Omega\frac{|\nabla u_i|^{t_i}-1}{t_i}\nabla u_i\cdot\nabla w
@@ -839,8 +841,8 @@ $(\lambda_i-\lambda^*)/t_i\to B(v,v)=G(v)$, and then
 $B(v,w)=G(v)\int vw$ for every $w\in V$, that is, $G'(v)=0$ by \eqref{eq:dG}.
 \end{proof}
 
-So, near a multiple eigenvalue $\lambda^*$, all the branches of eigenvalues, LS
-or not, leave $\lambda^*$ with slopes which are critical values of $G$ on $V$.
+So, near a multiple eigenvalue $\lambda^*$, all the limit slopes of eigenvalues, LS
+or not, are critical values of $G$ on $V$.
 
 \subsection{The criterion}
 Consider a multiple eigenvalue $\lambda^*$ of the Laplacian. By
@@ -916,9 +918,9 @@ $G(\cos\theta\,v_1+\sin\theta\,v_2)>G(v_1)$ in case B.
 
 Each value of $G$ is a combination of two integrals of elementary functions.
 We enclose these integrals rigorously with interval arithmetic in
-Appendix~\ref{app:val}. The last statement will be used only in
-Theorem~\ref{thm:open}. This is the only step of the paper which uses a
-computer-assisted proof.
+Appendix~\ref{app:val}. Its last statement will be used only in
+Theorem~\ref{thm:open}. Proposition~\ref{prop:validation} is the only step of the paper
+which uses a computer-assisted proof.
 
 \begin{theorem}[Two rectangles]\label{thm:rect}
 Let $R_a=(0,a)\times(0,1)$.
@@ -1181,7 +1183,8 @@ critical values are the eigenvalues. It satisfies the Palais--Smale condition on
 the unit sphere of $X$, by the compactness of the embedding
 $W^{1,p}_0(\Omega)\subset L^p(\Omega)$ and the $(S_+)$ property of the
 $p$-Laplacian. So there are $\varepsilon',c>0$ such that $\|R_p'(u)\|\ge c$ if
-$\|u\|=1$ and $A-\varepsilon'\le R_p(u)\le A'+\varepsilon'$. We take a locally
+$\|u\|=1$ and $A-\varepsilon'\le R_p(u)\le A'+\varepsilon'$, a set where $\|R_p'\|$ is
+also bounded. We take a locally
 Lipschitz pseudo-gradient field on the unit sphere, we extend it to $X$ as a
 homogeneous field of degree $1$, and we multiply it by a cut-off function of
 $R_p(u)$. The resulting field $\mathcal V$ is locally Lipschitz and
@@ -1225,8 +1228,9 @@ that, for $|t|$ small, there is an eigenvalue in $[A,A']$, with
 \[
 A=\lambda^*+tc_0-\varepsilon|t|,\qquad A'=\lambda^*+tc_0+\varepsilon|t| .
 \]
-Suppose that this is not the case, and let $\eta$ be given by
-Lemma~\ref{lem:deform}. For $x\in\R^{k-1}$, $|x|\le1$, let
+Then we can take as $\mu(p)$ an eigenvalue at minimal distance from $\lambda^*+tc_0$,
+which exists because $\sigma_p(\Omega)$ is closed. Suppose that there are no
+eigenvalues in $[A,A']$, and let $\eta$ be given by Lemma~\ref{lem:deform}. For $x\in\R^{k-1}$, $|x|\le1$, let
 \[
 U(x,\theta)=\sum_{j<k}x_je_j+\sqrt{1-|x|^2}\,v(\theta).
 \]
@@ -1281,15 +1285,19 @@ $R_p(\eta_1(U(x)))\le A$.
 
 For a fixed $p$, the construction in the previous proof is stable under small
 perturbations of the domain, even if they break the symmetry and the multiplicity
-of $\lambda^*$. In this way we answer a question of Bobkov~\cite{Bob26a}.
+of $\lambda^*$. This gives, for the domains considered here, a positive answer
+to a version of a question of Bobkov~\cite[Remark~3.5]{Bob26a} about the stability
+of non-LS eigenvalues under nonsymmetric perturbations.
 
 \begin{theorem}[An open set of domains]\label{thm:open}
-Let $\Omega_0$ be one of the boxes of Theorems~\ref{thm:rect} and~\ref{thm:dim}, or
+Let $\Omega_0$ be one of the boxes of Theorems~\ref{thm:rect} and~\ref{thm:dim}
+\textup{(}with $c$ large enough\textup{)}, or
 any domain with property \ref{L} and an angle $\theta_0$ as in
 Theorem~\ref{thm:link} with $\min g<g(\theta_0)<\max g$. There is $\delta>0$ and,
 for each $p$ with $0<|p-2|<\delta$, there is $\rho(p)>0$ such that every domain
 $\Omega=\Phi(\Omega_0)$, with $\Phi$ bi-Lipschitz and
-$\|D\Phi-I\|_\infty<\rho(p)$, has a non-LS eigenvalue of the $p$-Laplacian.
+$\|D\Phi-I\|_\infty<\rho(p)$, has a non-LS eigenvalue of the $p$-Laplacian in
+$(\lambda_k(p;\Omega),\lambda_{k+1}(p;\Omega))$.
 \end{theorem}
 
 \begin{proof}
@@ -1307,7 +1315,8 @@ $R_a$ as $c\to\infty$, so they inherit these strict inequalities for $c$ large.
 Let now $\varepsilon$ be as in the proof of Theorem~\ref{thm:link}, and so small
 that, for $|t|$ small, $\lambda_k(p;\Omega_0)<A$ and $A'<\lambda_{k+1}(p;\Omega_0)$. We
 fix such a $p\ne2$. For $u\in W^{1,p}_0(\Omega_0)\setminus\{0\}$ let
-$\widetilde R(u)=R_p(u\circ\Phi^{-1};\Omega)$. This functional is even, homogeneous
+$\widetilde R(u)=R_p(u\circ\Phi^{-1};\Omega)$. Since $u\mapsto u\circ\Phi^{-1}$ is
+an isomorphism between the Sobolev spaces, this functional is even, homogeneous
 of degree $0$ and of class $C^1$, it satisfies the Palais--Smale condition, and its
 critical values are the eigenvalues of the $p$-Laplacian in $\Omega$. Moreover
 $|\widetilde R-R_p|\le C\rho R_p$ if $\|D\Phi-I\|_\infty<\rho$, and hence
@@ -1316,7 +1325,8 @@ In the proof of Theorem~\ref{thm:link} the functional is compared with $A$ and $
 in four places: from above on the sets $U(\Delta)$ and $U(\partial\Delta)$, and
 from below on the functions admissible in Lemma~\ref{lem:ltheta}, for
 $\theta=\theta_0$ or $\theta\in[r_1,r_2]$, and for $\theta=r_i$. For $p$ fixed, all these inequalities are strict
-with a positive margin, so they hold for $\widetilde R$ if $\rho$ is small enough,
+with a positive margin, and the error is relative to $R_p$, so they hold for
+$\widetilde R$ if $\rho$ is small enough,
 and the same proof gives an eigenvalue of $\Omega$ in $[A,A']$. For $\rho$ small,
 $\lambda_k(p;\Omega)<A$ and $A'<\lambda_{k+1}(p;\Omega)$, so it is not an LS
 eigenvalue.
@@ -1324,7 +1334,7 @@ eigenvalue.
 
 Thus, for a fixed $p$, the existence of non-LS eigenvalues requires neither a
 symmetry nor a multiple eigenvalue of the Laplacian: it is enough to be close to a
-domain with a double one. Of course, $\rho(p)\to0$ as $p\to2$ in general.
+domain with a double one.
 
 \subsection{Some remarks}
 
@@ -1444,7 +1454,7 @@ In smooth domains we have the following. We denote by $\partial_\nu$ the normal
 derivative on $\partial\Omega$.
 
 \begin{theorem}[Smooth domains]\label{thm:smooth}
-Let $\Omega\subset\R^n$, $n\ge2$, be a bounded domain of class $C^\infty$, assume
+Let $\Omega\subset\R^n$, $n\ge2$, be a bounded domain of class $C^3$, assume
 that \eqref{S} holds, and that for every $k\le N$:
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item $\nabla e_k\ne0$ at the points of $\Omega$ where $e_k=0$;
@@ -1459,11 +1469,26 @@ and each of these eigenvalues is simple.
 \end{theorem}
 
 Conditions (a) and (b) only involve the eigenfunctions of the Laplacian. They say
-that the nodal set of $e_k$ is a smooth hypersurface which meets the boundary
-transversally. For a generic smooth domain the eigenvalues of the Laplacian are
-simple and (a) holds, by a theorem of Uhlenbeck~\cite{Uhl76}, and we expect the same
-for (b). In the plane, the second eigenfunction of a convex domain always
-satisfies them.
+that the nodal set of $e_k$ is a regular hypersurface which meets the boundary
+transversally. For a generic domain the eigenvalues of the Laplacian are simple and
+all its eigenfunctions satisfy (a) and (b). This goes back to
+Uhlenbeck~\cite{Uhl76}, and a complete proof was given recently by Payne and
+Zhao~\cite[Theorem~3.1]{PZ26}. Hence we obtain the following.
+
+\begin{corollary}[Generic domains]\label{cor:generic}
+Let $k\ge3$, $k>n$, let $\mathcal M$ be a smooth compact connected $n$-manifold with
+boundary which can be embedded in $\R^n$, and let
+$\operatorname{Emb}^k(\mathcal M,\R^n)$ be the space of its embeddings of class
+$C^k$. There is a residual subset of $\operatorname{Emb}^k(\mathcal M,\R^n)$ such that,
+if $\Omega$ is the interior of the image of one of its elements, then for every
+$\Lambda>0$ which is not an eigenvalue of the Laplacian in $\Omega$ there is
+$\delta=\delta(\Lambda,\Omega)>0$ such that, for $0<|p-2|<\delta$, the set
+$\sigma_p(\Omega)\cap[0,\Lambda)$ is finite and consists of simple LS eigenvalues.
+\end{corollary}
+
+So, roughly speaking, for a generic domain the lower part of the spectrum is discrete
+and all its elements are LS eigenvalues. In the plane, the second eigenfunction of a
+convex domain always satisfies (a) and (b), and no genericity is needed.
 
 \begin{corollary}\label{cor:lambda2}
 Let $\Omega\subset\R^2$ be a bounded convex domain of class $C^\infty$ such that the
@@ -2515,8 +2540,8 @@ $|\nabla P_e(y)|=|(e\cdot y',y_n)|$.
 
 \begin{lemma}[Improvement of flatness at the boundary]\label{lem:flatb}
 There are $\rho_0\in(0,\frac14]$ and $C_1\ge1$, depending only on $n$, such that for
-every $\rho\in(0,\rho_0]$ and $\varepsilon\in(0,1]$ there is $\mu_0>0$ with the
-following property. Let $|p-2|<\mu_0$, $c\in\partial\Omega$, $0<s<\mu_0$, and let
+every $\rho\in(0,\rho_0]$ and $\varepsilon\in(0,1]$ there is $\mu_0\in(0,\frac12]$,
+depending also on $\Omega$, with the following property. Let $|p-2|<\mu_0$, $c\in\partial\Omega$, $0<s<\mu_0$, and let
 $w\in C^1(\overline{\Omega_{c,s}\cap B_1})$ be a solution of
 $-\Delta_pw=\mu|w|^{p-2}w$ with $0\le\mu\le\mu_0$, $w=0$ on
 $\partial\Omega_{c,s}\cap B_1$, $\nabla w(0)=0$ and $|\nabla w-\nabla P_e|\le\varepsilon$
@@ -2530,8 +2555,10 @@ $\kappa$ with $|\kappa-1|\le C_1\varepsilon$ such that
 \begin{proof}
 If this is false for some $\rho$ and $\varepsilon$, there are solutions $w_i$ with
 $p_i\to2$, $\mu_i\to0$ and $s_i\to0$ which contradict it; after a rotation, $e$ does
-not depend on $i$. By Lemma~\ref{lem:bdry} a subsequence converges in $C^1$, up to
-the boundary and in $B_{3/4}$, to a function $w$ which is harmonic in
+not depend on $i$. Since $|\nabla w_i|\le2$ and $w_i=0$ on the boundary, $|w_i|\le C$.
+By Lemma~\ref{lem:bdry} and since the domains converge to a half-space, a
+subsequence converges in $C^1$, up to the boundary (after straightening it) and in
+$B_{3/4}$, to a function $w$ which is harmonic in
 $\{y_n>0\}\cap B_{3/4}$, vanishes on $\{y_n=0\}$ and has $\nabla w(0)=0$. Let
 $q=w-P_e$, extended to $B_{3/4}$ as an odd function of $y_n$. Then $q$ is harmonic,
 $|\nabla q|\le\varepsilon$ and $\nabla q(0)=0$. The only monomials of degree at most
@@ -2561,25 +2588,29 @@ Z=\{x\in\partial\Omega:\ \partial_\nu e=0\},\qquad Z_u=\{x\in\partial\Omega:\ \p
 so that $\nabla u=0$ on $Z_u$. If $Z=\emptyset$, then $Z_u=\emptyset$ for $p$ close to
 $2$ and only Step~4 is needed. Otherwise, by (b), $Z$ is a compact submanifold of
 $\partial\Omega$ of dimension $n-2$, and $\partial_\nu e$ changes its sign across
-it. By the $C^1$ convergence, $Z_u\to Z$ in the Hausdorff distance. We fix $\rho$
-small, depending only on $n$, and then $\varepsilon$ small, depending on $\rho$ and
-$n$. All the constants below are independent of $p$.
+it. By the $C^1$ convergence, $Z_u\to Z$ in the Hausdorff distance. We choose the
+constants in the following order. First
+$\rho\le\min\{\rho_0,\frac12,1/K\}$, where $K=K(n)$ is the constant of Step~3; then
+$\varepsilon<\rho/16$ with $C_1\varepsilon\le\frac12$; then $\mu_0$ is given by
+Lemma~\ref{lem:flatb}; then $s<\mu_0$ with $s^p\Lambda'\le\mu_0$ for
+$p\in[\frac32,3]$, and small in the sense of Step~1; and finally $p$ close to $2$. All the constants below are independent of $p$.
 
 \step{Step 1: all scales} Let $z\in Z$, and take coordinates with origin at $z$ and
 inner normal $e_n$. All the second derivatives of $e$ at $z$ vanish except
 $\partial_{jn}e(z)$, $j<n$: the tangential ones because $e=0$ on $\partial\Omega$
 and $\nabla e(z)=0$, and $\partial_{nn}e(z)$ by the equation. After a rotation of
 $y'$, $\nabla e(z+sy)=sA_z\nabla P_{e_1}(y)+o(s)$, and $A_z\ge A_0>0$ by (b) and the
-compactness of $Z$. We fix $s$ small. If $|p-2|$ is small and $\bar c\in Z_u$, we
+compactness of $Z$, and $o(s)$ is uniform in $z\in Z$. We fix $s$ small. If $|p-2|$
+is small and $\bar c\in Z_u$, we
 take $z\in Z$ close to $\bar c$, and the function
 \[
 w(y)=\frac{u(\bar c+sy)}{s^2A_z}
 \]
 satisfies the hypotheses of Lemma~\ref{lem:flatb} in $\Omega_{\bar c,s}$, with this
-$\varepsilon$. By \eqref{pfB:eq-inv}, the hypotheses are preserved if we replace
+$\varepsilon$ and $\mu=s^p\lambda_k(p)$. By \eqref{pfB:eq-inv}, the hypotheses are preserved if we replace
 $w(y)$ by $w(\rho y)/(\rho^2\kappa)$ and $s$ by $\rho s$: the coefficient $\mu$ is
 multiplied by $\rho^p$, the gradient at the origin is still zero, and the error
-becomes at most $\varepsilon/(4\kappa)\le\varepsilon$. Iterating, for every $i\ge0$
+becomes at most $\varepsilon/(4\kappa)\le\varepsilon$, since $\kappa\ge\frac12$. Iterating, for every $i\ge0$
 there are a unit vector $\epsilon_i\in\R^{n-1}$ and a number
 $a_i\in[(1-C_1\varepsilon)^i,(1+C_1\varepsilon)^i]$ such that
 \begin{equation}\label{eq:scales}
@@ -2591,14 +2622,15 @@ $d=\operatorname{dist}(x,Z_u)$ is small. Let $\bar c\in Z_u$ be a point at dista
 $d$ from $x$, let $i$ be such that $s\rho^{i+1}<2d\le s\rho^i$, and
 $x=\bar c+s\rho^iy$, so that $\frac\rho2<|y|\le\frac12$. If
 $|(\epsilon_i\cdot y',y_n)|\ge\frac\rho8$, then \eqref{eq:scales} gives
-$|\nabla u(x)|\ge sA_0\rho^ia_i(\frac\rho8-\varepsilon)\ge c\,d^2$, provided that
-$1-C_1\varepsilon\ge\rho$. Otherwise, for $|\varsigma|\le2\varepsilon$ consider the
+$|\nabla u(x)|\ge sA_0\rho^ia_i(\frac\rho8-\varepsilon)\ge c\,d^2$, because
+$1-C_1\varepsilon\ge\frac12\ge\rho$. Otherwise, for $|\varsigma|\le2\varepsilon$ consider the
 point $y^\varsigma\in\partial\Omega_{\bar c,s\rho^i}$ whose first $n-1$ coordinates are
-$y'-(\epsilon_i\cdot y')\epsilon_i+\varsigma\epsilon_i$. By \eqref{eq:scales}, the
+$y'-(\epsilon_i\cdot y')\epsilon_i+\varsigma\epsilon_i$. It belongs to $B_1$, and its
+last coordinate is at most $Cs\rho^i$. By \eqref{eq:scales}, the
 derivative in the direction $e_n$ of the rescaled function at $y^\varsigma$ differs
 from $\varsigma$ by at most $\varepsilon$, so it changes sign and vanishes for some
 $\varsigma$. Since on the boundary the gradient is normal, and the normal is close to
-$e_n$, this point corresponds to a point of $Z_u$. But for $s$ small
+$e_n$, this point corresponds to a point of $Z_u$. But for $s$ small, uniformly in $i$,
 \[
 |y-y^\varsigma|\le\tfrac\rho8+2\varepsilon+\tfrac\rho8+o(1)<\tfrac\rho2<|y| ,
 \]
@@ -2608,20 +2640,21 @@ which contradicts that $\bar c$ is the point of $Z_u$ closest to $x$.
 around $\bar c\in Z_u$ the points of $Z_u$ satisfy
 $|\epsilon_i\cdot y'|\le\varepsilon$ and $|y_n|=o(1)$. So they are close to a disc of
 dimension $n-2$, and they can be covered by $K\rho^{2-n}$ balls of radius $\rho$
-with centres in the rescaled $Z_u$, with $K=K(n)$. Iterating, $Z_u$ is covered by
+with centres in the rescaled $Z_u$, with $K=K(n)$ (if $n=2$ the disc is a point and
+we need $K$ balls). Iterating, $Z_u$ is covered by
 $C(K\rho^{2-n})^i$ balls of radius $s\rho^i$, and
 \[
 \big|\{x\in\Omega:\ \operatorname{dist}(x,Z_u)<s\rho^i\}\big|\le C\rho^{ni}(K\rho^{2-n})^i=C(K\rho^2)^i\le C\rho^i ,
 \]
-since we can choose $\rho\le1/K$. With Step~2, adding over the sets where
+since $\rho\le1/K$. With Step~2, adding over the sets where
 $s\rho^{i+1}\le\operatorname{dist}(x,Z_u)<s\rho^i$, $i\ge i_0$,
 \[
 \int_{\{\operatorname{dist}(x,Z_u)<s\rho^{i_0}\}}|\nabla u|^{-1/4}\,dx\le C\sum_{i\ge i_0}\rho^{\,i}\rho^{-\frac{i+1}2}\le C .
 \]
 
 \step{Step 4: the rest of $\Omega$} If $\operatorname{dist}(x,Z_u)\ge s\rho^{i_0}$ then,
-for $p$ close to $2$, $x$ belongs to a fixed compact set
-$\mathcal K\subset\overline\Omega\setminus Z$. On $\mathcal K\cap\partial\Omega$ we
+for $p$ close to $2$, $x$ belongs to the compact set
+$\mathcal K=\{x\in\overline\Omega:\operatorname{dist}(x,Z)\ge\frac12s\rho^{i_0}\}$. On $\mathcal K\cap\partial\Omega$ we
 have $\nabla e\ne0$. So, by (a), the zeros of $\nabla e$ in $\mathcal K$ are a
 compact subset of $\Omega$ where $e\ne0$, and there are an open set
 $\mathcal U\Subset\Omega$ which contains them and $c_0>0$ such that $|e|\ge2c_0$ in a
@@ -2640,17 +2673,29 @@ Proposition~\ref{prop:L}, the result follows from Theorem~\ref{thm:cond}.
 We take $\lambda_2<\Lambda<\lambda_3$ and $N=2$. The function $e_1$ satisfies (a) and
 (b), because it does not vanish in $\Omega$ and $\partial_\nu e_1\ne0$ on
 $\partial\Omega$ by Hopf's lemma. By Courant's theorem $e_2$ has exactly two nodal
-domains, and by a theorem of Melas~\cite{Mel92} its nodal line meets
-$\partial\Omega$ at exactly two points. If $\nabla e_2=0$ at an interior zero, at
-least four nodal arcs start at this point, and then there are at least three nodal
-domains, a contradiction. Suppose now that (b) fails at $x_0\in\partial\Omega$. Then
-all the second derivatives of $e_2$ vanish at $x_0$, as in Step~1 above, so $x_0$ is
-a zero of order $m\ge3$, and at least $m-1\ge2$ nodal arcs start at $x_0$ and enter
-$\Omega$. If two of them end at $\partial\Omega\setminus\{x_0\}$, or meet and
-continue up to it, there are at least three nodal domains. If they form a loop, then
-either the nodal line meets $\partial\Omega$ only at $x_0$, against the theorem of
-Melas, or there is another arc, and again a third nodal domain. So
-Theorem~\ref{thm:smooth} applies. It gives that $\lambda_2(p)$ is simple and that it
+domains $\Omega_+$ and $\Omega_-$, where it is positive and negative. By a theorem of
+Melas~\cite{Mel92}, its nodal line meets $\partial\Omega$ at exactly two points.
+
+Suppose that $\nabla e_2=0$ at a zero $x_0\in\Omega$, of order $m\ge2$. Near $x_0$ the
+set $\{e_2\ne0\}$ has $2m\ge4$ sectors of alternating sign. Two positive sectors can be
+joined inside $\Omega_+$ by a Jordan curve contained in $\Omega_+\cup\{x_0\}$, which
+separates two negative sectors. Then $\Omega_-$ is not connected, a contradiction. So
+(a) holds.
+
+Suppose now that (b) fails at $x_0\in\partial\Omega$. Then all the second derivatives
+of $e_2$ vanish at $x_0$, as in Step~1 above. After a reflection as in
+Appendix~\ref{app:L}, $x_0$ is a zero of a solution of an elliptic equation with
+Lipschitz coefficients, so its order $m$ is finite, and $m\ge3$. Near $x_0$, the set
+$\{e_2\ne0\}$ has $m\ge3$ sectors of alternating sign in $\Omega$. We take three
+consecutive ones, which we may assume to have the signs $+$, $-$, $+$, and we join the
+two positive ones by a Jordan curve contained in $\Omega_+\cup\{x_0\}$. Let $D$ be the
+region that it encloses. As $\Omega$ is simply connected, $D\subset\Omega$, and $D$
+contains the negative sector. Since $\Omega_-$ is connected and does not meet the
+curve, $\Omega_-\subset D$. By (a), the nodal line is contained in the boundary of
+$\Omega_-$, hence in $\overline D$, and it can meet $\partial\Omega$ only at $x_0$. This
+contradicts the theorem of Melas.
+
+So Theorem~\ref{thm:smooth} applies. It gives that $\lambda_2(p)$ is simple and that it
 is the only eigenvalue in $(\lambda_1(p),\Lambda)$.
 \end{proof}
 
@@ -2672,9 +2717,7 @@ interior of the domain. If the crossing is not fixed by a symmetry, then it can 
 resolved when $p$ moves away from $2$. In the plane every harmonic quadratic form is a
 multiple of a rotation of $y_1y_2$, and we expect that our method can be adapted, but
 this is not so if $n\ge3$. The second one is that of the corners which do not come
-from a reflection. It would also be interesting to prove that condition (b) of
-Theorem~\ref{thm:smooth} is generic. Then the low part of the spectrum would be
-discrete, for $p$ close to $2$, in almost every smooth domain.
+from a reflection.
 
 As for the non-LS eigenvalues, we believe that the restriction to $p$ close
 to $2$ is technical, and that they should exist for every $p\ne2$ in
@@ -2835,19 +2878,21 @@ $p\in[\frac32,3]$ and some $\Lambda_0\ge1$
 |\mathcal A(z,\xi)-\mathcal A(\bar z,\xi)|\le\Lambda_0(1+|\xi|^{p-1})|z-\bar z| ,
 \end{gather*}
 with constants which depend on $\mathcal A$ and $p$ only through $\Lambda_0$. See
-conditions (1.10a)--(1.10d) there.
+conditions (1.10a)--(1.10d) there, where we take $g(\tau)=\tau^{p-1}$ after multiplying
+the equation by $\Lambda_0$.
 
-Let $c\in\partial\Omega$ and $0<s\le s_0$, and let $\nu$ be the inner unit normal. We
-use normal coordinates: let $X\colon\{|z'|<4\}\to\partial\Omega_{c,s}$ be a
-parametrization of $\partial\Omega_{c,s}$ near the origin, as a graph over its tangent
+Let $c\in\partial\Omega$ and $0<s\le s_0$, and let $\nu$ be the inner unit normal. Let
+$\bar y\in\partial\Omega_{c,s}\cap\overline B_{4/5}$. We use normal coordinates around
+$\bar y$: let $X\colon\{|z'|<1\}\to\partial\Omega_{c,s}$, $X(0)=\bar y$, be a
+parametrization of $\partial\Omega_{c,s}$ near $\bar y$, as a graph over its tangent
 space, and
 \[
 \Psi(z',z_n)=X(z')+z_n\,\nu(X(z')).
 \]
 As $\partial\Omega$ is compact and of class $C^3$, for $s_0$ small $\Psi$ is a
-diffeomorphism of class $C^2$ from a neighbourhood of $\overline B_2$ onto its image,
-close to the identity, with bounds independent of $c$ and $s$, and $z_n>0$
-corresponds to the interior of $\Omega_{c,s}$. The Euclidean metric in these
+diffeomorphism of class $C^2$ from $B_{1/8}$ onto its image, which is contained in
+$B_1$. It is close to an isometry, with bounds independent of $c$, $s$ and $\bar y$,
+and $z_n>0$ corresponds to the interior of $\Omega_{c,s}$. The Euclidean metric in these
 coordinates, $m_{ij}=\partial_i\Psi\cdot\partial_j\Psi$, is of class $C^1$ and
 satisfies
 \begin{equation}\label{eq:fermi}
@@ -2861,17 +2906,19 @@ The function $W=w\circ\Psi$ is a weak solution of
 and it vanishes on $\{z_n=0\}$. We extend $W$ and the right-hand side as odd
 functions of $z_n$, and the metric as an even one. Let $S(z',z_n)=(z',-z_n)$. By
 \eqref{eq:fermi} the matrix $m^{-1}$ commutes with $S$, and
-$\mathcal A(Sz,S\xi)=S\mathcal A(z,\xi)$. Hence, if $\varphi\in C_c^\infty(B_2)$,
+$\mathcal A(Sz,S\xi)=S\mathcal A(z,\xi)$. Hence, if $\varphi\in C_c^\infty(B_{1/8})$,
 \[
-\int_{B_2}\mathcal A(z,\nabla W)\cdot\nabla\varphi=\int_{B_2\cap\{z_n>0\}}\mathcal A(z,\nabla W)\cdot\nabla(\varphi-\varphi\circ S) ,
+\int_{B_{1/8}}\mathcal A(z,\nabla W)\cdot\nabla\varphi=\int_{B_{1/8}\cap\{z_n>0\}}\mathcal A(z,\nabla W)\cdot\nabla(\varphi-\varphi\circ S) ,
 \]
 and $\varphi-\varphi\circ S$ vanishes on $\{z_n=0\}$, so it is an admissible test
 function in the half-ball. Therefore the extension of $W$ is a weak solution in the
 whole ball. The extended metric is Lipschitz, because it is $C^1$ on each side and
 continuous, so $\mathcal A$ satisfies the conditions above with $\Lambda_0$ independent
-of $p$, $c$ and $s$. The interior estimate gives a bound for $W$ in $C^{1,\beta}$, and
-the change of variables $\Psi$ gives the bound for $w$ near the points of the
-boundary. In the rest of $\Omega_{c,s}\cap B_{3/4}$ we use Lemma~\ref{lem:int}. \qed
+of $p$, $c$, $s$ and $\bar y$. The interior estimate gives a bound for $W$ in
+$C^{1,\beta}(B_{1/16})$, and the change of variables $\Psi$ gives the bound for $w$ in a
+neighbourhood of $\bar y$ of fixed size. At the points of $\Omega_{c,s}\cap B_{3/4}$
+which are not in these neighbourhoods, the distance to the boundary of
+$\Omega_{c,s}\cap B_1$ is bounded from below, and we use Lemma~\ref{lem:int}. \qed
 
 %=====================================================================
 \section{Enclosures of \texorpdfstring{$G$}{G}}\label{app:val}
@@ -2989,9 +3036,11 @@ Theorem~\ref{thm:open}, it is enough to consider $\theta\in[\theta^*,\frac\pi2]$
 divide this interval into $80$ intervals and, in each of them, we compute an
 enclosure of $G(\cos\theta\,v_1+\sin\theta\,v_2)$ with the same method, on a fixed
 grid of $64\times64$ boxes, where $\cos\theta$ and $\sin\theta$ are balls which contain
-all their values in the interval. The difference with $G(v_1)$ has the right sign in
-all of them, with a margin of at least $2.8$ in case A and $0.17$ in case B. The
-program is \repo{validacion_arco.py}.
+all their values in the interval. The value $G(v_1)$ is
+enclosed again with a fixed grid of $256\times256$ boxes. The difference has the right
+sign in all the intervals, with a margin of at least $2.8$ in case A and $0.17$ in case B. The
+program is \repo{validacion_arco.py}, and its output is
+\repo{validacion_arco.log}.
 
 As in every computer-assisted proof, the conclusion presupposes the
 correctness of the program and of the library. \qed
@@ -3201,6 +3250,10 @@ the Laplacian in $\mathbb R^2$}, J. Differential Geom. \textbf{35} (1992), 255--
 equations associated with Sobolev--Poincaré-type inequalities}, Nonlinear
 Anal. \textbf{8} (1984), 1255--1270.
 \href{https://doi.org/10.1016/0362-546X(84)90014-2}{doi:10.1016/0362-546X(84)90014-2}.
+
+\bibitem{PZ26} A.~Payne, Z.~Zhao, \emph{Generic boundary behavior of Dirichlet
+eigenfunctions}, preprint (2026).
+\href{https://arxiv.org/abs/2610.18619}{arXiv:2610.18619}.
 
 \bibitem{PAO10} K.~Perera, R.~P.~Agarwal, D.~O'Regan, \emph{Morse Theoretic
 Aspects of $p$-Laplacian Type Operators}, Math. Surveys Monogr. \textbf{161},
