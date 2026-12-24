@@ -168,7 +168,7 @@ directions. Our results say, roughly speaking, that the answer depends on the
 multiplicity of the eigenvalues of the Laplacian. If they are simple, as it happens in
 a generic smooth domain, then for $p$ close to $2$ there are no non-LS eigenvalues
 below any fixed level. The non-LS eigenvalues come from the multiple eigenvalues of the
-Laplacian and, in convex polytopes and in smooth domains, below a fixed level they come only from them.
+Laplacian and, in convex polytopes and in smooth domains, below a fixed level they come only from them (Remark~\ref{rem:cluster}).
 
 \medskip
 
@@ -183,7 +183,7 @@ is discrete and the answer to \eqref{eq:question} is positive. We consider
 this the main result of the paper. To our knowledge, nothing was known about
 the discreteness of the spectrum in dimension $n\ge2$ beyond the isolation of
 the first eigenvalue. See Theorem~\ref{thm:main}. The only assumption is the
-simplicity of the eigenvalues of the Laplacian, and it holds for a generic domain
+simplicity of the eigenvalues of the Laplacian, and it holds for a generic smooth domain
 (Corollary~\ref{cor:generic}). For instance, it follows that $\lambda_2(p)$ is isolated for
 $p$ close to $2$ in every convex polygon, and in every smooth domain, whose second Laplacian eigenvalue is simple
 (Corollary~\ref{cor:lambda2}). In boxes, moreover, the eigenfunctions have the same nodal set
@@ -194,7 +194,7 @@ the same eigenfunction $e_k$ of the Laplacian solves a linear equation, but this
 the gradients vanish. To pass to the limit $p\to2$ we need a bound for the set where the
 gradient of an eigenfunction is small, and it must be uniform in $p$. This is a quantitative form
 of unique continuation, and for the $p$-Laplacian in dimension $n\ge3$ even the qualitative
-property is an open problem. The point is that here it can be inherited from $e_k$. When we zoom in at
+property is an open problem (see Remark~\ref{rem:ucp}). The point is that here it can be inherited from $e_k$. When we zoom in at
 any point and normalize, for $p$ close to $2$ the gradient of the eigenfunction is close
 to a harmonic vector field, and harmonic functions satisfy a strict three balls inequality.
 Because of this, a doubling inequality for the gradient passes from one scale to the next one with the same
@@ -418,7 +418,7 @@ constraints, whose Lagrange multipliers appear in the equation.
 \begin{proposition}\label{prop:L}
 The following domains have property \ref{L}.
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item Bounded convex domains, and in particular boxes and convex polygons. In
+\item Bounded convex domains, and in particular convex polytopes. In
 this case $M$ depends only on $n$, $\Lambda'$ and an upper bound for the
 diameter of $\Omega$.
 \item Bounded domains of class $C^{1,\alpha}$, $0<\alpha\le1$.
@@ -936,7 +936,7 @@ $G(\cos\theta\,v_1+\sin\theta\,v_2)>G(v_1)$ in case B.
 
 Each value of $G$ is a combination of two integrals of elementary functions.
 We enclose these integrals rigorously with interval arithmetic in
-Appendix~\ref{app:val}. Its last statement will be used only in
+Appendix~\ref{app:val}. The last statement of the proposition will be used only in
 Theorem~\ref{thm:open}. Proposition~\ref{prop:validation} is the only step in our proofs
 which uses the computer, and it is only needed for the concrete examples in boxes. We only use the order of these values of $G$,
 and not the values themselves. In each case, the three intervals above are at distance greater than $1$ from each other.
@@ -1524,10 +1524,8 @@ holds in $R_a$ for $a>1$ close to $1$. Then $\delta(\Lambda,R_a)\to0$ as $a\to1^
 $p_0>2$ close to $2$, for $a>1$ close to $1$ the $p_0$-Laplacian has a non-LS
 eigenvalue in $R_a$ below $\Lambda$, so $\delta(\Lambda,R_a)\le p_0-2$.
 
-The proofs work for each cluster separately.
-
 \begin{remark}\label{rem:cluster}
-Let $\Omega$ be a bounded convex polytope or a bounded domain of class $C^3$, and let $\lambda_k$ be a simple eigenvalue
+The proofs work for each cluster separately. Let $\Omega$ be a bounded convex polytope or a bounded domain of class $C^3$, and let $\lambda_k$ be a simple eigenvalue
 of the Laplacian, even if there are multiple eigenvalues below it. Then, for $p$ close to $2$, the only
 eigenvalue of the $p$-Laplacian at distance at most $g_k/2$ from $\lambda_k$ is
 $\lambda_k(p)$, and it is simple: the proof of the uniqueness
