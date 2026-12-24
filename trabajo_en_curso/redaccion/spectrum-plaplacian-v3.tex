@@ -51,7 +51,7 @@
 In this work we study the Dirichlet eigenvalue problem for the $p$-Laplacian and
 the question of whether every eigenvalue is of Ljusternik--Schnirelmann (LS) type.
 We show that, for $p$ close to $2$, the answer depends on the multiplicity of the
-eigenvalues of the Laplacian. In boxes and in smooth domains of
+eigenvalues of the Laplacian. In convex polytopes and in smooth domains of
 every dimension, below any level $\Lambda$ up to which these eigenvalues are simple, the
 spectrum of the $p$-Laplacian is finite and consists of simple LS eigenvalues. This is
 the case of a generic smooth domain. To our
@@ -169,14 +169,13 @@ directions. Our results say, roughly speaking, that the answer depends on the
 multiplicity of the eigenvalues of the Laplacian. If they are simple, as it happens in
 a generic smooth domain, then for $p$ close to $2$ there are no non-LS eigenvalues
 below any fixed level. The non-LS eigenvalues come from the multiple eigenvalues of the
-Laplacian and, in boxes and in smooth domains, below a fixed level they come only from them.
+Laplacian and, in convex polytopes and in smooth domains, below a fixed level they come only from them.
 
 \medskip
 
 \noindent\textbf{Below $\Lambda$ the spectrum is discrete.} Let $\Lambda$, which is not an eigenvalue of the Laplacian, be such
 that the eigenvalues of the Laplacian below $\Lambda$ are simple, and let $N$
-be their number. We show that, if $\Omega$ is a box or a smooth
-domain of $\R^n$ (of class $C^3$) and $p$ is close to $2$ (depending on $\Lambda$), then
+be their number. We show that, if $\Omega$ is a convex polytope or a smooth domain of $\R^n$ (of class $C^3$) and $p$ is close to $2$ (depending on $\Lambda$), then
 \[
 \sigma_p(\Omega)\cap[0,\Lambda)=\{\lambda_1(p)<\lambda_2(p)<\dots<\lambda_N(p)\},
 \]
@@ -187,7 +186,7 @@ the discreteness of the spectrum in dimension $n\ge2$ beyond the isolation of
 the first eigenvalue. See Theorem~\ref{thm:main}. The only assumption is the
 simplicity of the eigenvalues of the Laplacian, and it holds for a generic domain
 (Corollary~\ref{cor:generic}). For instance, it follows that $\lambda_2(p)$ is isolated for
-$p$ close to $2$ in every smooth domain whose second Laplacian eigenvalue is simple
+$p$ close to $2$ in every convex polygon, and in every smooth domain, whose second Laplacian eigenvalue is simple
 (Corollary~\ref{cor:lambda2}). In boxes, moreover, the eigenfunctions have the same nodal set
 as those of the Laplacian (Corollary~\ref{cor:box}).
 
@@ -250,7 +249,7 @@ on the numerical value of some explicit integrals, which we enclose rigorously i
 Appendix~\ref{app:val} with the help of the computer. The general criteria of that section, and all the
 results of Section~\ref{sec:pos}, do not use the computer. In Section~\ref{sec:pos} we prove the discreteness of
 the spectrum below $\Lambda$: we first prove a general theorem under a hypothesis on the size of the gradient, and then we verify this
-hypothesis in boxes and in smooth domains. In Section~\ref{sec:final} we make some
+hypothesis in smooth domains and in convex polytopes. In Section~\ref{sec:final} we make some
 remarks and discuss some open problems. The gradient estimates up to the boundary are
 proved in Appendix~\ref{app:L}.
 
@@ -1443,11 +1442,12 @@ Hypothesis \ref{N} is a quantitative form of unique continuation, uniform as
 $p\to2$, for one eigenfunction of each cluster. For the $p$-Laplace equation in
 dimension $n\ge3$ even the qualitative unique continuation is an open problem,
 see~\cite{GM14}. However, for $p$ close to $2$ the eigenfunctions of the cluster of
-$\lambda_k$ inherit it from $e_k$, and \ref{N} holds in boxes and in all smooth domains. This is
+$\lambda_k$ inherit it from $e_k$, and \ref{N} holds in convex polytopes and in
+all smooth domains. This is
 Proposition~\ref{prop:grad} below. We obtain the main result of the paper.
 
-\begin{theorem}[Boxes and smooth domains]\label{thm:main}
-Let $\Omega\subset\R^n$, $n\ge2$, be a box or a bounded domain of class $C^3$, and assume
+\begin{theorem}[Convex polytopes and smooth domains]\label{thm:main}
+Let $\Omega\subset\R^n$, $n\ge2$, be a bounded convex polytope or a bounded domain of class $C^3$, and assume
 that \eqref{S} holds. Then there is $\delta=\delta(\Lambda,\Omega)>0$ such that, for
 $0<|p-2|<\delta$,
 \[
@@ -1499,7 +1499,7 @@ simple: we take $\lambda_2<\Lambda<\lambda_3$ in Theorem~\ref{thm:main}, and
 $\lambda_2(p)$ is the only eigenvalue in $(\lambda_1(p),\Lambda)$.
 
 \begin{corollary}\label{cor:lambda2}
-Let $\Omega\subset\R^n$, $n\ge2$, be a box or a bounded domain of class $C^3$ such that the
+Let $\Omega\subset\R^n$, $n\ge2$, be a bounded convex polytope or a bounded domain of class $C^3$ such that the
 second eigenvalue of the Laplacian is simple. Then, for $p$ close to $2$, the second
 eigenvalue $\lambda_2(p;\Omega)$ of the $p$-Laplacian is simple and isolated.
 \end{corollary}
@@ -1517,7 +1517,7 @@ eigenvalue in $R_a$ below $\Lambda$, so $\delta(\Lambda,R_a)\le p_0-2$.
 Let us also remark that the proofs work for each cluster separately.
 
 \begin{remark}\label{rem:cluster}
-Let $\Omega$ be a box or a bounded domain of class $C^3$, and let $\lambda_k$ be a simple eigenvalue
+Let $\Omega$ be a bounded convex polytope or a bounded domain of class $C^3$, and let $\lambda_k$ be a simple eigenvalue
 of the Laplacian, even if there are multiple eigenvalues below it. Then, for $p$ close to $2$, the only
 eigenvalue of the $p$-Laplacian at distance at most $g_k/2$ from $\lambda_k$ is
 $\lambda_k(p)$, and it is simple. Indeed, the proof of the uniqueness
@@ -1531,7 +1531,7 @@ The rest of the section is devoted to the proofs. We first show that the
 eigenpairs of the $p$-Laplacian are at distance $O(|p-2|)$ from those of the
 Laplacian. Then we prove Theorem~\ref{thm:cond} by linearizing the equation
 between two eigenfunctions of the same cluster, and finally we prove \ref{N}
-in boxes and in smooth domains.
+in smooth domains and in convex polytopes.
 
 \subsection{The \texorpdfstring{$p$}{p}-Laplacian as a perturbation}
 In what follows we assume \ref{L} and \eqref{S}, $p\in[\frac32,3]$ and $t=p-2$.
@@ -1865,12 +1865,12 @@ side of \eqref{pfB:eq-norm} tend to $0$, a contradiction. This proves
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:main}}
-Boxes and domains of class $C^3$ have property \ref{L} by Proposition~\ref{prop:L}. So, by
+Convex polytopes and domains of class $C^3$ have property \ref{L} by Proposition~\ref{prop:L}. So, by
 Theorem~\ref{thm:cond}, we only have to verify \ref{N}, and this follows from the next result,
 which is the main step of the proof.
 
 \begin{proposition}[Small gradients]\label{prop:grad}
-Let $\Omega$ be a box or a bounded domain of class $C^3$, and assume \eqref{S}. There are
+Let $\Omega$ be a bounded convex polytope or a bounded domain of class $C^3$, and assume \eqref{S}. There are
 $\gamma\in(0,1]$, $\delta_0>0$ and $C$ such that, if $0<|p-2|<\delta_0$, $k\le N$ and
 $(\lambda,u)$ is any normalized eigenpair of the cluster of $\lambda_k$, then
 $\int_\Omega|\nabla u|^{-\gamma}\le C$.
@@ -1898,10 +1898,7 @@ $y\in\overline\Omega$ and $r>0$ let
 D_w(y,r)=\int_{B_r(y)\cap\Omega}|\nabla w|^2 .
 \]
 The constants $C$ do not depend on $p$, on the solution, on the point or on the
-scale. If $\Omega$ is a box, we replace $u$ by its extension $U$ by odd reflections, which by
-Lemma~\ref{lem:reflection} is a solution of $-\Delta_pU=\lambda|U|^{p-2}U$ in $\R^n$, and in
-the definition of $D$ we replace $\Omega$ by $\R^n$. Then there is no boundary, and only the
-interior part of the proof is used.
+scale.
 
 \begin{lemma}[Harmonic functions]\label{lem:harm}
 Let $F\colon B_1\to\R^m$ have harmonic components, $F\in L^2(B_1)$, $F\not\equiv0$, and let
@@ -1992,7 +1989,7 @@ Lemma~\ref{lem:harm} with $F=\nabla h$. The last statement follows by induction,
 hypotheses are satisfied again at the scale $\rho r$.
 \end{proof}
 
-At the boundary we need the following estimate, which is proved in Appendix~\ref{app:L}. For
+At the boundary of a smooth domain we need the following estimate, which is proved in Appendix~\ref{app:L}. For
 $c\in\partial\Omega$ and $s>0$ let
 \[
 \Omega_{c,s}=\{y\in\R^n:\ c+sy\in\Omega\},
@@ -2051,11 +2048,11 @@ $\frac{\rho^2}8\le\tau\le\frac\rho8$. Hence $\nabla h=0$ in $B_{\rho\tau}(\tau e
 constant, and then $h=0$. But $\int_{B_\rho\cap\{x_n>0\}}|\nabla h|^2\ge\rho^\nu$, a contradiction.
 \end{proof}
 
-Now we put the scales together. Let $d(y)=\operatorname{dist}(y,\partial\Omega)$, and
-$d(y)=1$ if $\Omega$ is a box.
+Now we put the scales together. Let $d(y)=\operatorname{dist}(y,\partial\Omega)$.
 
 \begin{proposition}[Doubling]\label{prop:doub}
-There are $\nu$, $c_0>0$ and $\delta_0>0$ such that, if $|p-2|<\delta_0$, $k\le N$ and
+Let $\Omega$ be a bounded convex polytope or a bounded domain of class $C^3$, and assume
+\eqref{S}. There are $\nu$, $c_0>0$ and $\delta_0>0$ such that, if $|p-2|<\delta_0$, $k\le N$ and
 $(\lambda,u)$ is a normalized eigenpair of the cluster of $\lambda_k$, for every $y\in\Omega$
 there is $r_y\le\sigma_0$ with $c_0d(y)\le r_y\le d(y)$ such that $D_u(y,r_y)\ge c_0\,d(y)^\nu$
 and
@@ -2064,18 +2061,15 @@ D_u(y,\rho^{i+1}r_y)\ge\rho^\nu D_u(y,\rho^ir_y)\qquad\text{for all }i\ge0 .
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}[Proof for domains of class $C^3$]
 Fix $k\le N$ and write $e=e_k$. We may assume $\int_\Omega ue\ge0$. Then
 $u\to e$ in $C^1(\overline\Omega)$ as $p\to2$, uniformly over the eigenpairs of the cluster, by
-\eqref{pfB:eq-close}, Lemma~\ref{lem:int} and Lemma~\ref{lem:bdry}. In a box we argue with the
-extensions $U$, which are periodic, bounded by $M_0$, and solutions in $\R^n$: they converge in
-$C^1(\R^n)$ to the extension of $e$, by Lemma~\ref{lem:int} alone. By compactness of $\overline\Omega$, it is
+\eqref{pfB:eq-close}, Lemma~\ref{lem:int} and Lemma~\ref{lem:bdry}.  By compactness of $\overline\Omega$, it is
 enough to prove the statement for $y$ in a neighbourhood of each point of $\overline\Omega$;
 observe that the last inequality is weaker for larger $\nu$.
 
 We first show that \emph{$e$ has finite order at each $y_0\in\overline\Omega$}, that is, there is
-$m$ such that $D_e(y_0,r)\ge r^m$ for infinitely many $r=\rho^j$. In the interior (and
-everywhere in a box) this holds because $e$ is real analytic and not constant. Let
+$m$ such that $D_e(y_0,r)\ge r^m$ for infinitely many $r=\rho^j$. In the interior this holds because $e$ is real analytic and not constant. Let
 $y_0\in\partial\Omega$. If it is false for every $m$, then $\nabla e$ vanishes to infinite order in
 $L^2$ at $y_0$ and, by Poincar\'e's inequality, so does $e$, because $e=0$ on $\partial\Omega$. In
 the normal coordinates of Appendix~\ref{app:L}, the odd reflection of $e$ satisfies $\Delta_mW+\lambda_kW=0$, where $\Delta_m$ is the
@@ -2118,9 +2112,196 @@ statement with $r_y=d$ and exponent $\nu_2$. Finally,
 $D_u(y,d)\ge\theta D_u(c,\rho^ir_0)\ge\theta\rho^{i\nu_1}D_u(c,r_0)\ge C^{-1}d^{\nu_1}$.
 \end{proof}
 
+\medskip
+
+\noindent\textbf{Convex polytopes.} Let now $\Omega=P$ be a bounded open convex polytope. There
+is no estimate like Lemma~\ref{lem:bdry} at the vertices, but we do not need it. Near each of its
+points $P$ \emph{is} a cone, and there are finitely many of these cones. A harmonic function in
+a cone which vanishes on the boundary is a sum of homogeneous functions whose degrees form a
+discrete set, and the argument above works at a vertex if the exponent avoids this set. At a
+point of an edge we can only use the cone of the edge at scales smaller than the distance to
+the vertices, and the first inequality is inherited from a vertex. In this way we pass from the
+vertices to the edges, from the edges to the faces of dimension $2$, and so on, up to the
+interior of $P$. In each one of these $n$ steps we lose a fixed amount.
+
+The faces $F$ of $P$ are relatively open, and we include $F=P$, so that $\overline P$ is the disjoint
+union of the faces. If $c\in F$ then, near $c$, $P$ coincides with $c+T_F$, where $T_F$ is an open convex
+polyhedral cone which depends only on $F$, and $T_P=\R^n$. Let $d_F(c)=\operatorname{dist}(c,\overline F\setminus F)$, and
+$d_F=1$ if $F$ is a vertex. There is $\varkappa\in(0,1)$, which depends only on $P$, such that
+\begin{equation}\label{eq:cone}
+P\cap B_r(c)=(c+T_F)\cap B_r(c)\qquad\text{if }c\in F,\ 0<r\le\varkappa d_F(c).
+\end{equation}
+Indeed, let $G$ be a facet whose hyperplane $\{\ell_G=0\}$ does not contain $F$, with $|\nabla\ell_G|=1$ and
+$\ell_G>0$ in $P$. On the polytope $\overline F$ the function $\ell_G\ge0$ vanishes exactly on a face (maybe
+empty) contained in $\overline F\setminus F$. Writing the points of $\overline F$ as convex combinations of
+the vertices we see that $\ell_G(c)\ge\varkappa\,d_F(c)$ if $\varkappa$ is small.
+
+Let $T\ne\R^n$ be one of these cones. Let $\mu_j$ and $\varphi_j$, $j\ge1$, be the eigenvalues and the
+$L^2$-orthonormal eigenfunctions of the Dirichlet Laplacian on $T\cap S^{n-1}$, and let $\alpha_j>0$ be such
+that $\alpha_j(\alpha_j+n-2)=\mu_j$. We say that $\nu>0$ is \emph{admissible for $T$} if $\nu\ne2\alpha_j+n-2$ for
+every $j$. For $T=\R^n$ we keep the definition above. In both cases the numbers which are not admissible
+form a discrete set.
+
+\begin{lemma}[Harmonic functions in cones]\label{lem:cone}
+Let $h\in H^1(T\cap B_1)$ be harmonic in $T\cap B_1$, $h\not\equiv0$, with $h=0$ on $\partial T\cap B_1$, and
+let $H(r)=\int_{T\cap B_r}|\nabla h|^2$. If $\nu$ is admissible for $T$ and $H(\rho)\ge\rho^\nu H(1)$, then
+$H(\rho^2)>\rho^\nu H(\rho)$.
+\end{lemma}
+\begin{proof}
+Separating variables, $h=\sum_jb_j|x|^{\alpha_j}\varphi_j(x/|x|)$; the other solution of the radial equation does
+not appear because $h\in H^1$. The gradients of the different terms are orthogonal in $L^2(T\cap B_r)$, so
+$H(r)=\sum_ja_jr^{2\alpha_j+n-2}$ with $a_j\ge0$, and we repeat the proof of Lemma~\ref{lem:harm}.
+\end{proof}
+
+\begin{lemma}[Compactness]\label{lem:comp}
+Let $p_i\to2$, $r_i\to0$, $0\le\lambda_i\le\Lambda'$, and let $v_i\in W^{1,p_i}(T\cap B_1)$ be bounded solutions of
+$-\Delta_{p_i}v_i=r_i^{p_i}\lambda_i|v_i|^{p_i-2}v_i$ in $T\cap B_1$, with $v_i=0$ on $\partial T\cap B_1$ and
+$\int_{T\cap B_1}|\nabla v_i|^2=1$. Then, for a subsequence, $v_i\rightharpoonup h$ weakly in $H^1(T\cap B_1)$,
+where $h$ is harmonic, $h=0$ on $\partial T\cap B_1$, and $\nabla v_i\to\nabla h$ in $L^2(T\cap B_s)$ for every
+$s<1$.
+\end{lemma}
+\begin{proof}
+By Poincar\'e's inequality $v_i$ is bounded in $H^1(T\cap B_1)$. The extensions by zero of $v_i^\pm$ are
+subsolutions in $B_1$, so $v_i$ is bounded in $T\cap B_s$ for each $s<1$, and by Lemma~\ref{lem:int} it is
+bounded in $C^{1,\beta}$ in the compact subsets of $T\cap B_1$. So, for a subsequence, $v_i\to h$ in
+$C^1_{\mathrm{loc}}(T\cap B_1)$ and weakly in $H^1$, and $h$ is harmonic and vanishes on $\partial T\cap B_1$. As
+$\nabla v_i\to\nabla h$ pointwise, by dominated convergence it is enough to prove that
+$|\nabla v_i|\le C_s$ in $T\cap B_s$.
+
+Let $s<s'<1$, $\tau=\frac{s'-s}4$ and $|v_i|\le M$ in $T\cap B_{s'}$. Let $x_0\in\partial T\cap B_{s+3\tau}$. As $T$ is convex, there is a
+ball $B_1(z)$ in its exterior with $x_0\in\partial B_1(z)$, where the hyperplane tangent to $B_1(z)$ at $x_0$ supports
+$T$. For $k=2n$ and $K>0$ the function $w(x)=K(1-|x-z|^{-k})$ satisfies, if $|x-z|=t\ge1$,
+\[
+-\Delta_pw=\frac{(Kkt^{-k-1})^{p-1}}t\big((p-1)(k+1)-(n-1)\big)\ge\frac{(Kkt^{-k-1})^{p-1}}t
+\qquad(p\ge\tfrac32).
+\]
+Let $D=T\cap\{|x-z|<1+\eta\}$. By the choice of $z$, $D\subset B_{C\sqrt\eta}(x_0)$, so $D\subset B_{s'}$ if $\eta$ is
+small. Then we choose $K$, independent of $i$ and $x_0$, such that $w\ge M$ if $|x-z|=1+\eta$ and
+$-\Delta_{p_i}w\ge\Lambda'(1+M)^2$ in $D$. By comparison $|v_i|\le w\le C|x-x_0|$ in $D$. Therefore $|v_i(x)|\le C\operatorname{dist}(x,\partial T)$ in $T\cap B_{s+\tau}$: if
+$\operatorname{dist}(x,\partial T)$ is small we take for $x_0$ the point of $\partial T$ closest to $x$, and otherwise we use that $|v_i|\le M$.
+If $x\in T\cap B_s$, in the ball centred at $x$ with radius $\frac12\min\{\operatorname{dist}(x,\partial T),\tau\}$ we rescale $v_i$ and apply Lemma~\ref{lem:int}, as in the proof of Lemma~\ref{pfB:lem-gradL}, and we get the
+bound for the gradient.
+\end{proof}
+
+In the next statement, by an eigenfunction we mean an eigenfunction of the
+$p$-Laplacian in $P$ with eigenvalue at most $\Lambda'$.
+
+\begin{lemma}[One scale, in a polytope]\label{lem:onep}
+Let $F$ be a face of $P$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $\nu$ be admissible for $T_F$. There are $\sigma,\delta>0$, depending on $\nu$, such that, if $|p-2|<\delta$, $u$ is
+an eigenfunction, $c\in F$, $0<r\le\min\{\sigma,\varkappa d_F(c)\}$, $D_u(c,r)>0$ and
+$D_u(c,\rho r)\ge\rho^\nu D_u(c,r)$, then $D_u(c,\rho^{i+1}r)\ge\rho^\nu D_u(c,\rho^ir)$ for all $i\ge0$.
+\item Let $F\ne P$, $\nu>0$ and $0<\varepsilon<\frac12$. There are $\sigma,\delta,\theta>0$, depending on $\nu$ and
+$\varepsilon$, such that, if $|p-2|<\delta$, $u$ is an eigenfunction, $c\in F$, $0<r\le\min\{\sigma,\varkappa d_F(c)\}$,
+$D_u(c,r)>0$ and $D_u(c,\rho r)\ge\rho^\nu D_u(c,r)$, then
+\[
+D_u(y,\varepsilon r)\ge\theta D_u(c,r)\qquad\text{for all }y\in\overline P\cap B_{r/4}(c) .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) If $F=P$ this is Lemma~\ref{lem:one}. If $F\ne P$, the function $v(x)=u(c+rx)/A$, with $A^2=r^{2-n}D_u(c,r)$,
+is defined in $T_F\cap B_1$ by \eqref{eq:cone} and satisfies the hypotheses of Lemma~\ref{lem:comp}. Arguing by
+contradiction we obtain a limit $h$ with $H(1)\le1$, $H(\rho)\ge\rho^\nu$ and $H(\rho^2)\le\rho^\nu H(\rho)$, which
+contradicts Lemma~\ref{lem:cone}. Then we use induction, because the hypotheses hold for $\rho r$.
+
+(ii) If it is false, there are $v_i$ as before and $x_i\in\overline{T_F}\cap B_{1/4}$, $x_i\to x$, such that
+$\int_{T_F\cap B_\varepsilon(x_i)}|\nabla v_i|^2\to0$. By Lemma~\ref{lem:comp},
+$\int_{T_F\cap B_\varepsilon(x)}|\nabla h|^2=0$. As $x\in\overline{T_F}$, $\nabla h=0$ in a nonempty open subset of
+$T_F\cap B_1$, so $h$ is constant, because it is analytic and $T_F\cap B_1$ is connected, and
+$h=0$, because $T_F\ne\R^n$. But $\int_{T_F\cap B_\rho}|\nabla h|^2\ge\rho^\nu$. In (ii) we did not use that
+$\nu$ is admissible.
+\end{proof}
+
+\begin{lemma}[Finite order]\label{lem:fin}
+Let $e$ be a Dirichlet eigenfunction of the Laplacian in $P$ and $c\in\overline P$. There is $m$ such that
+$D_e(c,\rho^j)\ge\rho^{jm}$ for infinitely many $j$. So, for each $\nu>m$,
+$D_e(c,\rho r)>\rho^\nu D_e(c,r)$ for some arbitrarily small $r$.
+\end{lemma}
+\begin{proof}
+If $c\in P$, this holds because $e$ is analytic and not constant. Let $c\in F\ne P$, $T=T_F$, and suppose that it is
+false for every $m$. By Poincar\'e's inequality in $T\cap B_r$, $\int_{T\cap B_r}e(c+x)^2dx=O(r^m)$ along
+$r=\rho^j$, hence for all $r$, and for every $m$. Let
+$f_j(r)=\int_{T\cap S^{n-1}}e(c+r\omega)\varphi_j(\omega)\,d\omega$. Then $f_j$ is a solution of
+\[
+f''+\frac{n-1}rf'+\Big(\lambda-\frac{\mu_j}{r^2}\Big)f=0
+\]
+for small $r$ which vanishes to infinite order in the mean at $r=0$. Every nontrivial solution of this equation behaves like a
+multiple of $r^{\alpha_j}$ or of $r^{-\alpha_j-n+2}$, so $f_j=0$ for all $j$. Hence $e=0$ near $c$, and then
+in $P$, a contradiction. The last statement follows as in \eqref{eq:start}.
+\end{proof}
+
+\begin{proposition}[Doubling in polytopes]\label{prop:faces}
+Let $P$ be a bounded convex polytope, and assume \eqref{S}. For each face $F$ of $P$ there are $\nu_F$, $a_F\in(0,\varkappa]$ and $\delta_F>0$ such that, if
+$|p-2|<\delta_F$ and $u$ is a normalized eigenfunction of the cluster of $\lambda_k$, $k\le N$, for every
+$c\in F$ there is $r_c\in[a_Fd_F(c),\varkappa d_F(c)]$ with $D_u(c,r_c)\ge a_Fd_F(c)^{\nu_F}$ and
+\begin{equation}\label{eq:faces}
+D_u(c,\rho^{i+1}r_c)\ge\rho^{\nu_F}D_u(c,\rho^ir_c)\qquad\text{for all }i\ge0 .
+\end{equation}
+Moreover, for $F=P$ the radii $r_c$ are at most the number $\sigma_0$ of Lemma~\ref{lem:resc}.
+\end{proposition}
+\begin{proof}
+We may consider each $k$ separately, and assume $\int ue_k\ge0$. Let $e=e_k$. By \eqref{pfB:eq-close}
+$u\to e$ in $H^1_0(P)$, uniformly in the cluster, so $D_u(c,r)\to D_e(c,r)$ uniformly in $c$ and $r$. Observe
+also that \eqref{eq:faces} is weaker for larger $\nu_F$.
+
+\step{Compact subsets of a face} Let $F$ be a face and $K\subset F$ compact. Then the statement holds for
+$c\in K$, with constants which depend on $K$. Indeed, let $\bar c\in K$ and take $\nu$ admissible for $T_F$ as in
+Lemma~\ref{lem:fin}. Let $r_0$ be such that $D_e(\bar c,\rho r_0)>\rho^\nu D_e(\bar c,r_0)$, and smaller than
+$\sigma(\nu)$ of Lemma~\ref{lem:onep}(i), than $\sigma_0$ and than $\frac\varkappa2d_F(\bar c)$. As the inequality is strict and
+$D_e(\cdot,r)$ is continuous, for $c\in F$ close to $\bar c$ and $p$ close to $2$ we have
+$D_u(c,\rho r_0)\ge\rho^\nu D_u(c,r_0)$ and $D_u(c,r_0)\ge\frac12D_e(\bar c,r_0)>0$. By Lemma~\ref{lem:onep}(i) we can take
+$r_c=r_0$ there. By compactness, a finite number of these neighbourhoods cover $K$.
+
+This proves the statement if $F$ is a vertex. Now let $\dim F=l\ge1$ and assume that it holds for the faces of dimension
+smaller than $l$. Let $\nu'$ be the largest of their exponents $\nu_{F'}$. As the functions $d_{F'}$ are bounded, there is $a\in(0,1)$, smaller than all
+the constants $a_{F'}$, such that $D_u(c',r_{c'})\ge a\,d_{F'}(c')^{\nu'}$ for all these faces and all $c'\in F'$. The constants below are
+chosen in the order $\nu'$, $a$, $L$, $\varepsilon$, $\theta$, $\nu$, $d_2$, and for $\theta$, $\sigma'$ and $\delta$ we take the minimum over
+the faces $F'$.
+
+\step{The choice of a centre} Let $c\in F$ and $d=d_F(c)$. We look for a face $F'\subset\overline F\setminus F$ and
+$c'\in F'$ such that
+\begin{equation}\label{eq:centre}
+d\le|c-c'|\le Ld,\qquad |c-c'|\le\rho^2a\,d_{F'}(c'),
+\end{equation}
+with $L$ depending only on $a$ and $l$. Let $c_1$ be the point of $\overline F\setminus F$ closest to $c$, and $F_1$
+its face. In general, given $c_j\in F_j$ with $|c-c_j|\le L_jd$, where $L_1=1$, if
+$d_{F_j}(c_j)\ge L_jd/(\rho^2a)$ we stop, and $c'=c_j$. If not and $F_j$ is not a vertex, let $c_{j+1}$ be the point of
+$\overline{F_j}\setminus F_j$ closest to $c_j$, so that $|c-c_{j+1}|\le L_{j+1}d$ with
+$L_{j+1}=L_j(1+1/(\rho^2a))$. The dimension decreases, so after at most $l$ steps we stop or arrive at a vertex. At a
+vertex $d_{F_j}=1$, and we stop if $d\le d_1:=\rho^2a/L$, where $L=L_l$. In all cases $|c-c'|\ge d$ because
+$c'\in\overline F\setminus F$. So \eqref{eq:centre} holds if $d\le d_1$.
+
+\step{The transfer} Let $c$, $d\le d_1$ and $c'$ be as above, and $t=|c-c'|$. By the inductive hypothesis,
+$r_{c'}\ge a\,d_{F'}(c')\ge\rho^{-2}t$. So there is $i\ge0$ such that $R=\rho^ir_{c'}$ satisfies
+$\rho^{-1}t<R\le\rho^{-2}t$, and
+$D_u(c',\rho R)\ge\rho^{\nu'}D_u(c',R)>0$. Moreover $R\le r_{c'}\le\varkappa d_{F'}(c')$. We apply Lemma~\ref{lem:onep}(ii) at $c'$, with exponent $\nu'$ and
+\[
+\varepsilon=\frac{\rho^3\varkappa}{L}\le\frac{\rho\varkappa d}{R} .
+\]
+There is $\theta$, which depends only on $\nu'$ and $\varepsilon$, such that, if $R\le\sigma'$ and $p$ is close to $2$,
+\[
+D_u(c,\rho\varkappa d)\ge D_u(c,\varepsilon R)\ge\theta D_u(c',R)\ge\theta D_u(c,\varkappa d),
+\]
+where we used that $c\in B_{R/4}(c')$, and that
+$B_{\varkappa d}(c)\subset B_{2t}(c')\subset B_R(c')$. We choose $\nu$ admissible for $T_F$ with
+$\rho^\nu\le\theta$ and $\nu\ge\nu'$, and then $d_2\le d_1$ such that $\varkappa d_2\le\min\{\sigma(\nu),\sigma_0\}$ and
+$\rho^{-2}Ld_2\le\sigma'$. If $d\le d_2$ and $p$ is close to $2$, we have
+$D_u(c,\rho\varkappa d)\ge\rho^\nu D_u(c,\varkappa d)$, and Lemma~\ref{lem:onep}(i) gives \eqref{eq:faces} with $r_c=\varkappa d$ and
+exponent $\nu$. Moreover, as $r_{c'}\le d_{F'}(c')$ and $\rho^i=R/r_{c'}$,
+\[
+D_u(c,\varkappa d)\ge\theta D_u(c',R)\ge\theta\Big(\frac R{r_{c'}}\Big)^{\nu'}a\,d_{F'}(c')^{\nu'}\ge\theta aR^{\nu'}\ge\theta a\,d^{\nu'} .
+\]
+
+Finally, the points of $F$ with $d_F(c)\ge d_2$ form a compact subset of $F$, where the statement was already proved. We take the largest of
+the exponents and the smallest of the constants. This completes the induction.
+\end{proof}
+
+For $F=P$ this is Proposition~\ref{prop:doub} in $P$. So we have proved it in all cases.
+
 \begin{proof}[Proof of Proposition~\ref{prop:grad}]
-Let $u$ be as in Proposition~\ref{prop:doub} and $f=|\nabla u|^2$ (in a box, $f=|\nabla U|^2$),
-which is a continuous function.
+Let $u$ be as in Proposition~\ref{prop:doub} and $f=|\nabla u|^2$, which is a continuous function.
 
 \step{Step 1: a reverse H\"older inequality} There are $\kappa\in(0,1)$ and $C$ such that, for
 $y\in\Omega$ and $0<s\le\kappa d(y)$,
@@ -2155,8 +2336,7 @@ Hence, if $\gamma\in(0,1]$ is so small that $\tau_1^{-\gamma/2}(1-\tau)<1$,
 \]
 
 \step{Step 3: conclusion} We decompose $\Omega$ into Whitney cubes $K_j$ as in Step~2, with side
-comparable to the distance to the boundary; in a box, we cover it, up to a null set, by a finite
-number of cubes contained in it, which may overlap. Let $y_j$ be the
+comparable to the distance to the boundary. Let $y_j$ be the
 centre of $K_j$ and $d_j=d(y_j)$. Applying Proposition~\ref{prop:doub} a bounded number of times we
 find a ball $B\subset K_j$ with centre $y_j$ and radius comparable to $d_j$ such that
 $D_u(y_j,r_{y_j})\le C\int_Bf$, and then
@@ -2188,10 +2368,11 @@ positive answer below $\Lambda$, when the eigenvalues of the Laplacian are simpl
 avoid it. In fact the locality in $p$ is genuine, at least for its dependence on the
 domain, since $\delta\to0$ as a rectangle tends to the square, for $\Lambda$ fixed.
 
-A second problem is that of the domains with corners, other than boxes. By
+A second problem is that of other domains with corners. By
 Theorem~\ref{thm:cond}, in a domain with property \ref{L}, for instance a convex one, it is
-enough to verify \ref{N}. The interior part of our proof does not change, but at a corner we do
-not have a reflection nor the estimate of Lemma~\ref{lem:bdry}.
+enough to verify \ref{N}. In a general convex domain the interior part of our proof does not
+change, but the tangent cones at the boundary may form a continuous family, and an exponent which avoids the
+degrees of all of them need not exist. In polygons with a re-entrant corner property \ref{L} fails.
 
 As for the non-LS eigenvalues, the restriction to $p$ close to $2$ is not essential. In
 \cite{FBP26} it is shown, by a different method, that for every $n\ge2$ and every
