@@ -370,7 +370,7 @@ Miremos $G$ en las direcciones del autoespacio: toda pendiente es un \textbf{val
 \parte{Segundo resultado}{Abajo, el espectro es\\[3pt] discreto y todo LS}
 
 \begin{frame}{El resultado principal}
-\res{Teorema}{Sea $\Omega\subset\R^n$ una \textbf{caja} o un \textbf{dominio regular genérico}. Sea $\Lambda$, que no es autovalor del \textbf{laplaciano}, tal que sus autovalores menores que $\Lambda$ son simples. Si $p$ está cerca de 2 (según $\Lambda$),
+\res{Teorema}{Sea $\Omega\subset\R^n$ un \textbf{poliedro convexo} o un \textbf{dominio regular}. Sea $\Lambda$, que no es autovalor del \textbf{laplaciano}, tal que sus autovalores menores que $\Lambda$ son simples. Si $p$ está cerca de 2 (según $\Lambda$),
 \[ \sigma_p(\Omega)\cap[0,\Lambda)=\{\lambda_1(p)<\lambda_2(p)<\dots<\lambda_N(p)\}, \]
 y todos son simples.}
 \begin{center}
@@ -379,9 +379,9 @@ y todos son simples.}
 \node[above=3pt,az] at (5.35,0) {$\cdots$}; \draw[thick,ro] (6.2,-.25)--(6.2,.35) node[above]{$\Lambda$}; \draw[gr,dashed,line width=2pt] (6.35,0)--(8.6,0); \node[gr,below=3pt] at (7.5,0) {\footnotesize no sabemos};
 \end{tikzpicture}
 \end{center}
-Hasta donde sabemos, es el primer resultado de discreción en $n\ge2$ más allá de que $\lambda_1$ es aislado.
+Hasta donde sabemos, el primer resultado de discreción en $n\ge2$ más allá de que $\lambda_1$ es aislado.
 \end{frame}
-\note{(1.5 min) Volver al dibujo de ``¿todo esto?'': en la parte baja, la respuesta es no. Decir los límites una sola vez: p cerca de 2 y el entorno depende de Lambda. En un dominio genérico todos los autovalores del laplaciano son simples, así que Lambda es arbitrario.}
+\note{(1.5 min) Volver al dibujo de ``¿todo esto?'': en la parte baja, la respuesta es no. Decir los límites una sola vez: p cerca de 2 y el entorno depende de Lambda. La única hipótesis es la simplicidad. En un dominio regular genérico (Uhlenbeck) todos los autovalores del laplaciano son simples, así que Lambda es arbitrario. Los poliedros convexos incluyen las cajas y los polígonos convexos. Regular quiere decir C\^{}3.}
 
 \begin{frame}{Primer paso, fácil: todo queda cerca}
 \begin{columns}[c,onlytextwidth]
@@ -432,90 +432,79 @@ Si en cada racimo hay \textbf{una} autofunción cuyo gradiente no es demasiado c
 \end{center}
 \bigskip
 \begin{itemize}
-\item Es una versión cuantitativa de la continuación única. La podemos verificar en \textbf{cajas} y en \textbf{dominios regulares genéricos}.
-\item No hace falta estudiar autofunciones desconocidas: \textbf{basta encontrar una que podamos entender.}
+\item Es una versión cuantitativa de la continuación única. Para el $p$-laplaciano en dimensión $n\ge3$, hasta la versión cualitativa es un problema abierto.
+\item Pero de $e_k$, la autofunción del \textbf{laplaciano}, sabemos mucho. Para $p$ cerca de 2, \textbf{¿la puede heredar $u$?}
 \end{itemize}
 \bigskip
-\centerline{\large Empecemos por una caja.}
+\centerline{\large Sí. Hagamos zoom.}
 \end{frame}
 \note{(1.5 min) Éste es el punto conceptual del segundo resultado. Precisión por si preguntan: se pide que la integral de |grad u|\^{}\{-gamma\} esté acotada para algún gamma>0, uniformemente en p.}
 
-\begin{frame}{En una caja: el tablero de ajedrez}
-\begin{columns}[c,onlytextwidth]
-\begin{column}{.5\textwidth}
-\centering
-\begin{tikzpicture}[scale=1.5]
-\begin{scope}\clip (0,0) rectangle (4.2,2.4);
-\foreach \i in {0,1,2} \foreach \j in {0,1} {\pgfmathtruncatemacro{\q}{mod(\i+\j,2)}
-\ifnum\q=0 \fill[black!4] (1.4*\i,1.2*\j) rectangle ++(1.4,1.2);\else \fill[black!15] (1.4*\i,1.2*\j) rectangle ++(1.4,1.2);\fi}
-\foreach \i in {0,1,2,3} \fill[az!40] (1.4*\i-.07,0) rectangle (1.4*\i+.07,2.4);
-\foreach \j in {0,1,2} \fill[az!40] (0,1.2*\j-.07) rectangle (4.2,1.2*\j+.07);
-\foreach \i in {0,1,2,3} \foreach \j in {0,1,2} \fill[ro!60] (1.4*\i,1.2*\j) circle (.2);\end{scope}
-\draw[thick] (1.4,0)--(1.4,2.4) (2.8,0)--(2.8,2.4) (0,1.2)--(4.2,1.2); \draw[thick] (0,0) rectangle (4.2,2.4);
-\foreach \i in {0,1,2} \foreach \j in {0,1} {\pgfmathtruncatemacro{\q}{mod(\i+\j,2)} \fill (1.4*\i+.7,1.2*\j+.6) circle (1.3pt); \node at (1.4*\i+.42,1.2*\j+.83) {\small\ifnum\q=0 $+$\else $-$\fi};}
-\end{tikzpicture}
-\end{column}
-\begin{column}{.47\textwidth}
-Otra vez la \textbf{reflexión}: la primera autofunción de una casilla, repetida con signos alternados.
-\par\medskip
-¿Dónde se anula su gradiente?
-\begin{itemize}
-\item[\color{az}$\blacksquare$] \textbf{Paredes:} cruza de $+$ a $-$ con pendiente. No se anula.
-\item[$\bullet$] \textbf{Picos:} la función es grande, y \textbf{la ecuación} no deja que se aplane.
-\item[\color{ro}$\bullet$] \textbf{Cruces:} se anula todo. Acá nos salva \textbf{la simetría}.
-\end{itemize}
-\end{column}
-\end{columns}
-\end{frame}
-\note{(2 min) Picos: si el gradiente fuera casi cero en una región grande, su divergencia también lo sería, y la ecuación dice que vale lambda u\^{}\{p-1\}, que ahí es grande. Es la técnica de Damascelli--Sciunzi.}
-
-\begin{frame}{En los cruces: hacer zoom}
-\centering
-\begin{tikzpicture}[scale=1.25]
-
+\begin{frame}{Hacer zoom, en cualquier punto}
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
 \foreach \k in {0,1,2} {\begin{scope}[shift={(3.3*\k,0)}]\zd \draw[ro,thick,dashed] (0,0) circle (.3);\end{scope}}
 \foreach \k in {0,1} \draw[->,ro,very thick] (3.3*\k+1.2,0)--node[above]{\footnotesize zoom}(3.3*\k+2.1,0); \node[ro] at (8.25,0) {\Large$\cdots$};
 \end{tikzpicture}
-\par\bigskip
-\begin{minipage}{.92\textwidth}
+\end{center}
 \begin{itemize}
-\item De cerca, la función se parece a un polinomio armónico.
-\item Tiene que ser impar respecto de las dos paredes: hasta grado 2, \textbf{el único candidato es $xy$}.
-\item Entonces se ve igual en \textbf{todas} las escalas, y su gradiente se comporta como el de $xy$: se anula, pero no rápido.
+\item De cerca y normalizado, para $p$ cerca de 2, $\nabla u$ se parece al gradiente de una función \textbf{armónica}. Vale en cualquier punto y en toda escala chica.
+\item Una función armónica se parece a un polinomio homogéneo de cierto \textbf{grado}. El gradiente es peligrosamente chico sólo si el grado es alto.
 \end{itemize}
-\pie{En dimensión $n$ se cruzan hasta $n$ paredes y aparece $x_1x_2\cdots x_j$. Se hace inducción en $j$.}
-\end{minipage}
+\bigskip
+\alert{El peligro:} el zoom se repite infinitas veces. ¿Pueden sumarse los errores chicos de cada paso y hacer crecer el grado sin límite?
 \end{frame}
-\note{(2 min) La simetría fuerza el perfil. Sin ella, en el siguiente zoom el polinomio podría ser otro, y por eso los cruces interiores sin simetría siguen abiertos. El error no crece de una escala a otra, así que se puede iterar para siempre y sumar.}
+\note{(2 min) El dibujo es un cruce, pero el argumento es el mismo en cualquier punto crítico, también donde u no es cero: ahí se resta una constante, y el lado derecho queda constante en el límite. Por eso se trabaja con el gradiente y no con u.}
 
-\begin{frame}{En un dominio regular: el borde hace el trabajo}
+\begin{frame}{Los enteros dejan huecos}
 \begin{columns}[c,onlytextwidth]
-\begin{column}{.52\textwidth}
+\begin{column}{.5\textwidth}
 \centering
-\begin{tikzpicture}[scale=.92]
-\newcommand{\dom}{plot[smooth cycle,tension=.75] coordinates {(-1.9,0)(-1.2,1.15)(.3,1.25)(1.9,.7)(2,-.6)(.6,-1.25)(-1.1,-1.1)}}
-\begin{scope}\clip \dom; \fill[black!4] (-3,-2) rectangle (3,2); \fill[black!15] (.25,-2)--(.1,-.6)..controls (.4,.2)..(.2,2)--(3,2)--(3,-2)--cycle; \draw[thick] (.25,-2)--(.1,-.6)..controls (.4,.2)..(.2,2);\end{scope}
-\draw[very thick] \dom; \node at (-.9,.1) {$+$}; \node at (1.2,0) {$-$};
-\draw[ro,very thick] (.27,1.26) circle (.27); \draw[ro,very thick] (.2,-1.29) circle (.27);
-\draw[->,ro,very thick] (.6,1.5) to[bend left=20] node[above]{\scriptsize zoom} (3,1.1);
-\begin{scope}[shift={(4,-.35)}]
-\begin{scope}\clip (-1.25,0) rectangle (1.25,1.25);\clip (0,0) circle (1.25);\fill[black!4] (-1.3,0) rectangle (0,1.3);\fill[black!15] (0,0) rectangle (1.3,1.3);
-\foreach \c in {.07,.24,.5} \foreach \u in {1,-1} \draw[black!55,domain=.05:1.3,samples=60,variable=\t] plot ({\u*\t},{\c/\t}); \draw[thick] (0,0)--(0,1.3);\end{scope}
-\draw[ro,very thick] (1.25,0) arc (0:180:1.25); \draw[line width=1.6pt] (-1.35,0)--(1.35,0); \node[below] at (0,0) {\scriptsize$\partial\Omega$};
-\end{scope}
+\begin{tikzpicture}[scale=.93]
+\foreach \y in {1,2,3,4} {\draw[gr,densely dotted] (0,.8*\y)--(5,.8*\y); \node[left] at (0,.8*\y) {\scriptsize$\y$};}
+\draw[->] (0,0)--(5.3,0) node[below left=2pt]{\footnotesize zoom}; \draw[->] (0,0)--(0,4) node[above right=-1pt]{\footnotesize grado};
+\draw[ro,very thick,dashed] (0,2.8)--(5,2.8) node[pos=.8,fill=white,inner sep=2pt]{\footnotesize\bfseries barrera};
+\draw[az,very thick] plot[smooth,tension=.5] coordinates {(0,2.55)(.5,2.42)(1,2.45)(1.5,2.34)(1.9,2.05)(2.3,1.7)(2.8,1.58)(3.3,1.65)(3.8,1.56)(4.3,1.63)(4.9,1.58)};
 \end{tikzpicture}
 \end{column}
-\begin{column}{.45\textwidth}
-En un dominio genérico las líneas nodales \textbf{no se cruzan}. Aparte de los picos, el gradiente sólo se anula donde llegan al borde.
-\par\medskip
-Ahí $u=0$ en $\partial\Omega$ hace el papel de la simetría: al hacer zoom, el único candidato es otra vez \textbf{$xy$}.
-\res{Teorema}{Para un dominio regular \textbf{genérico}, el espectro bajo es discreto y todo LS.}
+\begin{column}{.47\textwidth}
+\begin{itemize}
+\item En una función armónica, el grado sólo puede \textbf{bajar} al hacer zoom.
+\item Sólo se puede quedar quieto en los \textbf{enteros}. En $3{,}5$, por ejemplo, baja \textbf{estrictamente}.
+\item Entonces, para $p$ cerca de 2, los errores no alcanzan para \textbf{cruzar la barrera} hacia arriba. No en un paso, y por lo tanto nunca.
+\end{itemize}
 \end{column}
 \end{columns}
-\smallskip
-\pie{Genérico: Uhlenbeck (1976), Payne--Zhao (2026). En convexos planos regulares, $\lambda_2(p)$ es aislado para $p$ cerca de 2, si $\lambda_2$ es simple para $p=2$.}
+\res{¿Y en la primera escala?}{Ahí $u\approx e_k$, y las autofunciones del \textbf{laplaciano} tienen grado finito en todo punto. La del $p$-laplaciano \textbf{hereda} la cota.}
 \end{frame}
-\note{(2 min) La única hipótesis es sobre las autofunciones del LAPLACIANO: conjuntos nodales regulares que llegan al borde transversalmente. Se toma cualquier autofunción del p-laplaciano en el racimo, no una especial. Genérico en el sentido de Baire. Que lambda\_2 sea aislado era una de las preguntas abiertas del comienzo.}
+\note{(2.5 min) Es LA idea de la segunda parte. El grado es un exponente de duplicación para la integral de |grad u|\^{}2 en bolas. Primero se elige la barrera, que depende de e\_k, y recién después qué tan cerca de 2 está p. Por eso no resuelve el problema abierto de continuación única, donde nadie nos da la cota en la primera escala. Propagar la duplicación por compacidad: Lin y Shen (2019), en homogeneización. De la duplicación a la integral de |grad u|\^{}\{-gamma\}: Garofalo--Lin.}
+
+\begin{frame}{En el borde: semiespacios y conos}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.5\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.15]
+\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (3.5,2.3); \coordinate (D) at (1,2.9);
+\fill[black!6] (A)--(B)--(C)--(D)--cycle;
+\begin{scope}\clip (A)--(B)--(C)--(D)--cycle; \fill[ro!35] (A) circle (.95); \fill[az!35] (1.75,0) circle (.55); \end{scope}
+\fill[black!22] (1.95,1.1) circle (.42);
+\draw[very thick] (A)--(B)--(C)--(D)--cycle;
+\fill[ro] (A) circle (2pt); \fill[az] (1.75,0) circle (2pt); \fill (1.95,1.1) circle (1.6pt);
+\draw[->,thick,ro] (.75,.3) to[bend left=25] (1.35,.22); \draw[->,thick,az] (1.8,.35)--(1.9,.72);
+\node[below,ro] at (0,0) {\scriptsize 1}; \node[below,az] at (1.75,0) {\scriptsize 2}; \node[right] at (2.35,1.15) {\scriptsize 3};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.47\textwidth}
+\textbf{Dominio regular.} El zoom muestra un semiespacio. Se refleja, y los grados vuelven a ser enteros.
+\par\medskip
+\textbf{Poliedro convexo.} El zoom muestra un \textbf{cono}. Los grados no son enteros, pero son \textbf{discretos}, y hay finitos conos: la barrera entra en un hueco.
+\par\medskip
+La cota pasa de los {\color{ro}vértices} a las {\color{az}aristas}, y de ahí al interior.
+\end{column}
+\end{columns}
+\res{Corolario}{Si $\lambda_2$ es simple para el laplaciano, $\lambda_2(p)$ es \textbf{aislado} para $p$ cerca de 2, en todo poliedro convexo y en todo dominio regular.}
+\end{frame}
+\note{(1.5 min) En el plano, en una esquina de ángulo theta, los grados son los múltiplos de pi/theta. Cerca de un vértice, el cono de la arista sólo se ve en escalas menores que la distancia al vértice, y ahí la cota viene del vértice. Que lambda\_2 sea aislado era una de las preguntas abiertas del comienzo. Regular quiere decir C\^{}3.}
 
 \begin{frame}{Se cierra el círculo}
 \begin{center}
@@ -533,7 +522,7 @@ Ahí $u=0$ en $\partial\Omega$ hace el papel de la simetría: al hacer zoom, el 
 \begin{frame}{Lo que falta}
 \begin{itemize}
 \item \textbf{Un $p$ fijo.} ¿El espectro completo es discreto? Nuestro entorno de $p=2$ depende de $\Lambda$.\par\medskip
-\item \textbf{Dominios no genéricos.} Cruces interiores que no estén fijados por una simetría, y esquinas.\par\medskip
+\item \textbf{Otros dominios.} Convexos generales, donde puede haber infinitos conos distintos, y esquinas entrantes.\par\medskip
 \item \textbf{Lejos de $p=2$.} Para todo $p\ne2$ hay un dominio regular, que depende de $p$, con un autovalor no LS (con J. P. Pinasco, en preparación). ¿Hay un dominio fijo, por ejemplo un rectángulo, para todo $p\ne2$?\par\medskip
 \item \textbf{Autovalores múltiples.} ¿Hay exactamente una rama por cada punto crítico de $G$?
 \end{itemize}
@@ -546,7 +535,7 @@ Ahí $u=0$ en $\partial\Omega$ hace el papel de la simetría: al hacer zoom, el 
 {\large ¿Todos los autovalores del $p$-laplaciano son LS?}\par\bigskip\bigskip
 \begin{minipage}[t]{.44\textwidth}\centering{\color{ro}\Large\bfseries En general, no}\par\medskip De un autovalor múltiple puede salir una rama de más.\end{minipage}\hfill
 \begin{minipage}[t]{.44\textwidth}\centering{\color{az}\Large\bfseries En la parte baja, sí}\par\medskip Si los autovalores son simples, hay uno por racimo y el espectro es discreto.\end{minipage}
-\par\bigskip\bigskip\pie{Para $p$ cerca de 2; la segunda, en cajas y en dominios regulares genéricos.}
+\par\bigskip\bigskip\pie{Para $p$ cerca de 2; la segunda, en poliedros convexos y en dominios regulares.}
 \par\vspace{9mm}{\Large\bfseries\color{az} ¡Gracias!}
 \end{center}
 \vfill
@@ -562,7 +551,7 @@ Para cada $\lambda_k<\Lambda$ y $p$ cerca de 2, el racimo de $\lambda_k$ contien
 \[ \int_\Omega|\nabla u|^{-\gamma}\,dx\le C, \]
 con $\gamma>0$ y $C$ independientes de $p$.
 \begin{itemize}
-\item La probamos con $\gamma=1/4$ en cajas, y en dominios regulares donde los conjuntos nodales de las autofunciones del laplaciano son regulares y transversales al borde.
+\item La probamos, para algún $\gamma>0$, en poliedros convexos y en dominios de clase $C^3$, si los autovalores del laplaciano debajo de $\Lambda$ son simples.
 \item Implica en particular que $\nabla u\ne0$ en casi todo punto.
 \item Para la ecuación $-\Delta_pu=0$ en dimensión $n\ge3$, la continuación única es un problema abierto.
 \end{itemize}

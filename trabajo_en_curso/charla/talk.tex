@@ -370,7 +370,7 @@ Look at $G$ along the directions of the eigenspace: every slope is a \textbf{cri
 \parte{Second result}{At the bottom, the spectrum\\[3pt] is discrete and all LS}
 
 \begin{frame}{The main result}
-\res{Theorem}{Let $\Omega$ be a \textbf{box}, or a \textbf{generic smooth domain}, in $\R^n$. Let $\Lambda$, not an eigenvalue of the \textbf{Laplacian}, be such that its eigenvalues below $\Lambda$ are simple. If $p$ is close to 2 (depending on $\Lambda$),
+\res{Theorem}{Let $\Omega\subset\R^n$ be a \textbf{convex polytope} or a \textbf{smooth domain}. Let $\Lambda$, not an eigenvalue of the \textbf{Laplacian}, be such that its eigenvalues below $\Lambda$ are simple. If $p$ is close to 2 (depending on $\Lambda$),
 \[ \sigma_p(\Omega)\cap[0,\Lambda)=\{\lambda_1(p)<\lambda_2(p)<\dots<\lambda_N(p)\}, \]
 and all of them are simple.}
 \begin{center}
@@ -381,7 +381,7 @@ and all of them are simple.}
 \end{center}
 To our knowledge, the first discreteness result for $n\ge2$ beyond the isolation of $\lambda_1$.
 \end{frame}
-\note{(1.5 min) Go back to the picture ``all of this?'': in the lower part, the answer is no. State the limits once: p close to 2, and the neighbourhood depends on Lambda. In a generic domain all the eigenvalues of the Laplacian are simple, so Lambda is arbitrary.}
+\note{(1.5 min) Go back to the picture ``all of this?'': in the lower part, the answer is no. State the limits once: p close to 2, and the neighbourhood depends on Lambda. The only assumption is the simplicity. In a generic smooth domain (Uhlenbeck) all the eigenvalues of the Laplacian are simple, so Lambda is arbitrary. Convex polytopes include boxes and convex polygons. Smooth means C\^{}3.}
 
 \begin{frame}{First step, easy: everything stays close}
 \begin{columns}[c,onlytextwidth]
@@ -432,90 +432,79 @@ If each cluster contains \textbf{one} eigenfunction whose gradient is not too sm
 \end{center}
 \bigskip
 \begin{itemize}
-\item This is a quantitative form of unique continuation. We can verify it in \textbf{boxes} and in \textbf{generic smooth domains}.
-\item We need not study unknown eigenfunctions: \textbf{it is enough to find one that we understand.}
+\item This is a quantitative form of unique continuation. For the $p$-Laplacian in dimension $n\ge3$, even the qualitative version is an open problem.
+\item But we know a lot about $e_k$, the eigenfunction of the \textbf{Laplacian}. For $p$ close to 2, \textbf{can $u$ inherit it?}
 \end{itemize}
 \bigskip
-\centerline{\large Let us start with a box.}
+\centerline{\large Yes. Let us zoom in.}
 \end{frame}
 \note{(1.5 min) This is the conceptual point of the second result. Precisely, if somebody asks: the integral of |grad u|\^{}\{-gamma\} must be bounded for some gamma>0, uniformly in p.}
 
-\begin{frame}{In a box: the chessboard}
-\begin{columns}[c,onlytextwidth]
-\begin{column}{.5\textwidth}
-\centering
-\begin{tikzpicture}[scale=1.5]
-\begin{scope}\clip (0,0) rectangle (4.2,2.4);
-\foreach \i in {0,1,2} \foreach \j in {0,1} {\pgfmathtruncatemacro{\q}{mod(\i+\j,2)}
-\ifnum\q=0 \fill[black!4] (1.4*\i,1.2*\j) rectangle ++(1.4,1.2);\else \fill[black!15] (1.4*\i,1.2*\j) rectangle ++(1.4,1.2);\fi}
-\foreach \i in {0,1,2,3} \fill[az!40] (1.4*\i-.07,0) rectangle (1.4*\i+.07,2.4);
-\foreach \j in {0,1,2} \fill[az!40] (0,1.2*\j-.07) rectangle (4.2,1.2*\j+.07);
-\foreach \i in {0,1,2,3} \foreach \j in {0,1,2} \fill[ro!60] (1.4*\i,1.2*\j) circle (.2);\end{scope}
-\draw[thick] (1.4,0)--(1.4,2.4) (2.8,0)--(2.8,2.4) (0,1.2)--(4.2,1.2); \draw[thick] (0,0) rectangle (4.2,2.4);
-\foreach \i in {0,1,2} \foreach \j in {0,1} {\pgfmathtruncatemacro{\q}{mod(\i+\j,2)} \fill (1.4*\i+.7,1.2*\j+.6) circle (1.3pt); \node at (1.4*\i+.42,1.2*\j+.83) {\small\ifnum\q=0 $+$\else $-$\fi};}
-\end{tikzpicture}
-\end{column}
-\begin{column}{.47\textwidth}
-\textbf{Reflection} again: the first eigenfunction of one cell, repeated with alternating signs.
-\par\medskip
-Where does its gradient vanish?
-\begin{itemize}
-\item[\color{az}$\blacksquare$] \textbf{Walls:} it goes from $+$ to $-$ with a slope. It does not vanish.
-\item[$\bullet$] \textbf{Peaks:} the function is large, and \textbf{the equation} does not let it be flat.
-\item[\color{ro}$\bullet$] \textbf{Crossings:} everything vanishes. Here \textbf{the symmetry} saves us.
-\end{itemize}
-\end{column}
-\end{columns}
-\end{frame}
-\note{(2 min) Peaks: if the gradient were almost zero in a large region, the divergence in the equation would be almost zero too, but it equals lambda u\^{}\{p-1\} up to its sign, which is large there. This is the technique of Damascelli--Sciunzi.}
-
-\begin{frame}{At the crossings: zoom in}
-\centering
-\begin{tikzpicture}[scale=1.25]
-
+\begin{frame}{Zoom in, at any point}
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
 \foreach \k in {0,1,2} {\begin{scope}[shift={(3.3*\k,0)}]\zd \draw[ro,thick,dashed] (0,0) circle (.3);\end{scope}}
 \foreach \k in {0,1} \draw[->,ro,very thick] (3.3*\k+1.2,0)--node[above]{\footnotesize zoom}(3.3*\k+2.1,0); \node[ro] at (8.25,0) {\Large$\cdots$};
 \end{tikzpicture}
-\par\bigskip
-\begin{minipage}{.92\textwidth}
+\end{center}
 \begin{itemize}
-\item From close up, the function looks like a harmonic polynomial.
-\item It must be odd with respect to both walls: up to degree 2, \textbf{the only candidate is $xy$}.
-\item So it looks the same at \textbf{every} scale, and its gradient behaves almost like that of $xy$: it vanishes, but not fast.
+\item From close up and normalized, for $p$ close to 2, $\nabla u$ looks like the gradient of a \textbf{harmonic} function. This is true at any point and at every small scale.
+\item A harmonic function looks like a homogeneous polynomial of some \textbf{degree}. The gradient is dangerously small only if the degree is high.
 \end{itemize}
-\pie{In dimension $n$ up to $n$ walls meet and we find $x_1x_2\cdots x_j$. We use induction on $j$.}
-\end{minipage}
+\bigskip
+\alert{The danger:} the zoom is repeated infinitely many times. Can the small errors of each step add up, and make the degree grow without limit?
 \end{frame}
-\note{(2 min) The symmetry forces the profile. Without it, the polynomial could be a different one at the next zoom, and this is why interior crossings without symmetry are still open. The error does not grow from one scale to the next, so we can iterate forever and add up.}
+\note{(2 min) The picture is a crossing, but the argument is the same at any critical point, also where u is not zero: there we subtract a constant, and the right-hand side becomes constant in the limit. This is why we work with the gradient and not with u.}
 
-\begin{frame}{In a smooth domain: the boundary does the job}
+\begin{frame}{The integers leave gaps}
 \begin{columns}[c,onlytextwidth]
-\begin{column}{.52\textwidth}
+\begin{column}{.5\textwidth}
 \centering
-\begin{tikzpicture}[scale=.92]
-\newcommand{\dom}{plot[smooth cycle,tension=.75] coordinates {(-1.9,0)(-1.2,1.15)(.3,1.25)(1.9,.7)(2,-.6)(.6,-1.25)(-1.1,-1.1)}}
-\begin{scope}\clip \dom; \fill[black!4] (-3,-2) rectangle (3,2); \fill[black!15] (.25,-2)--(.1,-.6)..controls (.4,.2)..(.2,2)--(3,2)--(3,-2)--cycle; \draw[thick] (.25,-2)--(.1,-.6)..controls (.4,.2)..(.2,2);\end{scope}
-\draw[very thick] \dom; \node at (-.9,.1) {$+$}; \node at (1.2,0) {$-$};
-\draw[ro,very thick] (.27,1.26) circle (.27); \draw[ro,very thick] (.2,-1.29) circle (.27);
-\draw[->,ro,very thick] (.6,1.5) to[bend left=20] node[above]{\scriptsize zoom} (3,1.1);
-\begin{scope}[shift={(4,-.35)}]
-\begin{scope}\clip (-1.25,0) rectangle (1.25,1.25);\clip (0,0) circle (1.25);\fill[black!4] (-1.3,0) rectangle (0,1.3);\fill[black!15] (0,0) rectangle (1.3,1.3);
-\foreach \c in {.07,.24,.5} \foreach \u in {1,-1} \draw[black!55,domain=.05:1.3,samples=60,variable=\t] plot ({\u*\t},{\c/\t}); \draw[thick] (0,0)--(0,1.3);\end{scope}
-\draw[ro,very thick] (1.25,0) arc (0:180:1.25); \draw[line width=1.6pt] (-1.35,0)--(1.35,0); \node[below] at (0,0) {\scriptsize$\partial\Omega$};
-\end{scope}
+\begin{tikzpicture}[scale=.93]
+\foreach \y in {1,2,3,4} {\draw[gr,densely dotted] (0,.8*\y)--(5,.8*\y); \node[left] at (0,.8*\y) {\scriptsize$\y$};}
+\draw[->] (0,0)--(5.3,0) node[below left=2pt]{\footnotesize zoom}; \draw[->] (0,0)--(0,4) node[above right=-1pt]{\footnotesize degree};
+\draw[ro,very thick,dashed] (0,2.8)--(5,2.8) node[pos=.8,fill=white,inner sep=2pt]{\footnotesize\bfseries barrier};
+\draw[az,very thick] plot[smooth,tension=.5] coordinates {(0,2.55)(.5,2.42)(1,2.45)(1.5,2.34)(1.9,2.05)(2.3,1.7)(2.8,1.58)(3.3,1.65)(3.8,1.56)(4.3,1.63)(4.9,1.58)};
 \end{tikzpicture}
 \end{column}
-\begin{column}{.45\textwidth}
-In a generic domain the nodal lines \textbf{do not cross}. Apart from the peaks, the gradient only vanishes where they reach the boundary.
-\par\medskip
-There $u=0$ on $\partial\Omega$ plays the role of the symmetry: when we zoom in, the only candidate is again \textbf{$xy$}.
-\res{Theorem}{For a \textbf{generic} smooth domain, the low spectrum is discrete and all LS.}
+\begin{column}{.47\textwidth}
+\begin{itemize}
+\item For a harmonic function, the degree can only \textbf{go down} as we zoom in.
+\item It can stop only at \textbf{integers}. At $3.5$, say, it goes down \textbf{strictly}.
+\item So for $p$ close to 2 the errors are not enough to \textbf{cross the barrier} upwards. Not in one step, and hence never.
+\end{itemize}
 \end{column}
 \end{columns}
-\smallskip
-\pie{Generic: Uhlenbeck (1976), Payne--Zhao (2026). In smooth convex planar domains, $\lambda_2(p)$ is isolated for $p$ close to 2, if $\lambda_2$ is simple for $p=2$.}
+\res{And at the first scale?}{There $u\approx e_k$, and the eigenfunctions of the \textbf{Laplacian} have a finite degree at every point. The $p$-eigenfunction \textbf{inherits} the bound.}
 \end{frame}
-\note{(2 min) The only hypothesis is on the eigenfunctions of the LAPLACIAN: regular nodal sets which meet the boundary transversally. We take any eigenfunction of the p-Laplacian in the cluster, not a special one. Generic in the sense of Baire. The isolation of lambda\_2 was one of the open questions of the beginning.}
+\note{(2.5 min) THE idea of the second part. The degree is a doubling exponent for the integral of |grad u|\^{}2 in balls. First we choose the barrier, which depends on e\_k, and only then how close p is to 2. This is why it does not solve the open problem of unique continuation, where nobody gives us the bound at the first scale. Propagating a doubling inequality by compactness: Lin and Shen (2019), in homogenization. From doubling to the integral of |grad u|\^{}\{-gamma\}: Garofalo--Lin.}
+
+\begin{frame}{At the boundary: half-spaces and cones}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.5\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.15]
+\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (3.5,2.3); \coordinate (D) at (1,2.9);
+\fill[black!6] (A)--(B)--(C)--(D)--cycle;
+\begin{scope}\clip (A)--(B)--(C)--(D)--cycle; \fill[ro!35] (A) circle (.95); \fill[az!35] (1.75,0) circle (.55); \end{scope}
+\fill[black!22] (1.95,1.1) circle (.42);
+\draw[very thick] (A)--(B)--(C)--(D)--cycle;
+\fill[ro] (A) circle (2pt); \fill[az] (1.75,0) circle (2pt); \fill (1.95,1.1) circle (1.6pt);
+\draw[->,thick,ro] (.75,.3) to[bend left=25] (1.35,.22); \draw[->,thick,az] (1.8,.35)--(1.9,.72);
+\node[below,ro] at (0,0) {\scriptsize 1}; \node[below,az] at (1.75,0) {\scriptsize 2}; \node[right] at (2.35,1.15) {\scriptsize 3};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.47\textwidth}
+\textbf{Smooth domain.} The zoom shows a half-space. We reflect, and the degrees are integers again.
+\par\medskip
+\textbf{Convex polytope.} The zoom shows a \textbf{cone}. The degrees are not integers, but they are \textbf{discrete}, and there are finitely many cones: the barrier fits in a gap.
+\par\medskip
+The bound goes from the {\color{ro}vertices} to the {\color{az}edges}, and from there to the interior.
+\end{column}
+\end{columns}
+\res{Corollary}{If $\lambda_2$ is simple for the Laplacian, then $\lambda_2(p)$ is \textbf{isolated} for $p$ close to 2, in every convex polytope and in every smooth domain.}
+\end{frame}
+\note{(1.5 min) In the plane, at a corner of angle theta, the degrees are the multiples of pi/theta. Close to a vertex, the cone of the edge is only seen at scales smaller than the distance to the vertex, and there the bound comes from the vertex. That lambda\_2 is isolated was one of the open questions of the beginning. Smooth means C\^{}3.}
 
 \begin{frame}{Closing the circle}
 \begin{center}
@@ -533,7 +522,7 @@ There $u=0$ on $\partial\Omega$ plays the role of the symmetry: when we zoom in,
 \begin{frame}{What is missing}
 \begin{itemize}
 \item \textbf{A fixed $p$.} Is the whole spectrum discrete? Our neighbourhood of $p=2$ depends on $\Lambda$.\par\medskip
-\item \textbf{Non-generic domains.} Interior crossings which are not fixed by a symmetry, and corners.\par\medskip
+\item \textbf{Other domains.} General convex domains, where there may be infinitely many different cones, and re-entrant corners.\par\medskip
 \item \textbf{Far from $p=2$.} For every $p\ne2$ there is a smooth domain, which depends on $p$, with a non-LS eigenvalue (with J. P. Pinasco, in preparation). Is there a fixed domain, for instance a rectangle, for every $p\ne2$?\par\medskip
 \item \textbf{Multiple eigenvalues.} Is there exactly one branch for each critical point of $G$?
 \end{itemize}
@@ -546,7 +535,7 @@ There $u=0$ on $\partial\Omega$ plays the role of the symmetry: when we zoom in,
 {\large Is every eigenvalue of the $p$-Laplacian LS?}\par\bigskip\bigskip
 \begin{minipage}[t]{.44\textwidth}\centering{\color{ro}\Large\bfseries In general, no}\par\medskip An extra branch can come out of a multiple eigenvalue.\end{minipage}\hfill
 \begin{minipage}[t]{.44\textwidth}\centering{\color{az}\Large\bfseries At the bottom, yes}\par\medskip If the eigenvalues are simple, there is one per cluster and the spectrum is discrete.\end{minipage}
-\par\bigskip\bigskip\pie{For $p$ close to 2; the second one, in boxes and in generic smooth domains.}
+\par\bigskip\bigskip\pie{For $p$ close to 2; the second one, in convex polytopes and in smooth domains.}
 \par\vspace{9mm}{\Large\bfseries\color{az} Thank you!}
 \end{center}
 \vfill
@@ -562,7 +551,7 @@ For each $\lambda_k<\Lambda$ and $p$ close to 2, the cluster of $\lambda_k$ cont
 \[ \int_\Omega|\nabla u|^{-\gamma}\,dx\le C, \]
 with $\gamma>0$ and $C$ independent of $p$.
 \begin{itemize}
-\item We prove it with $\gamma=1/4$ in boxes, and in smooth domains where the nodal sets of the eigenfunctions of the Laplacian are regular and transversal to the boundary.
+\item We prove it, for some $\gamma>0$, in convex polytopes and in domains of class $C^3$, if the eigenvalues of the Laplacian below $\Lambda$ are simple.
 \item In particular, it implies that $\nabla u\ne0$ almost everywhere.
 \item For the equation $-\Delta_pu=0$ in dimension $n\ge3$, unique continuation is an open problem.
 \end{itemize}
