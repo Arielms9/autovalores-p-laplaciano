@@ -1,0 +1,2768 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=2.7cm,vmargin=2.6cm]{geometry}
+\usepackage{enumitem}
+\setlist[itemize,1]{label=$\bullet$}
+\usepackage{tikz}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=ForestGreen,urlcolor=MidnightBlue]{hyperref}
+\emergencystretch=2em
+
+\newcommand{\repo}[1]{\nolinkurl{#1}}
+\newcommand{\step}[1]{\par\smallskip\noindent\emph{#1.}\ }
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\gen}{\gamma}
+\newcommand{\lv}{\lambda_{\mathrm{v}}}
+\newcommand{\lh}{\lambda_{\mathrm{h}}}
+
+\title{On the spectrum of the Dirichlet $p$-Laplacian}
+\author[J. Fern\'andez Bonder]{Juli\'an Fern\'andez Bonder}
+\address{Departamento de Matem\'atica, Facultad de Ciencias Exactas y Naturales, Universidad de Buenos Aires, Buenos Aires, Argentina, and Instituto de C\'alculo UBA-CONICET, Buenos Aires, Argentina}
+\email{jfbonder@dm.uba.ar}
+
+\author[J. P. Pinasco]{Juan Pablo Pinasco}
+\address{Departamento de Matem\'atica, Facultad de Ciencias Exactas y Naturales, Universidad de Buenos Aires, Buenos Aires, Argentina, and IMAS, UBA-CONICET, Buenos Aires, Argentina}
+\email{jpinasco@dm.uba.ar}
+
+\author[A. Salort]{Ariel Salort}
+\address{Departamento de Matem\'aticas Aplicadas y Ciencia de Datos, Universidad San Pablo-CEU, CEU Universities, Juli\'an Romea 2, 28003 Madrid, Spain}
+\email{ariel.salort@ceu.es}
+
+\date{December 2026}
+\subjclass[2020]{35J92, 35P30, 47J10, 58E05, 65G30}
+\keywords{$p$-Laplacian, nonlinear eigenvalues, Ljusternik--Schnirelmann theory, discreteness of the spectrum, unique continuation}
+
+\begin{document}
+
+\begin{abstract}
+In this work we study the Dirichlet eigenvalue problem for the $p$-Laplacian and
+the question of whether every eigenvalue is of Ljusternik--Schnirelmann (LS) type.
+We show that, for $p$ close to $2$, the answer depends on the multiplicity of the
+eigenvalues of the Laplacian. In boxes and in smooth domains of
+every dimension, below any level $\Lambda$ up to which these eigenvalues are simple, the
+spectrum of the $p$-Laplacian is finite and consists of simple LS eigenvalues. This is
+the case of a generic smooth domain. To our
+knowledge, this is the first discreteness result in dimension $n\ge2$ beyond the
+isolation of the first eigenvalue. On the other hand, eigenvalues which are not of LS
+type can emanate from a double eigenvalue of the Laplacian. This was recently
+discovered by Bobkov for $p>2$ in planar rectangles close to the square. We show that
+it happens for every $p\ne2$ close to $2$ in some fixed boxes of every dimension, that
+it does not require any symmetry, and that, for each $p$, it is stable under small
+perturbations of the domain.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}\label{sec:intro}
+%=====================================================================
+
+In this work we study the eigenvalue problem for the $p$-Laplace operator
+with Dirichlet boundary conditions,
+\begin{equation}\label{eq:P}
+-\Delta_pu:=-\operatorname{div}\big(|\nabla u|^{p-2}\nabla u\big)=\lambda|u|^{p-2}u\quad\text{in }\Omega,
+\qquad u=0\quad\text{on }\partial\Omega,
+\end{equation}
+where $\Omega\subset\R^n$ is a bounded domain and $1<p<\infty$. We say that
+$\lambda\in\R$ is an \emph{eigenvalue} if \eqref{eq:P} has a nontrivial weak
+solution $u\in W^{1,p}_0(\Omega)$, and we denote by $\sigma_p(\Omega)$ the
+set of eigenvalues. Both sides of \eqref{eq:P} have the same homogeneity, so
+the eigenvalues are the critical values of the Rayleigh quotient
+\[
+R_p(u)=R_p(u;\Omega)=\frac{\int_\Omega|\nabla u|^p}{\int_\Omega|u|^p},\qquad u\in W^{1,p}_0(\Omega)\setminus\{0\}.
+\]
+
+When $p=2$ the spectral theorem gives a complete description of
+$\sigma_2(\Omega)$: it is a sequence tending to infinity, and it is given by
+the Courant--Fischer minimax principle. When $p\ne2$ there is no spectral
+theorem. What survives is the symmetry $u\mapsto-u$ of the quotient, and
+this is enough to apply the theory of Ljusternik and
+Schnirelmann~\cite{LS34}. If $\gen(A)$ denotes the Krasnosel'ski\u{\i}
+genus~\cite{Kra64}, that is, the least $m$ such that there is a continuous
+odd map $A\to\R^m\setminus\{0\}$, and $\Sigma_k$ is the family of the compact
+symmetric sets $A\subset W^{1,p}_0(\Omega)\setminus\{0\}$ with $\gen(A)\ge k$,
+then the numbers
+\begin{equation}\label{eq:LS}
+\lambda_k(p;\Omega)=\inf_{A\in\Sigma_k}\ \max_{u\in A}R_p(u),\qquad k\in\N,
+\end{equation}
+are eigenvalues of \eqref{eq:P}, and they tend to infinity. This was
+established for the $p$-Laplacian by Garc\'ia Azorero and
+Peral~\cite{GAP87} and by Anane~\cite{Ana88}; see also~\cite{Szu88}, and
+\cite{Bro65,Ama72,FNSS73} for the earlier abstract theory. For $p=2$ one
+recovers the Courant--Fischer sequence. We call the numbers \eqref{eq:LS}
+\emph{LS eigenvalues}, and we write $\lambda_k(p)$ when the domain is clear.
+Let us remark that we avoid the more common name of \emph{variational
+eigenvalues} because it is ambiguous: some eigenvalues which are not LS have
+minimax characterizations of their own~\cite{Dra12,Bob26a}.
+
+It is a natural question whether this procedure gives all the eigenvalues,
+namely
+\begin{equation}\label{eq:question}
+\text{is it true that}\quad \sigma_p(\Omega)=\{\lambda_k(p;\Omega)\}_{k\in\N}\,?
+\end{equation}
+This is the central question of the subject. It appears already in the
+thesis of Anane~\cite{Ana88} and in the work of Friedlander~\cite{Fri89},
+and since then in almost every work on higher eigenvalues. Let us mention
+\cite{Lin08,Dra12,PAO10,BD17,ABP18}, among others.
+
+For a long time, what was known about \eqref{eq:question} was the following.
+The first eigenvalue $\lambda_1(p)=\min\sigma_p(\Omega)$ is simple and
+isolated. See~\cite{Ana87,Lin90,Lin92}. The set $\sigma_p(\Omega)$ is
+closed~\cite{Lin08}, hence there is a second eigenvalue, and it is $\lambda_2(p)$.
+See~\cite{AT96,CdFG99,DR99}. So the answer is positive at the bottom of the
+spectrum: there are no eigenvalues in $(\lambda_1(p),\lambda_2(p))$. In
+dimension $n=1$ the problem can be integrated explicitly, all the
+eigenvalues are simple, and the answer is positive for the whole spectrum.
+See~\cite{FNSS73,FBP03}, and \cite{Ota84,dPEM89,DM99} for the explicit
+formulas. In dimension $n\ge2$, nothing else was known.
+In fact the ignorance was deeper than \eqref{eq:question}: for $p\ne2$ it is
+not known whether $\sigma_p(\Omega)$ is discrete, nor even whether it is
+countable~\cite{QE,Bob26a}, and it is not known whether $\lambda_2(p)$ is
+isolated~\cite{QE,BG25}. In the words of Cingolani, Degiovanni and
+Vannella~\cite{CDV18}, ``nobody has so far excluded the possibility that
+$\sigma(-\Delta_p)=\{\lambda_1\}\cup[\lambda_2,+\infty)$''.
+
+Eigenvalues which are not LS were first found in problems close to
+\eqref{eq:P}. Binding and Rynne~\cite{BR08} showed that they exist in the
+one-dimensional periodic problem with a suitable small potential or weight,
+and, as a consequence, in a weighted Neumann problem in a solid torus of $\R^n$. Dr\'abek
+and Tak\'a\v{c}~\cite{DT10} studied the same phenomenon and gave a minimax
+characterization of such an eigenvalue. See also~\cite{Dra12}, and
+\cite{BF19} for a subhomogeneous problem. For \eqref{eq:P} itself, the first
+answer is very recent and it is due to Bobkov~\cite{Bob26a}. Let
+$R_a=(0,a)\times(0,1)$. By odd reflection, the first eigenvalues of the two
+halves of $R_a$,
+\[
+\lv(p;R_a)=\lambda_1\big(p;(0,\tfrac a2)\times(0,1)\big),\qquad
+\lh(p;R_a)=\lambda_1\big(p;(0,a)\times(0,\tfrac12)\big),
+\]
+are eigenvalues of $R_a$.
+
+\begin{theorem}[Bobkov {\cite[Theorem~1.1]{Bob26a}}]\label{thm:bobkov}
+For any $p>2$ sufficiently close to $2$ there exists $a^*>1$ such that, for
+every $a\in(1,a^*)$, at least one of $\lv(p;R_a)$, $\lh(p;R_a)$ is a non-LS
+eigenvalue of the $p$-Laplacian in $R_a$.
+\end{theorem}
+
+This theorem answers \eqref{eq:question} in the negative. Its proof follows
+the branches of eigenvalues that pass through the second eigenvalue of the
+Laplacian in the square, which is double. It is worth noticing its limits,
+which are the starting point of this paper. It is planar and only covers
+$p>2$; the rectangle depends on $p$; and the theorem does not tell which of
+the two eigenvalues is the non-LS one.
+
+In this paper we study \eqref{eq:question} for $p$ close to $2$, in both
+directions. Our results say, roughly speaking, that the answer depends on the
+multiplicity of the eigenvalues of the Laplacian. If they are simple, as it happens in
+a generic smooth domain, then for $p$ close to $2$ there are no non-LS eigenvalues
+below any fixed level. The non-LS eigenvalues come from the multiple eigenvalues of the
+Laplacian and, in boxes and in smooth domains, below a fixed level they come only from them.
+
+\medskip
+
+\noindent\textbf{Below $\Lambda$ the spectrum is discrete.} Let $\Lambda$, which is not an eigenvalue of the Laplacian, be such
+that the eigenvalues of the Laplacian below $\Lambda$ are simple, and let $N$
+be their number. We show that, if $\Omega$ is a box or a smooth
+domain of $\R^n$ (of class $C^3$) and $p$ is close to $2$ (depending on $\Lambda$), then
+\[
+\sigma_p(\Omega)\cap[0,\Lambda)=\{\lambda_1(p)<\lambda_2(p)<\dots<\lambda_N(p)\},
+\]
+and all these eigenvalues are simple. That is, in its lower part the spectrum
+is discrete and the answer to \eqref{eq:question} is positive. We consider
+this the main result of the paper. To our knowledge, nothing was known about
+the discreteness of the spectrum in dimension $n\ge2$ beyond the isolation of
+the first eigenvalue. See Theorem~\ref{thm:main}. The only assumption is the
+simplicity of the eigenvalues of the Laplacian, and it holds for a generic domain
+(Corollary~\ref{cor:generic}). For instance, it follows that $\lambda_2(p)$ is isolated for
+$p$ close to $2$ in every smooth domain whose second Laplacian eigenvalue is simple
+(Corollary~\ref{cor:lambda2}). In boxes, moreover, the eigenfunctions have the same nodal set
+as those of the Laplacian (Corollary~\ref{cor:box}).
+
+Let us explain the idea of the proof. The difference of two eigenfunctions which are close to
+the same eigenfunction $e_k$ of the Laplacian solves a linear equation, but this equation degenerates where
+the gradients vanish. To pass to the limit $p\to2$ we need a bound for the set where the
+gradient of an eigenfunction is small, and it must be uniform in $p$. This is a quantitative form
+of unique continuation, and for the $p$-Laplacian in dimension $n\ge3$ even the qualitative
+property is an open problem. The point is that here it can be inherited from $e_k$. When we zoom in at
+any point and normalize, for $p$ close to $2$ the gradient of the eigenfunction is close
+to a harmonic vector field, and harmonic functions satisfy a strict three balls inequality.
+Because of this, a doubling inequality for the gradient passes from one scale to the next one with the same
+constant, and the errors do not accumulate. At the first scale the inequality is that of
+$e_k$.
+
+\medskip
+
+\noindent\textbf{Non-LS eigenvalues.} The simplicity assumption in the previous
+result cannot be dropped. Let $\lambda^*$ be a multiple eigenvalue of the Laplacian. When $p$ moves away from $2$, several branches
+of eigenvalues emanate from $\lambda^*$. We show that the lowest and the
+highest LS branches have slopes given by the minimum and the maximum, on the
+eigenspace of $\lambda^*$, of the functional
+\[
+G(u)=\frac{d}{dp}R_p(u)\Big|_{p=2}.
+\]
+See Theorem~\ref{thm:expansion}. If $\lambda^*$ is double, there are only two
+LS branches, so any other branch whose slope is strictly between these two
+values consists of non-LS eigenvalues. See Theorem~\ref{thm:criterion}. In
+boxes such a branch can be found by reflecting the first eigenfunction of a
+smaller box, and in this way we improve Theorem~\ref{thm:bobkov}: there are
+two rectangles, which do not depend on $p$, with an identified non-LS
+eigenvalue for every $p\ne2$ close to $2$ (Theorem~\ref{thm:rect}), and the
+same happens in boxes of every dimension $n\ge2$ (Theorem~\ref{thm:dim}).
+
+Neither the boxes nor the symmetry are essential. We show that the slopes of all the
+branches that emanate from $\lambda^*$ are critical values of $G$ on its eigenspace
+(Proposition~\ref{prop:slopes}) and, conversely, that if $\lambda^*$ is double then
+each isolated local extremum of $G$ gives a branch of eigenvalues
+(Theorem~\ref{thm:link}). If its slope is not extreme, these eigenvalues are not LS.
+As a consequence, for each $p\ne2$ close to $2$ there is an open set of domains with a
+non-LS eigenvalue (Theorem~\ref{thm:open}). Also, the LS eigenvalues that emanate from
+a double eigenvalue need not be simple (Proposition~\ref{prop:nonsimple}). So, without
+the simplicity assumption, both conclusions of the first result can fail.
+
+\medskip
+
+Let us say clearly what these results do not cover. They are perturbative:
+the size of the neighbourhood of $p=2$ comes from compactness arguments and
+is not explicit, and in the first result it depends on $\Lambda$. So we do
+not prove that the whole spectrum is discrete for any fixed $p\ne2$.
+
+\medskip
+
+The paper is organized as follows. We present the results in the order in which they
+are proved. In Section~\ref{sec:prelim} we fix the
+notation and prove a gradient bound which does not depend on $p$. In
+Section~\ref{sec:noLS} we prove the results on non-LS eigenvalues, first in
+boxes, then in domains with a symmetry, and finally without any symmetry. The examples in boxes depend
+on the numerical value of some explicit integrals, which we enclose rigorously in
+Appendix~\ref{app:val} with the help of the computer. The general criteria of that section, and all the
+results of Section~\ref{sec:pos}, do not use the computer. In Section~\ref{sec:pos} we prove the discreteness of
+the spectrum below $\Lambda$: we first prove a general theorem under a hypothesis on the size of the gradient, and then we verify this
+hypothesis in boxes and in smooth domains. In Section~\ref{sec:final} we make some
+remarks and discuss some open problems. The gradient estimates up to the boundary are
+proved in Appendix~\ref{app:L}.
+
+%=====================================================================
+\section{Preliminaries}\label{sec:prelim}
+%=====================================================================
+
+Throughout, $n\ge2$ and $\Omega\subset\R^n$ is a bounded domain with Lipschitz
+boundary, unless otherwise stated. We write $\|\cdot\|_q$ for the norm of
+$L^q(\Omega)$. An \emph{eigenpair} of the $p$-Laplacian is a pair
+$(\lambda,u)$ with $u$ an eigenfunction of eigenvalue $\lambda$, and it is
+\emph{normalized} if $\|u\|_p=1$.
+
+\subsection{LS eigenvalues, with and without symmetry}\label{ss:sym}
+In Section~\ref{sec:noLS} we use the LS procedure in classes of symmetric
+functions. Let $\Gamma$ be a finite group of isometries of $\R^n$ which leave
+$\Omega$ invariant, let $\chi\colon\Gamma\to\{1,-1\}$ be a homomorphism, and
+\[
+X^\chi_p=\big\{u\in W^{1,p}_0(\Omega):\ u\circ g=\chi(g)\,u\ \text{ for all }g\in\Gamma\big\}.
+\]
+For instance, if $\Gamma=\{I,\sigma\}$ with $\sigma$ a reflection, we obtain
+the even and the odd functions with respect to $\sigma$. We denote by
+$\lambda^\chi_k(p;\Omega)$ the numbers defined by \eqref{eq:LS} with the
+additional requirement $A\subset X^\chi_p$. If $\Gamma=\{I\}$ these are the
+LS eigenvalues.
+
+The numbers $\lambda^\chi_k(p;\Omega)$ are eigenvalues of $\Omega$. Indeed,
+the LS theory in the closed subspace $X^\chi_p$ gives $u\in X^\chi_p$ which
+satisfies the equation when it is tested with functions of $X^\chi_p$. If
+$\varphi\in W^{1,p}_0(\Omega)$, let
+\begin{equation}\label{eq:proj}
+P\varphi=\frac1{|\Gamma|}\sum_{g\in\Gamma}\chi(g)\,\varphi\circ g\in X^\chi_p .
+\end{equation}
+Changing variables we see that
+$\int|\nabla u|^{p-2}\nabla u\cdot\nabla\varphi=\int|\nabla u|^{p-2}\nabla u\cdot\nabla P\varphi$
+and $\int|u|^{p-2}u\varphi=\int|u|^{p-2}u\,P\varphi$, so the equation holds
+for every test function. Observe, however, that these eigenvalues need not be
+LS eigenvalues of $\Omega$, and this is what we will exploit.
+
+Since the Laplacian commutes with $\Gamma$, the space $X^\chi_2$ has an
+$L^2$-orthonormal basis of Dirichlet eigenfunctions of the Laplacian in
+$\Omega$. We will use the following facts. The first one is classical, and
+the other three follow from the definition of the genus.
+\begin{enumerate}[label=\textup{(F\arabic*)},leftmargin=*]
+\item\label{F1} $\lambda^\chi_k(2;\Omega)$ is the $k$-th eigenvalue, counted
+with multiplicity, of the Laplacian restricted to $X^\chi_2$.
+\item\label{F2} If $Z\subset X^\chi_p$ is a subspace of dimension $k$, then
+$\lambda^\chi_k(p;\Omega)\le\max\{R_p(u):u\in Z\setminus\{0\}\}$: a sphere of
+$Z$ is compact, symmetric and of genus $k$, and $R_p$ is homogeneous of
+degree $0$.
+\item\label{F3} Let $w_1,\dots,w_N$ be bounded functions and
+$Y=\{u\in X^\chi_p:\int_\Omega uw_j=0,\ j=1,\dots,N\}$. Then
+$\lambda^\chi_{N+1}(p;\Omega)\ge\inf\{R_p(u):u\in Y\setminus\{0\}\}$: on a set
+of genus larger than $N$ the odd continuous map
+$u\mapsto(\int_\Omega uw_j)_{j\le N}$ vanishes somewhere.
+\item\label{F4} The sequence $j\mapsto\lambda_j(p;\Omega)$ is nondecreasing.
+Hence an eigenvalue $\mu$ with
+$\lambda_j(p;\Omega)<\mu<\lambda_{j+1}(p;\Omega)$ for some $j$ is not an LS
+eigenvalue.
+\end{enumerate}
+
+\subsection{The functional \texorpdfstring{$G$}{G}}
+Let $u\ne0$ be a Lipschitz function on $\overline\Omega$ vanishing on
+$\partial\Omega$. Differentiating under the integral sign we get, for
+$p\in(1,\infty)$,
+\begin{equation}\label{pfA:dR}
+\partial_pR_p(u)=\frac{\int_\Omega|\nabla u|^p\ln|\nabla u|-R_p(u)\int_\Omega|u|^p\ln|u|}{\int_\Omega|u|^p}
+\end{equation}
+(with $s^p\ln s=0$ at $s=0$), and we set
+\begin{equation}\label{eq:G}
+G(u)=G_\Omega(u):=\partial_pR_p(u)\big|_{p=2}
+=\frac{\int_\Omega|\nabla u|^2\ln|\nabla u|-R_2(u)\int_\Omega u^2\ln|u|}{\int_\Omega u^2}.
+\end{equation}
+Observe that $G$ is even and homogeneous of degree $0$. Moreover, since
+$R_p(u(\cdot/t);t\Omega)=t^{-p}R_p(u;\Omega)$,
+\begin{equation}\label{eq:Gscale}
+G_{t\Omega}\big(u(\cdot/t)\big)=t^{-2}\big(G_\Omega(u)-R_2(u)\ln t\big),\qquad t>0.
+\end{equation}
+
+\subsection{Boxes}
+We call \emph{box} a set $Q=\prod_{i=1}^n(0,a_i)$, or a translate of it. For a
+box $T=\prod_i(0,b_i)$ and $l\in\N^n$, $\N=\{1,2,\dots\}$, let
+$s_l(x)=\prod_i\sin(l_i\pi x_i/b_i)$, $x\in\R^n$. These functions are the
+Dirichlet eigenfunctions of the Laplacian in $T$, which we call the
+\emph{modes} of $T$. If $j\in\N^n$, the box $T=\prod_i(0,a_i/j_i)$ is the
+\emph{cell} of the mode $\prod_i\sin(j_i\pi x_i/a_i)$ of $Q$. In
+$R_a=(0,a)\times(0,1)$ the mode $(j,k)$, that is,
+$\sin(j\pi x/a)\sin(k\pi y)$, has eigenvalue $\pi^2(j^2/a^2+k^2)$ and cell
+$(0,a/j)\times(0,1/k)$. Boxes are convenient because odd reflections preserve
+the equation.
+
+\begin{lemma}[Reflection]\label{lem:reflection}
+Let $T=\prod_i(0,b_i)$, $p\in(1,\infty)$, $\lambda\in\R$, and let
+$u\in W^{1,p}_0(T)$ be a weak solution of $-\Delta_pu=\lambda|u|^{p-2}u$ in $T$. Let $U$ be the
+extension of $u$ to $\R^n$ by successive odd reflections across the faces of
+$T$ and of its translates. Then $U\in W^{1,p}_{\mathrm{loc}}(\R^n)$ is a weak
+solution of
+\[
+-\Delta_pU=\lambda|U|^{p-2}U\qquad\text{in }\R^n.
+\]
+In particular, if $j\in\N^n$, $Q=\prod_i(0,j_ib_i)$ and $\varphi$ is a first
+eigenfunction of $T$, then its extension is an eigenfunction of $Q$; thus
+$\lambda_1(p;T)\in\sigma_p(Q)$, and $R_q(U;Q)=R_q(\varphi;T)$ for every $q$
+for which the quotients are defined.
+\end{lemma}
+
+\begin{proof}
+For $m\in\mathbb Z^n$ let $\tau_m=T+(m_1b_1,\dots,m_nb_n)$, let
+$g_m\colon T\to\tau_m$ be the isometry which, in the $i$-th coordinate, is the
+translation by $m_ib_i$ if $m_i$ is even and the reflection
+$x_i\mapsto(m_i+1)b_i-x_i$ if $m_i$ is odd, and let
+$\varepsilon_m=(-1)^{m_1+\dots+m_n}$. Then $U=\varepsilon_m\,u\circ g_m^{-1}$
+on $\tau_m$. Since $u\in W^{1,p}_0(T)$, we have
+$U\in W^{1,p}_{\mathrm{loc}}(\R^n)$.
+
+Let $v\in C^\infty_c(\R^n)$ and put $w=\sum_m\varepsilon_m\,v\circ g_m$ on
+$\overline T$; the sum is finite. Changing variables in each cell we get
+\[
+\int_{\R^n}|\nabla U|^{p-2}\nabla U\cdot\nabla v=\int_T|\nabla u|^{p-2}\nabla u\cdot\nabla w,
+\qquad\int_{\R^n}|U|^{p-2}Uv=\int_T|u|^{p-2}uw.
+\]
+The function $w$ is Lipschitz, and we claim that it vanishes on $\partial T$.
+Indeed, let $\xi$ be in the relative interior of a face of $T$. For each
+$m$, the point $g_m(\xi)$ lies on a face of $\tau_m$, and the cell
+$\tau_{m'}$ on the other side of that face satisfies $g_{m'}(\xi)=g_m(\xi)$
+and $\varepsilon_{m'}=-\varepsilon_m$. Hence the terms of the sum cancel in
+pairs. Therefore $w\in W^{1,p}_0(T)$, and the equation of $u$ tested with
+$w$ is exactly the equation of $U$ tested with $v$.
+
+For the last statement, observe that the restriction of $U$ to
+$Q=\prod_i(0,j_ib_i)$ belongs to $W^{1,p}_0(Q)$ and solves the eigenvalue
+equation in $Q$ with $\lambda=\lambda_1(p;T)$. Moreover $Q$ is the
+union of $j_1\cdots j_n$ cells $\tau_m$, up to a null set, and on each of
+them $|U|$ and $|\nabla U|$ are copies of $|\varphi|$ and $|\nabla\varphi|$.
+Hence $R_q(U;Q)=R_q(\varphi;T)$.
+\end{proof}
+
+\subsection{A gradient bound uniform in \texorpdfstring{$p$}{p}}
+In order to pass to the limit $p\to2$ we need a Lipschitz bound which does
+not depend on $p$. We state it as a property of the domain.
+\begin{enumerate}[label=\textup{(L)},ref=\textup{(L)},leftmargin=*]
+\item\label{L} For every $\Lambda'>0$ there is $M=M(\Omega,\Lambda')$ with the
+following property. Let $p\in[\frac32,3]$, $0\le\lambda\le\Lambda'$, let
+$f\in L^\infty(\Omega)$ with $\|f\|_\infty\le\Lambda'$, and let $u\in W^{1,p}_0(\Omega)$
+be a weak solution of
+\begin{equation}\label{eq:f}
+-\Delta_pu=\lambda|u|^{p-2}u+f\quad\text{in }\Omega,\qquad\|u\|_p=1.
+\end{equation}
+Then $u$ is Lipschitz in $\overline\Omega$ and $\|\nabla u\|_\infty\le M$.
+\end{enumerate}
+With $f=0$ this is a bound for the eigenfunctions of the $p$-Laplacian; in
+particular, taking $p=2$, the eigenfunctions of the Laplacian are Lipschitz.
+Let us remark that \ref{L} is a restriction on $\Omega$, since this fails, for
+instance, in polygons with a re-entrant corner. The right-hand side $f$ is
+needed because we will consider minimization problems with linear
+constraints, whose Lagrange multipliers appear in the equation.
+
+\begin{proposition}\label{prop:L}
+The following domains have property \ref{L}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Bounded convex domains, and in particular boxes and convex polygons. In
+this case $M$ depends only on $n$, $\Lambda'$ and an upper bound for the
+diameter of $\Omega$.
+\item Bounded domains of class $C^{1,\alpha}$, $0<\alpha\le1$.
+\end{enumerate}
+\end{proposition}
+
+The proof is based on two facts. The first one is the interior regularity
+theorem of Lieberman~\cite[Theorem~1.7]{Lie91}; see also \cite{DiB83,Tol84}.
+
+\begin{lemma}[Interior estimate]\label{lem:int}
+There are $\beta\in(0,1)$ and, for every $M$, a constant $C_M$, depending also
+on $n$, such that, if $p\in[\frac32,3]$ and $w\in W^{1,p}(B_1)$ is a weak
+solution of $-\Delta_pw=g$ in the ball $B_1\subset\R^n$ with $|w|\le M$ and
+$|g|\le M$, then $\|w\|_{C^{1,\beta}(\overline B_{3/4})}\le C_M$.
+\end{lemma}
+
+The point is that $\beta$ and $C_M$ do not depend on $p$. In \cite{Lie91} they
+depend on $p$ only through the constants in the structure conditions, and for
+$A(\xi)=|\xi|^{p-2}\xi$, $|g|\le M$ and $p\in[\frac32,3]$ these conditions hold
+with constants independent of $p$. The second fact is a bound for $u$.
+
+\begin{lemma}[Uniform bound]\label{pfB:lem-sup}
+Let $\Omega$ be a bounded open set and let $u$ be as in \eqref{eq:f}, with
+$\|f\|_\infty\le\Lambda'$ and $\Lambda'\ge1$. Then
+$\|u\|_\infty\le M_0$, with $M_0\ge1$ depending only on $n$, $|\Omega|$ and
+$\Lambda'$.
+\end{lemma}
+
+\begin{proof}
+Let $\kappa=\frac n{n-1}$ and $p_0=\frac{np}{n-1+p}$, so that $1\le p_0\le p$,
+$p_0<n$ and $\frac{np_0}{n-p_0}=\kappa p$. The constant of the Sobolev
+inequality in $W^{1,p_0}_0(\Omega)$ is at most
+$c_n\,p_0(n-1)/(n-p_0)=c_n\,p\le3c_n$. With H\"older's inequality we obtain
+$S=S(n,|\Omega|)\ge1$ such that $\|w\|_{\kappa p}\le S\,\|\nabla w\|_p$ for all
+$w\in W^{1,p}_0(\Omega)$ and $p\in[\frac32,3]$. Let $\beta\ge0$, $T>0$,
+$u_T=\min\{|u|,T\}$ and $w=u\,u_T^{\beta}$. The function
+$\psi=u\,u_T^{\beta p}$ belongs to $W^{1,p}_0(\Omega)$,
+$\nabla u\cdot\nabla\psi\ge u_T^{\beta p}|\nabla u|^2$, and
+$|\nabla w|\le(1+\beta)u_T^{\beta}|\nabla u|$. Testing the equation with
+$\psi$, and using $|u|u_T^{\beta p}\le1+|u|^{(1+\beta)p}$,
+\[
+\int_\Omega|\nabla w|^p\le(1+\beta)^p\int_\Omega\big(\lambda|u|^p+|f||u|\big)u_T^{\beta p}
+\le2(1+\beta)^p\Lambda'\Big(|\Omega|+\int_\Omega|u|^{(1+\beta)p}\Big).
+\]
+Let $N_q=\max\{1,\|u\|_q\}$. Letting $T\to\infty$ we get, with
+$S'=2S\Lambda'(1+|\Omega|)$,
+\[
+N_{(1+\beta)\kappa p}\le\big(S'(1+\beta)\big)^{1/(1+\beta)}N_{(1+\beta)p}
+\]
+whenever the right-hand side is finite. Taking $1+\beta=\kappa^i$,
+$i=0,1,2,\dots$, and starting from $N_p=1$, we obtain
+$\|u\|_\infty\le\prod_{i\ge0}(S'\kappa^i)^{\kappa^{-i}}<\infty$.
+\end{proof}
+
+In both cases we combine these two lemmas with a barrier which bounds $u$ by the
+distance to the boundary, $d(x)=\operatorname{dist}(x,\partial\Omega)$. We may
+assume $\Lambda'\ge1$, since \ref{L} for $\Lambda'$ follows from \ref{L} for a larger
+number. Let $u$ be as in \eqref{eq:f}; by Lemmas~\ref{pfB:lem-sup}
+and~\ref{lem:int} it is bounded and continuous in $\Omega$. We write
+\begin{equation}\label{eq:F}
+F=\Lambda'M_0^2+\Lambda',\qquad\text{so that}\qquad\big|\lambda|u|^{p-2}u+f\big|\le F .
+\end{equation}
+
+\begin{lemma}\label{pfB:lem-gradL}
+Let $u$ be as in \eqref{eq:f}, with $\Lambda'\ge1$, and assume that
+$|u(x)|\le C_b\,d(x)$ for all $x\in\Omega$. Then $\|\nabla u\|_\infty\le M$, with
+$M$ depending only on $n$, $M_0$, $F$ and $C_b$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in\Omega$, $\varrho=\frac12\min\{d(x),1\}$ and
+$w(y)=u(x+\varrho y)/\varrho$ for $y\in B_1$. If $d(x)\le1$, every point
+$z\in B_\varrho(x)$ has $d(z)\le3\varrho$, so $|w|\le3C_b$; if $d(x)>1$, then
+$|w|\le2M_0$. Moreover $|\Delta_pw|\le\varrho F\le F$ in $B_1$. By
+Lemma~\ref{lem:int}, $|\nabla u(x)|=|\nabla w(0)|\le C_{M'}$ with
+$M'=\max\{3C_b,2M_0,F\}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:L}(i)]
+Let $\Omega$ be convex, let $D$ be an upper bound for its diameter, let
+$x\in\Omega$ and let $x_0$ be a
+point of $\partial\Omega$ at distance $d(x)$ from $x$. The supporting hyperplane
+of $\Omega$ at $x_0$ does not meet the ball $B_{d(x)}(x)\subset\Omega$, so it is
+orthogonal to $x-x_0$. Hence, in suitable coordinates, $x_0=0$,
+$\Omega\subset\{0<y_1<D\}$ and $x=d(x)e_1$. Let
+\[
+v(y)=\int_0^{y_1}\big(F(D-\tau)\big)^{\frac1{p-1}}d\tau ,
+\]
+which satisfies $-\Delta_pv=F$ in $\{0<y_1<D\}$ and $v\ge0$. Since $v$
+is Lipschitz and $0\le(u-v)_+\le u_+$, the function $(u-v)_+$ belongs to $W^{1,p}_0(\Omega)$, and
+testing both equations with it we obtain
+\[
+\int_\Omega\big(|\nabla u|^{p-2}\nabla u-|\nabla v|^{p-2}\nabla v\big)\cdot\nabla(u-v)_+
+=\int_\Omega\big(\lambda|u|^{p-2}u+f-F\big)(u-v)_+\le0 .
+\]
+By the strict monotonicity of $\xi\mapsto|\xi|^{p-2}\xi$ we get $u\le v$ in
+$\Omega$, and the same argument applies to $-u$. Therefore
+$|u(x)|\le v(x)\le(FD)^{1/(p-1)}d(x)\le\max\{1,FD\}^2d(x)$, because
+$p\ge\frac32$. The result follows from Lemma~\ref{pfB:lem-gradL}, since
+$|\Omega|$ is bounded in terms of $n$ and $D$. As $\Omega$ is convex, the bound
+for the gradient implies that $u$ is Lipschitz in $\overline\Omega$.
+\end{proof}
+
+The proof of (ii) follows the same lines, but the barrier is more involved. We
+give it in Appendix~\ref{app:L}.
+
+%=====================================================================
+\section{Non-LS eigenvalues}\label{sec:noLS}
+%=====================================================================
+
+In this section we compute, to first order in $p-2$, the lowest and the
+highest LS eigenvalues that emanate from a multiple eigenvalue of the
+Laplacian. Then we look for eigenvalues which are trapped between them, first in boxes, then in domains with a symmetry, and finally without any symmetry.
+
+\subsection{The two ends of a cluster}
+Let $\Gamma$ and $\chi$ be as in Section~\ref{ss:sym}. The reader interested
+in the LS eigenvalues of $\Omega$ can take $\Gamma=\{I\}$. We write
+$\lambda^\chi_k(p)=\lambda^\chi_k(p;\Omega)$.
+
+\begin{theorem}[First-order expansion]\label{thm:expansion}
+Assume that $\Omega$ has property \ref{L}. Let $\lambda^*$ be an eigenvalue of
+the Laplacian restricted to $X^\chi_2$, of multiplicity $m\ge1$ and with
+eigenspace $V\subset X^\chi_2$, so that
+$\lambda^\chi_{k-1}(2)<\lambda^*=\lambda^\chi_k(2)=\dots=\lambda^\chi_{k+m-1}(2)<\lambda^\chi_{k+m}(2)$
+for some $k$ \textup{(}with $\lambda^\chi_0:=-\infty$\textup{)}. Then, as
+$p\to2$,
+\begin{align*}
+\lambda^\chi_k(p)&=\lambda^*+\min_{v\in V\setminus\{0\}}(p-2)\,G(v)+o(|p-2|),\\
+\lambda^\chi_{k+m-1}(p)&=\lambda^*+\max_{v\in V\setminus\{0\}}(p-2)\,G(v)+o(|p-2|).
+\end{align*}
+\end{theorem}
+
+In other words, let $G_{\min}\le G_{\max}$ be the extreme values of $G$ on
+$V\setminus\{0\}$. The lowest eigenvalue of the cluster leaves $\lambda^*$
+with slope $G_{\min}$ to the right of $p=2$ and with slope $G_{\max}$ to the
+left, and the highest one does the opposite. See
+Figure~\ref{fig:mechanism}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[xscale=2.2,yscale=1.45]
+\fill[MidnightBlue!12] (-1.3,-1.04)--(0,0)--(-1.3,0.26)--cycle;
+\fill[MidnightBlue!12] (1.3,-0.26)--(0,0)--(1.3,1.04)--cycle;
+\draw[->] (-1.5,-1.3)--(1.65,-1.3) node[right]{\small $p$};
+\draw (0,-1.35)--(0,-1.25); \node[below] at (0,-1.35) {\small $2$};
+\draw[dotted] (0,-1.25)--(0,1.2);
+\draw[very thick,MidnightBlue] (-1.3,-1.04)--(0,0)--(1.3,-0.26) node[right]{\small $\lambda_k(p)$, slope $G_{\min}$};
+\draw[very thick,MidnightBlue] (-1.3,0.26)--(0,0)--(1.3,1.04) node[right]{\small $\lambda_{k+1}(p)$, slope $G_{\max}$};
+\draw[very thick,red] (-1.3,-0.39)--(1.3,0.39) node[right]{\small $\mu(p)$, slope $G(v)$};
+\node[MidnightBlue,left] at (-1.3,0.26) {\small $\lambda_{k+1}(p)$, slope $G_{\min}$};
+\node[MidnightBlue,left] at (-1.3,-1.04) {\small $\lambda_k(p)$, slope $G_{\max}$};
+\fill (0,0) circle (1.3pt); \node[above] at (-0.12,0.08) {\small $\lambda^*$};
+\end{tikzpicture}
+\caption{The mechanism for a double eigenvalue $\lambda^*$ of the Laplacian
+(a common linear term has been subtracted). By Theorem~\ref{thm:expansion}
+the two LS eigenvalues near $\lambda^*$ are, to first order, the boundary of
+the shaded region. An eigenvalue $\mu(p)$ whose slope $G(v)$ lies
+strictly between $G_{\min}$ and $G_{\max}$ stays inside the region for
+$p\ne2$, so it is not LS.}\label{fig:mechanism}
+\end{figure}
+
+\begin{corollary}\label{cor:deriv}
+Assume that $\Omega$ has property \ref{L}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\lambda^\chi_k(p)\to\lambda^\chi_k(2)$ as $p\to2$, for every $k$. If
+$\lambda^\chi_k(2)$ is simple in $X^\chi_2$, with eigenfunction $e$, then
+$\lambda^\chi_k(p)=\lambda^\chi_k(2)+(p-2)\,G(e)+o(|p-2|)$.
+\item Let $T$ be the cell of a mode $v$ of a box $Q$, with eigenvalue
+$\lambda^*$. Then $\lambda_1(p;T)$ is an eigenvalue of $Q$ and
+$\lambda_1(p;T)=\lambda^*+(p-2)\,G_Q(v)+o(|p-2|)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part (i) follows from Theorem~\ref{thm:expansion}, since
+$\lambda^\chi_k(p)\le\dots\le\lambda^\chi_{k+m-1}(p)$; if $m=1$, then $V=\R e$
+and $G$ is constant on $V\setminus\{0\}$. For (ii), $\lambda_1(p;T)$ is an
+eigenvalue of $Q$ by Lemma~\ref{lem:reflection}. The restriction of $v$ to $T$
+is a first eigenfunction of the Laplacian in $T$, so
+$\lambda_1(2;T)=\lambda^*$, which is simple in $T$, and
+$G_T(v|_T)=G_Q(v)$ because $v$ is the odd reflection of $v|_T$. Then we
+apply (i) in $T$, without symmetries.
+\end{proof}
+
+For $\lambda_1$ in regular domains, the formula in (i) is due to Barbatis and
+Lamberti~\cite[Theorem~9]{BL16}, and Bobkov extended it to rectangles~\cite{Bob26a}.
+
+We now prove Theorem~\ref{thm:expansion}. We need an elementary lemma, the
+upper bounds given by linear competitors in \ref{F2}, and the expansion of a
+minimum under linear constraints, for the lower bounds.
+
+\begin{lemma}\label{pfA:finite}
+Let $W$ be a finite-dimensional space of functions which are
+Lipschitz in $\overline\Omega$ and vanish on $\partial\Omega$. There is $C$ such
+that, for all $u,u'\in W$ with $\|u\|_2=\|u'\|_2=1$ and all
+$p\in[\frac32,3]$,
+\[
+\big|R_p(u)-R_2(u)-(p-2)\,G(u)\big|\le C(p-2)^2,\qquad
+|G(u)-G(u')|\le C\,\omega(\|u-u'\|_2),
+\]
+where $\omega(r)=r(1+|\ln r|)$, $\omega(0)=0$.
+\end{lemma}
+
+\begin{proof}
+Since $W$ is finite-dimensional, there is $C_W$ with
+\begin{equation}\label{pfA:equiv}
+\|\nabla u\|_\infty+\|u\|_\infty\le C_W\|u\|_2\qquad(u\in W).
+\end{equation}
+On the compact set $\{u\in W:\|u\|_2=1\}\times[\frac32,3]$ the function
+$(u,p)\mapsto\int|u|^p$ is continuous and positive, and
+by~\eqref{pfA:equiv} the integrals of $|\nabla u|^p|\ln|\nabla u||^i$ and
+$|u|^p|\ln|u||^i$, $i\le2$, are bounded. Hence $|\partial_p^2R_p(u)|\le C$
+there, and Taylor's formula gives the first inequality.
+
+For the second one, let $f(\rho)=\frac12\rho\ln\rho$, so that
+$G(u)=\int f(|\nabla u|^2)-R_2(u)\int f(u^2)$ when $\|u\|_2=1$. As
+$f'(\rho)=\frac12(1+\ln\rho)$, on bounded intervals we have
+$|f(\rho)-f(\rho')|\le C\omega(|\rho-\rho'|)$. For $u,u'\in W$ of norm one,
+\eqref{pfA:equiv} gives
+$\big||\nabla u|^2-|\nabla u'|^2\big|+|u^2-u'^2|\le C\|u-u'\|_2$ pointwise
+and $|R_2(u)-R_2(u')|\le C\|u-u'\|_2$, and the inequality follows because
+$\omega$ is increasing.
+\end{proof}
+
+In particular, $G$ is continuous on the unit sphere of $W$.
+
+\begin{proposition}[Upper bounds]\label{pfA:upper}
+Under the assumptions of Theorem~\ref{thm:expansion}, let $(e_j)_{j\ge1}$ be an
+$L^2$-orthonormal basis of $X^\chi_2$ of eigenfunctions of the Laplacian with
+eigenvalues $\lambda^\chi_j(2)$. Then there are $C,t_0>0$ such that, for
+$0<|p-2|<t_0$,
+\begin{align}
+\lambda^\chi_k(p)&\le\lambda^*+(p-2)\,G(v)+C\,|p-2|^2\ln^2|p-2|\qquad\text{for every }v\in V\setminus\{0\},\label{pfA:upper1}\\
+\lambda^\chi_{k+m-1}(p)&\le\lambda^*+\max_{v\in V\setminus\{0\}}(p-2)\,G(v)+C\,|p-2|^2\ln^2|p-2|.\label{pfA:upper2}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Let $W=\operatorname{span}\{e_1,\dots,e_{k-1}\}\oplus V$, a space of
+dimension $k+m-1$ of functions which are Lipschitz in $\overline\Omega$, by \ref{L}, and
+vanish on $\partial\Omega$. In particular $W\subset X^\chi_p$ for every $p$. Every
+$u\in W$ with $\|u\|_2=1$ can be written as
+\[
+u=\sum_{j<k}c_je_j+c\,v,\qquad v\in V,\ \|v\|_2=1,\ c\ge0,\ \sum_{j<k}c_j^2+c^2=1.
+\]
+We claim that, with $t=|p-2|$ small and $C$ depending only on $W$,
+\begin{equation}\label{pfA:claim}
+R_p(u)\le\lambda^*+(p-2)\,G(v)+C\,t^2\ln^2t .
+\end{equation}
+Put $s^2=1-c^2$. Since $v\perp e_j$,
+$R_2(u)=\sum_{j<k}\lambda^\chi_j(2)c_j^2+\lambda^*c^2\le\lambda^*-\delta_0s^2$ with
+$\delta_0=\lambda^*-\lambda^\chi_{k-1}(2)>0$ (if $k=1$ there are no $e_j$ and
+$s=0$). Moreover $\|u-v\|_2^2=s^2+(1-c)^2\le2s^2$, because
+$1-c\le1-c^2=s^2\le s$. By Lemma~\ref{pfA:finite},
+\[
+R_p(u)\le R_2(u)+(p-2)\,G(u)+Ct^2\le\lambda^*+(p-2)\,G(v)-\delta_0s^2+C\,t\,\omega(s)+Ct^2 .
+\]
+If $s\le t$, then $t\,\omega(s)\le t^2(1+|\ln t|)$. If $s\ge t$, then
+$\omega(s)\le s(1+|\ln t|)$ and
+$-\delta_0s^2+Ct(1+|\ln t|)s\le C^2t^2(1+|\ln t|)^2/(4\delta_0)$. This
+proves~\eqref{pfA:claim}.
+
+Now~\eqref{pfA:upper2} follows from~\ref{F2} with $Z=W$
+and~\eqref{pfA:claim}. For~\eqref{pfA:upper1} we may assume $\|v\|_2=1$ and
+we take $Z=\operatorname{span}\{e_1,\dots,e_{k-1},v\}$ in~\ref{F2}: the
+elements of norm one of $Z$ have the above form with $\pm v$ in place of
+$v$, and $G$ is even.
+\end{proof}
+
+The lower bounds come from~\ref{F3}, with constraints given by
+eigenfunctions of the Laplacian.
+
+\begin{proposition}[A lower bound under linear constraints]\label{pfA:lower}
+Assume that $\Omega$ has property \ref{L} and let $w_1,\dots,w_N\in X^\chi_2$
+\textup{(}$N\ge0$\textup{)} be $L^2$-orthonormal eigenfunctions of the
+Dirichlet Laplacian. For $p\in(1,\infty)$ let
+\[
+Y_p=\Big\{u\in X^\chi_p:\int_\Omega uw_j=0,\ j=1,\dots,N\Big\},\qquad
+\ell(p)=\inf\{R_p(u):u\in Y_p\setminus\{0\}\}.
+\]
+Complete $w_1,\dots,w_N$ to an orthonormal basis of $X^\chi_2$ of eigenfunctions, let
+$\lambda_0$ be the least eigenvalue of the remaining ones and $E$ the span
+of the remaining ones with eigenvalue $\lambda_0$; thus
+$\ell(2)=\lambda_0$, and $E\setminus\{0\}$ is the set of minimizers of
+$R_2$ in $Y_2$. Then, as $p\to2$,
+\[
+\ell(p)=\lambda_0+\min_{v\in E\setminus\{0\}}(p-2)\,G(v)+o(|p-2|).
+\]
+\end{proposition}
+
+\begin{proof}
+The space $E$ is finite-dimensional and its elements are Lipschitz, by
+\ref{L}; in particular $E\subset Y_p$ for every $p$. By Lemma~\ref{pfA:finite}, for $v\in E$ with $\|v\|_2=1$ and
+$p\in[\frac32,3]$,
+\begin{equation}\label{pfA:Lup}
+\ell(p)\le R_p(v)\le\lambda_0+(p-2)\,G(v)+C(p-2)^2 .
+\end{equation}
+This gives the upper bound, and shows that $\ell(p)\le\Lambda_0$ for some
+constant $\Lambda_0$ and all $p\in[\frac32,3]$. In the rest of the proof
+$p\in[\frac32,3]$.
+
+\emph{Minimizers and their equation.} By the direct method there is
+$u_p\in Y_p$ with $\|u_p\|_p=1$ and $\int|\nabla u_p|^p=\ell(p)$: the set
+$Y_p$ is weakly closed in $W^{1,p}_0(\Omega)$, which is compactly embedded in
+$L^p(\Omega)$. Let $\varphi\in W^{1,p}_0(\Omega)$, let $P\varphi$ be given by
+\eqref{eq:proj}, and let
+$\tilde\varphi=P\varphi-\sum_j\big(\int\varphi w_j\big)w_j$. Since
+$\int(P\varphi)w_j=\int\varphi w_j$, we have $\tilde\varphi\in Y_p$. The
+function $t\mapsto R_p(u_p+t\tilde\varphi)$ has a minimum at $t=0$, so
+$\int|\nabla u_p|^{p-2}\nabla u_p\cdot\nabla\tilde\varphi=\ell(p)\int|u_p|^{p-2}u_p\tilde\varphi$.
+Here $P\varphi$ can be replaced by $\varphi$, as in Section~\ref{ss:sym}, so in
+terms of $\varphi$ this reads
+\[
+\int_\Omega |\nabla u_p|^{p-2}\nabla u_p\cdot\nabla\varphi=\ell(p)\int_\Omega |u_p|^{p-2}u_p\varphi+\sum_{j=1}^N\alpha_j\int_\Omega w_j\varphi,
+\]
+with
+$\alpha_j=\int|\nabla u_p|^{p-2}\nabla u_p\cdot\nabla w_j-\ell(p)\int|u_p|^{p-2}u_pw_j$.
+That is, $u_p$ is a weak solution of
+\begin{equation}\label{pfA:EL}
+-\Delta_pu_p=\ell(p)|u_p|^{p-2}u_p+\sum_{j=1}^N\alpha_jw_j\qquad\text{in }\Omega,
+\end{equation}
+and by H\"older's inequality
+$|\alpha_j|\le\ell(p)^{(p-1)/p}\|\nabla w_j\|_p+\ell(p)\|w_j\|_p$,
+which is bounded independently of $p$. Observe that $u_p$ is not an
+eigenfunction: the Lagrange multipliers $\alpha_j$ appear on the right-hand
+side.
+
+\emph{A Lipschitz bound uniform in $p$.} The right-hand side
+of~\eqref{pfA:EL} has the form required in \ref{L}, because
+$\|\sum_j\alpha_jw_j\|_\infty$ is bounded independently of $p$. Hence there
+is $M$ with $\|\nabla u_p\|_\infty\le M$ for all $p\in[\frac32,3]$. As $u_p$
+vanishes on $\partial\Omega$, the functions $u_p$ are also equibounded, and they
+belong to $H^1_0(\Omega)\cap Y_2$. Since $|s^p-s^2|\le C|p-2|$ for $s$ in a
+bounded interval, $\int|\nabla u_p|^2=\ell(p)+O(|p-2|)$ and
+$\int u_p^2=1+O(|p-2|)$.
+
+\emph{Convergence.} Let $p_n\to2$, $p_n\ne2$. By Arzel\`a--Ascoli a
+subsequence of $u_{p_n}$ converges uniformly to some $u$ with $\int u^2=1$
+and $\int uw_j=0$ for all $j$; moreover $u\in H^1_0(\Omega)$ and the gradients
+converge weakly in $L^2$. By~\eqref{pfA:Lup},
+$\limsup\ell(p_n)\le\lambda_0$, so
+\[
+\lambda_0\le\int|\nabla u|^2\le\liminf\int|\nabla u_{p_n}|^2
+\le\limsup\ell(p_n)\le\lambda_0.
+\]
+Hence $u\in E$, the norms $\|\nabla u_{p_n}\|_2$ converge to
+$\|\nabla u\|_2$, and therefore $\nabla u_{p_n}\to\nabla u$ in $L^2$ and,
+for a further subsequence, almost everywhere.
+
+\emph{The lower bound.} Since $u_p\in H^1_0(\Omega)\cap Y_2$, we have
+$R_2(u_p)\ge\lambda_0$, and therefore
+\begin{equation}\label{pfA:key}
+\ell(p)-\lambda_0\ \ge\ R_p(u_p)-R_2(u_p)=\int_2^p\partial_rR_r(u_p)\,dr.
+\end{equation}
+By~\eqref{pfA:dR}, $\partial_rR_r(u)$ is a combination of the integrals of
+$|\nabla u|^r\ln|\nabla u|$, $|\nabla u|^r$, $|u|^r\ln|u|$ and $|u|^r$.
+Along the subsequence of the previous step, for any $r_n$ between $2$ and
+$p_n$ the integrands are uniformly bounded and converge almost everywhere
+to those of $u$ with $r=2$. By dominated convergence,
+$\partial_rR_r(u_{p_n})\to G(u)$ uniformly for $r$ between $2$ and $p_n$,
+and~\eqref{pfA:key} gives
+\[
+\ell(p_n)-\lambda_0\ \ge\ (p_n-2)\,G(u)-o(|p_n-2|)\ \ge\ \min_{v\in E\setminus\{0\}}(p_n-2)\,G(v)-o(|p_n-2|).
+\]
+Since every sequence $p_n\to2$ has a subsequence with this property, the
+lower bound follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:expansion}]
+Let $(e_j)$ be the basis of Proposition~\ref{pfA:upper}, so that
+$e_k,\dots,e_{k+m-1}$ span $V$. The upper bounds are~\eqref{pfA:upper1},
+applied to a $v$ which minimizes $(p-2)G$ on $V\setminus\{0\}$,
+and~\eqref{pfA:upper2}. Such a $v$ exists because $G$ is continuous on the
+unit sphere of $V$ (Lemma~\ref{pfA:finite}) and homogeneous of degree $0$.
+The error term $|p-2|^2\ln^2|p-2|$ is $o(|p-2|)$.
+
+\emph{Lower bound for $\lambda^\chi_k$.} We apply~\ref{F3} and
+Proposition~\ref{pfA:lower} with $N=k-1$ and $w_j=e_j$, $j<k$. Here
+$\lambda_0=\lambda^*$ and $E=V$, so
+\[
+\lambda^\chi_k(p)\ \ge\ \ell(p)=\lambda^*+\min_{v\in V\setminus\{0\}}(p-2)\,G(v)+o(|p-2|).
+\]
+
+\emph{Lower bound for $\lambda^\chi_{k+m-1}$.} Fix $v_0\in V$ with
+$\|v_0\|_2=1$ and let $w_1,\dots,w_N$, $N=k+m-2$, be the functions
+$e_1,\dots,e_{k-1}$ together with an orthonormal basis of the orthogonal
+complement of $v_0$ in $V$. The remaining eigenfunctions are $v_0$ and
+$e_j$, $j\ge k+m$. Since $\lambda^\chi_{k+m}(2)>\lambda^*$, we have
+$\lambda_0=\lambda^*$ and $E=\R v_0$. By~\ref{F3} and
+Proposition~\ref{pfA:lower},
+\[
+\lambda^\chi_{k+m-1}(p)\ \ge\ \lambda^*+(p-2)\,G(v_0)+o(|p-2|).
+\]
+Choosing $v_0$ as a maximizer of $G$ on the unit sphere of $V$ we get the
+lower bound for $p>2$, and choosing a minimizer we get it for $p<2$.
+\end{proof}
+
+\begin{proposition}[Slopes are critical values of $G$]\label{prop:slopes}
+Assume that $\Omega$ has property \ref{L}, and let $\lambda^*$ be an eigenvalue
+of the Laplacian in $\Omega$ with eigenspace $V$. Let $p_i\to2$, $p_i\ne2$, and
+let $(\lambda_i,u_i)$ be normalized eigenpairs of the $p_i$-Laplacian with
+$\lambda_i\to\lambda^*$. Then, for a subsequence, $u_i\to v$ in $H^1_0(\Omega)$,
+where $v\in V$ has $\|v\|_2=1$ and is a critical point of $G$ on
+$V\setminus\{0\}$, and
+\[
+\frac{\lambda_i-\lambda^*}{p_i-2}\longrightarrow G(v).
+\]
+\end{proposition}
+
+\begin{proof}
+For $v,w\in V$ let
+$B(v,w)=\int_\Omega\ln|\nabla v|\,\nabla v\cdot\nabla w-\lambda^*\int_\Omega v\ln|v|\,w$,
+with $\xi\ln|\xi|=0$ at $\xi=0$. The function $|\xi|^2\ln|\xi|$ is of class
+$C^1$, with gradient $(2\ln|\xi|+1)\xi$, and the elements of $V$ are Lipschitz.
+Since $\int\nabla v\cdot\nabla w=\lambda^*\int vw$ for $v,w\in V$, we obtain
+that $G$ is of class $C^1$ on $V\setminus\{0\}$ and, if $\|v\|_2=1$,
+\begin{equation}\label{eq:dG}
+G(v)=B(v,v),\qquad G'(v)[w]=2\Big(B(v,w)-G(v)\int_\Omega vw\Big)\quad(w\in V).
+\end{equation}
+
+Let $t_i=p_i-2$. By \ref{L} the functions $u_i$ and $\nabla u_i$ are bounded
+independently of $i$, and for $\xi$ in a bounded set
+$|(|\xi|^{t_i}-1)\xi|\le C|t_i|$. For a subsequence, $u_i\to v$ uniformly and
+weakly in $H^1_0(\Omega)$, and $\|v\|_2=1$. Passing to the limit in the equation,
+$-\Delta v=\lambda^*v$, so $v\in V$. Moreover
+$\int|\nabla u_i|^2=\lambda_i+O(|t_i|)\to\lambda^*=\int|\nabla v|^2$, so the
+convergence is strong in $H^1_0(\Omega)$ and, for a further subsequence,
+$\nabla u_i\to\nabla v$ almost everywhere. Let $w\in V$. We test the equation of $u_i$ with $w$
+and subtract $\int\nabla u_i\cdot\nabla w=\lambda^*\int u_iw$. Dividing by $t_i$,
+\[
+\int_\Omega\frac{|\nabla u_i|^{t_i}-1}{t_i}\nabla u_i\cdot\nabla w
+-\lambda_i\int_\Omega\frac{|u_i|^{t_i}-1}{t_i}u_iw=\frac{\lambda_i-\lambda^*}{t_i}\int_\Omega u_iw .
+\]
+The integrands on the left-hand side are bounded, and
+$t_i^{-1}(|\xi_i|^{t_i}-1)\xi_i\to\xi\ln|\xi|$ if $\xi_i\to\xi$. By dominated
+convergence the left-hand side tends to $B(v,w)$. Taking $w=v$ we get
+$(\lambda_i-\lambda^*)/t_i\to B(v,v)=G(v)$, and then
+$B(v,w)=G(v)\int vw$ for every $w\in V$, that is, $G'(v)=0$ by \eqref{eq:dG}.
+\end{proof}
+
+So, near a multiple eigenvalue $\lambda^*$, all the limit slopes of eigenvalues, LS
+or not, are critical values of $G$ on $V$.
+
+\subsection{The criterion}
+Consider a multiple eigenvalue $\lambda^*$ of the Laplacian. By
+Theorem~\ref{thm:expansion}, to first order the LS eigenvalues of the cluster
+fill a wedge with vertex at $(2,\lambda^*)$. A branch of eigenvalues which
+leaves $\lambda^*$ with a slope strictly inside the wedge is trapped.
+
+\begin{theorem}[Criterion]\label{thm:criterion}
+Assume that $\Omega$ has property \ref{L}. Let
+$\lambda^*=\lambda_k(2)=\dots=\lambda_{k+m-1}(2)$ be an eigenvalue of the
+Dirichlet Laplacian in $\Omega$ of multiplicity $m\ge2$ and eigenspace $V$,
+and let $v\in V$ be such that
+\begin{equation}\label{eq:between}
+\min_{V\setminus\{0\}}G<G(v)<\max_{V\setminus\{0\}}G .
+\end{equation}
+Let $\mu(p)$, for $p$ close to $2$, be eigenvalues of the $p$-Laplacian in
+$\Omega$ with
+\begin{equation}\label{eq:mu}
+\mu(p)=\lambda^*+(p-2)\,G(v)+o(|p-2|).
+\end{equation}
+Then there is $\delta>0$ such that
+$\lambda_k(p)<\mu(p)<\lambda_{k+m-1}(p)$ for $0<|p-2|<\delta$. In particular,
+if $m=2$, then $\mu(p)$ is a non-LS eigenvalue for $0<|p-2|<\delta$.
+\end{theorem}
+
+\begin{proof}
+Let $G_{\min}$ and $G_{\max}$ be the extreme values in \eqref{eq:between} and
+$\gamma=\min\{G(v)-G_{\min},\,G_{\max}-G(v)\}>0$. By
+Theorem~\ref{thm:expansion}, for $p>2$ we have
+$\lambda_k(p)=\lambda^*+(p-2)G_{\min}+o(p-2)$ and
+$\lambda_{k+m-1}(p)=\lambda^*+(p-2)G_{\max}+o(p-2)$, and for $p<2$ the roles
+of $G_{\min}$ and $G_{\max}$ are exchanged. In both cases
+$\mu(p)-\lambda_k(p)$ and $\lambda_{k+m-1}(p)-\mu(p)$ are at least
+$\gamma|p-2|-o(|p-2|)$, which is positive for $|p-2|$ small. If $m=2$, then
+$\mu(p)$ is not LS by~\ref{F4}.
+\end{proof}
+
+Observe that, in order to verify \eqref{eq:between}, it is enough to find
+$v',v''\in V$ with $G(v')<G(v)<G(v'')$. It remains to find the branch
+$\mu(p)$. We do it in three ways: with the reflections of
+Corollary~\ref{cor:deriv}(ii), in boxes; with the symmetry classes, in domains
+with a symmetry; and with a linking argument, which does not use any symmetry.
+
+\subsection{Boxes}
+We need a double eigenvalue whose two modes are not related by a symmetry. In
+the rectangle $R_a$ two modes $(j,k)\ne(j',k')$ have the same eigenvalue when
+$a^2=(j'^2-j^2)/(k^2-k'^2)$. We use two such accidental degeneracies. In
+\emph{case A} we take $a^2=8/3$ and
+$\lambda^*=\frac{35}{8}\pi^2=\lambda_3(2)=\lambda_4(2)$, with modes
+$v_1=(1,2)$ and $v_2=(3,1)$. In \emph{case B} we take $a^2=7/5$ and
+$\lambda^*=\frac{108}{7}\pi^2=\lambda_{10}(2)=\lambda_{11}(2)$, with modes
+$v_1=(3,3)$ and $v_2=(4,2)$.
+
+\begin{proposition}[Enclosures of $G$]\label{prop:validation}
+Let $v_1,v_2$ be the modes above, normalized as
+$\frac{2}{\sqrt a}\sin(j\pi x/a)\sin(k\pi y)$, and
+$v^*=\cos\theta^*v_1+\sin\theta^*v_2$, with $\theta^*=1.00094$ in case A and
+$\theta^*=0.92875$ in case B \textup{(}exact decimal numbers\textup{)}. Then,
+in case A,
+\[
+G(v_1)\in[77.281,\,77.284],\qquad G(v_2)\in[73.561,\,73.563],\qquad G(v^*)\in[72.448,\,72.451],
+\]
+and in case B,
+\[
+G(v_1)\in[347.597,\,347.600],\qquad G(v_2)\in[353.478,\,353.480],\qquad G(v^*)\in[357.027,\,357.030].
+\]
+In particular $G(v^*)<G(v_2)<G(v_1)$ in case A and $G(v_1)<G(v_2)<G(v^*)$
+in case B: in both cases $G(v_2)$ is strictly intermediate. Moreover, for every
+$\theta\in[\theta^*,\pi-\theta^*]$, we have
+$G(\cos\theta\,v_1+\sin\theta\,v_2)<G(v_1)$ in case A and
+$G(\cos\theta\,v_1+\sin\theta\,v_2)>G(v_1)$ in case B.
+\end{proposition}
+
+Each value of $G$ is a combination of two integrals of elementary functions.
+We enclose these integrals rigorously with interval arithmetic in
+Appendix~\ref{app:val}. Its last statement will be used only in
+Theorem~\ref{thm:open}. Proposition~\ref{prop:validation} is the only step of the paper
+which uses a computer-assisted proof.
+
+\begin{theorem}[Two rectangles]\label{thm:rect}
+Let $R_a=(0,a)\times(0,1)$.
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item If $a=\sqrt{8/3}$, there is $\delta>0$ such that, for every
+$p\in(2-\delta,2+\delta)$ with $p\ne2$,
+\[
+\lambda_3(p;R_a)\;<\;\lambda_1\big(p;(0,\tfrac a3)\times(0,1)\big)\;<\;\lambda_4(p;R_a).
+\]
+\item If $a=\sqrt{7/5}$, there is $\delta>0$ such that, for every
+$p\in(2-\delta,2+\delta)$ with $p\ne2$,
+\[
+\lambda_{10}(p;R_a)\;<\;\lambda_1\big(p;(0,\tfrac a4)\times(0,\tfrac12)\big)\;<\;\lambda_{11}(p;R_a).
+\]
+\end{enumerate}
+In particular, in both cases the reflection eigenvalue in the middle is a
+non-LS eigenvalue of $R_a$ for every such $p$.
+\end{theorem}
+
+\begin{proof}
+In
+$R_a$ with $a^2=8/3$ the mode $(j,k)$ has eigenvalue
+$\frac{\pi^2}8(3j^2+8k^2)$. The equation $3j^2+8k^2=35$ has only the
+solutions $(1,2)$ and $(3,1)$, and the smaller values of $3j^2+8k^2$ are
+$11$ and $20$, attained once each. Hence $\lambda^*=\frac{35}8\pi^2$ is
+double and $\lambda^*=\lambda_3(2)=\lambda_4(2)$. With $a^2=7/5$ the
+eigenvalue of the mode $(j,k)$ is $\frac{\pi^2}7(5j^2+7k^2)$. The equation
+$5j^2+7k^2=108$ has only the solutions $(3,3)$ and $(4,2)$, and the smaller
+values of $5j^2+7k^2$ are $12,27,33,48,52,68,73,83,87$, attained once each.
+Hence $\lambda^*=\frac{108}7\pi^2=\lambda_{10}(2)=\lambda_{11}(2)$.
+
+So in both cases $m=2$ and, by Proposition~\ref{prop:validation}, the extreme values $G_{\min}$ and $G_{\max}$ of
+$G$ on $V\setminus\{0\}$ satisfy
+\begin{align*}
+G_{\min}&\le G(v^*)<G(v_2)<G(v_1)\le G_{\max}&&\text{in case A},\\
+G_{\min}&\le G(v_1)<G(v_2)<G(v^*)\le G_{\max}&&\text{in case B}.
+\end{align*}
+Thus~\eqref{eq:between} holds for $v=v_2$, the mode $(3,1)$ in case A and
+the mode $(4,2)$ in case B, whose cells are $(0,\frac a3)\times(0,1)$ and
+$(0,\frac a4)\times(0,\frac12)$ respectively. By
+Corollary~\ref{cor:deriv}(ii), Theorem~\ref{thm:criterion} applies with $k=3$
+and with $k=10$ to the first eigenvalues of these cells, and it gives the two chains of
+inequalities. By~\ref{F4}, the eigenvalue in the middle is not LS.
+\end{proof}
+
+Observe that the domain is fixed, that both sides of $p=2$ are covered, and
+that the non-LS eigenvalue is identified. In case A it is neither $\lv$ nor
+$\lh$. To pass to higher dimensions we multiply the rectangle by a large
+cube.
+
+\begin{theorem}[Boxes in every dimension]\label{thm:dim}
+For every $n\ge2$ there are a box $Q_n\subset\R^n$ and $\delta_n>0$ such that
+$Q_n$ has a non-LS eigenvalue for every $p\in(2-\delta_n,2+\delta_n)$ with
+$p\ne2$. One can take $Q_n=R_a\times(0,c)^{n-2}$ with $a^2=8/3$ or $a^2=7/5$
+and any sufficiently large $c$ with $c^2\notin\Q$; the non-LS eigenvalue is
+$\lambda_1\big(p;T\times(0,c)^{n-2}\big)$, where $T$ is the cell of
+Theorem~\ref{thm:rect}.
+\end{theorem}
+
+Let
+$d\ge1$ and
+\[
+w_c(z)=\prod_{i=1}^d\sqrt{2/c}\,\sin(\pi z_i/c),\qquad z\in(0,c)^d,
+\]
+the normalized first eigenfunction of the cube $(0,c)^d$. The next lemma
+says that, up to an additive constant, $G$ on $V\otimes w_c$ converges to
+$G$ on $V$, uniformly.
+
+\begin{lemma}[Lifting]\label{pfA:lift}
+Let $R\subset\R^2$ be a rectangle and $V$ an eigenspace of the Dirichlet
+Laplacian in $R$, with eigenvalue $\lambda_V$. Then there are numbers $K_c$
+such that
+\[
+\sup\big\{\big|G_{R\times(0,c)^d}(v\otimes w_c)-G_R(v)-K_c\big|:\ v\in V,\ \|v\|_2=1\big\}\longrightarrow0
+\qquad(c\to\infty).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $w=w_c$, $u=v\otimes w$ and $f(\rho)=\frac12\rho\ln\rho$. Then
+$\int u^2=1$ and $R_2(u)=\lambda_V+\varepsilon_c$, with
+$\varepsilon_c=d\pi^2/c^2$. First,
+$\int u^2\ln|u|=\int_Rv^2\ln|v|+\int w^2\ln w$. Second,
+$|\nabla u|^2=w^2\big(|\nabla v|^2+v^2q\big)$ with $q=|\nabla w|^2/w^2$, so
+\[
+\int|\nabla u|^2\ln|\nabla u|=\frac12\int\big(w^2|\nabla v|^2+v^2|\nabla w|^2\big)\ln w^2
++\int w^2f\big(|\nabla v|^2+v^2q\big).
+\]
+The first term equals
+$\frac12\lambda_V\int w^2\ln w^2+\frac12\int|\nabla w|^2\ln w^2$ and does
+not depend on $v$. We compare the second one with
+$\int w^2f(|\nabla v|^2)=\int_R|\nabla v|^2\ln|\nabla v|$. There is $M$
+with $|\nabla v|^2,v^2\le M$ on the unit sphere of $V$, and for
+$0\le\rho\le M$, $r\ge0$ we have $|f(\rho+r)-f(\rho)|\le C\omega_1(r)$ with
+the increasing function $\omega_1(r)=r(1+|\ln r|)+r\ln(1+r)$. With
+$\zeta=z/c$,
+\[
+\Big|\int w^2f\big(|\nabla v|^2+v^2q\big)-\!\int_R|\nabla v|^2\ln|\nabla v|\Big|
+\le C\!\int_{(0,1)^d}\prod_i\sin^2(\pi\zeta_i)\,\omega_1\Big(\frac{M\pi^2}{c^2}\sum_i\cot^2(\pi\zeta_i)\Big)d\zeta .
+\]
+The integrand tends to $0$ pointwise as $c\to\infty$, and for $c\ge1$ it
+is dominated by
+$C\prod_i\sin^2(\pi\zeta_i)\,\big(1+\sum_i\cot^2(\pi\zeta_i)\big)^{1+\beta}$,
+which is integrable if $0<\beta<\frac12$. By dominated convergence the
+difference tends to $0$, uniformly in $v$. Finally,
+$R_2(u)\int u^2\ln|u|=(\lambda_V+\varepsilon_c)\big(\int_Rv^2\ln|v|+\int w^2\ln w\big)$,
+and its part depending on $v$ is $\lambda_V\int_Rv^2\ln|v|+O(\varepsilon_c)$,
+uniformly on the unit sphere of $V$. Collecting the terms which do not
+depend on $v$ into $K_c$ gives the statement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dim}]
+For $n=2$ this is Theorem~\ref{thm:rect}. Let $n\ge3$, $d=n-2$, let
+$R=R_a$ be one of the two rectangles of Theorem~\ref{thm:rect}, and let
+$V=\operatorname{span}\{v_1,v_2\}$, $\lambda_V=\lambda^*$ and $v^*$ be as in
+Proposition~\ref{prop:validation}. Let $c^2\notin\Q$ and
+$Q=R\times(0,c)^d$.
+
+The eigenvalues of $Q$ are $\pi^2(j^2/a^2+k^2)+\pi^2c^{-2}\sum_il_i^2$ with
+$j,k,l_i\in\N$. If such a number equals $\lambda^*_c:=\lambda_V+d\pi^2/c^2$,
+then $(\sum_il_i^2-d)/c^2$ is rational, because $a^2\in\Q$ and
+$\lambda_V/\pi^2\in\Q$. Since $c^2\notin\Q$, this forces $\sum_il_i^2=d$,
+that is, all $l_i=1$, and then $(j,k)$ is one of the two modes of $V$.
+Thus the eigenspace of $\lambda^*_c$ is exactly $V\otimes w_c$. It has
+dimension $2$, it is spanned by the products of sines $v_i\otimes w_c$, and
+the cell of $v_i\otimes w_c$ is the product of the cell of $v_i$ with
+$(0,c)^d$.
+
+By Lemma~\ref{pfA:lift}, the differences
+$G(v_2\otimes w_c)-G(v_1\otimes w_c)$ and
+$G(v_2\otimes w_c)-G(v^*\otimes w_c)$ converge, as $c\to\infty$, to the
+corresponding differences for $G_R$. By
+Proposition~\ref{prop:validation} the latter are nonzero and have opposite
+signs. So for $c$ large, with $c^2\notin\Q$, \eqref{eq:between} holds in
+$Q$ for $v=v_2\otimes w_c$, and Theorem~\ref{thm:criterion} and
+Corollary~\ref{cor:deriv}(ii) apply with $m=2$. The non-LS eigenvalue is $\lambda_1(p;T\times(0,c)^d)$, where $T$ is
+the cell of $v_2$.
+\end{proof}
+
+\subsection{Domains with an axial symmetry}
+Boxes are not essential, and the first way to see it is to use a symmetry. Let
+$\Omega$ be invariant under a reflection $\sigma$, and let $\lambda^*$ be a double
+eigenvalue of the Laplacian whose eigenspace is generated by an even function
+$e$ and an odd function $o$ with respect to $\sigma$. Then $\lambda^*$ is
+\emph{simple} in the class of odd functions, and also in the class of even
+functions. Hence each class gives a well defined branch of eigenvalues of
+$\Omega$ through $\lambda^*$, and its slope is given by
+Corollary~\ref{cor:deriv}(i).
+
+\begin{theorem}[Domains with an axial symmetry]\label{thm:sym}
+Let $\Omega$ be a bounded domain which is convex or of class $C^{1,\alpha}$, or
+more generally a domain with property \ref{L}, and which is invariant under a
+reflection $\sigma$.
+Let $\lambda^*=\lambda_k(2)=\lambda_{k+1}(2)$ be a double eigenvalue of the
+Dirichlet Laplacian in $\Omega$ with eigenspace
+$V=\operatorname{span}\{e,o\}$, where $e$ is even and $o$ is odd with respect
+to $\sigma$. Let $v$ be one of the functions $e$, $o$, and assume that
+\[
+\min_{V\setminus\{0\}}G<G(v)<\max_{V\setminus\{0\}}G .
+\]
+Then there is $\delta>0$ such that, for $0<|p-2|<\delta$, the $p$-Laplacian in
+$\Omega$ has a non-LS eigenvalue $\mu(p)\in(\lambda_k(p),\lambda_{k+1}(p))$,
+which has an eigenfunction with the same parity as $v$.
+\end{theorem}
+
+\begin{proof}
+Let $\Gamma=\{I,\sigma\}$ and $\chi(\sigma)=1$ if $v=e$, $\chi(\sigma)=-1$ if
+$v=o$. Then $V\cap X^\chi_2=\R v$, so $\lambda^*$ is a simple eigenvalue of the
+Laplacian restricted to $X^\chi_2$, say $\lambda^*=\lambda^\chi_j(2)$. Let
+$\mu(p)=\lambda^\chi_j(p;\Omega)$. As we saw in Section~\ref{ss:sym}, it is an
+eigenvalue of $\Omega$ with an eigenfunction in $X^\chi_p$, and by
+Corollary~\ref{cor:deriv}(i) it satisfies \eqref{eq:mu}. The result follows
+from Theorem~\ref{thm:criterion} with $m=2$.
+\end{proof}
+
+The same proof works for any finite group $\Gamma$ of isometries of $\Omega$ and
+any homomorphism $\chi$ into $\{1,-1\}$ such that $V\cap X^\chi_2$ has dimension
+one. The rectangles of Theorem~\ref{thm:rect} are examples of this situation,
+since their two modes have different parity with respect to one of the axes.
+
+The symmetry has another consequence. Observe that in these rectangles neither
+$e$ nor $o$ is a minimum of $G$ (in case A) or a maximum (in case B). In such a
+situation one of the two LS eigenvalues is not simple.
+
+\begin{proposition}[LS eigenvalues which are not simple]\label{prop:nonsimple}
+Let $\Omega$, $\sigma$, $\lambda^*$, $e$ and $o$ be as in Theorem~\ref{thm:sym}, and
+let $G_{\min}$ and $G_{\max}$ be the extreme values of $G$ on $V\setminus\{0\}$.
+If $G_{\min}<\min\{G(e),G(o)\}$ then, for $p\ne2$ close to $2$, the LS eigenvalue
+with slope $G_{\min}$, which is $\lambda_k(p)$ if $p>2$ and $\lambda_{k+1}(p)$ if
+$p<2$, is not simple. If $G_{\max}>\max\{G(e),G(o)\}$, the same holds for the one
+with slope $G_{\max}$.
+
+In particular, for the rectangle $R_a$ with $a^2=8/3$, $\lambda_3(p)$ is not
+simple for $p>2$ close to $2$, and $\lambda_4(p)$ is not simple for $p<2$ close to
+$2$. If $a^2=7/5$, the same holds for $\lambda_{11}(p)$ if $p>2$ and for
+$\lambda_{10}(p)$ if $p<2$.
+\end{proposition}
+
+\begin{proof}
+We prove the first statement; the second one is identical. Let $\mu(p)$ be that
+LS eigenvalue, so that $\mu(p)=\lambda^*+(p-2)G_{\min}+o(|p-2|)$ by
+Theorem~\ref{thm:expansion}. Suppose that $\mu(p_i)$ is simple for some
+$p_i\to2$, $p_i\ne2$, with normalized eigenfunction $u_i$. Since $u_i\circ\sigma$
+is also a normalized eigenfunction, $u_i\circ\sigma=\pm u_i$, and passing to a
+subsequence the sign does not depend on $i$. By Proposition~\ref{prop:slopes}, for
+a further subsequence $u_i\to v\in V$ with $\|v\|_2=1$ and $G(v)=G_{\min}$. Then
+$v\circ\sigma=\pm v$, so $v$ is a multiple of $e$ or of $o$, and
+$G_{\min}\in\{G(e),G(o)\}$, a contradiction.
+
+In case A the mode $(1,2)$ is odd and the mode $(3,1)$ is even with respect to
+$(x,y)\mapsto(x,1-y)$, and $G_{\min}\le G(v^*)<G(v_2)<G(v_1)$ by
+Proposition~\ref{prop:validation}. In case B the mode $(3,3)$ is even and the mode
+$(4,2)$ is odd with respect to $(x,y)\mapsto(a-x,y)$, and
+$G_{\max}\ge G(v^*)>G(v_2)>G(v_1)$.
+\end{proof}
+
+\subsection{Domains without symmetry}
+In the previous proposition $G$ has two different minima on the projective line of
+$V$, namely $v$ and $v\circ\sigma$. Between them there is a maximum on each of the
+two arcs. One of them is the global maximum and gives the other LS eigenvalue. If
+the other one is smaller, then it should give a non-LS eigenvalue. We now show
+that this is indeed the case, and that the symmetry plays no role.
+
+Let $\lambda^*=\lambda_k(2)=\lambda_{k+1}(2)$ be a double eigenvalue of the
+Laplacian in $\Omega$, let $\{a,b\}$ be an $L^2$-orthonormal basis of its
+eigenspace $V$, and
+\[
+v(\theta)=\cos\theta\,a+\sin\theta\,b,\qquad g(\theta)=G(v(\theta)),
+\]
+which is a continuous $\pi$-periodic function.
+
+\begin{theorem}[Domains without symmetry]\label{thm:link}
+Assume that $\Omega$ has property \ref{L}, and let $\lambda^*$ and $g$ be as above.
+Suppose that there are $r_1<\theta_0<r_2$, with $r_2-r_1\le\pi$, such that
+\begin{equation}\label{eq:isol}
+g(\theta_0)=\max_{[r_1,r_2]}g>\max\{g(r_1),g(r_2)\}\quad\text{or}\quad
+g(\theta_0)=\min_{[r_1,r_2]}g<\min\{g(r_1),g(r_2)\}.
+\end{equation}
+Then, for $p\ne2$ close to $2$, there is an eigenvalue of the $p$-Laplacian in
+$\Omega$ with $\mu(p)=\lambda^*+(p-2)\,g(\theta_0)+o(|p-2|)$. If moreover
+$\min g<g(\theta_0)<\max g$, then $\lambda_k(p)<\mu(p)<\lambda_{k+1}(p)$, and
+$\mu(p)$ is not an LS eigenvalue.
+\end{theorem}
+
+Observe that \eqref{eq:isol} holds if $\theta_0$ is a strict local extremum of $g$.
+The proof is a linking argument. We need two lemmas.
+
+\begin{lemma}\label{lem:deform}
+Let $X=W^{1,p}_0(\Omega)\setminus\{0\}$ and $0<A<A'$, and suppose that there are no
+eigenvalues of the $p$-Laplacian in $[A,A']$. Then there is a continuous map
+$\eta\colon[0,1]\times X\to X$ such that $\eta_0(u)=u$, the function
+$\tau\mapsto R_p(\eta_\tau(u))$ is nonincreasing, and $R_p(\eta_1(u))\le A$ if
+$R_p(u)\le A'$.
+\end{lemma}
+
+\begin{proof}
+This is the classical deformation lemma; we only explain how to use it here. The
+functional $R_p$ is of class $C^1$ in $X$ and homogeneous of degree $0$, and its
+critical values are the eigenvalues. It satisfies the Palais--Smale condition on
+the unit sphere of $X$, by the compactness of the embedding
+$W^{1,p}_0(\Omega)\subset L^p(\Omega)$ and the $(S_+)$ property of the
+$p$-Laplacian. So there are $\varepsilon',c>0$ such that $\|R_p'(u)\|\ge c$ if
+$\|u\|=1$ and $A-\varepsilon'\le R_p(u)\le A'+\varepsilon'$, a set where $\|R_p'\|$ is
+also bounded. We take a locally
+Lipschitz pseudo-gradient field on the unit sphere, we extend it to $X$ as a
+homogeneous field of degree $1$, and we multiply it by a cut-off function of
+$R_p(u)$. The resulting field $\mathcal V$ is locally Lipschitz and
+$\|\mathcal V(u)\|\le C\|u\|$, so the flow of $-\mathcal V$ is defined for all
+times and does not reach the origin. As long as $R_p\in[A,A']$, $R_p$ decreases
+along the flow at a rate bounded away from zero, and $\eta$ is the flow with the
+time rescaled.
+\end{proof}
+
+Let $e_1,\dots,e_{k-1}$ be orthonormal eigenfunctions of the Laplacian for the
+eigenvalues smaller than $\lambda^*$, and for $u\in X$ let
+\[
+\alpha(u)=\Big(\int_\Omega ue_j\Big)_{j<k}\in\R^{k-1},\qquad
+\beta(u)=\Big(\int_\Omega ua,\int_\Omega ub\Big)\in\R^2 .
+\]
+
+\begin{lemma}\label{lem:ltheta}
+Let $t=p-2$. There is a function $\omega_0(t)=o(|t|)$ such that, if $u\in X$,
+$\alpha(u)=0$ and $\beta(u)=s(\cos\theta,\sin\theta)$ for some $s\in\R$, then
+$R_p(u)\ge\lambda^*+t\,g(\theta)-\omega_0(t)$.
+\end{lemma}
+
+\begin{proof}
+The function $u$ is orthogonal to $e_1,\dots,e_{k-1}$ and to
+$v(\theta+\frac\pi2)$. For fixed $\theta$ this is Proposition~\ref{pfA:lower}
+with these $k$ constraints and $E=\R v(\theta)$. For the uniformity we repeat its
+proof with $\theta_i\to\theta$ and $p_i\to2$. The minimizers $u_i$ are bounded in
+the Lipschitz norm by \ref{L}, and a subsequence converges to $\pm v(\theta)$ in
+$H^1_0(\Omega)$, with gradients converging almost everywhere. Since
+$R_2(u_i)\ge\lambda^*$, as in \eqref{pfA:key} we get
+$R_{p_i}(u_i)-\lambda^*\ge(p_i-2)g(\theta)+o(|p_i-2|)$, and
+$g(\theta_i)\to g(\theta)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:link}]
+The last statement is Theorem~\ref{thm:criterion}. For the first one we may assume
+$\theta_0=0$, that is, $v(\theta_0)=a$. Then $r_1<0<r_2$ and
+$|r_1|,|r_2|<\pi$. Let $c_0=g(0)$,
+$\gamma_0=\min_i|g(r_i)-c_0|>0$ and $0<\varepsilon<\gamma_0/4$. It is enough to show
+that, for $|t|$ small, there is an eigenvalue in $[A,A']$, with
+\[
+A=\lambda^*+tc_0-\varepsilon|t|,\qquad A'=\lambda^*+tc_0+\varepsilon|t| .
+\]
+Then we can take as $\mu(p)$ an eigenvalue at minimal distance from $\lambda^*+tc_0$,
+which exists because $\sigma_p(\Omega)$ is closed. Suppose that there are no
+eigenvalues in $[A,A']$, and let $\eta$ be given by Lemma~\ref{lem:deform}. For $x\in\R^{k-1}$, $|x|\le1$, let
+\[
+U(x,\theta)=\sum_{j<k}x_je_j+\sqrt{1-|x|^2}\,v(\theta).
+\]
+By \eqref{pfA:claim}, uniformly in $x$ and $\theta$,
+\begin{equation}\label{eq:Uup}
+R_p\big(U(x,\theta)\big)\le\lambda^*+t\,g(\theta)+Ct^2\ln^2|t| ,
+\end{equation}
+and if $|x|=1$ the left-hand side is at most $\lambda_{k-1}(2)+C|t|<A$. Since $t$
+can be positive or negative, there are two cases.
+
+\emph{Case 1: $tg$ has a maximum at $0$ in $[r_1,r_2]$.} Let
+$\Delta=\{|x|\le1\}\times[r_1,r_2]$ and
+\[
+F_\tau(x,\theta)=\Big(\alpha(\eta_\tau(U)),\int_\Omega\eta_\tau(U)\,b\Big)\in\R^k,\qquad U=U(x,\theta).
+\]
+By \eqref{eq:Uup}, for $|t|$ small $R_p(U)\le A'$ in $\Delta$, and $R_p(U)<A$ on
+$\partial\Delta$, because $tg(r_i)\le tc_0-\gamma_0|t|$. If
+$F_\tau(x,\theta)=0$, then Lemma~\ref{lem:ltheta} with $\theta=0$ gives
+$R_p(\eta_\tau(U))\ge\lambda^*+tc_0-\omega_0(t)>A$. As $R_p$ does not increase
+along $\eta$, $F_\tau$ does not vanish on $\partial\Delta$, for any $\tau$. Now
+$F_0(x,\theta)=(x,\sqrt{1-|x|^2}\sin\theta)$ has only one zero in the interior of
+$\Delta$, the origin, where its Jacobian is positive. So
+$\deg(F_1,\Delta,0)=\deg(F_0,\Delta,0)=1$, and $F_1$ vanishes at some
+$(x,\theta)$. At this point $A<R_p(\eta_1(U))\le A$, a contradiction.
+
+\emph{Case 2: $tg$ has a minimum at $0$ in $[r_1,r_2]$.} Now let
+$\Delta=\{|x|\le1\}\subset\R^{k-1}$ and $U(x)=U(x,0)$. By \eqref{eq:Uup},
+$R_p(U(x))\le A'$ in $\Delta$ and $R_p(U(x))<A$ if $|x|=1$. Let
+$\mathcal C=\{s(\cos\theta,\sin\theta):s\ge0,\ r_1\le\theta\le r_2\}$, a closed
+sector of the plane. If $\alpha(u)=0$ and $\beta(u)\in\mathcal C$, then
+Lemma~\ref{lem:ltheta} gives, for some $\theta\in[r_1,r_2]$,
+\begin{equation}\label{eq:sector}
+R_p(u)\ge\lambda^*+tg(\theta)-\omega_0(t)\ge\lambda^*+tc_0-\omega_0(t)>A .
+\end{equation}
+If moreover $\beta(u)\in\partial\mathcal C$, we can take $\theta=r_i$ (also if
+$\beta(u)=0$), and then
+$R_p(u)\ge\lambda^*+tc_0+\gamma_0|t|-\omega_0(t)>A'$. For $\tau\in[0,1]$ let
+\[
+f_\tau(x)=\alpha\big(\eta_\tau(U(x))\big),\qquad
+O_\tau=\big\{|x|<1:\ \beta\big(\eta_\tau(U(x))\big)\in\operatorname{int}\mathcal C\big\}.
+\]
+A zero $x$ of $f_\tau$ with $\beta(\eta_\tau(U(x)))\in\mathcal C$ cannot have
+$\beta(\eta_\tau(U(x)))\in\partial\mathcal C$, because $R_p(\eta_\tau(U(x)))\le A'$, and
+it cannot have $|x|=1$, because there $R_p<A$. So $f_\tau$ has no zeros on
+$\partial O_\tau$, and by the generalized homotopy invariance of the degree,
+$\deg(f_\tau,O_\tau,0)$ does not depend on $\tau$. For $\tau=0$ we have
+$f_0(x)=x$ and $\beta(U(0))=(1,0)\in\operatorname{int}\mathcal C$, so the degree is
+$1$. Hence there is $x$ with $\alpha(\eta_1(U(x)))=0$ and
+$\beta(\eta_1(U(x)))\in\mathcal C$, and \eqref{eq:sector} contradicts
+$R_p(\eta_1(U(x)))\le A$.
+\end{proof}
+
+For a fixed $p$, the construction in the previous proof is stable under small
+perturbations of the domain, even if they break the symmetry and the multiplicity
+of $\lambda^*$. This gives, for the domains considered here, a positive answer
+to a version of a question of Bobkov~\cite[Remark~3.5]{Bob26a} about the stability
+of non-LS eigenvalues under nonsymmetric perturbations.
+
+\begin{theorem}[An open set of domains]\label{thm:open}
+Let $\Omega_0$ be one of the boxes of Theorems~\ref{thm:rect} and~\ref{thm:dim}
+\textup{(}with $c$ large enough\textup{)}, or
+any domain with property \ref{L} and an angle $\theta_0$ as in
+Theorem~\ref{thm:link} with $\min g<g(\theta_0)<\max g$. There is $\delta>0$ and,
+for each $p$ with $0<|p-2|<\delta$, there is $\rho(p)>0$ such that every domain
+$\Omega=\Phi(\Omega_0)$, with $\Phi$ bi-Lipschitz and
+$\|D\Phi-I\|_\infty<\rho(p)$, has a non-LS eigenvalue of the $p$-Laplacian in
+$(\lambda_k(p;\Omega),\lambda_{k+1}(p;\Omega))$.
+\end{theorem}
+
+\begin{proof}
+Let us first check that the boxes satisfy the hypothesis. In the rectangle of case
+A let $a=v_1$, $b=v_2$ and $[r_1,r_2]=[\theta^*,\pi-\theta^*]$. By the symmetry
+$(x,y)\mapsto(x,1-y)$ we have $g(\pi-\theta)=g(\theta)$, so
+$g(r_1)=g(r_2)=G(v^*)$, while $g(\frac\pi2)=G(v_2)>G(v^*)$. Hence the maximum
+$g(\theta_0)$ of $g$ in $[r_1,r_2]$ satisfies \eqref{eq:isol}, and
+$\min g\le G(v^*)<g(\theta_0)<G(v_1)\le\max g$ by the last statement of
+Proposition~\ref{prop:validation}. Case B is analogous, with a minimum and the
+symmetry $(x,y)\mapsto(a-x,y)$. By Lemma~\ref{pfA:lift}, up to an additive constant
+the functions $g$ of the boxes $R_a\times(0,c)^{n-2}$ converge uniformly to that of
+$R_a$ as $c\to\infty$, so they inherit these strict inequalities for $c$ large.
+
+Let now $\varepsilon$ be as in the proof of Theorem~\ref{thm:link}, and so small
+that, for $|t|$ small, $\lambda_k(p;\Omega_0)<A$ and $A'<\lambda_{k+1}(p;\Omega_0)$. We
+fix such a $p\ne2$. For $u\in W^{1,p}_0(\Omega_0)\setminus\{0\}$ let
+$\widetilde R(u)=R_p(u\circ\Phi^{-1};\Omega)$. Since $u\mapsto u\circ\Phi^{-1}$ is
+an isomorphism between the Sobolev spaces, this functional is even, homogeneous
+of degree $0$ and of class $C^1$, it satisfies the Palais--Smale condition, and its
+critical values are the eigenvalues of the $p$-Laplacian in $\Omega$. Moreover
+$|\widetilde R-R_p|\le C\rho R_p$ if $\|D\Phi-I\|_\infty<\rho$, and hence
+$|\lambda_j(p;\Omega)-\lambda_j(p;\Omega_0)|\le C\rho\lambda_j(p;\Omega_0)$ for all $j$.
+In the proof of Theorem~\ref{thm:link} the functional is compared with $A$ and $A'$
+in four places: from above on the sets $U(\Delta)$ and $U(\partial\Delta)$, and
+from below on the functions admissible in Lemma~\ref{lem:ltheta}, for
+$\theta=\theta_0$ or $\theta\in[r_1,r_2]$, and for $\theta=r_i$. For $p$ fixed, all these inequalities are strict
+with a positive margin, and the error is relative to $R_p$, so they hold for
+$\widetilde R$ if $\rho$ is small enough,
+and the same proof gives an eigenvalue of $\Omega$ in $[A,A']$. For $\rho$ small,
+$\lambda_k(p;\Omega)<A$ and $A'<\lambda_{k+1}(p;\Omega)$, so it is not an LS
+eigenvalue.
+\end{proof}
+
+Thus, for a fixed $p$, the existence of non-LS eigenvalues requires neither a
+symmetry nor a multiple eigenvalue of the Laplacian: it is enough to be close to a
+domain with a double one.
+
+\subsection{Some remarks}
+
+\begin{remark}[Other minimax sequences]\label{rem:other}
+The genus can be replaced by other topological indices. Let $(\nu_j(p))_j$ be
+a nondecreasing sequence of eigenvalues such that $\nu_j(p)\ge\lambda_j(p)$
+and $\nu_j(p)\le\max\{R_p(u):u\in Z\setminus\{0\}\}$ for every subspace
+$Z\subset W^{1,p}_0(\Omega)$ of dimension $j$. Then
+Theorem~\ref{thm:expansion}, without symmetries, holds for $\nu_j$: the upper
+bounds use the genus only through~\ref{F2}, and the lower bounds are
+inherited from $\lambda_j$. Hence the non-LS eigenvalues of this section do
+not belong to such a sequence either. This applies to the sequence of
+Dr\'abek and Robinson~\cite{DR99}, defined with odd continuous images of
+spheres, and to the one defined with the cohomological index~\cite{PAO10},
+which lies between the other two. See~\cite{Bob26b}.
+\end{remark}
+
+\begin{remark}[Several non-LS eigenvalues]\label{rem:many}
+Let $V$ be the eigenspace of case A or B and $s\in\N$. If $v\in V$, then
+$v(s\,\cdot)$ is an eigenfunction of $R_a$ with eigenvalue $s^2\lambda^*$, and
+by \eqref{eq:Gscale}
+$G(v(s\,\cdot))=s^2G(v)+s^2\lambda^*\ln s$, which is the same increasing
+affine function of $G(v)$ for all $v\in V$. So, if $s^2\lambda^*$ is still a
+double eigenvalue, the proof of Theorem~\ref{thm:rect} gives another non-LS
+eigenvalue, close to $s^2\lambda^*$. In case A this
+happens for $s=13^i$, $i\ge0$. Indeed, $-6$ is not a square modulo $13$, so
+$3j^2+8k^2=35s^2$ with $13\mid s$ forces $13\mid j$ and $13\mid k$, and by
+induction the only solutions are $s(1,2)$ and $s(3,1)$. In case B the same
+argument works with $s=19^i$, because $-35$ is not a square modulo $19$. Hence,
+for every $M$ there is $\delta_M>0$ such that these rectangles have at least
+$M$ non-LS eigenvalues for $0<|p-2|<\delta_M$.
+\end{remark}
+
+\begin{remark}[The square and the disk]\label{rem:square}
+In the square, with the method of Appendix~\ref{app:val} we obtain
+$G\in[88.019,88.022]$ at the reflected modes of the second eigenvalue and
+$G\in[85.927,85.930]$ at the diagonal mode, and numerically these are the
+maximum and the minimum of $G$ on the eigenspace. If this is so, \eqref{eq:between} fails for all of
+them, and the first-order analysis does not decide. This is why a second
+parameter is needed in Theorem~\ref{thm:bobkov}. In a disk, the rotations act
+transitively on the unit sphere of the eigenspace of a double eigenvalue, so
+$G$ is constant there and \eqref{eq:between} fails as well. The degeneracies
+that we use are accidental, and not due to a symmetry.
+\end{remark}
+
+%=====================================================================
+\section{Below \texorpdfstring{$\Lambda$}{Lambda} the spectrum is discrete}\label{sec:pos}
+%=====================================================================
+
+In this section we go in the opposite direction. We show that, below a level
+up to which the eigenvalues of the Laplacian are simple, the spectrum of the
+$p$-Laplacian is finite and consists of simple LS eigenvalues, for $p$ close
+to $2$. Let $(e_j)_{j\ge1}$ be an $L^2$-orthonormal basis of Dirichlet
+eigenfunctions of the Laplacian in $\Omega$, with eigenvalues
+$\lambda_1<\lambda_2\le\cdots$, so that $\lambda_j=\lambda_j(2)$, and let
+$\sigma(-\Delta)$ be the set of these eigenvalues. We assume that
+\begin{equation}\label{S}\tag{S}
+\lambda_1<\dots<\lambda_N<\Lambda<\lambda_{N+1},\qquad
+\lambda_1,\dots,\lambda_N\ \text{simple}.
+\end{equation}
+By Theorem~\ref{thm:rect} the simplicity cannot be dropped. In a box, \eqref{S}
+holds for every $\Lambda\notin\sigma(-\Delta)$, with the corresponding $N$, if
+the numbers $a_i^{-2}$ are linearly independent over the rationals. We denote
+by $g_k$ the distance from $\lambda_k$ to
+$\sigma(-\Delta)\setminus\{\lambda_k\}$, and we call \emph{cluster of
+$\lambda_k$} the set of the normalized eigenpairs $(\lambda,u)$ of the
+$p$-Laplacian with $|\lambda-\lambda_k|\le g_k/2$.
+
+\subsection{Statements}
+The $p$-Laplacian degenerates where the gradient vanishes, and the difficulty
+is to control the set where the gradient is small. It turns out that it is
+enough to do this for \emph{one} eigenfunction of each cluster.
+\begin{enumerate}[label=\textup{(N)},ref=\textup{(N)},leftmargin=*]
+\item\label{N} There are $\gamma\in(0,1]$, $\delta_0>0$ and $C_N$ such that,
+for $0<|p-2|<\delta_0$ and every $k\le N$, the cluster of $\lambda_k$ contains
+an eigenpair $(\lambda,u)$ with
+\[
+\int_\Omega|\nabla u|^{-\gamma}\,dx\le C_N .
+\]
+\end{enumerate}
+
+\begin{theorem}\label{thm:cond}
+Assume that $\Omega$ has property \ref{L} and that \eqref{S} and \ref{N} hold.
+Then there is $\delta>0$ such that, for $0<|p-2|<\delta$,
+\[
+\sigma_p(\Omega)\cap[0,\Lambda)=\{\lambda_1(p)<\lambda_2(p)<\dots<\lambda_N(p)\},
+\]
+and each of these eigenvalues is simple. In particular
+$\sigma_p(\Omega)\cap[0,\Lambda)$ is finite and all its elements are LS
+eigenvalues. Moreover, $\lambda_k(p)=\lambda_k+(p-2)\,G(e_k)+o(|p-2|)$ for
+$k\le N$.
+\end{theorem}
+
+Hypothesis \ref{N} is a quantitative form of unique continuation, uniform as
+$p\to2$, for one eigenfunction of each cluster. For the $p$-Laplace equation in
+dimension $n\ge3$ even the qualitative unique continuation is an open problem,
+see~\cite{GM14}. However, for $p$ close to $2$ the eigenfunctions of the cluster of
+$\lambda_k$ inherit it from $e_k$, and \ref{N} holds in boxes and in all smooth domains. This is
+Proposition~\ref{prop:grad} below. We obtain the main result of the paper.
+
+\begin{theorem}[Boxes and smooth domains]\label{thm:main}
+Let $\Omega\subset\R^n$, $n\ge2$, be a box or a bounded domain of class $C^3$, and assume
+that \eqref{S} holds. Then there is $\delta=\delta(\Lambda,\Omega)>0$ such that, for
+$0<|p-2|<\delta$,
+\[
+\sigma_p(\Omega)\cap[0,\Lambda)=\{\lambda_1(p)<\lambda_2(p)<\dots<\lambda_N(p)\},
+\]
+and each of these eigenvalues is simple.
+\end{theorem}
+
+So the only assumption is the simplicity of the eigenvalues of the Laplacian. In boxes we
+can also identify the eigenvalues and the eigenfunctions.
+
+\begin{corollary}[Boxes]\label{cor:box}
+Let $\Omega=Q$ be a box in Theorem~\ref{thm:main}, and let $Q'_k$ be the cell of the mode
+$e_k$, $k\le N$. Then, for $p$ close to $2$, $\lambda_k(p;Q)=\lambda_1(p;Q'_k)$, and its
+eigenfunctions are the multiples of the extension by odd reflections of the first
+eigenfunction of $Q'_k$. In particular they have the same nodal set as $e_k$.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:deriv}(ii), $\lambda_1(p;Q'_k)$ is an eigenvalue of $Q$ which tends to
+$\lambda_k$ as $p\to2$. For $p$ close to $2$ it is smaller than $\Lambda$, so it is one of
+the numbers $\lambda_j(p;Q)$, $j\le N$. Since $\lambda_j(p;Q)\to\lambda_j$ by
+Corollary~\ref{cor:deriv}(i), and $\lambda_1,\dots,\lambda_N$ are different, it is
+$\lambda_k(p;Q)$. By Lemma~\ref{lem:reflection} the reflection of the first eigenfunction of
+$Q'_k$ is one of its eigenfunctions, and the eigenvalue is simple. Finally, the first
+eigenfunction does not vanish in $Q'_k$, so the zero set of its reflection in $Q$ consists
+of the walls between the cells, and it is the nodal set of $e_k$.
+\end{proof}
+
+For a generic domain of class $C^q$, $q>n$, all the eigenvalues of the Laplacian are
+simple. This goes back to Uhlenbeck~\cite{Uhl76}; the statement that we use is contained
+in~\cite[Theorem~3.1]{PZ26}. Hence we obtain the following.
+
+\begin{corollary}[Generic domains]\label{cor:generic}
+Let $q>n\ge2$ be an integer, let $\mathcal M$ be a smooth compact connected $n$-manifold with
+boundary which can be embedded in $\R^n$, and let
+$\operatorname{Emb}^q(\mathcal M,\R^n)$ be the space of its embeddings of class
+$C^q$. There is a residual subset of $\operatorname{Emb}^q(\mathcal M,\R^n)$ such that,
+if $\Omega$ is the interior of the image of one of its elements, then for every
+$\Lambda>0$ which is not an eigenvalue of the Laplacian in $\Omega$ there is
+$\delta=\delta(\Lambda,\Omega)>0$ such that, for $0<|p-2|<\delta$, the set
+$\sigma_p(\Omega)\cap[0,\Lambda)$ is finite and consists of simple LS eigenvalues.
+\end{corollary}
+
+Indeed, these domains are of class $C^3$, and \eqref{S} holds for every $\Lambda>\lambda_1$ which is not an
+eigenvalue. If $\Lambda<\lambda_1$ the set is empty for $p$ close to $2$, because
+$\lambda_1(p)\to\lambda_1$. For the second eigenvalue we only need that $\lambda_2$ is
+simple: we take $\lambda_2<\Lambda<\lambda_3$ in Theorem~\ref{thm:main}, and
+$\lambda_2(p)$ is the only eigenvalue in $(\lambda_1(p),\Lambda)$.
+
+\begin{corollary}\label{cor:lambda2}
+Let $\Omega\subset\R^n$, $n\ge2$, be a box or a bounded domain of class $C^3$ such that the
+second eigenvalue of the Laplacian is simple. Then, for $p$ close to $2$, the second
+eigenvalue $\lambda_2(p;\Omega)$ of the $p$-Laplacian is simple and isolated.
+\end{corollary}
+
+Recall that, in general, it is not known whether $\lambda_2(p)$ is isolated. In a box,
+$\lambda_2$ is simple if the largest side is attained only once, and then the eigenfunctions
+of $\lambda_2(p)$ are odd with respect to the hyperplane which bisects the
+largest side. Let us remark that there is no contradiction with
+Theorem~\ref{thm:bobkov}, because the quantifiers are in the opposite order.
+There $p$ is fixed and the rectangle tends to the square, while here the
+rectangle is fixed and $p\to2$. In fact, for $\Lambda>5\pi^2$ fixed, $\delta(\Lambda,R_a)\to0$ as $a\to1$: given
+$p_0>2$ close to $2$, for $a$ close to $1$ the $p_0$-Laplacian has a non-LS
+eigenvalue in $R_a$ below $\Lambda$, so $\delta(\Lambda,R_a)\le p_0-2$.
+
+Let us also remark that the proofs work for each cluster separately.
+
+\begin{remark}\label{rem:cluster}
+Let $\Omega$ be a box or a bounded domain of class $C^3$, and let $\lambda_k$ be a simple eigenvalue
+of the Laplacian, even if there are multiple eigenvalues below it. Then, for $p$ close to $2$, the only
+eigenvalue of the $p$-Laplacian at distance at most $g_k/2$ from $\lambda_k$ is
+$\lambda_k(p)$, and it is simple. Indeed, the proof of the uniqueness
+in~\eqref{pfB:U} only uses that $\lambda_k$ is simple and \ref{N} for this $k$, and so does the proof of
+\ref{N}; Proposition~\ref{pfB:prop-struct} does not use \eqref{S}.
+Together with Proposition~\ref{pfB:prop-struct}(a), this shows that in these domains, for every $\Lambda$ and for $p$ close to $2$, the non-LS eigenvalues below
+$\Lambda$ can only appear near multiple eigenvalues of the Laplacian.
+\end{remark}
+
+The rest of the section is devoted to the proofs. We first show that the
+eigenpairs of the $p$-Laplacian are at distance $O(|p-2|)$ from those of the
+Laplacian. Then we prove Theorem~\ref{thm:cond} by linearizing the equation
+between two eigenfunctions of the same cluster, and finally we prove \ref{N}
+in boxes and in smooth domains.
+
+\subsection{The \texorpdfstring{$p$}{p}-Laplacian as a perturbation}
+In what follows we assume \ref{L} and \eqref{S}, $p\in[\frac32,3]$ and $t=p-2$.
+We fix $\Lambda'\ge\max\{\Lambda,\lambda_{N+1}\}+1$, so that all the eigenpairs
+of the clusters of $\lambda_1,\dots,\lambda_N$ have $\lambda\le\Lambda'$. By
+\ref{L} with $f=0$ there is $M_0\ge1$ such that
+\[
+\|u\|_\infty\le M_0,\qquad\|\nabla u\|_\infty\le M_0
+\]
+for every normalized eigenpair $(\lambda,u)$ with $\lambda\le\Lambda'$, and for
+$u=e_k$, $k\le N$. In particular $u\in W^{1,q}_0(\Omega)$ for every
+$q<\infty$. We denote by $C$ and $c$ positive constants which depend only on
+$\Omega$, $\Lambda$ and $\Lambda'$. Let
+\[
+h_p(\xi)=\xi-|\xi|^{p-2}\xi\quad(\xi\in\R^n),\qquad\eta_p(s)=s-|s|^{p-2}s\quad(s\in\R).
+\]
+Since $|\xi|\,\big|1-|\xi|^{t}\big|\le|t|\,|\xi|\,|\ln|\xi||\max\{1,|\xi|^t\}$ and
+$t\ge-\frac12$, we have
+\begin{equation}\label{pfB:hp}
+|h_p(\xi)|\le C|t|\quad\text{if }|\xi|\le M_0,\qquad|\eta_p(s)|\le C|t|\quad\text{if }|s|\le M_0 .
+\end{equation}
+
+\begin{lemma}[Residual identity]\label{pfB:lem-res}
+Let $(\lambda,u)$ be a normalized eigenpair with $\lambda\le\Lambda'$. Then,
+for every $\psi\in H^1_0(\Omega)$,
+\begin{equation}\label{pfB:eq-res}
+\int_\Omega\nabla u\cdot\nabla\psi-\lambda\int_\Omega u\psi=\rho_u(\psi):=\int_\Omega h_p(\nabla u)\cdot\nabla\psi-\lambda\int_\Omega\eta_p(u)\psi,
+\end{equation}
+and $|\rho_u(\psi)|\le C|t|\,\|\nabla\psi\|_2$. Moreover
+$\big|\|u\|_2^2-1\big|\le C|t|$, and $\int_\Omega|u|^s\ge c>0$ for every
+$s\in[\frac32,3]$.
+\end{lemma}
+
+\begin{proof}
+For $\psi\in W^{1,p}_0(\Omega)$, \eqref{pfB:eq-res} is the eigenvalue
+equation. All the integrands are bounded multiples of
+$|\nabla\psi|$ and $|\psi|$, so by density \eqref{pfB:eq-res} holds for
+$\psi\in H^1_0(\Omega)$. The bound for $\rho_u$ follows from
+\eqref{pfB:hp} and Poincar\'e's inequality, and the estimate of
+$\|u\|_2$ from $\int|u|^p=1$ and $|\tau^p-\tau^2|\le C|t|$ for
+$0\le\tau\le M_0$. Finally, $1=\int|u|^p\le M_0^{p-s}\int|u|^s$ if $s\le p$,
+and $1=\int|u|^p\le|\Omega|^{1-p/s}\big(\int|u|^s\big)^{p/s}$ if $s>p$.
+\end{proof}
+
+With the residual identity we can localize the eigenvalues and describe the
+eigenfunctions.
+
+\begin{proposition}[Localization and structure]\label{pfB:prop-struct}
+Let $(\lambda,u)$ be a normalized eigenpair with $\lambda\le\Lambda'$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\operatorname{dist}(\lambda,\sigma(-\Delta))\le C|t|$.
+\item Let $\lambda^*\in\sigma(-\Delta)$ with eigenspace $V$,
+$g=\operatorname{dist}(\lambda^*,\sigma(-\Delta)\setminus\{\lambda^*\})$, and
+assume $|\lambda-\lambda^*|\le g/2$. Write $u=v+r$ with $v\in V$ and
+$r\perp V$ in $L^2$. Then, with $C$ depending also on $\lambda^*$,
+\[
+\|\nabla r\|_2\le C|t|,\qquad\big|\|v\|_2-1\big|\le C|t|,\qquad|\lambda-\lambda^*|\le C|t|.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $u=\sum_jc_je_j$. For $\psi=\sum_j\psi_je_j\in H^1_0(\Omega)$ the
+left-hand side of \eqref{pfB:eq-res} is $\sum_j(\lambda_j-\lambda)c_j\psi_j$.
+
+(a) Take $\psi=\sum_j\operatorname{sgn}(\lambda_j-\lambda)c_je_j$, so that
+$\|\nabla\psi\|_2=\|\nabla u\|_2\le C$. Then
+$\operatorname{dist}(\lambda,\sigma(-\Delta))\|u\|_2^2\le\sum_j|\lambda_j-\lambda|c_j^2=\rho_u(\psi)\le C|t|$,
+and $\|u\|_2^2\ge c$ by Lemma~\ref{pfB:lem-res}.
+
+(b) For $\lambda_j\ne\lambda^*$ we have $|\lambda_j-\lambda|\ge c_0\lambda_j$
+with $c_0=\min\{\frac12,g/(4\lambda^*+2g)\}$: if $\lambda_j\ge2\lambda$, then
+$\lambda_j-\lambda\ge\lambda_j/2$, and otherwise $|\lambda_j-\lambda|\ge g/2$
+and $\lambda_j<2\lambda^*+g$. Taking
+$\psi=\sum_{\lambda_j\ne\lambda^*}\operatorname{sgn}(\lambda_j-\lambda)c_je_j$,
+for which $\|\nabla\psi\|_2=\|\nabla r\|_2$, we get
+$c_0\|\nabla r\|_2^2\le\rho_u(\psi)\le C|t|\|\nabla r\|_2$. The second
+inequality follows from $\|v\|_2^2=\|u\|_2^2-\|r\|_2^2$ and
+Lemma~\ref{pfB:lem-res}. Finally, with $\psi=v$ the left-hand side of
+\eqref{pfB:eq-res} is $(\lambda^*-\lambda)\|v\|_2^2$, and
+$|\rho_u(v)|\le C|t|\|\nabla v\|_2$.
+\end{proof}
+
+In particular, by \eqref{S}, if $(\lambda,u)$ belongs to the cluster of
+$\lambda_k$, $k\le N$, and $\int_\Omega ue_k\ge0$, then
+\begin{equation}\label{pfB:eq-close}
+\|\nabla(u-e_k)\|_2\le C|t| .
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:cond}}
+We first isolate what is used of \ref{N}. Let $\varphi(\xi)=|\xi|^{p-2}\xi$. For
+two normalized eigenfunctions $u,u'$ of the $p$-Laplacian with eigenvalues
+at most $\Lambda'$, let $u_s=u'+s(u-u')$, $0\le s\le1$, and
+\[
+m=\int_0^1|\nabla u_s|^{p-2}\,ds,\qquad c=(p-1)\int_0^1|u_s|^{p-2}\,ds,\qquad
+A=\int_0^1D\varphi(\nabla u_s)\,ds .
+\]
+Since $D\varphi(\xi)=|\xi|^{p-2}\big(I+(p-2)\,\xi\otimes\xi/|\xi|^2\big)$ has
+eigenvalues $|\xi|^{p-2}$ and $(p-1)|\xi|^{p-2}$, wherever $m<\infty$ the
+matrix $A$ is symmetric and
+\begin{equation}\label{pfB:eq-A}
+\min\{1,p-1\}\,m\,I\le A\le\max\{1,p-1\}\,m\,I,\qquad
+\varphi(\nabla u)-\varphi(\nabla u')=A\,\nabla(u-u'),
+\end{equation}
+and $|u|^{p-2}u-|u'|^{p-2}u'=c\,(u-u')$ wherever $c<\infty$. For $p<2$ the
+integrands are singular where $\nabla u_s=0$ or $u_s=0$, but they are
+integrable in $s$ unless the segment is reduced to the point $0$. The proof
+of Theorem~\ref{thm:cond} uses \ref{N} only through the following consequence.
+\begin{enumerate}[label=\textup{(N$'$)},leftmargin=*]
+\item\label{pfB:Nq} There is $\delta_0>0$ and, for $0<|p-2|<\delta_0$ and
+$k\le N$, a normalized eigenpair $(\hat\lambda,u^*)$ of the $p$-Laplacian in
+$\Omega$ with $|\hat\lambda-\lambda_k|\le g_k/2$, with the following property.
+For every $q<\infty$ there are $\delta_q\in(0,\delta_0]$ and $C_q$ such that,
+if $0<|p-2|<\delta_q$ and $(\lambda,u)$ is any normalized eigenpair with
+$\lambda\le\Lambda'$, the functions $m$ and $c$ associated with $u$ and
+$u'=u^*$ are finite almost everywhere and
+\[
+\|m\|_q+\|m^{-1}\|_q+\|c\|_q\le C_q .
+\]
+The eigenpair $(\hat\lambda,u^*)$ depends on $p$ and $k$, but not on $q$.
+\end{enumerate}
+
+The bound in \ref{N} concerns only the gradient. The bound for the function
+itself, which is needed when $p<2$, follows from it.
+
+\begin{lemma}[Only the gradient matters]\label{pfB:lem-upart}
+Let $\gamma\in(0,1]$ and let $(\lambda,u)$ be a normalized eigenpair with
+$p\in[\frac32,3]$, $\lambda\le\Lambda'$ and
+$\int_\Omega|\nabla u|^{-\gamma}\le C_N$. Then $u\ne0$ and $\nabla u\ne0$
+almost everywhere, and $\int_\Omega|u|^{-\gamma/8}\le C$, with $C$ depending
+only on $\Omega$, $\Lambda'$ and $C_N$.
+\end{lemma}
+
+\begin{proof}
+Let $0<b<1$ and $\varepsilon>0$. The function
+$\psi=u(u^2+\varepsilon^2)^{-b/2}$ is Lipschitz and vanishes on
+$\partial\Omega$, and
+$\nabla\psi=\nabla u\,(u^2+\varepsilon^2)^{-b/2}\big(1-b u^2/(u^2+\varepsilon^2)\big)$.
+Testing the equation with $\psi$ and letting $\varepsilon\to0$ (by monotone
+convergence, and recalling that $\nabla u=0$ almost everywhere in
+$\{u=0\}$), we get
+\[
+\int_{\{u\ne0\}}|\nabla u|^p|u|^{-b}\le\frac{\lambda}{1-b}\int_\Omega|u|^{p-b}\le\frac{C}{1-b}.
+\]
+By assumption $\nabla u\ne0$ almost everywhere, hence $u\ne0$ almost
+everywhere. By H\"older's inequality, for $0<\vartheta<1$,
+\[
+\int_\Omega|u|^{-b\vartheta}=\int_\Omega\big(|\nabla u|^p|u|^{-b}\big)^{\vartheta}|\nabla u|^{-p\vartheta}\le\Big(\int_\Omega|\nabla u|^p|u|^{-b}\Big)^{\vartheta}\Big(\int_\Omega|\nabla u|^{-p\vartheta/(1-\vartheta)}\Big)^{1-\vartheta}.
+\]
+We take $b=\frac12$ and $\vartheta=\gamma/(p+\gamma)$, so that
+$p\vartheta/(1-\vartheta)=\gamma$ and
+$b\vartheta=\gamma/(2p+2\gamma)\ge\gamma/8$. Then
+$\int_\Omega|u|^{-b\vartheta}\le C$, and $|u|^{-\gamma/8}\le1+|u|^{-b\vartheta}$.
+\end{proof}
+
+\begin{lemma}\label{pfB:lem-NNq}
+Hypothesis \ref{N} implies \ref{pfB:Nq}: one can take for $(\hat\lambda,u^*)$ the
+eigenpair given by \ref{N}, and
+$\delta_q=\min\{\delta_0,\gamma/(8q),\frac12\}$.
+\end{lemma}
+
+\begin{proof}
+Let $(\hat\lambda,u^*)$ be given by \ref{N}, let $(\lambda,u)$ be any normalized
+eigenpair with $\lambda\le\Lambda'$, and $u'=u^*$. Fix $x$ and let
+$\xi=\nabla u(x)$, $\xi'=\nabla u^*(x)$, $\xi_s=\xi'+s(\xi-\xi')$,
+\[
+a=\max\{|\xi|,|\xi'|\}\ge|\nabla u^*(x)|,
+\]
+and $\tau=|t|\le\frac12$. Recall that $|\xi_s|\le M_0$ and $M_0\ge1$.
+
+\emph{Case $p>2$.} Clearly $m\le M_0^{\tau}$ and $c\le2M_0^{\tau}$. If
+$|\xi|=a$, then $|\xi_s|\ge s|\xi|-(1-s)|\xi'|\ge(2s-1)a\ge a/2$ for
+$s\in[\frac34,1]$; if $|\xi'|=a$, then in the same way $|\xi_s|\ge a/2$ for
+$s\in[0,\frac14]$. In both cases $m\ge\frac14(a/2)^\tau\ge\frac18a^\tau$.
+Hence $m^{-1}\le8|\nabla u^*|^{-\tau}$ and, if $\tau q\le\gamma$, by
+H\"older's inequality
+$\int m^{-q}\le8^q\int|\nabla u^*|^{-\tau q}\le8^q|\Omega|^{1-\tau q/\gamma}C_N^{\tau q/\gamma}$.
+
+\emph{Case $p<2$.} Now $m\ge M_0^{-\tau}\ge M_0^{-1/2}$. For the upper bound
+let $\ell=|\xi-\xi'|$. If $\ell\le a/2$, then $|\xi_s|\ge a-\ell\ge a/2$ for
+all $s$ and $m\le2a^{-\tau}$. If $\ell>a/2$, let $s_0\in\R$ be the parameter
+of the point of the line $\{\xi_s\}$ closest to the origin. Then
+$|\xi_s|\ge|s-s_0|\ell\ge|s-s_0|a/2$ and
+\[
+m\le(a/2)^{-\tau}\int_0^1|s-s_0|^{-\tau}ds\le(a/2)^{-\tau}\,\frac{2^\tau}{1-\tau}\le4a^{-\tau}.
+\]
+Thus $m\le4|\nabla u^*|^{-\tau}$ and, by the same argument in one variable,
+$c\le4\max\{|u|,|u^*|\}^{-\tau}\le4|u^*|^{-\tau}$. By \ref{N} and
+Lemma~\ref{pfB:lem-upart}, $\nabla u^*\ne0$ and $u^*\ne0$ almost everywhere
+and $\int|\nabla u^*|^{-\gamma}+\int|u^*|^{-\gamma/8}\le C$. So $m$ and $c$
+are finite almost everywhere, and their $L^q$ norms are bounded as before if
+$\tau q\le\gamma/8$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cond}]
+We assume \eqref{S} and \ref{pfB:Nq}, which follows from \ref{N} by
+Lemma~\ref{pfB:lem-NNq}. We claim that there is $\delta>0$ such that, for
+$0<|p-2|<\delta$ and $k\le N$,
+\begin{equation}\label{pfB:U}
+\begin{minipage}{0.84\textwidth}
+there is exactly one normalized eigenpair $(\lambda,u)$ of the $p$-Laplacian
+in $\Omega$ with $|\lambda-\lambda_k|\le g_k/2$ and $\int_\Omega ue_k\ge0$.
+\end{minipage}
+\end{equation}
+
+Let us show first that \eqref{pfB:U} implies the theorem. By Corollary~\ref{cor:deriv}(i),
+for $|t|$ small and $k\le N$, $\lambda_k(p)$ is an eigenvalue with
+$|\lambda_k(p)-\lambda_k|<g_k/2$ and $\lambda_N(p)<\Lambda$; in particular
+$\lambda_1(p)<\dots<\lambda_N(p)<\Lambda$. Conversely, if
+$\lambda\in\sigma_p(\Omega)$ and $\lambda<\Lambda$, then, by
+Proposition~\ref{pfB:prop-struct}(a), $|\lambda-\lambda_k|<g_k/2$ for some
+$k\le N$. Choosing normalized eigenfunctions of $\lambda$ and of
+$\lambda_k(p)$ with nonnegative component along $e_k$, \eqref{pfB:U} gives
+$\lambda=\lambda_k(p)$. This is the first statement. If $u$ is a normalized eigenfunction of
+$\lambda_k(p)$, then $|\int ue_k|\ge1-C|t|>0$ by
+Proposition~\ref{pfB:prop-struct}(b), and \eqref{pfB:U} applied to $\pm u$
+shows that $\lambda_k(p)$ is simple. Finally, the expansion of $\lambda_k(p)$ is
+Corollary~\ref{cor:deriv}(i). Observe that the argument also gives that $u^*$ is an
+eigenfunction of $\lambda_k(p)$.
+
+The existence in \eqref{pfB:U} was just shown. Suppose that uniqueness fails
+for a sequence $p_n\to2$, $p_n\ne2$. Passing to a subsequence, there is
+$k\le N$ such that, for each $n$, there are two different normalized
+eigenpairs of the $p_n$-Laplacian in the cluster of $\lambda_k$ whose
+eigenfunctions have a nonnegative component along $e_k$. Let
+$(\lambda_n',u_n')$ be the eigenpair $(\hat\lambda,u^*)$ given by
+\ref{pfB:Nq} for $p=p_n$ and this $k$, with the sign of $u^*$ chosen so that
+$\int u_n'e_k\ge0$; the property \ref{pfB:Nq} is not affected by the change
+of $u^*$ into $-u^*$. At least one of the two eigenpairs above is different
+from $(\lambda_n',u_n')$, and we call it $(\lambda_n,u_n)$. Thus
+$|\lambda_n-\lambda_k|,|\lambda_n'-\lambda_k|\le g_k/2$, $\int u_ne_k\ge0$,
+$\int u_n'e_k\ge0$, and
+\[
+v_n:=u_n-u_n'\ne0,
+\]
+since $u_n=u_n'$ would give $\lambda_n=\lambda_n'$. We write $t_n=p_n-2$ and
+$m_n,c_n,A_n$ for the functions defined above, associated with $u_n$ and
+$u_n'$. By the choice of $u_n'$, the bounds of \ref{pfB:Nq} hold for them.
+
+\step{Step 1: convergence of the coefficients} By \eqref{pfB:eq-close},
+$u_n,u_n'\to e_k$ in $H^1_0(\Omega)$ and $\lambda_n,\lambda_n'\to\lambda_k$; by
+\ref{L} and the Arzel\`a--Ascoli theorem the convergence is also uniform
+in $\overline\Omega$. Passing to a subsequence,
+$\nabla u_n,\nabla u_n'\to\nabla e_k$ almost everywhere. The sets
+$\{e_k=0\}$ and $\{\nabla e_k=0\}$ have measure zero, because $e_k$ and
+$|\nabla e_k|^2$ are real analytic in the connected open set $\Omega$ and not
+identically zero. At a point $x$ where
+$\nabla u_n(x),\nabla u_n'(x)\to\nabla e_k(x)\ne0$, for $n$ large all the
+points of the segment between $\nabla u_n(x)$ and $\nabla u_n'(x)$ have norm
+between $\frac12|\nabla e_k(x)|$ and $2|\nabla e_k(x)|$, hence $m_n(x)\to1$;
+in the same way $c_n\to1$ wherever $e_k\ne0$. Together with \ref{pfB:Nq}
+(applied with $2q$ in place of $q$) and Vitali's theorem, this gives, for
+every $q<\infty$,
+\begin{equation}\label{pfB:eq-coef}
+m_n\to1,\qquad m_n^{-1}\to1,\qquad c_n\to1\qquad\text{in }L^q(\Omega),
+\end{equation}
+and by \eqref{pfB:eq-A} also $|A_n-I|\le|m_n-1|+|t_n|m_n\to0$ in
+$L^q(\Omega)$. Moreover, by \eqref{pfB:hp},
+\begin{equation}\label{pfB:eq-unif}
+|u_n'|^{p_n-2}u_n'\to e_k,\qquad
+b_n:=p_n\int_0^1|u_{n,s}|^{p_n-2}u_{n,s}\,ds\to2e_k\qquad\text{uniformly in }\overline\Omega,
+\end{equation}
+where $u_{n,s}=u_n'+s(u_n-u_n')$.
+
+\step{Step 2: the linearized equation} Subtracting the equations of $u_n$
+and $u_n'$ and using \eqref{pfB:eq-A}, for every Lipschitz function $\psi$ in
+$\overline\Omega$ vanishing on $\partial\Omega$,
+\begin{equation}\label{pfB:eq-lin}
+\int_\Omega A_n\nabla v_n\cdot\nabla\psi=\lambda_n\int_\Omega c_nv_n\psi+(\lambda_n-\lambda_n')\int_\Omega|u_n'|^{p_n-2}u_n'\,\psi .
+\end{equation}
+The eigenvalue equations hold for such $\psi$ because
+$|\nabla u_n|^{p_n-2}\nabla u_n$ is bounded. Let
+\[
+E_n^2=\int_\Omega A_n\nabla v_n\cdot\nabla v_n+\int_\Omega v_n^2,\qquad z_n=\frac{v_n}{E_n},\qquad\mu_n=\frac{\lambda_n-\lambda_n'}{E_n}.
+\]
+Here $0<E_n<\infty$, since $v_n\ne0$ and
+$A_n\nabla v_n\cdot\nabla v_n=(\varphi(\nabla u_n)-\varphi(\nabla u_n'))\cdot\nabla v_n$
+is bounded and nonnegative. Thus
+\begin{equation}\label{pfB:eq-norm}
+\int_\Omega A_n\nabla z_n\cdot\nabla z_n+\int_\Omega z_n^2=1 .
+\end{equation}
+
+\step{Step 3: compactness} Fix $s$ with $\frac{2n}{n+2}<s<2$, so that
+$W^{1,s}_0(\Omega)$ is compactly embedded in $L^r(\Omega)$ for every
+$r<s^*=\frac{ns}{n-s}$, and $s^*>2$. By \eqref{pfB:eq-A} and
+\eqref{pfB:eq-norm}, $\int m_n|\nabla z_n|^2\le2$, and by H\"older's
+inequality
+\[
+\int_\Omega|\nabla z_n|^s\le\Big(\int_\Omega m_n|\nabla z_n|^2\Big)^{s/2}\Big(\int_\Omega m_n^{-s/(2-s)}\Big)^{(2-s)/2}\le C
+\]
+by \ref{pfB:Nq}. Passing to a subsequence, $z_n\rightharpoonup z$ weakly in
+$W^{1,s}_0(\Omega)$ and $z_n\to z$ in $L^r(\Omega)$ for every $r<s^*$, in
+particular in $L^2(\Omega)$.
+
+\step{Step 4: the limit equation} We take $\psi=e_j$ in
+\eqref{pfB:eq-lin}, which is allowed by \ref{L}, and divide by $E_n$:
+\begin{equation}\label{pfB:eq-linz}
+\int_\Omega\nabla z_n\cdot\nabla e_j+\int_\Omega(A_n-I)\nabla z_n\cdot\nabla e_j=\lambda_n\int_\Omega c_nz_ne_j+\mu_n\int_\Omega|u_n'|^{p_n-2}u_n'\,e_j .
+\end{equation}
+The second term is bounded by
+$\|\nabla e_j\|_\infty\|A_n-I\|_{s'}\|\nabla z_n\|_s\to0$, and $c_nz_n\to z$ in
+$L^1(\Omega)$ by \eqref{pfB:eq-coef}. For $j=k$ the last integral tends to
+$\int e_k^2=1$ by \eqref{pfB:eq-unif}, and all the other terms are bounded.
+Hence $(\mu_n)$ is bounded and, passing to a subsequence, $\mu_n\to\mu$.
+Since $e_j$ and $\nabla e_j$ are bounded, the identity
+$\int\nabla\psi\cdot\nabla e_j=\lambda_j\int\psi e_j$ extends by density
+from $\psi\in C^\infty_c(\Omega)$ to $\psi\in W^{1,s}_0(\Omega)$, so that
+$\int\nabla z\cdot\nabla e_j=\lambda_j\int ze_j$. Letting $n\to\infty$ in
+\eqref{pfB:eq-linz},
+\[
+(\lambda_j-\lambda_k)\int_\Omega ze_j=\mu\,\delta_{jk}\qquad\text{for all }j\ge1 .
+\]
+Therefore $\mu=0$, and $z\in L^2(\Omega)$ is orthogonal to every $e_j$ with
+$j\ne k$. Since $\lambda_k$ is simple, $z=\beta e_k$ for some $\beta\in\R$.
+
+\step{Step 5: $z=0$} Since $\int|u_n|^{p_n}=\int|u_n'|^{p_n}=1$ and
+$|a|^p-|a'|^p=p\int_0^1|a_s|^{p-2}a_s\,ds\,(a-a')$ with $a_s=a'+s(a-a')$, we
+have $\int b_nv_n=0$, that is, $\int b_nz_n=0$. By \eqref{pfB:eq-unif},
+$0=2\int e_kz=2\beta$. Hence $z_n\to0$ in $L^r(\Omega)$ for every $r<s^*$.
+
+\step{Step 6: contradiction} We take $\psi=v_n$ in \eqref{pfB:eq-lin} and
+divide by $E_n^2$:
+\[
+\int_\Omega A_n\nabla z_n\cdot\nabla z_n=\lambda_n\int_\Omega c_nz_n^2+\mu_n\int_\Omega|u_n'|^{p_n-2}u_n'\,z_n .
+\]
+The last term tends to $0$ because $(\mu_n)$ is bounded and $z_n\to0$ in
+$L^2$. For the first one we choose $r\in(2,s^*)$ and $q=r/(r-2)$; then
+$\int c_nz_n^2\le\|c_n\|_q\|z_n\|_r^2\to0$. So both terms of the left-hand
+side of \eqref{pfB:eq-norm} tend to $0$, a contradiction. This proves
+\eqref{pfB:U} and Theorem~\ref{thm:cond}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+Boxes and domains of class $C^3$ have property \ref{L} by Proposition~\ref{prop:L}. So, by
+Theorem~\ref{thm:cond}, we only have to verify \ref{N}, and this follows from the next result,
+which is the main step of the proof.
+
+\begin{proposition}[Small gradients]\label{prop:grad}
+Let $\Omega$ be a box or a bounded domain of class $C^3$, and assume \eqref{S}. There are
+$\gamma\in(0,1]$, $\delta_0>0$ and $C$ such that, if $0<|p-2|<\delta_0$, $k\le N$ and
+$(\lambda,u)$ is any normalized eigenpair of the cluster of $\lambda_k$, then
+$\int_\Omega|\nabla u|^{-\gamma}\le C$.
+\end{proposition}
+
+Indeed, by Corollary~\ref{cor:deriv}(i), for $p$ close to $2$ the cluster of $\lambda_k$
+contains the eigenpairs of $\lambda_k(p)$, and \ref{N} holds.
+
+The idea is the following. Garofalo and Lin~\cite{GL86} showed that the solutions of a linear
+elliptic equation satisfy a doubling inequality, and that this makes them Muckenhoupt
+weights. In particular some negative power of them is integrable. Their proof uses the monotonicity of a frequency
+function, and nothing similar is available for the $p$-Laplacian. But for $p$ close to $2$
+we can compare with the Laplacian at each scale. The errors do not accumulate, because
+harmonic functions satisfy a \emph{strict} three balls inequality if the exponent is not one
+of those of the homogeneous polynomials. In this way the doubling inequality passes from one
+scale to the next one with the same constant. This argument was used by Lin and
+Shen~\cite[Lemma~3.2]{LS19} in periodic homogenization. We apply it to $\nabla u$ and not
+to $u$, and so we also cover the critical points where $u\ne0$.
+
+Let us fix some notation. We denote by $B_r(x)$ the ball of $\R^n$ with centre $x$ and radius
+$r$, and $B_r=B_r(0)$. Let $\rho=\frac14$. We call \emph{admissible} the numbers $\nu>n$ such
+that $\frac{\nu-n}2$ is not an integer. For a function $w$ defined in $\Omega$,
+$y\in\overline\Omega$ and $r>0$ let
+\[
+D_w(y,r)=\int_{B_r(y)\cap\Omega}|\nabla w|^2 .
+\]
+The constants $C$ do not depend on $p$, on the solution, on the point or on the
+scale. If $\Omega$ is a box, we replace $u$ by its extension $U$ by odd reflections, which by
+Lemma~\ref{lem:reflection} is a solution of $-\Delta_pU=\lambda|U|^{p-2}U$ in $\R^n$, and in
+the definition of $D$ we replace $\Omega$ by $\R^n$. Then there is no boundary, and only the
+interior part of the proof is used.
+
+\begin{lemma}[Harmonic functions]\label{lem:harm}
+Let $F\colon B_1\to\R^m$ have harmonic components, $F\in L^2(B_1)$, $F\not\equiv0$, and let
+$H(r)=\int_{B_r}|F|^2$. If $\nu$ is admissible and $H(\rho)\ge\rho^\nu H(1)$, then
+$H(\rho^2)>\rho^\nu H(\rho)$.
+\end{lemma}
+
+\begin{proof}
+Expanding in homogeneous harmonic polynomials, $H(r)=\sum_{j\ge0}a_jr^{2j+n}$ with
+$a_j\ge0$. By the Cauchy--Schwarz inequality $H(\rho)^2\le H(1)H(\rho^2)$, with equality
+only if there is just one $a_j\ne0$. If $H(\rho^2)\le\rho^\nu H(\rho)$, then
+\[
+H(\rho)^2\le H(1)H(\rho^2)\le\rho^\nu H(1)H(\rho)\le H(\rho)^2 .
+\]
+So there is equality, and $\rho^{2j+n}H(1)=H(\rho)=\rho^\nu H(1)$ for some integer $j$,
+which is not possible.
+\end{proof}
+
+We now zoom in at an interior point. The function $u$ may be much larger than its
+oscillation there, so we subtract a constant. The next lemma says that at small scales the
+right-hand side of the equation is almost constant.
+
+\begin{lemma}[Rescaling]\label{lem:resc}
+There are $\sigma_0,\delta_*>0$ and $C$ such that the following holds for $|p-2|<\delta_*$,
+$0\le\lambda\le\Lambda'$ and $0<r\le\sigma_0$. Let $w\in C^1(B_r(y))$ be a solution of
+$-\Delta_pw=\lambda|w|^{p-2}w$ in $B_r(y)$ with $0<\int_{B_r(y)}|\nabla w|^2<\infty$, let $a$ be
+its average in $B_r(y)$, and
+\[
+v(x)=\frac{w(y+rx)-a}A,\qquad A^2=r^{2-n}\int_{B_r(y)}|\nabla w|^2 .
+\]
+Then $\int_{B_1}|\nabla v|^2=1$ and $\sup_{B_{1/2}}|\nabla v|\le C$. Moreover, if $p_i\to2$,
+$r_i\to0$ and $v_i$ are such functions, a subsequence converges in $C^1_{\mathrm{loc}}(B_1)$
+to a function $h$ such that $\Delta h$ is constant in $B_1$. In particular the components of
+$\nabla h$ are harmonic.
+\end{lemma}
+
+\begin{proof}
+The first equality is clear, and $\|v\|_{L^2(B_1)}\le C$ by Poincar\'e's inequality. Changing
+variables, with $b=a/A$,
+\[
+-\Delta_pv=g:=r^p\lambda\,|b+v|^{p-2}(b+v)\qquad\text{in }B_1 .
+\]
+We may assume $\lambda>0$. We have to control $b$, which can be very large. Let
+$\beta=r^p\lambda|b|^{p-1}$. By the elementary inequalities for $s\mapsto|s|^{p-2}s$,
+\begin{equation}\label{eq:gb}
+\big|g-\beta\operatorname{sgn}b\big|\le Cr^p\lambda\big(E+|v|^{p-1}\big),\qquad
+E=\begin{cases}|b|^{p-2}|v|,&p>2,\\0,&p\le2.\end{cases}
+\end{equation}
+Let $\varphi\in C^\infty_c(B_1)$ with $0\le\varphi\le1$ and $\varphi=1$ in $B_{1/2}$. Testing the
+equation with $\varphi$ we get $\big|\int g\varphi\big|\le C\int|\nabla v|^{p-1}\le C$, because
+$p-1\le2$. Hence, by \eqref{eq:gb}, $\beta\le C+Cr^p\lambda|b|^{(p-2)_+}$. If $p>2$ we use that
+$|b|^{p-2}\le\epsilon|b|^{p-1}+C_\epsilon$ with $\epsilon$ small. So $\beta\le C$ in all cases and,
+if $p>2$,
+\begin{equation}\label{eq:bsmall}
+r^p\lambda|b|^{p-2}=(r^p\lambda)^{\frac1{p-1}}\beta^{\frac{p-2}{p-1}}\le Cr^{\frac p{p-1}} .
+\end{equation}
+Since $|v|\le1+|v|^{p-1}$ if $p>2$, we obtain $|g|\le C(1+|v|^{p-1})$. We fix $\delta_*$ such that
+$W^{1,2}(B_1)\subset L^p(B_1)$ for $|p-2|<\delta_*$, so that $v$ is bounded in $L^p(B_1)$. As
+$v\in C^1(B_1)$, the usual test functions are admissible, and Moser's iteration, as in
+Lemma~\ref{pfB:lem-sup} but with cut-off functions and starting from this bound,
+bounds $v$ in $L^\infty(B_s)$ for each
+$s<1$, uniformly in $p$. By Lemma~\ref{lem:int}, applied in small balls, $v$ is bounded in
+$C^{1,\beta'}(B_s)$ for each $s<1$ and some $\beta'\in(0,1)$, also uniformly in $p$.
+
+Given sequences as in the statement, a subsequence satisfies $v_i\to h$ in
+$C^1_{\mathrm{loc}}(B_1)$ and $\beta_i\operatorname{sgn}b_i\to\beta_0$. By \eqref{eq:gb} and
+\eqref{eq:bsmall}, $g_i\to\beta_0$ locally uniformly. As $|\xi|^{p_i-2}\xi\to\xi$ locally
+uniformly, $-\Delta h=\beta_0$.
+\end{proof}
+
+\begin{lemma}[One scale, in the interior]\label{lem:one}
+For each admissible $\nu$ there are $\sigma(\nu)\in(0,\sigma_0]$ and
+$\delta(\nu)\in(0,\delta_*]$ such that, if $|p-2|<\delta(\nu)$, $0<r\le\sigma(\nu)$, $w$ is as in
+Lemma~\ref{lem:resc} and
+\[
+D_w(y,\rho r)\ge\rho^\nu D_w(y,r),\qquad\text{then}\qquad D_w(y,\rho^2r)\ge\rho^\nu D_w(y,\rho r) .
+\]
+Hence $D_w(y,\rho^{i+1}r)\ge\rho^\nu D_w(y,\rho^ir)>0$ for every $i\ge0$.
+\end{lemma}
+
+\begin{proof}
+If the first statement is false there are $p_i\to2$, $r_i\to0$ and functions $v_i$ as in
+Lemma~\ref{lem:resc} with $\int_{B_\rho}|\nabla v_i|^2\ge\rho^\nu$ and
+$\int_{B_{\rho^2}}|\nabla v_i|^2<\rho^\nu\int_{B_\rho}|\nabla v_i|^2$. Let $h$ be the limit of a
+subsequence and $H(r)=\int_{B_r}|\nabla h|^2$. Then $H(1)\le1$ by Fatou's lemma, so
+$H(\rho)\ge\rho^\nu\ge\rho^\nu H(1)$, and $H(\rho^2)\le\rho^\nu H(\rho)$. This contradicts
+Lemma~\ref{lem:harm} with $F=\nabla h$. The last statement follows by induction, because the
+hypotheses are satisfied again at the scale $\rho r$.
+\end{proof}
+
+At the boundary we need the following estimate, which is proved in Appendix~\ref{app:L}. For
+$c\in\partial\Omega$ and $s>0$ let
+\[
+\Omega_{c,s}=\{y\in\R^n:\ c+sy\in\Omega\},
+\]
+in coordinates $y=(y',y_n)$ with $e_n$ the inner unit normal at $c$. As $s\to0$ these
+domains converge, uniformly in $c$, to the half-space $\{y_n>0\}$ in
+$C^2_{\mathrm{loc}}$.
+
+\begin{lemma}[Boundary estimate]\label{lem:bdry}
+Let $\Omega$ be a bounded domain of class $C^3$. There are $\beta\in(0,1)$, $s_0>0$
+and, for every $M$, a constant $C_M$ such that, if $p\in[\frac32,3]$,
+$c\in\partial\Omega$, $0<s\le s_0$ and $w$ is a weak solution of $-\Delta_pw=g$ in
+$\Omega_{c,s}\cap B_1$ with $w=0$ on $\partial\Omega_{c,s}\cap B_1$ and
+$|w|,|g|\le M$, then
+$\|w\|_{C^{1,\beta}(\overline{\Omega_{c,s}\cap B_{3/4}})}\le C_M$.
+\end{lemma}
+
+In particular, by Lemma~\ref{lem:int}, the eigenfunctions belong to $C^1(\overline\Omega)$.
+
+\begin{lemma}[One scale, at the boundary]\label{lem:oneb}
+Let $\Omega$ be of class $C^3$. For each admissible $\nu$ there are
+$\sigma'(\nu),\delta'(\nu),\theta(\nu)>0$ with the following property. Let $u$ be an eigenfunction of
+the $p$-Laplacian with eigenvalue at most $\Lambda'$, $|p-2|<\delta'(\nu)$,
+$0<r\le\sigma'(\nu)$ and $c\in\partial\Omega$, and assume that $D_u(c,r)>0$ and
+$D_u(c,\rho r)\ge\rho^\nu D_u(c,r)$. Then
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $D_u(c,\rho^2r)\ge\rho^\nu D_u(c,\rho r)$;
+\item if $y\in\Omega$, $c$ is a point of $\partial\Omega$ at minimal distance $d$ from $y$,
+and $\frac{\rho^2}8\le\frac dr\le\frac\rho8$, then $D_u(y,\rho d)\ge\theta(\nu)\,D_u(c,r)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $v(x)=u(c+rx)/A$ in $\Omega_{c,r}\cap B_1$, with $A^2=r^{2-n}D_u(c,r)$, so that
+$\int_{\Omega_{c,r}\cap B_1}|\nabla v|^2=1$. Now we do not subtract a constant. The function $v$,
+extended by zero, vanishes in $B_1\setminus\Omega_{c,r}$, whose measure is bounded from below,
+so $\|v\|_{L^2(B_1)}\le C$. It satisfies $-\Delta_pv=r^p\lambda|v|^{p-2}v$ and vanishes on
+$\partial\Omega_{c,r}\cap B_1$. The extensions of $v^+$ and $v^-$ are subsolutions in $B_1$, so $v$
+is bounded in $B_s$ for each $s<1$. By Lemma~\ref{lem:bdry}, in balls with centre on the boundary
+and radius comparable to $1-s$, and by Lemma~\ref{lem:int}, it is bounded in $C^{1,\beta}$ in
+$\overline{\Omega_{c,r}\cap B_s}$.
+
+If $p_i\to2$ and $r_i\to0$, for a subsequence the corresponding functions $v_i$ converge to $h$
+in $C^1$, up to the boundary (after straightening it), in every $B_s$ with $s<1$. Here $h$ is
+harmonic in $B_1\cap\{x_n>0\}$ and vanishes on $\{x_n=0\}$, and its extension to $B_1$ as an odd
+function of $x_n$ is harmonic. For $s<1$ we have
+\[
+\int_{\Omega_{c_i,r_i}\cap B_s}|\nabla v_i|^2\to\int_{B_s\cap\{x_n>0\}}|\nabla h|^2
+=\frac12\int_{B_s}|\nabla h|^2 .
+\]
+So (i) follows as in Lemma~\ref{lem:one}. If (ii) fails for every choice of $\sigma'$, $\delta'$
+and $\theta$, there are sequences as above and points $y_i$ such that, if
+$z_i=(y_i-c_i)/r_i$, then $\int_{B_{\rho|z_i|}(z_i)}|\nabla v_i|^2\to0$. As $y_i-c_i$ is a
+multiple of the inner normal at $c_i$, for a subsequence $z_i\to\tau e_n$ with
+$\frac{\rho^2}8\le\tau\le\frac\rho8$. Hence $\nabla h=0$ in $B_{\rho\tau}(\tau e_n)$, so $h$ is
+constant, and then $h=0$. But $\int_{B_\rho\cap\{x_n>0\}}|\nabla h|^2\ge\rho^\nu$, a contradiction.
+\end{proof}
+
+Now we put the scales together. Let $d(y)=\operatorname{dist}(y,\partial\Omega)$, and
+$d(y)=1$ if $\Omega$ is a box.
+
+\begin{proposition}[Doubling]\label{prop:doub}
+There are $\nu$, $c_0>0$ and $\delta_0>0$ such that, if $|p-2|<\delta_0$, $k\le N$ and
+$(\lambda,u)$ is a normalized eigenpair of the cluster of $\lambda_k$, for every $y\in\Omega$
+there is $r_y\le\sigma_0$ with $c_0d(y)\le r_y\le d(y)$ such that $D_u(y,r_y)\ge c_0\,d(y)^\nu$
+and
+\[
+D_u(y,\rho^{i+1}r_y)\ge\rho^\nu D_u(y,\rho^ir_y)\qquad\text{for all }i\ge0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $k\le N$ and write $e=e_k$. We may assume $\int_\Omega ue\ge0$. Then
+$u\to e$ in $C^1(\overline\Omega)$ as $p\to2$, uniformly over the eigenpairs of the cluster, by
+\eqref{pfB:eq-close}, Lemma~\ref{lem:int} and Lemma~\ref{lem:bdry}. In a box we argue with the
+extensions $U$, which are periodic, bounded by $M_0$, and solutions in $\R^n$: they converge in
+$C^1(\R^n)$ to the extension of $e$, by Lemma~\ref{lem:int} alone. By compactness of $\overline\Omega$, it is
+enough to prove the statement for $y$ in a neighbourhood of each point of $\overline\Omega$;
+observe that the last inequality is weaker for larger $\nu$.
+
+We first show that \emph{$e$ has finite order at each $y_0\in\overline\Omega$}, that is, there is
+$m$ such that $D_e(y_0,r)\ge r^m$ for infinitely many $r=\rho^j$. In the interior (and
+everywhere in a box) this holds because $e$ is real analytic and not constant. Let
+$y_0\in\partial\Omega$. If it is false for every $m$, then $\nabla e$ vanishes to infinite order in
+$L^2$ at $y_0$ and, by Poincar\'e's inequality, so does $e$, because $e=0$ on $\partial\Omega$. In
+the normal coordinates of Appendix~\ref{app:L}, the odd reflection of $e$ satisfies $\Delta_mW+\lambda_kW=0$, where $\Delta_m$ is the
+Laplace--Beltrami operator of the extended metric, which is Lipschitz. By the strong unique
+continuation property~\cite{AKS62,GL87}, $W=0$ near the origin (if $n=2$ we may add a variable on which $W$ does not
+depend), so $e=0$ in $\Omega$, a contradiction. Consequently, for each
+admissible $\nu>m$,
+\begin{equation}\label{eq:start}
+D_e(y_0,\rho r)>\rho^\nu D_e(y_0,r)\qquad\text{for arbitrarily small }r=\rho^j .
+\end{equation}
+Otherwise $D_e(y_0,\rho^ir)\le\rho^{i\nu}D_e(y_0,r)$ for some $r$ and all $i$, and
+$D_e(y_0,s)\le Cs^\nu$ for all small $s=\rho^j$.
+
+\step{Interior points} Let $y_0\in\Omega$, let $\nu$ be as in \eqref{eq:start}, and let $r_0$
+satisfy \eqref{eq:start} and $r_0\le\min\{\sigma(\nu),\frac12d(y_0)\}$. As \eqref{eq:start} is
+strict and $r_0$ is fixed, for $p$ close to $2$ and $y$ in a neighbourhood of $y_0$ we have
+$D_u(y,\rho r_0)\ge\rho^\nu D_u(y,r_0)$, $D_u(y,r_0)\ge\frac12D_e(y_0,r_0)>0$ and $r_0\le d(y)$.
+By Lemma~\ref{lem:one} the result follows there with $r_y=r_0$.
+
+\step{Boundary points} Let $\bar c\in\partial\Omega$. We choose, in this order: $\nu_1$ as in
+\eqref{eq:start} at $y_0=\bar c$; then $\theta=\theta(\nu_1)$; then an admissible $\nu_2\ge\nu_1$
+with $\rho^{\nu_2}\le\theta$; then $r_0$ which satisfies \eqref{eq:start} with $\nu_1$ and
+$r_0\le\min\{\sigma'(\nu_1),\sigma(\nu_2)\}$; and finally $s\le\frac{\rho r_0}8$ and
+$\delta\le\min\{\delta'(\nu_1),\delta(\nu_2)\}$ such that, if $|p-2|<\delta$ and
+$c\in\partial\Omega\cap B_{2s}(\bar c)$,
+\[
+D_u(c,\rho r_0)\ge\rho^{\nu_1}D_u(c,r_0),\qquad D_u(c,r_0)\ge\tfrac12D_e(\bar c,r_0)>0 .
+\]
+By Lemma~\ref{lem:oneb}(i) and induction,
+$D_u(c,\rho^{i+1}r_0)\ge\rho^{\nu_1}D_u(c,\rho^ir_0)$ for all $i\ge0$. Let
+$y\in\Omega\cap B_s(\bar c)$, $d=d(y)<s$, and let $c\in\partial\Omega$ with $|y-c|=d$, so that
+$c\in B_{2s}(\bar c)$. We take $i\ge0$ such that $R=\rho^ir_0$ satisfies
+$\frac{\rho^2}8\le\frac dR\le\frac\rho8$. By Lemma~\ref{lem:oneb}(ii), and since
+$B_d(y)\subset B_{2d}(c)\subset B_R(c)$,
+\[
+D_u(y,\rho d)\ge\theta D_u(c,R)\ge\theta D_u(y,d)\ge\rho^{\nu_2}D_u(y,d) .
+\]
+As $B_d(y)\subset\Omega$ and $d\le\sigma(\nu_2)$, Lemma~\ref{lem:one} gives the inequalities of the
+statement with $r_y=d$ and exponent $\nu_2$. Finally,
+$D_u(y,d)\ge\theta D_u(c,\rho^ir_0)\ge\theta\rho^{i\nu_1}D_u(c,r_0)\ge C^{-1}d^{\nu_1}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:grad}]
+Let $u$ be as in Proposition~\ref{prop:doub} and $f=|\nabla u|^2$ (in a box, $f=|\nabla U|^2$),
+which is a continuous function.
+
+\step{Step 1: a reverse H\"older inequality} There are $\kappa\in(0,1)$ and $C$ such that, for
+$y\in\Omega$ and $0<s\le\kappa d(y)$,
+\begin{equation}\label{eq:rh}
+\sup_{B_s(y)}f\le\frac C{|B_s|}\int_{B_s(y)}f,\qquad
+\sup_{B_{4\sqrt n\,s}(y)}f\le C\sup_{B_s(y)}f .
+\end{equation}
+Indeed, by Lemma~\ref{lem:resc}, $\sup_{B_{r/2}(y)}f\le Cr^{-n}D_u(y,r)$ if $r=\rho^ir_y$. Given
+$s$ we choose $i\ge0$ with $8\sqrt n\,s\le\rho^ir_y<32\sqrt n\,s$, which is possible if
+$8\sqrt n\,\kappa\le c_0$. Applying Proposition~\ref{prop:doub} a number of times which depends only
+on $n$ we get $D_u(y,\rho^ir_y)\le CD_u(y,s)$, and both inequalities follow.
+
+\step{Step 2: a cube} Let $K_0$ be a cube whose side is at most $\kappa'd(y)$ for all $y\in K_0$,
+with $\kappa'$ small depending on $\kappa$ and $n$. For a cube $K$ let $S_K=\sup_Kf$. By
+\eqref{eq:rh} there is $C_1\ge1$ such that, for every dyadic subcube $K$ of $K_0$,
+$S_K\le C_1|K|^{-1}\int_Kf$ and $S_{\widehat K}\le C_1S_K$, where $\widehat K$ is the dyadic
+parent of $K\ne K_0$. Moreover $S_K>0$. Let $\tau=\frac1{2C_1}$. From
+\[
+\frac{S_K}{C_1}\le\frac1{|K|}\int_Kf\le\tau S_K+S_K\,\frac{|\{f\ge\tau S_K\}\cap K|}{|K|}
+\]
+we get $|\{f<\tau S_K\}\cap K|\le(1-\tau)|K|$. Let $\mathcal F_1$ be the family of the maximal
+dyadic subcubes $K$ of $K_0$ with $S_K<\tau S_{K_0}$. They are disjoint, they cover
+$\{f<\tau S_{K_0}\}\cap K_0$ up to a null set because $f$ is continuous, their total measure is
+at most $(1-\tau)|K_0|$, and $S_K\ge\tau S_{K_0}/C_1$ because $\widehat K\notin\mathcal F_1$. We
+repeat the construction in each cube of $\mathcal F_1$, and so on. With $\tau_1=\tau/C_1$ we obtain
+\[
+|\{f<\tau_1^{\,j}S_{K_0}\}\cap K_0|\le(1-\tau)^j|K_0|,\qquad j\ge0 .
+\]
+Hence, if $\gamma\in(0,1]$ is so small that $\tau_1^{-\gamma/2}(1-\tau)<1$,
+\[
+\int_{K_0}|\nabla u|^{-\gamma}=\int_{K_0}f^{-\gamma/2}\le C\,|K_0|\,S_{K_0}^{-\gamma/2} .
+\]
+
+\step{Step 3: conclusion} We decompose $\Omega$ into Whitney cubes $K_j$ as in Step~2, with side
+comparable to the distance to the boundary; in a box, we cover it, up to a null set, by a finite
+number of cubes contained in it, which may overlap. Let $y_j$ be the
+centre of $K_j$ and $d_j=d(y_j)$. Applying Proposition~\ref{prop:doub} a bounded number of times we
+find a ball $B\subset K_j$ with centre $y_j$ and radius comparable to $d_j$ such that
+$D_u(y_j,r_{y_j})\le C\int_Bf$, and then
+$S_{K_j}\ge C^{-1}d_j^{-n}D_u(y_j,r_{y_j})\ge C^{-1}d_j^{\,\nu}$. If also $\gamma\nu<2$, we get
+\[
+\int_\Omega|\nabla u|^{-\gamma}\le C\sum_j|K_j|\,d_j^{-\gamma\nu/2}\le C\int_\Omega d^{-\gamma\nu/2}\le C .
+\qedhere
+\]
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:main}.
+
+\begin{remark}\label{rem:ucp}
+There is no contradiction with the fact that unique continuation for the $p$-Laplacian is
+open if $n\ge3$. The numbers $\sigma(\nu)$ and $\delta(\nu)$ of Lemma~\ref{lem:one} depend on $\nu$,
+that is, on a bound for the doubling at \emph{one} scale, and here this bound comes from $e_k$. If
+a solution vanishes in an open set, there is no such bound at small scales near the boundary of this
+set, and for a fixed $p\ne2$ the argument says nothing about an arbitrary solution.
+\end{remark}
+
+%=====================================================================
+\section{Final remarks}\label{sec:final}
+%=====================================================================
+
+Once the answer to \eqref{eq:question} is known to be negative in general,
+clearly the main open problem in this subject is whether $\sigma_p(\Omega)$ is
+discrete for a fixed $p\ne2$. Theorem~\ref{thm:main} gives a
+positive answer below $\Lambda$, when the eigenvalues of the Laplacian are simple there, but the neighbourhood of $p=2$ depends on $\Lambda$, and we do not see how to
+avoid it. In fact the locality in $p$ is genuine, at least for its dependence on the
+domain, since $\delta\to0$ as a rectangle tends to the square, for $\Lambda$ fixed.
+
+A second problem is that of the domains with corners, other than boxes. By
+Theorem~\ref{thm:cond}, in a domain with property \ref{L}, for instance a convex one, it is
+enough to verify \ref{N}. The interior part of our proof does not change, but at a corner we do
+not have a reflection nor the estimate of Lemma~\ref{lem:bdry}.
+
+As for the non-LS eigenvalues, the restriction to $p$ close to $2$ is not essential. In
+\cite{FBP26} it is shown, by a different method, that for every $n\ge2$ and every
+$p\ne2$ there is a smooth domain, which depends on $p$, with an eigenvalue strictly
+between $\lambda_2(p)$ and $\lambda_3(p)$. We do not know whether a fixed domain, for
+instance a rectangle, has non-LS eigenvalues for every $p\ne2$. What is missing there
+are lower bounds for the LS eigenvalues $\lambda_k(p)$ with $k\ge3$ when $p$ is far from
+$2$. Near $p=2$, Proposition~\ref{prop:slopes} and
+Theorem~\ref{thm:link} suggest that the eigenvalues that emanate from a multiple
+eigenvalue $\lambda^*$ correspond to the critical points of $G$ on its eigenspace. If
+$\lambda^*$ is double, we have shown that each isolated extremum gives an eigenvalue,
+but not that there are no others. When the multiplicity is larger than two, we do
+not know the behaviour of the intermediate LS eigenvalues of the cluster.
+
+\appendix
+
+%=====================================================================
+\section{Gradient estimates up to the boundary}\label{app:L}
+%=====================================================================
+
+In this appendix we prove Proposition~\ref{prop:L}(ii) and
+Lemma~\ref{lem:bdry}.
+
+\subsection{Domains of class \texorpdfstring{$C^{1,\alpha}$}{C1,alpha}}
+We first prove Proposition~\ref{prop:L}(ii), for a bounded domain
+$\Omega$ of class $C^{1,\alpha}$, $0<\alpha\le1$. The boundary estimates of
+Lieberman~\cite{Lie88} give more than we need, but we do not have an explicit
+statement of the dependence of their constants on $p$. Since we only need a
+Lipschitz bound, by Lemma~\ref{pfB:lem-gradL} it is enough to bound $u$ by the
+distance to the boundary, and we do this with a barrier.
+
+We first fix the geometry. There are $r\in(0,1]$ and $L\ge1$ such that, for
+every $x_0\in\partial\Omega$, in coordinates $x=(x',x_n)$ with origin at
+$x_0$ and $e_n$ the inner unit normal at $x_0$,
+\begin{equation}\label{pfB:eq-ext}
+\Omega\cap B_r\subset\big\{x:\ x_n>-L|x'|^{1+\alpha}\big\},\qquad r^\alpha\le\frac1{8L}.
+\end{equation}
+Indeed, cover $\partial\Omega$ by finitely many cylinders in each of which
+$\Omega$ is the region $y_n>\varphi(y')$ above the graph of a function
+$\varphi$ of class $C^{1,\alpha}$, and let $r$ be smaller than a Lebesgue
+number of this cover. If $x_0=(y_0',\varphi(y_0'))$ and $y\in\Omega$ lies in
+the same cylinder, then
+$y_n>\varphi(y_0')+\nabla\varphi(y_0')\cdot(y'-y_0')-C|y'-y_0'|^{1+\alpha}$,
+that is, $(y-x_0)\cdot e_n>-C|y-x_0|^{1+\alpha}$. In the coordinates above
+this reads $x_n>-C|x|^{1+\alpha}$. If $x_n<0$ and $Cr^\alpha\le\frac14$, this
+gives $|x_n|\le\frac14|x|$, hence $|x|\le\frac43|x'|$ and
+$x_n>-2C|x'|^{1+\alpha}$. Decreasing $r$ and increasing $L$ does not affect
+\eqref{pfB:eq-ext}.
+
+Let $\Lambda'\ge1$ and let $p$, $\lambda$, $f$ and $u$ be as in \ref{L}. We
+use the constants $M_0$ and $F$ of Lemma~\ref{pfB:lem-sup} and \eqref{eq:F}.
+
+\begin{lemma}[Bound by the distance to the boundary]\label{pfB:lem-dist}
+There is $C_b$, depending only on $n$, $\alpha$, $L$, $r$, $\Lambda'$ and
+$M_0$, such that $|u(x)|\le C_b\,d(x)$ for all $x\in\Omega$.
+\end{lemma}
+
+\begin{proof}
+Fix
+$x_0\in\partial\Omega$, use the coordinates of \eqref{pfB:eq-ext} and let
+\[
+s(x)=x_n+2L|x|^{1+\alpha}.
+\]
+In $\overline{\Omega\cap B_r}$ we have, by \eqref{pfB:eq-ext},
+\begin{equation}\label{pfB:eq-sprop}
+L|x|^{1+\alpha}\le s\le\tfrac54|x|,\qquad\tfrac12\le|\nabla s|\le\tfrac32,\qquad
+0\le D^2s\le4L|x|^{\alpha-1}I\le8L\,s^{\alpha-1}I\quad(x\ne0).
+\end{equation}
+Indeed, $x_n\ge-L|x'|^{1+\alpha}\ge-L|x|^{1+\alpha}$ and
+$2L|x|^{1+\alpha}\le2Lr^\alpha|x|\le\frac14|x|$; also
+$\nabla s=e_n+2L(1+\alpha)|x|^{\alpha-1}x$ with
+$2L(1+\alpha)|x|^\alpha\le4Lr^\alpha\le\frac12$; and
+$D^2s=2L(1+\alpha)|x|^{\alpha-1}\big(I+(\alpha-1)x\otimes x/|x|^2\big)$ has
+eigenvalues between $0$ and $4L|x|^{\alpha-1}$, while $|x|\ge\frac45s$ gives
+$|x|^{\alpha-1}\le2s^{\alpha-1}$. So $s$ plays the role of a regularized
+distance to the boundary near $x_0$. Let
+\[
+k=\frac{8\big(8(n+1)L+1\big)}\alpha,\quad
+\sigma_0=\min\Big\{(4k)^{-1/\alpha},\ \frac{Lr^{1+\alpha}}2\Big\}\le1,\quad
+K_b=\max\Big\{4,\ 2F^2,\ \frac{8M_0}{\sigma_0}\Big\},
+\]
+\[
+\psi(\sigma)=K_b\big(\sigma-k\sigma^{1+\alpha}\big),\qquad v=\psi(s),\qquad
+D=\{x\in\Omega\cap B_r:\ s(x)<\sigma_0\}.
+\]
+For $0<\sigma\le\sigma_0$ we have $k(1+\alpha)\sigma^\alpha\le\frac12$, hence
+$\frac{K_b}2\le\psi'(\sigma)\le K_b$, $\psi(\sigma)\ge\frac{K_b}2\sigma$ and
+$\psi''(\sigma)=-K_bk\alpha(1+\alpha)\sigma^{\alpha-1}$. By the first
+inequality in \eqref{pfB:eq-sprop}, $s>0$ in $D$, and a point of
+$\overline{\Omega\cap B_r}$ with $|x|=r$ has $s\ge Lr^{1+\alpha}\ge2\sigma_0$.
+Hence $\overline D\subset B_r$, the origin does not belong to $D$, and
+\[
+\partial D\subset(\partial\Omega\cap B_r)\cup\{x\in\overline{\Omega\cap B_r}:\ s(x)=\sigma_0\}.
+\]
+The function $v$ belongs to $C^1(\overline D)\cap C^2(D)$, and
+$\nabla v=\psi'(s)\nabla s$ with $\frac{K_b}4\le|\nabla v|\le\frac32K_b$. With
+$\nu=\nabla s/|\nabla s|$,
+\[
+\Delta_pv=|\nabla v|^{p-2}\Big[(p-1)\psi''(s)|\nabla s|^2+\psi'(s)\big(\Delta s+(p-2)D^2s\,\nu\cdot\nu\big)\Big].
+\]
+By \eqref{pfB:eq-sprop},
+$|\Delta s+(p-2)D^2s\,\nu\cdot\nu|\le8(n+1)L\,s^{\alpha-1}$, and
+$(p-1)|\nabla s|^2\ge\frac18$. Hence, in $D$,
+\[
+\Delta_pv\le-|\nabla v|^{p-2}K_b s^{\alpha-1}\Big[\frac{k\alpha(1+\alpha)}8-8(n+1)L\Big]\le-|\nabla v|^{p-2}K_b s^{\alpha-1}\le-\sqrt{K_b/2}\le-F,
+\]
+where we used $s^{\alpha-1}\ge1$ and
+$|\nabla v|^{p-2}\ge\min\{(\frac{K_b}4)^{p-2},(\frac32K_b)^{p-2}\}\ge(\frac32K_b)^{-1/2}$,
+valid for $p\in[\frac32,3]$ and $K_b\ge4$. Since $\nabla v\ne0$, the field
+$|\nabla v|^{p-2}\nabla v$ is of class $C^1$ in $D$, and an integration by
+parts gives
+$\int_D|\nabla v|^{p-2}\nabla v\cdot\nabla\zeta\ge F\int_D\zeta$ for every
+nonnegative $\zeta\in C^\infty_c(D)$. Since $|\nabla v|^{p-1}$ is bounded in
+$D$, the same inequality holds, by density, for every nonnegative
+$\zeta\in W^{1,p}_0(D)$.
+
+Let $\zeta=(u-v)_+$ in $D$. Since $v\ge0$ in $D$, we have $0\le\zeta\le u_+$.
+Since $v=\psi(\sigma_0)\ge\frac{K_b}2\sigma_0\ge4M_0$ where $s=\sigma_0$, by
+continuity $v>M_0\ge u$, and hence $\zeta=0$, in $D\cap\{s>\sigma_1\}$ for some
+$\sigma_1<\sigma_0$. So the extension of $\zeta$ by zero belongs to
+$W^{1,p}(\Omega)$ and lies between $0$ and $u_+\in W^{1,p}_0(\Omega)$;
+therefore it belongs to $W^{1,p}_0(\Omega)$. Let
+$\varphi_i\in C^\infty_c(\Omega)$ converge to it in $W^{1,p}(\Omega)$, let
+$\sigma_2\in(\sigma_1,\sigma_0)$, and let $\chi$ be a smooth function on $\R$
+with $\chi=1$ in $(-\infty,\sigma_1]$ and $\chi=0$ in $[\sigma_2,\infty)$. The
+functions equal to $\chi(s)\varphi_i$ in $B_r$ and to $0$ outside $B_r$ have
+compact support in $D$, because in $\Omega\cap B_r$ the inequality
+$s\le\sigma_2$ forces $L|x|^{1+\alpha}<\sigma_0\le\frac12Lr^{1+\alpha}$; they
+are of class $C^1$, and they converge to $\zeta$ in $W^{1,p}(D)$. Hence
+$\zeta\in W^{1,p}_0(D)$. Testing the equations of $u$ and of $v$ with
+$\zeta$,
+\[
+\int_D\big(|\nabla u|^{p-2}\nabla u-|\nabla v|^{p-2}\nabla v\big)\cdot\nabla(u-v)_+\le\int_D\big(\lambda|u|^{p-2}u+f-F\big)(u-v)_+\le0 .
+\]
+By the strict monotonicity of $\xi\mapsto|\xi|^{p-2}\xi$, $\nabla(u-v)_+=0$
+almost everywhere in $D$, so $(u-v)_+=0$ and, $u$ being continuous, $u\le v$
+in $D$. The same argument applies to $-u$. Thus $|u|\le v\le K_bs$ in $D$.
+
+Finally, let $x\in\Omega$. If $d(x)<\sigma_0/2$, let $x_0\in\partial\Omega$ be
+a nearest point. The segment from $x_0$ to $x$ is normal to $\partial\Omega$,
+so in the coordinates at $x_0$ we have $x=d(x)e_n$, with
+$|x|=d(x)<\frac12\sigma_0\le\frac14Lr^{1+\alpha}\le\frac1{32}r$ and
+$s(x)\le\frac54d(x)<\sigma_0$. Thus $x\in D$ and
+$|u(x)|\le K_bs(x)\le2K_bd(x)$. If $d(x)\ge\sigma_0/2$, then
+$|u(x)|\le M_0\le K_bd(x)$. So the lemma holds with $C_b=2K_b$.
+\end{proof}
+
+By Lemmas~\ref{pfB:lem-dist} and~\ref{pfB:lem-gradL}, $\nabla u$ is bounded
+independently of $p$ and, as $\partial\Omega$ is regular, $u$ is Lipschitz in
+$\overline\Omega$. This proves Proposition~\ref{prop:L}(ii). \qed
+
+\subsection{Proof of Lemma~\ref{lem:bdry}}
+The interior estimate of Lieberman holds for more general operators, and this
+allows us to obtain the estimate at the boundary by a reflection. More precisely, by
+\cite[Theorem~1.7]{Lie91}, Lemma~\ref{lem:int} is also true for the bounded weak
+solutions of $-\operatorname{div}\mathcal A(z,\nabla w)=g$, $|g|\le M$, if for
+$p\in[\frac32,3]$, some $\Lambda_0\ge1$ and $\xi\ne0$
+\begin{gather*}
+\partial_\xi\mathcal A(z,\xi)\zeta\cdot\zeta\ge\Lambda_0^{-1}|\xi|^{p-2}|\zeta|^2,\qquad
+|\partial_\xi\mathcal A(z,\xi)|\le\Lambda_0|\xi|^{p-2},\\
+|\mathcal A(z,\xi)-\mathcal A(\bar z,\xi)|\le\Lambda_0(1+|\xi|^{p-1})|z-\bar z| ,
+\end{gather*}
+with constants which depend on $\mathcal A$ and $p$ only through $\Lambda_0$. See
+conditions (1.10a)--(1.10d) there, where we take $g(\tau)=\tau^{p-1}$ after multiplying
+the equation by $\Lambda_0$. The exponent enters only through $\tau g'(\tau)/g(\tau)=p-1\in[\frac12,2]$.
+
+Let $c\in\partial\Omega$ and $0<s\le s_0$, and let $\nu$ be the inner unit normal of
+$\partial\Omega_{c,s}$. Let $\bar y\in\partial\Omega_{c,s}\cap\overline B_{4/5}$. We use normal coordinates around
+$\bar y$: let $X\colon\{|z'|<1\}\to\partial\Omega_{c,s}$, $X(0)=\bar y$, be a
+parametrization of $\partial\Omega_{c,s}$ near $\bar y$, as a graph over its tangent
+space, and
+\[
+\Psi(z',z_n)=X(z')+z_n\,\nu(X(z')).
+\]
+As $\partial\Omega$ is compact and of class $C^3$, for $s_0$ small $\Psi$ is a
+diffeomorphism of class $C^2$ from $B_{1/8}$ onto its image, which is contained in
+$B_1$. It is close to an isometry, with bounds independent of $c$, $s$ and $\bar y$,
+and $z_n>0$ corresponds to the interior of $\Omega_{c,s}$. The Euclidean metric in these
+coordinates, $m_{ij}=\partial_i\Psi\cdot\partial_j\Psi$, is of class $C^1$ and
+satisfies
+\begin{equation}\label{eq:fermi}
+m_{nn}=1,\qquad m_{jn}=0\quad(j<n).
+\end{equation}
+The function $W=w\circ\Psi$ is a weak solution of
+\[
+-\operatorname{div}\mathcal A(z,\nabla W)=\sqrt{\det m}\;(g\circ\Psi)\quad\text{in }B_{1/8}\cap\{z_n>0\},
+\]
+where
+$\mathcal A(z,\xi)=\sqrt{\det m}\,\big(m^{-1}\xi\cdot\xi\big)^{\frac{p-2}2}m^{-1}\xi$,
+and it vanishes on $\{z_n=0\}$. We extend $W$ and the right-hand side as odd
+functions of $z_n$, and the metric as an even one. Let $S(z',z_n)=(z',-z_n)$. By
+\eqref{eq:fermi} the matrix $m^{-1}$ commutes with $S$, and
+$\mathcal A(Sz,S\xi)=S\mathcal A(z,\xi)$. Hence, if $\varphi\in C_c^\infty(B_{1/8})$,
+\[
+\int_{B_{1/8}}\mathcal A(z,\nabla W)\cdot\nabla\varphi=\int_{B_{1/8}\cap\{z_n>0\}}\mathcal A(z,\nabla W)\cdot\nabla(\varphi-\varphi\circ S) ,
+\]
+and $\varphi-\varphi\circ S$ vanishes on $\{z_n=0\}$, so it is an admissible test
+function in the half-ball. Therefore the extension of $W$ is a weak solution in the
+whole ball. The extended metric is Lipschitz, because it is $C^1$ on each side and
+continuous, so $\mathcal A$ satisfies the conditions above with $\Lambda_0$ independent
+of $p$, $c$, $s$ and $\bar y$. The interior estimate gives a bound for $W$ in
+$C^{1,\beta}(B_{1/16})$, and the change of variables $\Psi$ gives the bound for $w$ in a
+neighbourhood of $\bar y$ of fixed size. At the points of $\Omega_{c,s}\cap B_{3/4}$
+which are not in these neighbourhoods, the distance to the boundary of
+$\Omega_{c,s}\cap B_1$ is bounded from below, and we use Lemma~\ref{lem:int}. \qed
+
+%=====================================================================
+\section{Enclosures of \texorpdfstring{$G$}{G}}\label{app:val}
+%=====================================================================
+
+In this appendix we prove Proposition~\ref{prop:validation}. We first reduce
+each value of $G$ to two integrals of explicit functions, and then we enclose
+each integral with a quadrature rule with a rigorous remainder, evaluated in
+ball arithmetic.
+
+\emph{Reduction to two integrals.} Let
+$w_i=\frac{2}{\sqrt a}\sin(j_i\pi x/a)\sin(k_i\pi y)$ be distinct modes of
+$R_a$ with the same eigenvalue $\lambda^*$, and $u=\sum_ic_iw_i$ with
+$\sum_ic_i^2=1$. The $w_i$ are orthonormal in $L^2(R_a)$, so $\int u^2=1$
+and $R_2(u)=\lambda^*$, and by~\eqref{eq:G}
+\[
+G(u)=I_1(u)-\lambda^*I_2(u),\qquad
+I_1(u)=\int_{R_a}\phi\big(|\nabla u|^2\big),\quad I_2(u)=\int_{R_a}\psi(u),
+\]
+where $\phi(s)=\frac12s\ln s$ and $\psi(t)=t^2\ln|t|$, with
+$\phi(0)=\psi(0)=0$. The six functions of the statement give twelve
+integrals.
+
+\emph{Quadrature with a rigorous remainder.} On boxes where the integrand
+is smooth we use the midpoint rule with the following two-sided remainder.
+
+\begin{lemma}\label{pfA:midpoint}
+Let $B=[c_1-r_1,c_1+r_1]\times[c_2-r_2,c_2+r_2]$, $c=(c_1,c_2)$, and
+$F\in C^2(B)$ with $m_i\le\partial_{ii}F\le M_i$ on $B$, $i=1,2$. Then
+\[
+|B|\Big(F(c)+\frac{r_1^2}6m_1+\frac{r_2^2}6m_2\Big)\ \le\ \int_BF\ \le\
+|B|\Big(F(c)+\frac{r_1^2}6M_1+\frac{r_2^2}6M_2\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+By Taylor's formula, first in $x_1$ and then in $x_2$,
+\begin{align*}
+F(x)&=F(c_1,x_2)+\partial_1F(c_1,x_2)(x_1-c_1)+\tfrac12\partial_{11}F(\xi,x_2)(x_1-c_1)^2,\\
+F(c_1,x_2)&=F(c)+\partial_2F(c)(x_2-c_2)+\tfrac12\partial_{22}F(c_1,\eta)(x_2-c_2)^2.
+\end{align*}
+Integrating over $B$, the linear terms vanish by symmetry, and
+$\int_B\frac12(x_i-c_i)^2\,dx=|B|r_i^2/6$.
+\end{proof}
+
+On a box $B$ we compute, in interval arithmetic, enclosures of $u$ and of
+its derivatives up to order three, which are explicit trigonometric
+polynomials. From them we obtain enclosures of $g=|\nabla u|^2$,
+$\partial_ig$, $\partial_{ii}g$ and of
+\[
+\partial_{ii}\phi(g)=\phi'(g)\,\partial_{ii}g+\phi''(g)(\partial_ig)^2,\qquad
+\partial_{ii}\psi(u)=\psi'(u)\,\partial_{ii}u+\psi''(u)(\partial_iu)^2,
+\]
+where $\phi'(s)=\frac12(1+\ln s)$, $\phi''(s)=\frac1{2s}$,
+$\psi'(t)=t(1+2\ln|t|)$ and $\psi''(t)=3+2\ln|t|$. If the enclosure of $g$
+(respectively of $u$) does not contain $0$, the integrand $F$ is of class
+$C^2$ on $B$ and Lemma~\ref{pfA:midpoint} applies. In any case we have the
+trivial bound $|B|\min_BF\le\int_BF\le|B|\max_BF$, and the range of $F$ on
+$B$ is obtained from that of $g$ (respectively $|u|$), because $\phi$ is
+decreasing on $[0,e^{-1}]$ and increasing afterwards, $\psi$ is decreasing
+on $[0,e^{-1/2}]$ and increasing afterwards, and both have minimum
+$-\frac1{2e}$. Of the two enclosures we keep the narrower one. Observe that
+the trivial bound is the only one available on the boxes which meet the
+critical points of $u$ (for $I_1$) or its nodal lines (for $I_2$). There
+the integrand is not $C^2$, but it is small.
+
+\emph{Refinement and arithmetic.} We start from a grid of $8\times8$ boxes
+in the variables $(x/a,y)\in(0,1)^2$, so that centres and half-sides are
+exact dyadic numbers. Then we repeatedly split into four the boxes with the
+largest uncertainty, until the sum of the radii of all the enclosures is
+below $10^{-3}$ for $I_1$ and below $10^{-6}$ for $I_2$. The integral is
+enclosed by the sum of the enclosures of all the boxes; each integral uses
+between $5\cdot10^4$ and $1.7\cdot10^6$ boxes. All the computations use the
+ball arithmetic of Arb~\cite{Joh17}, through \texttt{python-flint}, with
+$64$ bits of precision: every operation returns a ball containing the exact
+result, including rounding errors and the errors in $\pi$, $a$,
+$\cos\theta^*$, $\sin\theta^*$ and in the elementary functions. The
+inequalities of the statement are checked between endpoints of enclosures.
+The program and its output are ancillary files of this paper. The program is
+\repo{validacion_G.py} (about $300$ lines of Python), its
+output is \repo{validacion_G.log}, and the whole computation takes a few
+minutes.
+
+\emph{The results.} Rounding outwards, in case A we obtain
+$I_1(v_1)\in[79.943,79.946]$, $I_1(v_2)\in[76.223,76.225]$ and
+$I_1(v^*)\in[77.125,77.127]$, while $I_2(v_1)$ and $I_2(v_2)$ lie in
+$[0.061644,0.061647]$ and $I_2(v^*)\in[0.108305,0.108307]$; here
+$\lambda^*=\frac{35}8\pi^2$. In case B, with $\lambda^*=\frac{108}7\pi^2$,
+we obtain $I_1(v_1)\in[381.514,381.517]$, $I_1(v_2)\in[387.394,387.397]$
+and $I_1(v^*)\in[395.100,395.102]$, while $I_2(v_1)$ and $I_2(v_2)$ lie in
+$[0.222734,0.222736]$ and $I_2(v^*)\in[0.250022,0.250025]$. Enclosing
+$I_1-\lambda^*I_2$ in ball arithmetic gives the six intervals of the
+statement.
+In all cases the inequalities are separated by
+a margin larger than $1$: in case A, $G(v_2)-G(v^*)\in[1.1110,1.1142]$ and
+$G(v_1)-G(v_2)\in[3.7187,3.7221]$; in case B,
+$G(v^*)-G(v_2)\in[3.5482,3.5515]$ and $G(v_2)-G(v_1)\in[5.8786,5.8818]$.
+
+\emph{Two consistency checks.} First, for a pure mode
+$u=\frac2{\sqrt a}\sin(j\pi x/a)\sin(k\pi y)$ the integral $I_2$ is
+elementary. Since $\frac2\pi\int_0^\pi\sin^2t\,\ln\sin t\,dt=\frac12-\ln2$,
+\[
+I_2(u)=1-\ln2-\tfrac12\ln a,
+\]
+independently of the mode. This gives $0.0616455\ldots$ in case A
+and $0.2227347\ldots$ in case B, both inside
+the computed enclosures; the program verifies this. Second, floating-point
+values of $G$ obtained with an independent code by composite
+Gauss--Legendre quadrature (\repo{calculo_G.py}), namely $77.28253$,
+$73.56215$, $72.44957$ in case A and $347.59866$, $353.47883$, $357.02865$
+in case B, lie inside the enclosures.
+
+\emph{The last statement.} By the symmetry used in the proof of
+Theorem~\ref{thm:open}, it is enough to consider $\theta\in[\theta^*,\frac\pi2]$. We
+divide this interval into $80$ intervals and, in each of them, we compute an
+enclosure of $G(\cos\theta\,v_1+\sin\theta\,v_2)$ with the same method, on a fixed
+grid of $64\times64$ boxes, where $\cos\theta$ and $\sin\theta$ are balls which contain
+all their values in the interval. The value $G(v_1)$ is
+enclosed again with a fixed grid of $256\times256$ boxes. The difference has the right
+sign in all the intervals, with a margin of at least $2.8$ in case A and $0.17$ in case B. The
+program is \repo{validacion_arco.py}, and its output is
+\repo{validacion_arco.log}.
+
+As in every computer-assisted proof, the conclusion presupposes the
+correctness of the program and of the library. \qed
+
+\section*{Acknowledgements}
+
+This work was partially supported by the Agencia Nacional de Promoci\'on
+Cient\'ifica y Tecnol\'ogica (ANPCyT) [grant number PICT 2019-3837] and the
+Consejo Nacional de Investigaciones Cient\'ificas y T\'ecnicas (CONICET) [grant
+numbers PIP 11220150100032CO and PIP 11220200102851CO].
+
+\section*{AI use declaration}
+
+The research was directed by the authors, who set its course, its main ideas and
+the results. The AI models Fable (version 5.2) and Opus (versions 5.5 and 5.6),
+of the Claude family (Anthropic), were used in 2026 as follows. The proofs were
+obtained with their assistance. The computer-assisted proof of
+Appendix~\ref{app:val}, including the programs, was carried out by AI agents
+running on Fable and Opus; its method is described in detail in that appendix, and the
+programs and their output are ancillary files, so that it can be reproduced
+independently. AI was also used to search the literature and to look for errors
+in the proofs. The first draft of the manuscript was generated by AI, and it was
+then reviewed, edited and validated by the authors, who are accountable for the
+whole content of the paper. No AI tool is an author of this work.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ama72} H.~Amann, \emph{Lusternik--Schnirelman theory and non-linear
+eigenvalue problems}, Math. Ann. \textbf{199} (1972), 55--72.
+\href{https://doi.org/10.1007/BF01419576}{doi:10.1007/BF01419576}.
+
+\bibitem{Ana87} A.~Anane, \emph{Simplicité et isolation de la première
+valeur propre du $p$-laplacien avec poids}, C.~R. Acad. Sci. Paris Sér.~I
+Math. \textbf{305} (1987), no.~16, 725--728.
+
+\bibitem{Ana88} A.~Anane, \emph{Étude des valeurs propres et de la résonance
+pour l'opérateur $p$-laplacien}, doctoral thesis, 1988.
+
+\bibitem{AT96} A.~Anane, N.~Tsouli, \emph{On the second eigenvalue of the
+$p$-Laplacian}, in: Nonlinear Partial Differential Equations (Fès, 1994),
+Pitman Res. Notes Math. Ser. \textbf{343}, Longman, Harlow, 1996, 1--9.
+
+\bibitem{AKS62} N.~Aronszajn, A.~Krzywicki, J.~Szarski, \emph{A unique continuation
+theorem for exterior differential forms on Riemannian manifolds}, Ark. Mat. \textbf{4}
+(1962), 417--453.
+\href{https://doi.org/10.1007/BF02591624}{doi:10.1007/BF02591624}.
+
+\bibitem{ABP18} B.~Audoux, V.~Bobkov, E.~Parini, \emph{On multiplicity of
+eigenvalues and symmetry of eigenfunctions of the $p$-Laplacian}, Topol.
+Methods Nonlinear Anal. \textbf{51} (2018), 565--582.
+\href{https://doi.org/10.12775/TMNA.2017.055}{doi:10.12775/TMNA.2017.055};
+arXiv:1704.03194.
+
+\bibitem{BL16} G.~Barbatis, P.~D.~Lamberti, \emph{Monotonicity, continuity and
+differentiability results for the $L^p$ Hardy constant}, Israel J. Math.
+\textbf{215} (2016), 1011--1024.
+\href{https://doi.org/10.1007/s11856-016-1400-z}{doi:10.1007/s11856-016-1400-z}.
+
+\bibitem{BR08} P.~A.~Binding, B.~P.~Rynne, \emph{Variational and
+non-variational eigenvalues of the $p$-Laplacian}, J. Differential Equations
+\textbf{244} (2008), 24--39.
+\href{https://doi.org/10.1016/j.jde.2007.10.010}{doi:10.1016/j.jde.2007.10.010}.
+
+\bibitem{Bob26a} V.~Bobkov, \emph{Non-Ljusternik--Schnirelman eigenvalues of
+the pure $p$-Laplacian exist}, preprint (2026).
+\href{https://arxiv.org/abs/2604.01138v2}{arXiv:2604.01138v2}.
+
+\bibitem{Bob26b} V.~Bobkov, \emph{On Pleijel-type nodal domain bounds for the
+$p$-Laplacian}, preprint (2026).
+\href{https://arxiv.org/abs/2606.31305}{arXiv:2606.31305}.
+
+\bibitem{BD17} V.~Bobkov, P.~Drábek, \emph{On some unexpected properties of
+radial and symmetric eigenvalues and eigenfunctions of the $p$-Laplacian on a
+disk}, J. Differential Equations \textbf{263} (2017), 1755--1772.
+\href{https://doi.org/10.1016/j.jde.2017.03.028}{doi:10.1016/j.jde.2017.03.028};
+arXiv:1605.01175.
+
+\bibitem{BG25} V.~Bobkov, T.~Galimov, \emph{Inverse iteration method for
+higher eigenvalues of the $p$-Laplacian}, Nonlinearity \textbf{38} (2025),
+095021.
+\href{https://doi.org/10.1088/1361-6544/ae0232}{doi:10.1088/1361-6544/ae0232};
+arXiv:2504.12836.
+
+\bibitem{BF19} L.~Brasco, G.~Franzina, \emph{A pathological example in
+nonlinear spectral theory}, Adv. Nonlinear Anal. \textbf{8} (2019), 707--714.
+\href{https://doi.org/10.1515/anona-2017-0043}{doi:10.1515/anona-2017-0043};
+arXiv:1707.00867.
+
+\bibitem{Bro65} F.~E.~Browder, \emph{Infinite dimensional manifolds and
+non-linear elliptic eigenvalue problems}, Ann. of Math. (2) \textbf{82}
+(1965), 459--477.
+\href{https://doi.org/10.2307/1970708}{doi:10.2307/1970708}.
+
+\bibitem{CDV18} S.~Cingolani, M.~Degiovanni, G.~Vannella, \emph{Amann--Zehnder
+type results for $p$-Laplace problems}, Ann. Mat. Pura Appl. (4) \textbf{197}
+(2018), 605--640.
+\href{https://doi.org/10.1007/s10231-017-0694-8}{doi:10.1007/s10231-017-0694-8};
+arXiv:1611.02640.
+
+\bibitem{CdFG99} M.~Cuesta, D.~de Figueiredo, J.-P.~Gossez, \emph{The
+beginning of the Fučik spectrum for the $p$-Laplacian}, J. Differential
+Equations \textbf{159} (1999), 212--238.
+\href{https://doi.org/10.1006/jdeq.1999.3645}{doi:10.1006/jdeq.1999.3645}.
+
+\bibitem{dPEM89} M.~del Pino, M.~Elgueta, R.~Manásevich, \emph{A homotopic
+deformation along $p$ of a Leray--Schauder degree result and existence for
+$(|u'|^{p-2}u')'+f(t,u)=0$, $u(0)=u(T)=0$, $p>1$}, J. Differential Equations
+\textbf{80} (1989), 1--13.
+\href{https://doi.org/10.1016/0022-0396(89)90093-4}{doi:10.1016/0022-0396(89)90093-4}.
+
+\bibitem{DiB83} E.~DiBenedetto, \emph{$C^{1+\alpha}$ local regularity of weak
+solutions of degenerate elliptic equations}, Nonlinear Anal. \textbf{7}
+(1983), 827--850.
+\href{https://doi.org/10.1016/0362-546X(83)90061-5}{doi:10.1016/0362-546X(83)90061-5}.
+
+\bibitem{Dra12} P.~Drábek, \emph{On the variational eigenvalues which are not
+of Ljusternik--Schnirelmann type}, Abstr. Appl. Anal. \textbf{2012}, Art.~ID
+434631.
+\href{https://doi.org/10.1155/2012/434631}{doi:10.1155/2012/434631}.
+
+\bibitem{DM99} P.~Drábek, R.~Manásevich, \emph{On the closed solution to some
+nonhomogeneous eigenvalue problems with $p$-Laplacian}, Differential Integral
+Equations \textbf{12} (1999), 773--788.
+\href{https://doi.org/10.57262/die/1367241475}{doi:10.57262/die/1367241475}.
+
+\bibitem{DR99} P.~Drábek, S.~B.~Robinson, \emph{Resonance problems for the
+$p$-Laplacian}, J. Funct. Anal. \textbf{169} (1999), 189--200.
+\href{https://doi.org/10.1006/jfan.1999.3501}{doi:10.1006/jfan.1999.3501}.
+
+\bibitem{DT10} P.~Drábek, P.~Takáč, \emph{On variational eigenvalues of the
+$p$-Laplacian which are not of Ljusternik--Schnirelmann type}, J. London Math.
+Soc. (2) \textbf{81} (2010), 625--649.
+\href{https://doi.org/10.1112/jlms/jdq006}{doi:10.1112/jlms/jdq006}.
+
+\bibitem{FBP03} J.~Fernández Bonder, J.~P.~Pinasco, \emph{Asymptotic behavior
+of the eigenvalues of the one-dimensional weighted $p$-Laplace operator},
+Ark. Mat. \textbf{41} (2003), 267--280.
+\href{https://doi.org/10.1007/BF02390815}{doi:10.1007/BF02390815}.
+
+\bibitem{FBP26} J.~Fernández Bonder, J.~P.~Pinasco, \emph{Non-Ljusternik--Schnirelmann
+eigenvalues of the Dirichlet $p$-Laplacian for every $p\ne2$}, in preparation.
+
+\bibitem{QE} J.~Fernández Bonder, J.~P.~Pinasco, A.~M.~Salort,
+\emph{Quasilinear eigenvalues}, Rev. Un. Mat. Argentina \textbf{56} (2015),
+no.~1, 1--25.
+
+\bibitem{Fri89} L.~Friedlander, \emph{Asymptotic behaviour of the eigenvalues
+of the $p$-Laplacian}, Comm. Partial Differential Equations \textbf{14}
+(1989), 1059--1069.
+\href{https://doi.org/10.1080/03605308908820643}{doi:10.1080/03605308908820643}.
+
+\bibitem{FNSS73} S.~Fučík, J.~Nečas, J.~Souček, V.~Souček, \emph{Spectral
+Analysis of Nonlinear Operators}, Lecture Notes in Math. \textbf{346},
+Springer, 1973.
+\href{https://doi.org/10.1007/BFb0059360}{doi:10.1007/BFb0059360}.
+
+\bibitem{GAP87} J.~García Azorero, I.~Peral Alonso, \emph{Existence and
+nonuniqueness for the $p$-Laplacian: nonlinear eigenvalues}, Comm. Partial
+Differential Equations \textbf{12} (1987), 1389--1430.
+\href{https://doi.org/10.1080/03605308708820534}{doi:10.1080/03605308708820534}.
+
+\bibitem{GL86} N.~Garofalo, F.-H.~Lin, \emph{Monotonicity properties of variational
+integrals, $A_p$ weights and unique continuation}, Indiana Univ. Math. J. \textbf{35}
+(1986), 245--268.
+
+\bibitem{GL87} N.~Garofalo, F.-H.~Lin, \emph{Unique continuation for elliptic operators: a
+geometric-variational approach}, Comm. Pure Appl. Math. \textbf{40} (1987), 347--366.
+\href{https://doi.org/10.1002/cpa.3160400305}{doi:10.1002/cpa.3160400305}.
+
+\bibitem{GM14} S.~Granlund, N.~Marola, \emph{On the problem of unique
+continuation for the $p$-Laplace equation}, Nonlinear Anal. \textbf{101}
+(2014), 89--97.
+\href{https://doi.org/10.1016/j.na.2014.01.020}{doi:10.1016/j.na.2014.01.020}.
+
+\bibitem{Joh17} F.~Johansson, \emph{Arb: efficient arbitrary-precision
+midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017),
+1281--1292.
+\href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}.
+
+\bibitem{Kra64} M.~A.~Krasnosel'ski\u{\i}, \emph{Topological Methods in the
+Theory of Nonlinear Integral Equations}, Pergamon Press, 1964 (Russian
+original: Moscow, 1956).
+
+\bibitem{Lie88} G.~M.~Lieberman, \emph{Boundary regularity for solutions of
+degenerate elliptic equations}, Nonlinear Anal. \textbf{12} (1988),
+1203--1219.
+\href{https://doi.org/10.1016/0362-546X(88)90053-3}{doi:10.1016/0362-546X(88)90053-3}.
+
+\bibitem{Lie91} G.~M.~Lieberman, \emph{The natural generalization of the
+natural conditions of Ladyzhenskaya and Ural'tseva for elliptic equations},
+Comm. Partial Differential Equations \textbf{16} (1991), 311--361.
+\href{https://doi.org/10.1080/03605309108820761}{doi:10.1080/03605309108820761}.
+
+\bibitem{LS19} F.~Lin, Z.~Shen, \emph{Nodal sets and doubling conditions in elliptic
+homogenization}, Acta Math. Sin. (Engl. Ser.) \textbf{35} (2019), 815--831.
+\href{https://doi.org/10.1007/s10114-019-8228-5}{doi:10.1007/s10114-019-8228-5}.
+
+\bibitem{Lin90} P.~Lindqvist, \emph{On the equation
+$\operatorname{div}(|\nabla u|^{p-2}\nabla u)+\lambda|u|^{p-2}u=0$}, Proc.
+Amer. Math. Soc. \textbf{109} (1990), 157--164.
+\href{https://doi.org/10.1090/S0002-9939-1990-1007505-7}{doi:10.1090/S0002-9939-1990-1007505-7}.
+
+\bibitem{Lin92} P.~Lindqvist, \emph{Addendum to ``On the equation
+$\operatorname{div}(|\nabla u|^{p-2}\nabla u)+\lambda|u|^{p-2}u=0$''}, Proc.
+Amer. Math. Soc. \textbf{116} (1992), 583--584.
+\href{https://doi.org/10.1090/S0002-9939-1992-1139483-6}{doi:10.1090/S0002-9939-1992-1139483-6}.
+
+\bibitem{Lin08} P.~Lindqvist, \emph{A nonlinear eigenvalue problem}, in:
+Topics in Mathematical Analysis, Ser. Anal. Appl. Comput. \textbf{3}, World
+Scientific, 2008, 175--203.
+\href{https://doi.org/10.1142/9789812811066_0005}{doi:10.1142/9789812811066\_0005}.
+
+\bibitem{LS34} L.~Lusternik, L.~Schnirelmann, \emph{Méthodes topologiques
+dans les problèmes variationnels. I.~Espaces à un nombre fini de dimensions},
+Actualités Sci. Indust. \textbf{188}, Hermann, Paris, 1934.
+
+\bibitem{Ota84} M.~Ôtani, \emph{On certain second order ordinary differential
+equations associated with Sobolev--Poincaré-type inequalities}, Nonlinear
+Anal. \textbf{8} (1984), 1255--1270.
+\href{https://doi.org/10.1016/0362-546X(84)90014-2}{doi:10.1016/0362-546X(84)90014-2}.
+
+\bibitem{PZ26} A.~Payne, Z.~Zhao, \emph{Generic boundary behavior of Dirichlet
+eigenfunctions}, preprint (2026).
+\href{https://arxiv.org/abs/2610.18619}{arXiv:2610.18619}.
+
+\bibitem{PAO10} K.~Perera, R.~P.~Agarwal, D.~O'Regan, \emph{Morse Theoretic
+Aspects of $p$-Laplacian Type Operators}, Math. Surveys Monogr. \textbf{161},
+Amer. Math. Soc., 2010.
+\href{https://doi.org/10.1090/surv/161}{doi:10.1090/surv/161}.
+
+\bibitem{Szu88} A.~Szulkin, \emph{Ljusternik--Schnirelmann theory on
+$C^1$-manifolds}, Ann. Inst. H. Poincaré Anal. Non Linéaire \textbf{5}
+(1988), 119--139.
+\href{https://doi.org/10.1016/S0294-1449(16)30348-1}{doi:10.1016/S0294-1449(16)30348-1}.
+
+\bibitem{Tol84} P.~Tolksdorf, \emph{Regularity for a more general class of
+quasilinear elliptic equations}, J. Differential Equations \textbf{51} (1984),
+126--150.
+\href{https://doi.org/10.1016/0022-0396(84)90105-0}{doi:10.1016/0022-0396(84)90105-0}.
+
+\bibitem{Uhl76} K.~Uhlenbeck, \emph{Generic properties of eigenfunctions}, Amer. J.
+Math. \textbf{98} (1976), 1059--1078.
+\href{https://doi.org/10.2307/2374041}{doi:10.2307/2374041}.
+
+\end{thebibliography}
+
+\end{document}
