@@ -104,7 +104,7 @@ Peral~\cite{GAP87} and by Anane~\cite{Ana88}; see also~\cite{Szu88}, and
 \cite{Bro65,Ama72,FNSS73} for the earlier abstract theory. For $p=2$ one
 recovers the Courant--Fischer sequence. We call the numbers \eqref{eq:LS}
 \emph{LS eigenvalues}, and we write $\lambda_k(p)$ when the domain is clear.
-Let us remark that we avoid the more common name of \emph{variational
+We avoid the more common name of \emph{variational
 eigenvalues} because it is ambiguous: some eigenvalues which are not LS have
 minimax characterizations of their own~\cite{Dra12,Bob26a}.
 
@@ -115,8 +115,8 @@ namely
 \end{equation}
 This is the central question of the subject. It appears already in the
 thesis of Anane~\cite{Ana88} and in the work of Friedlander~\cite{Fri89},
-and since then in almost every work on higher eigenvalues. Let us mention
-\cite{Lin08,Dra12,PAO10,BD17,ABP18}, among others.
+and since then in almost every work on higher eigenvalues. See, for instance,
+\cite{Lin08,Dra12,PAO10,BD17,ABP18}.
 
 For a long time, what was known about \eqref{eq:question} was the following.
 The first eigenvalue $\lambda_1(p)=\min\sigma_p(\Omega)$ is simple and
@@ -190,7 +190,7 @@ $p$ close to $2$ in every convex polygon, and in every smooth domain, whose seco
 (Corollary~\ref{cor:lambda2}). In boxes, moreover, the eigenfunctions have the same nodal set
 as those of the Laplacian (Corollary~\ref{cor:box}).
 
-Let us explain the idea of the proof. The difference of two eigenfunctions which are close to
+The idea of the proof is the following. The difference of two eigenfunctions which are close to
 the same eigenfunction $e_k$ of the Laplacian solves a linear equation, but this equation degenerates where
 the gradients vanish. To pass to the limit $p\to2$ we need a bound for the set where the
 gradient of an eigenfunction is small, and it must be uniform in $p$. This is a quantitative form
@@ -244,14 +244,17 @@ The paper is organized as follows. We present the results in the order in which 
 are proved. In Section~\ref{sec:prelim} we fix the
 notation and prove a gradient bound which does not depend on $p$. In
 Section~\ref{sec:noLS} we prove the results on non-LS eigenvalues, first in
-boxes, then in domains with a symmetry, and finally without any symmetry. The examples in boxes depend
-on the numerical value of some explicit integrals, which we enclose rigorously in
-Appendix~\ref{app:val} with the help of the computer. The general criteria of that section, and all the
-results of Section~\ref{sec:pos}, do not use the computer. In Section~\ref{sec:pos} we prove the discreteness of
+boxes, then in domains with a symmetry, and finally without any symmetry. In Section~\ref{sec:pos} we prove the discreteness of
 the spectrum below $\Lambda$: we first prove a general theorem under a hypothesis on the size of the gradient, and then we verify this
 hypothesis in smooth domains and in convex polytopes. In Section~\ref{sec:final} we make some
 remarks and discuss some open problems. The gradient estimates up to the boundary are
 proved in Appendix~\ref{app:L}.
+
+The use of the computer in this paper is marginal. The discreteness of the spectrum below $\Lambda$ and
+all the general results on non-LS eigenvalues have analytic proofs. The computer enters at a single point:
+in the two rectangles that we take as examples we have to compare some values of $G$, which are
+integrals of elementary functions, and we enclose them rigorously in
+Appendix~\ref{app:val}.
 
 %=====================================================================
 \section{Preliminaries}\label{sec:prelim}
@@ -276,8 +279,7 @@ $\lambda^\chi_k(p;\Omega)$ the numbers defined by \eqref{eq:LS} with the
 additional requirement $A\subset X^\chi_p$. If $\Gamma=\{I\}$ these are the
 LS eigenvalues.
 
-The numbers $\lambda^\chi_k(p;\Omega)$ are eigenvalues of $\Omega$. Indeed,
-the LS theory in the closed subspace $X^\chi_p$ gives $u\in X^\chi_p$ which
+The numbers $\lambda^\chi_k(p;\Omega)$ are eigenvalues of $\Omega$: the LS theory in the closed subspace $X^\chi_p$ gives $u\in X^\chi_p$ which
 satisfies the equation when it is tested with functions of $X^\chi_p$. If
 $\varphi\in W^{1,p}_0(\Omega)$, let
 \begin{equation}\label{eq:proj}
@@ -286,7 +288,7 @@ P\varphi=\frac1{|\Gamma|}\sum_{g\in\Gamma}\chi(g)\,\varphi\circ g\in X^\chi_p .
 Changing variables we see that
 $\int|\nabla u|^{p-2}\nabla u\cdot\nabla\varphi=\int|\nabla u|^{p-2}\nabla u\cdot\nabla P\varphi$
 and $\int|u|^{p-2}u\varphi=\int|u|^{p-2}u\,P\varphi$, so the equation holds
-for every test function. Observe, however, that these eigenvalues need not be
+for every test function. However, these eigenvalues need not be
 LS eigenvalues of $\Omega$, and this is what we will exploit.
 
 Since the Laplacian commutes with $\Gamma$, the space $X^\chi_2$ has an
@@ -323,7 +325,7 @@ $p\in(1,\infty)$,
 G(u)=G_\Omega(u):=\partial_pR_p(u)\big|_{p=2}
 =\frac{\int_\Omega|\nabla u|^2\ln|\nabla u|-R_2(u)\int_\Omega u^2\ln|u|}{\int_\Omega u^2}.
 \end{equation}
-Observe that $G$ is even and homogeneous of degree $0$. Moreover, since
+The functional $G$ is even and homogeneous of degree $0$. Moreover, since
 $R_p(u(\cdot/t);t\Omega)=t^{-p}R_p(u;\Omega)$,
 \begin{equation}\label{eq:Gscale}
 G_{t\Omega}\big(u(\cdot/t)\big)=t^{-2}\big(G_\Omega(u)-R_2(u)\ln t\big),\qquad t>0.
@@ -372,14 +374,14 @@ $\overline T$; the sum is finite. Changing variables in each cell we get
 \qquad\int_{\R^n}|U|^{p-2}Uv=\int_T|u|^{p-2}uw.
 \]
 The function $w$ is Lipschitz, and we claim that it vanishes on $\partial T$.
-Indeed, let $\xi$ be in the relative interior of a face of $T$. For each
+To see it, let $\xi$ be in the relative interior of a face of $T$. For each
 $m$, the point $g_m(\xi)$ lies on a face of $\tau_m$, and the cell
 $\tau_{m'}$ on the other side of that face satisfies $g_{m'}(\xi)=g_m(\xi)$
 and $\varepsilon_{m'}=-\varepsilon_m$. Hence the terms of the sum cancel in
 pairs. Therefore $w\in W^{1,p}_0(T)$, and the equation of $u$ tested with
 $w$ is exactly the equation of $U$ tested with $v$.
 
-For the last statement, observe that the restriction of $U$ to
+For the last statement, the restriction of $U$ to
 $Q=\prod_i(0,j_ib_i)$ belongs to $W^{1,p}_0(Q)$ and solves the eigenvalue
 equation in $Q$ with $\lambda=\lambda_1(p;T)$. Moreover $Q$ is the
 union of $j_1\cdots j_n$ cells $\tau_m$, up to a null set, and on each of
@@ -402,7 +404,7 @@ Then $u$ is Lipschitz in $\overline\Omega$ and $\|\nabla u\|_\infty\le M$.
 \end{enumerate}
 With $f=0$ this is a bound for the eigenfunctions of the $p$-Laplacian; in
 particular, taking $p=2$, the eigenfunctions of the Laplacian are Lipschitz.
-Let us remark that \ref{L} is a restriction on $\Omega$, since this fails, for
+Property \ref{L} is a restriction on $\Omega$, since it fails, for
 instance, in polygons with a re-entrant corner. The right-hand side $f$ is
 needed because we will consider minimization problems with linear
 constraints, whose Lagrange multipliers appear in the equation.
@@ -734,7 +736,7 @@ That is, $u_p$ is a weak solution of
 \end{equation}
 and by H\"older's inequality
 $|\alpha_j|\le\ell(p)^{(p-1)/p}\|\nabla w_j\|_p+\ell(p)\|w_j\|_p$,
-which is bounded independently of $p$. Observe that $u_p$ is not an
+which is bounded independently of $p$. The function $u_p$ is not an
 eigenfunction: the Lagrange multipliers $\alpha_j$ appear on the right-hand
 side.
 
@@ -890,7 +892,7 @@ $\gamma|p-2|-o(|p-2|)$, which is positive for $|p-2|$ small. If $m=2$, then
 $\mu(p)$ is not LS by~\ref{F4}.
 \end{proof}
 
-Observe that, in order to verify \eqref{eq:between}, it is enough to find
+To verify \eqref{eq:between} it is enough to find
 $v',v''\in V$ with $G(v')<G(v)<G(v'')$. It remains to find the branch
 $\mu(p)$. We do it in three ways: with the reflections of
 Corollary~\ref{cor:deriv}(ii), in boxes; with the symmetry classes, in domains
@@ -929,8 +931,9 @@ $G(\cos\theta\,v_1+\sin\theta\,v_2)>G(v_1)$ in case B.
 Each value of $G$ is a combination of two integrals of elementary functions.
 We enclose these integrals rigorously with interval arithmetic in
 Appendix~\ref{app:val}. Its last statement will be used only in
-Theorem~\ref{thm:open}. Proposition~\ref{prop:validation} is the only step of the paper
-which uses a computer-assisted proof.
+Theorem~\ref{thm:open}. Proposition~\ref{prop:validation} is the only step in our proofs
+which uses the computer, and it is only needed for the concrete examples in boxes. We only use the order of these values of $G$,
+and not the values themselves. In each case, the three intervals above are at distance greater than $1$ from each other.
 
 \begin{theorem}[Two rectangles]\label{thm:rect}
 Let $R_a=(0,a)\times(0,1)$.
@@ -976,8 +979,8 @@ and with $k=10$ to the first eigenvalues of these cells, and it gives the two ch
 inequalities. By~\ref{F4}, the eigenvalue in the middle is not LS.
 \end{proof}
 
-Observe that the domain is fixed, that both sides of $p=2$ are covered, and
-that the non-LS eigenvalue is identified. In case A it is neither $\lv$ nor
+Here the domain is fixed, both sides of $p=2$ are covered, and
+the non-LS eigenvalue is identified. In case A it is neither $\lv$ nor
 $\lh$. To pass to higher dimensions we multiply the rectangle by a large
 cube.
 
@@ -1111,7 +1114,7 @@ any homomorphism $\chi$ into $\{1,-1\}$ such that $V\cap X^\chi_2$ has dimension
 one. The rectangles of Theorem~\ref{thm:rect} are examples of this situation,
 since their two modes have different parity with respect to one of the axes.
 
-The symmetry has another consequence. Observe that in these rectangles neither
+The symmetry has another consequence. In these rectangles neither
 $e$ nor $o$ is a minimum of $G$ (in case A) or a maximum (in case B). In such a
 situation one of the two LS eigenvalues is not simple.
 
@@ -1175,7 +1178,7 @@ $\min g<g(\theta_0)<\max g$, then $\lambda_k(p)<\mu(p)<\lambda_{k+1}(p)$, and
 $\mu(p)$ is not an LS eigenvalue.
 \end{theorem}
 
-Observe that \eqref{eq:isol} holds if $\theta_0$ is a strict local extremum of $g$.
+For instance, \eqref{eq:isol} holds if $\theta_0$ is a strict local extremum of $g$.
 The proof is a linking argument. We need two lemmas.
 
 \begin{lemma}\label{lem:deform}
@@ -1311,7 +1314,7 @@ $(\lambda_k(p;\Omega),\lambda_{k+1}(p;\Omega))$.
 \end{theorem}
 
 \begin{proof}
-Let us first check that the boxes satisfy the hypothesis. In the rectangle of case
+We first check that the boxes satisfy the hypothesis. In the rectangle of case
 A let $a=v_1$, $b=v_2$ and $[r_1,r_2]=[\theta^*,\pi-\theta^*]$. By the symmetry
 $(x,y)\mapsto(x,1-y)$ we have $g(\pi-\theta)=g(\theta)$, so
 $g(r_1)=g(r_2)=G(v^*)$, while $g(\frac\pi2)=G(v_2)>G(v^*)$. Hence the maximum
@@ -1370,7 +1373,7 @@ $G(v(s\,\cdot))=s^2G(v)+s^2\lambda^*\ln s$, which is the same increasing
 affine function of $G(v)$ for all $v\in V$. So, if $s^2\lambda^*$ is still a
 double eigenvalue, the proof of Theorem~\ref{thm:rect} gives another non-LS
 eigenvalue, close to $s^2\lambda^*$. In case A this
-happens for $s=13^i$, $i\ge0$. Indeed, $-6$ is not a square modulo $13$, so
+happens for $s=13^i$, $i\ge0$. The reason is that $-6$ is not a square modulo $13$, so
 $3j^2+8k^2=35s^2$ with $13\mid s$ forces $13\mid j$ and $13\mid k$, and by
 induction the only solutions are $s(1,2)$ and $s(3,1)$. In case B the same
 argument works with $s=19^i$, because $-35$ is not a square modulo $19$. Hence,
@@ -1492,7 +1495,7 @@ $\delta=\delta(\Lambda,\Omega)>0$ such that, for $0<|p-2|<\delta$, the set
 $\sigma_p(\Omega)\cap[0,\Lambda)$ is finite and consists of simple LS eigenvalues.
 \end{corollary}
 
-Indeed, these domains are of class $C^3$, and \eqref{S} holds for every $\Lambda>\lambda_1$ which is not an
+These domains are of class $C^3$, and \eqref{S} holds for every $\Lambda>\lambda_1$ which is not an
 eigenvalue. If $\Lambda<\lambda_1$ the set is empty for $p$ close to $2$, because
 $\lambda_1(p)\to\lambda_1$. For the second eigenvalue we only need that $\lambda_2$ is
 simple: we take $\lambda_2<\Lambda<\lambda_3$ in Theorem~\ref{thm:main}, and
@@ -1507,7 +1510,7 @@ eigenvalue $\lambda_2(p;\Omega)$ of the $p$-Laplacian is simple and isolated.
 Recall that, in general, it is not known whether $\lambda_2(p)$ is isolated. In a box,
 $\lambda_2$ is simple if the largest side is attained only once, and then the eigenfunctions
 of $\lambda_2(p)$ are odd with respect to the hyperplane which bisects the
-largest side. Let us remark that there is no contradiction with
+largest side. There is no contradiction with
 Theorem~\ref{thm:bobkov}, because the quantifiers are in the opposite order.
 There $p$ is fixed and the rectangle tends to the square, while here the
 rectangle is fixed and $p\to2$. In fact, fix $\Lambda\in(5\pi^2,8\pi^2)$, so that \eqref{S}
@@ -1515,13 +1518,13 @@ holds in $R_a$ for $a>1$ close to $1$. Then $\delta(\Lambda,R_a)\to0$ as $a\to1^
 $p_0>2$ close to $2$, for $a>1$ close to $1$ the $p_0$-Laplacian has a non-LS
 eigenvalue in $R_a$ below $\Lambda$, so $\delta(\Lambda,R_a)\le p_0-2$.
 
-Let us also remark that the proofs work for each cluster separately.
+The proofs work for each cluster separately.
 
 \begin{remark}\label{rem:cluster}
 Let $\Omega$ be a bounded convex polytope or a bounded domain of class $C^3$, and let $\lambda_k$ be a simple eigenvalue
 of the Laplacian, even if there are multiple eigenvalues below it. Then, for $p$ close to $2$, the only
 eigenvalue of the $p$-Laplacian at distance at most $g_k/2$ from $\lambda_k$ is
-$\lambda_k(p)$, and it is simple. Indeed, the proof of the uniqueness
+$\lambda_k(p)$, and it is simple: the proof of the uniqueness
 in~\eqref{pfB:U} only uses that $\lambda_k$ is simple and \ref{N} for this $k$, and so does the proof of
 \ref{N}; Proposition~\ref{pfB:prop-struct} does not use \eqref{S}.
 Together with Proposition~\ref{pfB:prop-struct}(a), this shows that in these domains, for every $\Lambda$ and for $p$ close to $2$, the non-LS eigenvalues below
@@ -1738,7 +1741,7 @@ in $\Omega$ with $|\lambda-\lambda_k|\le g_k/2$ and $\int_\Omega ue_k\ge0$.
 \end{minipage}
 \end{equation}
 
-Let us show first that \eqref{pfB:U} implies the theorem. By Corollary~\ref{cor:deriv}(i),
+We show first that \eqref{pfB:U} implies the theorem. By Corollary~\ref{cor:deriv}(i),
 for $|t|$ small and $k\le N$, $\lambda_k(p)$ is an eigenvalue with
 $|\lambda_k(p)-\lambda_k|<g_k/2$ and $\lambda_N(p)<\Lambda$; in particular
 $\lambda_1(p)<\dots<\lambda_N(p)<\Lambda$. Conversely, if
@@ -1750,7 +1753,7 @@ $\lambda=\lambda_k(p)$. This is the first statement. If $u$ is a normalized eige
 $\lambda_k(p)$, then $|\int ue_k|\ge1-C|t|>0$ by
 Proposition~\ref{pfB:prop-struct}(b), and \eqref{pfB:U} applied to $\pm u$
 shows that $\lambda_k(p)$ is simple. Finally, the expansion of $\lambda_k(p)$ is
-Corollary~\ref{cor:deriv}(i). Observe that the argument also gives that $u^*$ is an
+Corollary~\ref{cor:deriv}(i). The argument also gives that $u^*$ is an
 eigenfunction of $\lambda_k(p)$.
 
 The existence in \eqref{pfB:U} was just shown. Suppose that uniqueness fails
@@ -1891,7 +1894,7 @@ scale to the next one with the same constant. This argument was used by Lin and
 Shen~\cite[Lemma~3.2]{LS19} in periodic homogenization. We apply it to $\nabla u$ and not
 to $u$, and so we also cover the critical points where $u\ne0$.
 
-Let us fix some notation. We denote by $B_r(x)$ the ball of $\R^n$ with centre $x$ and radius
+We denote by $B_r(x)$ the ball of $\R^n$ with centre $x$ and radius
 $r$, and $B_r=B_r(0)$. Let $\rho=\frac14$. We call \emph{admissible} the numbers $\nu>n$ such
 that $\frac{\nu-n}2$ is not an integer. For a function $w$ defined in $\Omega$,
 $y\in\overline\Omega$ and $r>0$ let
@@ -2132,7 +2135,7 @@ $d_F=1$ if $F$ is a vertex. There is $\varkappa\in(0,1)$, which depends only on 
 \begin{equation}\label{eq:cone}
 P\cap B_r(c)=(c+T_F)\cap B_r(c)\qquad\text{if }c\in F,\ 0<r\le\varkappa d_F(c).
 \end{equation}
-Indeed, let $G$ be a facet whose hyperplane $\{\ell_G=0\}$ does not contain $F$, with $|\nabla\ell_G|=1$ and
+To prove it, let $G$ be a facet whose hyperplane $\{\ell_G=0\}$ does not contain $F$, with $|\nabla\ell_G|=1$ and
 $\ell_G>0$ in $P$. On the polytope $\overline F$ the function $\ell_G\ge0$ vanishes exactly on a face (maybe
 empty) contained in $\overline F\setminus F$. Writing the points of $\overline F$ as convex combinations of
 the vertices we see that $\ell_G(c)\ge\varkappa\,d_F(c)$ if $\varkappa$ is small.
@@ -2248,7 +2251,7 @@ $u\to e$ in $H^1_0(P)$, uniformly in the cluster, so $D_u(c,r)\to D_e(c,r)$ unif
 also that \eqref{eq:faces} is weaker for larger $\nu_F$.
 
 \step{Compact subsets of a face} Let $F$ be a face and $K\subset F$ compact. Then the statement holds for
-$c\in K$, with constants which depend on $K$. Indeed, let $\bar c\in K$ and take $\nu$ admissible for $T_F$ as in
+$c\in K$, with constants which depend on $K$. To see this, let $\bar c\in K$ and take $\nu$ admissible for $T_F$ as in
 Lemma~\ref{lem:fin}. Let $r_0$ be such that $D_e(\bar c,\rho r_0)>\rho^\nu D_e(\bar c,r_0)$, and smaller than
 $\sigma(\nu)$ of Lemma~\ref{lem:onep}(i), than $\sigma_0$ and than $\frac\varkappa2d_F(\bar c)$. As the inequality is strict and
 $D_e(\cdot,r)$ is continuous, for $c\in F$ close to $\bar c$ and $p$ close to $2$ we have
@@ -2640,8 +2643,7 @@ trivial bound $|B|\min_BF\le\int_BF\le|B|\max_BF$, and the range of $F$ on
 $B$ is obtained from that of $g$ (respectively $|u|$), because $\phi$ is
 decreasing on $[0,e^{-1}]$ and increasing afterwards, $\psi$ is decreasing
 on $[0,e^{-1/2}]$ and increasing afterwards, and both have minimum
-$-\frac1{2e}$. Of the two enclosures we keep the narrower one. Observe that
-the trivial bound is the only one available on the boxes which meet the
+$-\frac1{2e}$. Of the two enclosures we keep the narrower one. The trivial bound is the only one available on the boxes which meet the
 critical points of $u$ (for $I_1$) or its nodal lines (for $I_2$). There
 the integrand is not $C^2$, but it is small.
 
