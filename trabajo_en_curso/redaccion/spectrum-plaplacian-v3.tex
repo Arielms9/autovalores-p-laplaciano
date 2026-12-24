@@ -253,11 +253,14 @@ hypothesis in smooth domains and in convex polytopes. In Section~\ref{sec:final}
 remarks and discuss some open problems. The gradient estimates up to the boundary are
 proved in Appendix~\ref{app:L}.
 
-The use of the computer in this paper is marginal. The discreteness of the spectrum below $\Lambda$ and
-all the general results on non-LS eigenvalues have analytic proofs. The computer enters at a single point:
-in the two rectangles that we take as examples we have to compare some values of $G$, which are
-integrals of elementary functions, and we enclose them rigorously in
-Appendix~\ref{app:val}.
+Finally, in Proposition~\ref{prop:validation} we use a computer-assisted proof. To show that
+the non-LS eigenvalues of our two rectangles are not LS, we have to check that the slope of
+their branch is strictly between those of the two LS branches. This reduces to comparing the values of
+$G$ at some explicit combinations of products of sines. These values are integrals which we cannot compute in
+closed form, so we estimate them with interval arithmetic, with rigorous error bounds, in Appendix~\ref{app:val}.
+This is needed only for the examples built from these rectangles. All the other proofs are analytic, and in
+particular those of the discreteness of the spectrum below $\Lambda$ and of the general criteria for the existence of non-LS
+eigenvalues.
 
 %=====================================================================
 \section{Preliminaries}\label{sec:prelim}
