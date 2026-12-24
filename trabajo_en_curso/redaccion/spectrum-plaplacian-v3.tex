@@ -53,8 +53,8 @@ the question of whether every eigenvalue is of Ljusternik--Schnirelmann (LS) typ
 We show that, for $p$ close to $2$, the answer depends on the multiplicity of the
 eigenvalues of the Laplacian. In convex polytopes and in smooth domains of
 every dimension, below any level $\Lambda$ up to which these eigenvalues are simple, the
-spectrum of the $p$-Laplacian is finite and consists of simple LS eigenvalues. This is
-the case of a generic smooth domain. To our
+spectrum of the $p$-Laplacian is finite and consists of simple LS eigenvalues, for $p$ close to
+$2$ depending on $\Lambda$ and on the domain. All the eigenvalues of the Laplacian are simple in a generic smooth domain. To our
 knowledge, this is the first discreteness result in dimension $n\ge2$ beyond the
 isolation of the first eigenvalue. On the other hand, eigenvalues which are not of LS
 type can emanate from a double eigenvalue of the Laplacian. This was recently
@@ -228,8 +228,8 @@ each isolated local extremum of $G$ gives a branch of eigenvalues
 (Theorem~\ref{thm:link}). If its slope is not extreme, these eigenvalues are not LS.
 As a consequence, for each $p\ne2$ close to $2$ there is an open set of domains with a
 non-LS eigenvalue (Theorem~\ref{thm:open}). Also, the LS eigenvalues that emanate from
-a double eigenvalue need not be simple (Proposition~\ref{prop:nonsimple}). So, without
-the simplicity assumption, both conclusions of the first result can fail.
+a double eigenvalue need not be simple (Proposition~\ref{prop:nonsimple}). So, without the simplicity assumption, the eigenvalues need be neither LS
+nor simple.
 
 \medskip
 
@@ -1406,7 +1406,7 @@ $\sigma(-\Delta)$ be the set of these eigenvalues. We assume that
 \lambda_1,\dots,\lambda_N\ \text{simple}.
 \end{equation}
 By Theorem~\ref{thm:rect} the simplicity cannot be dropped. In a box, \eqref{S}
-holds for every $\Lambda\notin\sigma(-\Delta)$, with the corresponding $N$, if
+holds for every $\Lambda>\lambda_1$, $\Lambda\notin\sigma(-\Delta)$, with the corresponding $N$, if
 the numbers $a_i^{-2}$ are linearly independent over the rationals. We denote
 by $g_k$ the distance from $\lambda_k$ to
 $\sigma(-\Delta)\setminus\{\lambda_k\}$, and we call \emph{cluster of
@@ -1510,8 +1510,9 @@ of $\lambda_2(p)$ are odd with respect to the hyperplane which bisects the
 largest side. Let us remark that there is no contradiction with
 Theorem~\ref{thm:bobkov}, because the quantifiers are in the opposite order.
 There $p$ is fixed and the rectangle tends to the square, while here the
-rectangle is fixed and $p\to2$. In fact, for $\Lambda>5\pi^2$ fixed, $\delta(\Lambda,R_a)\to0$ as $a\to1$: given
-$p_0>2$ close to $2$, for $a$ close to $1$ the $p_0$-Laplacian has a non-LS
+rectangle is fixed and $p\to2$. In fact, fix $\Lambda\in(5\pi^2,8\pi^2)$, so that \eqref{S}
+holds in $R_a$ for $a>1$ close to $1$. Then $\delta(\Lambda,R_a)\to0$ as $a\to1^+$: given
+$p_0>2$ close to $2$, for $a>1$ close to $1$ the $p_0$-Laplacian has a non-LS
 eigenvalue in $R_a$ below $\Lambda$, so $\delta(\Lambda,R_a)\le p_0-2$.
 
 Let us also remark that the proofs work for each cluster separately.
@@ -1901,8 +1902,8 @@ The constants $C$ do not depend on $p$, on the solution, on the point or on the
 scale.
 
 \begin{lemma}[Harmonic functions]\label{lem:harm}
-Let $F\colon B_1\to\R^m$ have harmonic components, $F\in L^2(B_1)$, $F\not\equiv0$, and let
-$H(r)=\int_{B_r}|F|^2$. If $\nu$ is admissible and $H(\rho)\ge\rho^\nu H(1)$, then
+Let $\Phi\colon B_1\to\R^m$ have harmonic components, $\Phi\in L^2(B_1)$, $\Phi\not\equiv0$, and let
+$H(r)=\int_{B_r}|\Phi|^2$. If $\nu$ is admissible and $H(\rho)\ge\rho^\nu H(1)$, then
 $H(\rho^2)>\rho^\nu H(\rho)$.
 \end{lemma}
 
@@ -1985,7 +1986,7 @@ Lemma~\ref{lem:resc} with $\int_{B_\rho}|\nabla v_i|^2\ge\rho^\nu$ and
 $\int_{B_{\rho^2}}|\nabla v_i|^2<\rho^\nu\int_{B_\rho}|\nabla v_i|^2$. Let $h$ be the limit of a
 subsequence and $H(r)=\int_{B_r}|\nabla h|^2$. Then $H(1)\le1$ by Fatou's lemma, so
 $H(\rho)\ge\rho^\nu\ge\rho^\nu H(1)$, and $H(\rho^2)\le\rho^\nu H(\rho)$. This contradicts
-Lemma~\ref{lem:harm} with $F=\nabla h$. The last statement follows by induction, because the
+Lemma~\ref{lem:harm} with $\Phi=\nabla h$. The last statement follows by induction, because the
 hypotheses are satisfied again at the scale $\rho r$.
 \end{proof}
 
@@ -2069,14 +2070,14 @@ enough to prove the statement for $y$ in a neighbourhood of each point of $\over
 observe that the last inequality is weaker for larger $\nu$.
 
 We first show that \emph{$e$ has finite order at each $y_0\in\overline\Omega$}, that is, there is
-$m$ such that $D_e(y_0,r)\ge r^m$ for infinitely many $r=\rho^j$. In the interior this holds because $e$ is real analytic and not constant. Let
-$y_0\in\partial\Omega$. If it is false for every $m$, then $\nabla e$ vanishes to infinite order in
+$l$ such that $D_e(y_0,r)\ge r^l$ for infinitely many $r=\rho^j$. In the interior this holds because $e$ is real analytic and not constant. Let
+$y_0\in\partial\Omega$. If it is false for every $l$, then $\nabla e$ vanishes to infinite order in
 $L^2$ at $y_0$ and, by Poincar\'e's inequality, so does $e$, because $e=0$ on $\partial\Omega$. In
 the normal coordinates of Appendix~\ref{app:L}, the odd reflection of $e$ satisfies $\Delta_mW+\lambda_kW=0$, where $\Delta_m$ is the
 Laplace--Beltrami operator of the extended metric, which is Lipschitz. By the strong unique
 continuation property~\cite{AKS62,GL87}, $W=0$ near the origin (if $n=2$ we may add a variable on which $W$ does not
 depend), so $e=0$ in $\Omega$, a contradiction. Consequently, for each
-admissible $\nu>m$,
+admissible $\nu>l$,
 \begin{equation}\label{eq:start}
 D_e(y_0,\rho r)>\rho^\nu D_e(y_0,r)\qquad\text{for arbitrarily small }r=\rho^j .
 \end{equation}
@@ -2143,7 +2144,7 @@ every $j$. For $T=\R^n$ we keep the definition above. In both cases the numbers 
 form a discrete set.
 
 \begin{lemma}[Harmonic functions in cones]\label{lem:cone}
-Let $h\in H^1(T\cap B_1)$ be harmonic in $T\cap B_1$, $h\not\equiv0$, with $h=0$ on $\partial T\cap B_1$, and
+Let $T\ne\R^n$ be one of these cones, and let $h\in H^1(T\cap B_1)$ be harmonic in $T\cap B_1$, $h\not\equiv0$, with $h=0$ on $\partial T\cap B_1$, and
 let $H(r)=\int_{T\cap B_r}|\nabla h|^2$. If $\nu$ is admissible for $T$ and $H(\rho)\ge\rho^\nu H(1)$, then
 $H(\rho^2)>\rho^\nu H(\rho)$.
 \end{lemma}
@@ -2154,7 +2155,7 @@ $H(r)=\sum_ja_jr^{2\alpha_j+n-2}$ with $a_j\ge0$, and we repeat the proof of Lem
 \end{proof}
 
 \begin{lemma}[Compactness]\label{lem:comp}
-Let $p_i\to2$, $r_i\to0$, $0\le\lambda_i\le\Lambda'$, and let $v_i\in W^{1,p_i}(T\cap B_1)$ be bounded solutions of
+Let $T$ be as in Lemma~\ref{lem:cone}, $p_i\to2$, $r_i\to0$, $0\le\lambda_i\le\Lambda'$, and let $v_i\in W^{1,p_i}(T\cap B_1)$ be bounded solutions of
 $-\Delta_{p_i}v_i=r_i^{p_i}\lambda_i|v_i|^{p_i-2}v_i$ in $T\cap B_1$, with $v_i=0$ on $\partial T\cap B_1$ and
 $\int_{T\cap B_1}|\nabla v_i|^2=1$. Then, for a subsequence, $v_i\rightharpoonup h$ weakly in $H^1(T\cap B_1)$,
 where $h$ is harmonic, $h=0$ on $\partial T\cap B_1$, and $\nabla v_i\to\nabla h$ in $L^2(T\cap B_s)$ for every
@@ -2170,9 +2171,9 @@ $|\nabla v_i|\le C_s$ in $T\cap B_s$.
 
 Let $s<s'<1$, $\tau=\frac{s'-s}4$ and $|v_i|\le M$ in $T\cap B_{s'}$. Let $x_0\in\partial T\cap B_{s+3\tau}$. As $T$ is convex, there is a
 ball $B_1(z)$ in its exterior with $x_0\in\partial B_1(z)$, where the hyperplane tangent to $B_1(z)$ at $x_0$ supports
-$T$. For $k=2n$ and $K>0$ the function $w(x)=K(1-|x-z|^{-k})$ satisfies, if $|x-z|=t\ge1$,
+$T$. For $K>0$ the function $w(x)=K(1-|x-z|^{-2n})$ satisfies, if $q=|x-z|\ge1$,
 \[
--\Delta_pw=\frac{(Kkt^{-k-1})^{p-1}}t\big((p-1)(k+1)-(n-1)\big)\ge\frac{(Kkt^{-k-1})^{p-1}}t
+-\Delta_pw=\frac{(2nKq^{-2n-1})^{p-1}}q\big((p-1)(2n+1)-(n-1)\big)\ge\frac{(2nKq^{-2n-1})^{p-1}}q
 \qquad(p\ge\tfrac32).
 \]
 Let $D=T\cap\{|x-z|<1+\eta\}$. By the choice of $z$, $D\subset B_{C\sqrt\eta}(x_0)$, so $D\subset B_{s'}$ if $\eta$ is
@@ -2273,9 +2274,9 @@ $L_{j+1}=L_j(1+1/(\rho^2a))$. The dimension decreases, so after at most $l$ step
 vertex $d_{F_j}=1$, and we stop if $d\le d_1:=\rho^2a/L$, where $L=L_l$. In all cases $|c-c'|\ge d$ because
 $c'\in\overline F\setminus F$. So \eqref{eq:centre} holds if $d\le d_1$.
 
-\step{The transfer} Let $c$, $d\le d_1$ and $c'$ be as above, and $t=|c-c'|$. By the inductive hypothesis,
-$r_{c'}\ge a\,d_{F'}(c')\ge\rho^{-2}t$. So there is $i\ge0$ such that $R=\rho^ir_{c'}$ satisfies
-$\rho^{-1}t<R\le\rho^{-2}t$, and
+\step{The transfer} Let $c$, $d\le d_1$ and $c'$ be as above, and $\ell=|c-c'|$. By the inductive hypothesis,
+$r_{c'}\ge a\,d_{F'}(c')\ge\rho^{-2}\ell$. So there is $i\ge0$ such that $R=\rho^ir_{c'}$ satisfies
+$\rho^{-1}\ell<R\le\rho^{-2}\ell$, and
 $D_u(c',\rho R)\ge\rho^{\nu'}D_u(c',R)>0$. Moreover $R\le r_{c'}\le\varkappa d_{F'}(c')$. We apply Lemma~\ref{lem:onep}(ii) at $c'$, with exponent $\nu'$ and
 \[
 \varepsilon=\frac{\rho^3\varkappa}{L}\le\frac{\rho\varkappa d}{R} .
@@ -2285,7 +2286,7 @@ There is $\theta$, which depends only on $\nu'$ and $\varepsilon$, such that, if
 D_u(c,\rho\varkappa d)\ge D_u(c,\varepsilon R)\ge\theta D_u(c',R)\ge\theta D_u(c,\varkappa d),
 \]
 where we used that $c\in B_{R/4}(c')$, and that
-$B_{\varkappa d}(c)\subset B_{2t}(c')\subset B_R(c')$. We choose $\nu$ admissible for $T_F$ with
+$B_{\varkappa d}(c)\subset B_{2\ell}(c')\subset B_R(c')$. We choose $\nu$ admissible for $T_F$ with
 $\rho^\nu\le\theta$ and $\nu\ge\nu'$, and then $d_2\le d_1$ such that $\varkappa d_2\le\min\{\sigma(\nu),\sigma_0\}$ and
 $\rho^{-2}Ld_2\le\sigma'$. If $d\le d_2$ and $p$ is close to $2$, we have
 $D_u(c,\rho\varkappa d)\ge\rho^\nu D_u(c,\varkappa d)$, and Lemma~\ref{lem:onep}(i) gives \eqref{eq:faces} with $r_c=\varkappa d$ and
@@ -2366,7 +2367,7 @@ clearly the main open problem in this subject is whether $\sigma_p(\Omega)$ is
 discrete for a fixed $p\ne2$. Theorem~\ref{thm:main} gives a
 positive answer below $\Lambda$, when the eigenvalues of the Laplacian are simple there, but the neighbourhood of $p=2$ depends on $\Lambda$, and we do not see how to
 avoid it. In fact the locality in $p$ is genuine, at least for its dependence on the
-domain, since $\delta\to0$ as a rectangle tends to the square, for $\Lambda$ fixed.
+domain, since $\delta(\Lambda,R_a)\to0$ as $a\to1^+$ for $\Lambda\in(5\pi^2,8\pi^2)$ fixed.
 
 A second problem is that of other domains with corners. By
 Theorem~\ref{thm:cond}, in a domain with property \ref{L}, for instance a convex one, it is
@@ -2375,7 +2376,7 @@ change, but the tangent cones at the boundary may form a continuous family, and 
 degrees of all of them need not exist. In polygons with a re-entrant corner property \ref{L} fails.
 
 As for the non-LS eigenvalues, the restriction to $p$ close to $2$ is not essential. In
-\cite{FBP26} it is shown, by a different method, that for every $n\ge2$ and every
+the forthcoming paper \cite{FBP26} it is shown, by a different method, that for every $n\ge2$ and every
 $p\ne2$ there is a smooth domain, which depends on $p$, with an eigenvalue strictly
 between $\lambda_2(p)$ and $\lambda_3(p)$. We do not know whether a fixed domain, for
 instance a rectangle, has non-LS eigenvalues for every $p\ne2$. What is missing there
@@ -2451,21 +2452,21 @@ $|x|^{\alpha-1}\le2s^{\alpha-1}$. So $s$ plays the role of a regularized
 distance to the boundary near $x_0$. Let
 \[
 k=\frac{8\big(8(n+1)L+1\big)}\alpha,\quad
-\sigma_0=\min\Big\{(4k)^{-1/\alpha},\ \frac{Lr^{1+\alpha}}2\Big\}\le1,\quad
-K_b=\max\Big\{4,\ 2F^2,\ \frac{8M_0}{\sigma_0}\Big\},
+\sigma_*=\min\Big\{(4k)^{-1/\alpha},\ \frac{Lr^{1+\alpha}}2\Big\}\le1,\quad
+K_b=\max\Big\{4,\ 2F^2,\ \frac{8M_0}{\sigma_*}\Big\},
 \]
 \[
 \psi(\sigma)=K_b\big(\sigma-k\sigma^{1+\alpha}\big),\qquad v=\psi(s),\qquad
-D=\{x\in\Omega\cap B_r:\ s(x)<\sigma_0\}.
+D=\{x\in\Omega\cap B_r:\ s(x)<\sigma_*\}.
 \]
-For $0<\sigma\le\sigma_0$ we have $k(1+\alpha)\sigma^\alpha\le\frac12$, hence
+For $0<\sigma\le\sigma_*$ we have $k(1+\alpha)\sigma^\alpha\le\frac12$, hence
 $\frac{K_b}2\le\psi'(\sigma)\le K_b$, $\psi(\sigma)\ge\frac{K_b}2\sigma$ and
 $\psi''(\sigma)=-K_bk\alpha(1+\alpha)\sigma^{\alpha-1}$. By the first
 inequality in \eqref{pfB:eq-sprop}, $s>0$ in $D$, and a point of
-$\overline{\Omega\cap B_r}$ with $|x|=r$ has $s\ge Lr^{1+\alpha}\ge2\sigma_0$.
+$\overline{\Omega\cap B_r}$ with $|x|=r$ has $s\ge Lr^{1+\alpha}\ge2\sigma_*$.
 Hence $\overline D\subset B_r$, the origin does not belong to $D$, and
 \[
-\partial D\subset(\partial\Omega\cap B_r)\cup\{x\in\overline{\Omega\cap B_r}:\ s(x)=\sigma_0\}.
+\partial D\subset(\partial\Omega\cap B_r)\cup\{x\in\overline{\Omega\cap B_r}:\ s(x)=\sigma_*\}.
 \]
 The function $v$ belongs to $C^1(\overline D)\cap C^2(D)$, and
 $\nabla v=\psi'(s)\nabla s$ with $\frac{K_b}4\le|\nabla v|\le\frac32K_b$. With
@@ -2490,17 +2491,17 @@ $D$, the same inequality holds, by density, for every nonnegative
 $\zeta\in W^{1,p}_0(D)$.
 
 Let $\zeta=(u-v)_+$ in $D$. Since $v\ge0$ in $D$, we have $0\le\zeta\le u_+$.
-Since $v=\psi(\sigma_0)\ge\frac{K_b}2\sigma_0\ge4M_0$ where $s=\sigma_0$, by
+Since $v=\psi(\sigma_*)\ge\frac{K_b}2\sigma_*\ge4M_0$ where $s=\sigma_*$, by
 continuity $v>M_0\ge u$, and hence $\zeta=0$, in $D\cap\{s>\sigma_1\}$ for some
-$\sigma_1<\sigma_0$. So the extension of $\zeta$ by zero belongs to
+$\sigma_1<\sigma_*$. So the extension of $\zeta$ by zero belongs to
 $W^{1,p}(\Omega)$ and lies between $0$ and $u_+\in W^{1,p}_0(\Omega)$;
 therefore it belongs to $W^{1,p}_0(\Omega)$. Let
 $\varphi_i\in C^\infty_c(\Omega)$ converge to it in $W^{1,p}(\Omega)$, let
-$\sigma_2\in(\sigma_1,\sigma_0)$, and let $\chi$ be a smooth function on $\R$
+$\sigma_2\in(\sigma_1,\sigma_*)$, and let $\chi$ be a smooth function on $\R$
 with $\chi=1$ in $(-\infty,\sigma_1]$ and $\chi=0$ in $[\sigma_2,\infty)$. The
 functions equal to $\chi(s)\varphi_i$ in $B_r$ and to $0$ outside $B_r$ have
 compact support in $D$, because in $\Omega\cap B_r$ the inequality
-$s\le\sigma_2$ forces $L|x|^{1+\alpha}<\sigma_0\le\frac12Lr^{1+\alpha}$; they
+$s\le\sigma_2$ forces $L|x|^{1+\alpha}<\sigma_*\le\frac12Lr^{1+\alpha}$; they
 are of class $C^1$, and they converge to $\zeta$ in $W^{1,p}(D)$. Hence
 $\zeta\in W^{1,p}_0(D)$. Testing the equations of $u$ and of $v$ with
 $\zeta$,
@@ -2511,12 +2512,12 @@ By the strict monotonicity of $\xi\mapsto|\xi|^{p-2}\xi$, $\nabla(u-v)_+=0$
 almost everywhere in $D$, so $(u-v)_+=0$ and, $u$ being continuous, $u\le v$
 in $D$. The same argument applies to $-u$. Thus $|u|\le v\le K_bs$ in $D$.
 
-Finally, let $x\in\Omega$. If $d(x)<\sigma_0/2$, let $x_0\in\partial\Omega$ be
+Finally, let $x\in\Omega$. If $d(x)<\sigma_*/2$, let $x_0\in\partial\Omega$ be
 a nearest point. The segment from $x_0$ to $x$ is normal to $\partial\Omega$,
 so in the coordinates at $x_0$ we have $x=d(x)e_n$, with
-$|x|=d(x)<\frac12\sigma_0\le\frac14Lr^{1+\alpha}\le\frac1{32}r$ and
-$s(x)\le\frac54d(x)<\sigma_0$. Thus $x\in D$ and
-$|u(x)|\le K_bs(x)\le2K_bd(x)$. If $d(x)\ge\sigma_0/2$, then
+$|x|=d(x)<\frac12\sigma_*\le\frac14Lr^{1+\alpha}\le\frac1{32}r$ and
+$s(x)\le\frac54d(x)<\sigma_*$. Thus $x\in D$ and
+$|u(x)|\le K_bs(x)\le2K_bd(x)$. If $d(x)\ge\sigma_*/2$, then
 $|u(x)|\le M_0\le K_bd(x)$. So the lemma holds with $C_b=2K_b$.
 \end{proof}
 
