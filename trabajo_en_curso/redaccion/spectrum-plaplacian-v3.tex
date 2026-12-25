@@ -164,7 +164,7 @@ the theorem does not tell which of the two eigenvalues is the non-LS one. What t
 that it lies between $\lambda_2(p)$ and $\lambda_4(p)$, but not its position with respect to $\lambda_3(p)$.
 
 In this paper we study the spectrum for $p$ close to $2$. Our results say, roughly speaking, that below any fixed level it
-is discrete, and that the answer to \eqref{eq:question} depends on the
+is discrete if the eigenvalues of the Laplacian are simple or, when some of them are multiple, if a nondegeneracy condition holds on their eigenspaces. They also say that the answer to \eqref{eq:question} depends on the
 multiplicity of the eigenvalues of the Laplacian. If they are simple, as it happens in
 a generic smooth domain, then for $p$ close to $2$ there are no non-LS eigenvalues
 below that level. The non-LS eigenvalues come from the multiple eigenvalues of the
@@ -172,28 +172,56 @@ Laplacian (Remark~\ref{rem:cluster}).
 
 \medskip
 
-\noindent\textbf{Below $\Lambda$ the spectrum is discrete.} Let $\Lambda$, which is not an eigenvalue of the Laplacian, be such
-that the eigenvalues of the Laplacian below $\Lambda$ are simple, and let $N$
-be their number. We show that, if $\Omega\subset\R^n$ is convex or of class $C^{1,\alpha}$ and $p$ is close to $2$ (depending on $\Lambda$), then
-\[
-\sigma_p(\Omega)\cap[0,\Lambda)=\{\lambda_1(p)<\lambda_2(p)<\dots<\lambda_N(p)\},
-\]
-and all these eigenvalues are simple. That is, in its lower part the spectrum
-is discrete and the answer to \eqref{eq:question} is positive. We consider
-this the main result of the paper. To our knowledge, nothing was known about
-the discreteness of the spectrum in dimension $n\ge2$ beyond the isolation of
-the first eigenvalue. See Theorem~\ref{thm:main}. The simplicity of the eigenvalues of the Laplacian holds for a generic smooth domain
-(Corollary~\ref{cor:generic}). For instance, it follows that $\lambda_2(p)$ is isolated for
-$p$ close to $2$ in every convex domain, and in every domain of class $C^{1,\alpha}$, whose second Laplacian eigenvalue is simple
-(Corollary~\ref{cor:lambda2}).
-
-If there are multiple eigenvalues, we may lose the simplicity and the positive answer to \eqref{eq:question}, but not the discreteness. Let
+\noindent\textbf{Below $\Lambda$ the spectrum is discrete.} Let $\lambda_1<\lambda_2\le\lambda_3\le\cdots$ be the eigenvalues of the Dirichlet Laplacian in $\Omega$, let $\sigma(-\Delta)$ be the set of these eigenvalues, let $(e_k)_{k\ge1}$ be an orthonormal basis of
+$L^2(\Omega)$ of eigenfunctions, and let
 \[
 G(u)=\frac{d}{dp}R_p(u)\Big|_{p=2}.
 \]
-We show that $\sigma_p(\Omega)\cap[0,\Lambda)$ is finite if the critical points of $G$ on the unit
-sphere of each eigenspace of the Laplacian below $\Lambda$ are nondegenerate, and that they bound the number of
-eigenvalues (Theorem~\ref{thm:morse}). In a disk $G$ is constant on these spheres, but the same proof, modulo rotations, shows that all the eigenvalues below $\Lambda$ are
+The following is the main result of the paper.
+
+\begin{theorem}[Simple eigenvalues]\label{thm:main}
+Let $\Omega\subset\R^n$, $n\ge2$, be a bounded domain which is convex or of class $C^{1,\alpha}$ for
+some $\alpha\in(0,1]$, and assume that
+\begin{equation}\label{S}\tag{S}
+\lambda_1<\dots<\lambda_N<\Lambda<\lambda_{N+1},\qquad
+\lambda_1,\dots,\lambda_N\ \text{simple}.
+\end{equation}
+Then there is $\delta=\delta(\Lambda,\Omega)>0$ such that, for
+$0<|p-2|<\delta$,
+\[
+\sigma_p(\Omega)\cap[0,\Lambda)=\{\lambda_1(p)<\lambda_2(p)<\dots<\lambda_N(p)\},
+\]
+and each of these eigenvalues is simple. In particular
+$\sigma_p(\Omega)\cap[0,\Lambda)$ is finite and all its elements are LS
+eigenvalues. Moreover, $\lambda_k(p)=\lambda_k+(p-2)\,G(e_k)+o(|p-2|)$ for
+$k\le N$.
+\end{theorem}
+
+That is, in its lower part the spectrum
+is discrete and the answer to \eqref{eq:question} is positive. To our knowledge, nothing was known about
+the discreteness of the spectrum in dimension $n\ge2$ beyond the isolation of
+the first eigenvalue. The simplicity of the eigenvalues of the Laplacian holds for a generic smooth domain
+(Corollary~\ref{cor:generic}). For instance, it follows that $\lambda_2(p)$ is isolated for
+$p$ close to $2$ in every bounded convex domain, and in every bounded domain of class $C^{1,\alpha}$, whose second Laplacian eigenvalue is simple
+(Corollary~\ref{cor:lambda2}). This is the case of a rectangle which is not a square. There we also get that, for $p$ close to $2$, the second eigenfunctions are odd with respect to the line which bisects the longest sides (Corollary~\ref{cor:box}). This is the part near $p=2$ of a conjecture of
+Hor\'ak~\cite{Hor11}, who observed numerically that this symmetry holds up to some $p_0>2$, which depends on the rectangle, and is lost afterwards.
+
+If there are multiple eigenvalues, we may lose the simplicity and the positive answer to \eqref{eq:question}, and to prove the discreteness we need a condition on $G$. For $\lambda^*\in\sigma(-\Delta)$ let $V$ be its eigenspace,
+$S(V)=\{v\in V:\|v\|_2=1\}$, and $d^*$ the distance from $\lambda^*$ to $\sigma(-\Delta)\setminus\{\lambda^*\}$. In the domains of the next theorem $G$ is of class $C^2$ on $V\setminus\{0\}$ (Lemma~\ref{lem:C2}). We say that a critical
+point $v\in S(V)$ of $G$ is \emph{nondegenerate} if the bilinear form $G''(v)$ is nondegenerate on
+$\{w\in V:\int_\Omega vw=0\}$.
+
+\begin{theorem}[Multiple eigenvalues]\label{thm:morse}
+Let $\Omega\subset\R^n$, $n\ge2$, be a bounded domain which is convex or of class $C^{1,\alpha}$, and let
+$\lambda^*\in\sigma(-\Delta)$ be such that all the critical points of $G$ on $S(V)$ are nondegenerate.
+Then they are finitely many, $\pm v_1,\dots,\pm v_M$, and there is $\delta>0$ such that, for $0<|p-2|<\delta$, there are at
+most $M$ eigenpairs $(\lambda,u)$ of the $p$-Laplacian with $|\lambda-\lambda^*|\le d^*/2$ and $\|u\|_p=1$, up to the sign of $u$, and at most one of these eigenfunctions is close to $v_i$ for each $i$. If
+all the eigenvalues of the Laplacian below
+$\Lambda\notin\sigma(-\Delta)$ satisfy this condition, then $\sigma_p(\Omega)\cap[0,\Lambda)$ is finite for $p$ close to
+$2$.
+\end{theorem}
+
+The condition fails if a continuous group of isometries moves a critical point, but in some cases the symmetry can be used instead. In a disk $G$ is constant on $S(V)$ for each $\lambda^*$, but the same proof, modulo rotations, shows that all the eigenvalues below $\Lambda$ are
 LS (Corollary~\ref{cor:disk}). In a ball of any dimension we get that, for $p$ close to $2$, the second eigenfunctions are the odd reflections of the first eigenfunction of a half-ball, as was conjectured in~\cite{ADS16} for every $p$
 (Corollary~\ref{cor:ball}).
 
@@ -239,7 +267,7 @@ As a consequence, for each $p\ne2$ close to $2$ there is an open set of domains 
 non-LS eigenvalue (Theorem~\ref{thm:open}). Also, the LS eigenvalues that emanate from
 a double eigenvalue need not be simple (Proposition~\ref{prop:nonsimple}). So, without the simplicity assumption, the eigenvalues need be neither LS
 nor simple. Together with the upper bound of Theorem~\ref{thm:morse}, this gives the exact number of eigenvalues near a double one
-(Theorem~\ref{thm:count}): in the two rectangles there are exactly three, the two LS eigenvalues and the one that we found, and in the square, near the second eigenvalue, there are only two, and both are LS. In the square we also know the eigenfunctions, and this proves, for $p$ close to $2$, a conjecture of Kawohl: the nodal line of the second eigenfunctions is a diagonal if $p>2$, and a middle line if $p<2$ (Corollary~\ref{cor:three}).
+(Theorem~\ref{thm:count}): in the two rectangles there are exactly three, the two LS eigenvalues and the one that we found, and in the square, near the second eigenvalue, there are only two, and both are LS. In the square we also know the eigenfunctions, and this proves, for $p$ close to $2$, a conjecture of Kawohl~\cite{Kaw11}: the nodal line of the second eigenfunctions is a diagonal if $p>2$, and a middle line if $p<2$ (Corollary~\ref{cor:three}). This change of symmetry at $p=2$ was observed numerically by Yao and Zhou~\cite{YZ07} and by Hor\'ak~\cite{Hor11}.
 
 This part of the paper is about fixed domains and all the exponents close to $2$. In the forthcoming paper \cite{FBP26} two of us study a different question, with a different method: for each $p\ne2$, not
 necessarily close to $2$, there is a domain, which depends on $p$, with a non-LS eigenvalue. Neither of the two results implies the other.
@@ -249,7 +277,7 @@ necessarily close to $2$, there is a domain, which depends on $p$, with a non-LS
 Let us say clearly what these results do not cover. They are perturbative:
 the size of the neighbourhood of $p=2$ comes from compactness arguments and
 is not explicit, and in the first result it depends on $\Lambda$. So we do
-not prove that the whole spectrum is discrete for any fixed $p\ne2$.
+not prove that the whole spectrum is discrete for any fixed $p\ne2$. Also, if a multiple eigenvalue of the Laplacian does not satisfy the condition of Theorem~\ref{thm:morse}, we do not know whether the spectrum is discrete near it, except in the symmetric cases above.
 
 \medskip
 
@@ -858,7 +886,7 @@ or not, are critical values of $G$ on $V$.
 In this section we show that, for $p$ close to $2$ and below a fixed level, the spectrum
 of the $p$-Laplacian is finite if the critical points of $G$ on the eigenspaces of the
 Laplacian are nondegenerate. This always holds if the eigenvalues of the Laplacian are simple, and
-then all the eigenvalues are simple and LS. Let $(e_j)_{j\ge1}$ be an $L^2$-orthonormal basis of Dirichlet
+then all the eigenvalues are simple and LS. As in the introduction, let $(e_j)_{j\ge1}$ be an $L^2$-orthonormal basis of Dirichlet
 eigenfunctions of the Laplacian in $\Omega$, with eigenvalues
 $\lambda_1<\lambda_2\le\cdots$, so that $\lambda_j=\lambda_j(2)$, and let
 $\sigma(-\Delta)$ be the set of these eigenvalues.
@@ -870,46 +898,12 @@ $\lambda^*$} the set of the normalized eigenpairs $(\lambda,u)$ of the
 $p$-Laplacian with $|\lambda-\lambda^*|\le d^*/2$. For $p=2$ it is the set of the pairs
 $(\lambda^*,v)$ with $v\in S(V)$. The numbers $\lambda$ of these pairs are the eigenvalues of the cluster.
 
-\subsection{Statements}
-The following is the main result of the paper.
-
-\begin{theorem}[Simple eigenvalues]\label{thm:main}
-Let $\Omega\subset\R^n$, $n\ge2$, be a bounded domain which is convex or of class $C^{1,\alpha}$ for
-some $\alpha\in(0,1]$, and assume that
-\begin{equation}\label{S}\tag{S}
-\lambda_1<\dots<\lambda_N<\Lambda<\lambda_{N+1},\qquad
-\lambda_1,\dots,\lambda_N\ \text{simple}.
-\end{equation}
-Then there is $\delta=\delta(\Lambda,\Omega)>0$ such that, for
-$0<|p-2|<\delta$,
-\[
-\sigma_p(\Omega)\cap[0,\Lambda)=\{\lambda_1(p)<\lambda_2(p)<\dots<\lambda_N(p)\},
-\]
-and each of these eigenvalues is simple. In particular
-$\sigma_p(\Omega)\cap[0,\Lambda)$ is finite and all its elements are LS
-eigenvalues. Moreover, $\lambda_k(p)=\lambda_k+(p-2)\,G(e_k)+o(|p-2|)$ for
-$k\le N$.
-\end{theorem}
-
-So the only assumption is the simplicity of the eigenvalues of the Laplacian. If they are
+\subsection{Consequences of the main theorems}
+In this section we prove Theorems~\ref{thm:main} and~\ref{thm:morse}. We begin with some comments and consequences. In Theorem~\ref{thm:main} the only assumption is the simplicity of the eigenvalues of the Laplacian. If they are
 multiple the eigenvalues of the $p$-Laplacian need be neither LS nor simple, as we will see in
-Section~\ref{sec:noLS}, but the discreteness does not depend on this. By Proposition~\ref{prop:slopes} the
+Section~\ref{sec:noLS}. The condition of Theorem~\ref{thm:morse} is natural because, by Proposition~\ref{prop:slopes}, the
 eigenfunctions of the cluster of $\lambda^*$ converge, as $p\to2$, to critical points of $G$ on
-$S(V)$. In these domains $G$ is of class $C^2$ on $V\setminus\{0\}$ (Lemma~\ref{lem:C2}). We say that a critical
-point $v\in S(V)$ is \emph{nondegenerate} if the bilinear form $G''(v)$ is nondegenerate on
-$\{w\in V:\int_\Omega vw=0\}$.
-
-\begin{theorem}[Multiple eigenvalues]\label{thm:morse}
-Let $\Omega\subset\R^n$, $n\ge2$, be a bounded domain which is convex or of class $C^{1,\alpha}$, and let
-$\lambda^*\in\sigma(-\Delta)$ be such that all the critical points of $G$ on $S(V)$ are nondegenerate.
-Then they are finitely many, $\pm v_1,\dots,\pm v_M$, and there is $\delta>0$ such that, for $0<|p-2|<\delta$, the cluster of $\lambda^*$ has at
-most $M$ eigenpairs, up to the sign of the eigenfunction, and at most one eigenfunction close to $v_i$ for each $i$. If
-this holds for every eigenvalue of the Laplacian below
-$\Lambda\notin\sigma(-\Delta)$, then $\sigma_p(\Omega)\cap[0,\Lambda)$ is finite for $p$ close to
-$2$.
-\end{theorem}
-
-If $\lambda^*$ is simple, then $S(V)$ has two points and there is nothing to assume. If it is
+$S(V)$. If $\lambda^*$ is simple, then $S(V)$ has two points and there is nothing to assume. If it is
 double, in Theorem~\ref{thm:count} we count the eigenvalues of the cluster, and we apply the result to the
 square and to two other rectangles.
 
@@ -1045,8 +1039,8 @@ positive solutions, for instance by Aftalion and Pacella~\cite{AP04}. Then we de
 Corollary~\ref{cor:disk} from Proposition~\ref{prop:grad}, which is proved in the last two subsections.
 
 \subsection{The \texorpdfstring{$p$}{p}-Laplacian as a perturbation}
-In what follows we assume \ref{L}, we fix $\lambda^*\in\sigma(-\Delta)$, with $V$ and $g$ as above, $p\in[\frac32,3]$ and $t=p-2$.
-We fix $\Lambda'\ge\lambda^*+g+1$, so that all the eigenpairs
+In what follows we assume \ref{L}, we fix $\lambda^*\in\sigma(-\Delta)$, with $V$ and $d^*$ as above, $p\in[\frac32,3]$ and $t=p-2$.
+We fix $\Lambda'\ge\lambda^*+d^*+1$, so that all the eigenpairs
 of the cluster have $\lambda\le\Lambda'$. By
 \ref{L} with $f=0$ there is $M_0\ge1$ such that
 \[
@@ -1584,6 +1578,27 @@ Dirichlet eigenvalues, and with $\beta_j=+\infty$ if the set is empty,
 \beta_j(c,r)\ \text{is a nondecreasing function of }r .
 \end{equation}
 
+At the boundary of a convex domain the blow-ups are convex sets which need not be cones, and we have to compare the exponents $\beta_j(c,r)$ with those of the limit. For this we use the following lemma.
+
+\begin{lemma}[Convergence of the exponents]\label{lem:beta}
+Let $T\subset\R^n$, $T\ne\R^n$, be a nonempty open convex cone, let $S=T\cap S^{n-1}$, and let $S_i\subset S^{n-1}$ be open sets. Assume that every compact subset of $S$ is contained in $S_i$ for $i$ large, and that every compact subset
+of $S^{n-1}\setminus\overline S$ is disjoint from $S_i$ for $i$ large. Then $\beta_j(S_i)\to\beta_j(S)$ for every $j$.
+\end{lemma}
+
+\begin{proof}
+It is enough to show that $\mu_j(S_i)\to\mu_j(S)$. Let $\epsilon>0$. Since $C^\infty_c(S)$ is dense in $H^1_0(S)$, there is a subspace of $C^\infty_c(S)$ of dimension $j$ where the Rayleigh quotient of the sphere is at most
+$\mu_j(S)+\epsilon$. Its functions are supported in a fixed compact subset of $S$, which is contained in $S_i$ for $i$ large. So $\limsup\mu_j(S_i)\le\mu_j(S)$.
+
+For the other inequality we take a subsequence such that $\mu_j(S_i)\to\ell=\liminf\mu_j(S_i)$. Let $\varphi_{1,i},\dots,\varphi_{j,i}$ be orthonormal eigenfunctions in $S_i$ for the first $j$ eigenvalues, extended by $0$ to $S^{n-1}$. They are
+bounded in $H^1(S^{n-1})$, so for a further subsequence $\varphi_{l,i}\to\varphi_l$ weakly in $H^1(S^{n-1})$ and strongly in $L^2(S^{n-1})$, and $\varphi_1,\dots,\varphi_j$ are orthonormal. By the hypothesis they vanish almost everywhere in
+$S^{n-1}\setminus\overline S$. Now, near each point $x_0\in\partial T$, $x_0\ne0$, the boundary of the convex set $T$ is a Lipschitz graph and, as $T$ is invariant under dilations, $S$ is a Lipschitz domain of the sphere. Hence $\partial S$ is a null set, and a function of
+$H^1(S^{n-1})$ which vanishes almost everywhere outside $S$ belongs to $H^1_0(S)$. So $\varphi_l\in H^1_0(S)$. If $\sum_la_l^2=1$, by the weak convergence
+\[
+\int_{S^{n-1}}\Big|\nabla\sum_la_l\varphi_l\Big|^2\le\liminf_{i\to\infty}\int_{S^{n-1}}\Big|\nabla\sum_la_l\varphi_{l,i}\Big|^2\le\lim_{i\to\infty}\mu_j(S_i)=\ell ,
+\]
+and by the variational characterization $\mu_j(S)\le\ell$.
+\end{proof}
+
 \begin{lemma}[One scale, at the boundary]\label{lem:oneb}
 Let $\Omega$ be a bounded domain which is convex or of class $C^{1,\alpha}$, let $N_0>n$ and $\varepsilon>0$. There are
 $\sigma,\delta,\theta>0$ with the following property. Let $u$ be an eigenfunction of
@@ -1631,10 +1646,9 @@ $\int_{B_{\rho^2}}v_i^2<\rho^{\nu_i}\int_{B_\rho}v_i^2$. Let $H(r)=\int_{B_r}h^2
 H(\rho)^2\le H(1)H(\rho^2)\le\rho^\nu H(1)H(\rho)\le H(\rho)^2 .
 \]
 So there is equality in Lemma~\ref{lem:conv}, with $\beta=\nu$: there are a convex cone $T$ and $j$ such that $K\cap B_1=T\cap B_1$ and $\nu=\beta_j(T\cap S^{n-1})$. If $\Omega$ is
-of class $C^{1,\alpha}$, $T$ is a half-space and $\nu-n$ is an even integer, a contradiction. If $\Omega$ is convex, the sets
-$S_i=2\Omega_i\cap S^{n-1}$ converge to $S=T\cap S^{n-1}$, because they are the sections of $\Omega_i$ with the sphere of radius $\frac12$. That is, the compact subsets of $S$ are contained in $S_i$ for $i$ large, and those of
-$S^{n-1}\setminus\overline S$ do not meet $S_i$. Since $S$ is a Lipschitz domain of the sphere (because $T$ is convex and invariant under dilations), the functions of $H^1(S^{n-1})$ which vanish almost everywhere outside $S$ belong to $H^1_0(S)$, and
-from this, and from the variational characterization, $\mu_j(S_i)\to\mu_j(S)$ for every $j$. So $\beta_j(c_i,r_i)\to\beta_j(S)=\nu$, and this contradicts $|\nu_i-\beta_j(c_i,r_i)|\ge\varepsilon$.
+of class $C^{1,\alpha}$, $T$ is a half-space and $\nu-n$ is an even integer, a contradiction. If $\Omega$ is convex, let
+$S_i=2\Omega_i\cap S^{n-1}$ and $S=T\cap S^{n-1}$. In the ball $B_1$ the sets $K$ and $T$ coincide, so $2K\cap S^{n-1}=S$ and $2\overline K\cap S^{n-1}=\overline S$. Hence, by the convergence of $\Omega_i$ to $K$, the sets $S_i$ satisfy the hypotheses of Lemma~\ref{lem:beta}, and
+$\beta_j(c_i,r_i)=\beta_j(S_i)\to\beta_j(S)=\nu$. This contradicts $|\nu_i-\beta_j(c_i,r_i)|\ge\varepsilon$.
 
 (ii) Let $z=(y-c)/r$, so that $\frac{\rho^2}8\le|z|\le\frac\rho8$ and $B_{|z|}(z)\subset\Omega_{c,r}$. In
 $B_{|z|/2}(z)$ the distance to the boundary is at least $\rho^2/16$, so $|\nabla v|\le C$ there by the bounds above, and this is the second inequality. If the first one fails for every choice of the constants, there are sequences as above and points
@@ -2375,6 +2389,8 @@ $\lambda^*+(p-2)g(\theta_0)+o(|p-2|)$. For different critical values these eigen
 $g$ are $\lambda_k(p)$ and $\lambda_{k+1}(p)$, and the other ones are strictly between them.
 \end{proof}
 
+The hypothesis on the isometries is used only to exclude that two critical points with the same critical value give different eigenvalues. Without it, the proof shows that the number of eigenvalues of the cluster is at least $q$ and at most the number of critical points of $g$ in $[0,\pi)$.
+
 We apply this theorem to the two rectangles of Theorem~\ref{thm:rect} and to the square, with $\lambda^*=5\pi^2$ and the modes $v_1=(1,2)$ and $v_2=(2,1)$.
 
 \begin{proposition}[Critical points of $G$]\label{prop:morse}
@@ -2403,7 +2419,7 @@ $g(\frac\pi4)$ is different because consecutive nondegenerate critical points ar
 Proposition~\ref{pfB:prop-struct}(a).
 \end{proof}
 
-That $\lambda_2(p)$ corresponds to the triangle if $p>2$ and to the rectangle if $p<2$ was conjectured by Kawohl for all $p$, and Bobkov expects that $\lambda_2(p)<\lambda_3(p)$ for $p\ne2$; see~\cite[Section~4]{Bob26a}, where it is also shown that
+That $\lambda_2(p)$ corresponds to the triangle if $p>2$ and to the rectangle if $p<2$ was conjectured by Kawohl~\cite{Kaw11} for all $p$, and Bobkov expects that $\lambda_2(p)<\lambda_3(p)$ for $p\ne2$; see~\cite[Section~4]{Bob26a}, where it is also shown that
 $\lambda_3(p)$ is not the first eigenvalue of the rectangle if $p$ is large. So the last part of the corollary is really a result for $p$ close to $2$.
 
 Near its second eigenvalue the square has no non-LS eigenvalues for $p$ close to $2$, and this is why a second
@@ -2415,7 +2431,7 @@ parameter is needed in Theorem~\ref{thm:bobkov}. There the degeneracy is due to 
 
 Once the answer to \eqref{eq:question} is known to be negative in general,
 clearly the main open problem in this subject is whether $\sigma_p(\Omega)$ is
-discrete for a fixed $p\ne2$. Theorems~\ref{thm:main} and~\ref{thm:morse} give a
+discrete for a fixed $p\ne2$. Theorems~\ref{thm:main} and~\ref{thm:morse} give, under their hypotheses, a
 positive answer below $\Lambda$, but the neighbourhood of $p=2$ depends on $\Lambda$, and we do not see how to
 avoid it. In fact the locality in $p$ is genuine, at least for its dependence on the
 domain, since $\delta(\Lambda,R_a)\to0$ as $a\to1^+$ for $\Lambda\in(5\pi^2,8\pi^2)$ fixed.
@@ -2918,10 +2934,18 @@ continuation for the $p$-Laplace equation}, Nonlinear Anal. \textbf{101}
 (2014), 89--97.
 \href{https://doi.org/10.1016/j.na.2014.01.020}{doi:10.1016/j.na.2014.01.020}.
 
+\bibitem{Hor11} J.~Hor\'ak, \emph{Numerical investigation of the smallest eigenvalues of
+the $p$-Laplace operator on planar domains}, Electron. J. Differential Equations
+\textbf{2011} (2011), no.~132, 1--30. \href{https://arxiv.org/abs/1106.0602}{arXiv:1106.0602}.
+
 \bibitem{Joh17} F.~Johansson, \emph{Arb: efficient arbitrary-precision
 midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017),
 1281--1292.
 \href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}.
+
+\bibitem{Kaw11} B.~Kawohl, \emph{Variations on the $p$-Laplacian}, in: Nonlinear Elliptic
+Partial Differential Equations, Contemp. Math. \textbf{540}, Amer. Math. Soc., 2011, 35--46.
+\href{https://doi.org/10.1090/conm/540/10657}{doi:10.1090/conm/540/10657}.
 
 \bibitem{Kra64} M.~A.~Krasnosel'ski\u{\i}, \emph{Topological Methods in the
 Theory of Nonlinear Integral Equations}, Pergamon Press, 1964 (Russian
@@ -3002,6 +3026,10 @@ Math. \textbf{98} (1976), 1059--1078.
 
 \bibitem{Wat44} G.~N.~Watson, \emph{A Treatise on the Theory of Bessel Functions},
 2nd ed., Cambridge University Press, 1944.
+
+\bibitem{YZ07} X.~Yao, J.~Zhou, \emph{Numerical methods for computing nonlinear eigenpairs.
+I. Iso-homogeneous cases}, SIAM J. Sci. Comput. \textbf{29} (2007), no.~4, 1355--1374.
+\href{https://doi.org/10.1137/060651859}{doi:10.1137/060651859}.
 
 \end{thebibliography}
 
