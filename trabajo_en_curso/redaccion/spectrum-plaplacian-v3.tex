@@ -55,7 +55,7 @@ Laplacian are simple, the spectrum of the $p$-Laplacian below any threshold $\La
 coincides with the set of LS eigenvalues, for every $p$ close to $2$ (depending on $\Lambda$ and on
 the domain). To our knowledge, this is the first discreteness result in dimension $n\ge2$
 beyond the isolation of the first eigenvalue. If there are multiple eigenvalues the spectrum below $\Lambda$ is still finite,
-under a nondegeneracy condition on their eigenspaces, but
+under a nondegeneracy condition on their eigenspaces, and it has measure zero without this condition if the multiplicities are at most $3$, but
 eigenvalues which are not of LS type can emanate from a double eigenvalue of the Laplacian,
 as Bobkov recently discovered for $p>2$ in planar rectangles close to the square. We
 go further in this direction and find new cases of non-LS eigenvalues: in every dimension $n\ge2$ there are
@@ -221,7 +221,23 @@ $\Lambda\notin\sigma(-\Delta)$ satisfy this condition, then $\sigma_p(\Omega)\ca
 $2$.
 \end{theorem}
 
-The condition fails if a continuous group of isometries moves a critical point, but in some cases the symmetry can be used instead. In a disk $G$ is constant on $S(V)$ for each $\lambda^*$, but the same proof, modulo rotations, shows that all the eigenvalues below $\Lambda$ are
+Without any condition on $G$ we do not know whether the spectrum is discrete, but we can say that it is small if the multiplicities are not large. For a critical point $v\in S(V)$ of $G$ let
+\[
+K_v=\Big\{z\in V:\ \int_\Omega vz=0\ \text{ and }\ G''(v)[z,w]=0\ \text{ for every }w\in V\text{ with }\int_\Omega vw=0\Big\},
+\]
+so that $v$ is nondegenerate if $K_v=\{0\}$.
+
+\begin{theorem}[Degenerate critical points]\label{thm:null}
+Let $\Omega\subset\R^n$, $n\ge2$, be a bounded domain which is convex or of class $C^{1,\alpha}$, and let $\Lambda\notin\sigma(-\Delta)$. Assume that $\dim K_v\le2$ for all the critical points $v$ of $G$ on $S(V)$, for every eigenvalue of the Laplacian below $\Lambda$. This is always true if
+the multiplicity of these eigenvalues is at most $3$. Then, for $p$ close to $2$, the set $\sigma_p(\Omega)\cap[0,\Lambda)$ has measure zero. In particular, it is totally disconnected. If $\dim K_v\le1$ for all of them, for instance if the multiplicities are at most $2$, its Hausdorff dimension is at most $\frac12$.
+\end{theorem}
+
+Theorems of Sard type for the critical levels of functionals in Banach spaces are classical, see~\cite{Poh68,FNSS72,FKNSS74}. Here we first reduce the problem to a finite dimensional one, with the same estimates as in the previous theorems.
+
+In any case, in all these domains and for $p$ close to $2$ the eigenvalues below $\Lambda$ are at distance at most $C|p-2|$ from those of the Laplacian (Proposition~\ref{pfB:prop-struct}). In particular there are no eigenvalues in the compact subsets of the gaps of $\sigma(-\Delta)$ below $\Lambda$. Since $\lambda_2(p)\to\lambda_2$ (Corollary~\ref{cor:deriv}), if we take $\Lambda$ larger than the first eigenvalue of the Laplacian above $\lambda_2$, we see that the possibility that
+$\sigma_p(\Omega)=\{\lambda_1(p)\}\cup[\lambda_2(p),+\infty)$, which we quoted above, is excluded for $p$ close to $2$, whatever the multiplicities are.
+
+The condition of Theorem~\ref{thm:morse} fails if a continuous group of isometries moves a critical point, but in some cases the symmetry can be used instead. In a disk $G$ is constant on $S(V)$ for each $\lambda^*$, but the same proof, modulo rotations, shows that all the eigenvalues below $\Lambda$ are
 LS (Corollary~\ref{cor:disk}). In a ball of any dimension we get that, for $p$ close to $2$, the second eigenfunctions are the odd reflections of the first eigenfunction of a half-ball, as was conjectured in~\cite{ADS16} for every $p$
 (Corollary~\ref{cor:ball}).
 
@@ -240,7 +256,7 @@ limit is in the kernel of the second derivative of $G$ at $e$.
 
 \medskip
 
-\noindent\textbf{Non-LS eigenvalues.} Theorem~\ref{thm:morse} gives the discreteness near a multiple eigenvalue $\lambda^*$ of the Laplacian, but it does not say whether the eigenvalues of the $p$-Laplacian that emanate from $\lambda^*$ when $p$ moves away from $2$ are LS. This can also be read in the critical points of $G$ on $S(V)$. We show
+\noindent\textbf{Non-LS eigenvalues.} Theorem~\ref{thm:morse} gives the discreteness near a multiple eigenvalue $\lambda^*$ of the Laplacian, if the critical points of $G$ are nondegenerate, but it does not say whether the eigenvalues of the $p$-Laplacian that emanate from $\lambda^*$ when $p$ moves away from $2$ are LS. This can also be read in the critical points of $G$ on $S(V)$. We show
 that the slopes at $p=2$ of all the branches of eigenvalues that emanate from $\lambda^*$ are critical values of $G$ (Proposition~\ref{prop:slopes}), and that the slopes of the lowest and of the highest LS branches are the minimum and the maximum of $G$ (Theorem~\ref{thm:expansion}). If $\lambda^*$ is double there are no other
 LS branches. So a branch whose slope is a critical value strictly between the minimum and the maximum consists of non-LS eigenvalues (Theorem~\ref{thm:criterion}). Conversely, if $\lambda^*$ is double, each isolated local extremum of $G$ gives a branch of eigenvalues
 (Theorem~\ref{thm:link}).
@@ -266,7 +282,7 @@ necessarily close to $2$, there is a domain, which depends on $p$, with a non-LS
 Let us say clearly what these results do not cover. They are perturbative:
 the size of the neighbourhood of $p=2$ comes from compactness arguments and
 is not explicit, and it depends on $\Lambda$. So we do
-not prove that the whole spectrum is discrete for any fixed $p\ne2$. Also, if a multiple eigenvalue of the Laplacian does not satisfy the condition of Theorem~\ref{thm:morse}, we do not know whether the spectrum is discrete near it, except in the symmetric cases above.
+not prove that the whole spectrum is discrete for any fixed $p\ne2$. Also, if a multiple eigenvalue of the Laplacian does not satisfy the condition of Theorem~\ref{thm:morse}, we do not know whether the spectrum is discrete near it, except in the symmetric cases above. Theorem~\ref{thm:null} only says that it has measure zero if $\dim K_v\le2$, for instance if the multiplicity is at most $3$.
 
 \medskip
 
@@ -878,7 +894,7 @@ or not, are critical values of $G$ on $V$.
 In this section we show that, for $p$ close to $2$ and below a fixed level, the spectrum
 of the $p$-Laplacian is finite if the critical points of $G$ on the eigenspaces of the
 Laplacian are nondegenerate. This always holds if the eigenvalues of the Laplacian are simple, and
-then all the eigenvalues are simple and LS. As in the introduction, let $(e_j)_{j\ge1}$ be an $L^2$-orthonormal basis of Dirichlet
+then all the eigenvalues are simple and LS. We also show that, without this condition, the spectrum has measure zero if the multiplicities are at most $3$. As in the introduction, let $(e_j)_{j\ge1}$ be an $L^2$-orthonormal basis of Dirichlet
 eigenfunctions of the Laplacian in $\Omega$, with eigenvalues
 $\lambda_1<\lambda_2\le\cdots$, so that $\lambda_j=\lambda_j(2)$, and let
 $\sigma(-\Delta)$ be the set of these eigenvalues.
@@ -891,7 +907,7 @@ $p$-Laplacian with $|\lambda-\lambda^*|\le d^*/2$. For $p=2$ it is the set of th
 $(\lambda^*,v)$ with $v\in S(V)$. The numbers $\lambda$ of these pairs are the eigenvalues of the cluster.
 
 \subsection{Consequences of the main theorems}
-In this section we prove Theorems~\ref{thm:main} and~\ref{thm:morse}. We begin with some comments and consequences. In Theorem~\ref{thm:main} the only assumption is the simplicity of the eigenvalues of the Laplacian. If they are
+In this section we prove Theorems~\ref{thm:main}, \ref{thm:morse} and~\ref{thm:null}. We begin with some comments and consequences. In Theorem~\ref{thm:main} the only assumption is the simplicity of the eigenvalues of the Laplacian. If they are
 multiple the eigenvalues of the $p$-Laplacian need be neither LS nor simple, as we will see in
 Section~\ref{sec:noLS}. The condition of Theorem~\ref{thm:morse} is natural because, by Proposition~\ref{prop:slopes}, the
 eigenfunctions of the cluster of $\lambda^*$ converge, as $p\to2$, to critical points of $G$ on
@@ -1027,7 +1043,7 @@ $\lambda^*\in\sigma(-\Delta)$ has property \ref{N}.
 
 We first prove Theorem~\ref{thm:cond}, by linearizing the equation between two eigenfunctions of
 the same cluster. Linearizations with the weight $|\nabla u|^{p-2}$ were used before to study
-positive solutions, for instance by Aftalion and Pacella~\cite{AP04}. Then we deduce Theorems~\ref{thm:main} and~\ref{thm:morse} and
+positive solutions, for instance by Aftalion and Pacella~\cite{AP04}. Then we deduce Theorems~\ref{thm:main}, \ref{thm:morse} and~\ref{thm:null} and
 Corollaries~\ref{cor:disk} and~\ref{cor:ball} from Proposition~\ref{prop:grad}, which is proved in the last two subsections.
 
 \subsection{The \texorpdfstring{$p$}{p}-Laplacian as a perturbation}
@@ -1381,6 +1397,58 @@ $\int_\Omega z\,(Ax\cdot\nabla v)=0$. Since $Ax\cdot\nabla v=(a\cdot Ax)f$ and t
 for $p$ close to $2$ the cluster has only one eigenvalue, which by Corollary~\ref{cor:deriv}(i) is equal to $\lambda_2(p),\dots,\lambda_{n+1}(p)$, and its normalized eigenfunctions are the rotations of one of them. The odd reflection of the first
 eigenfunction of $\Omega^+$ is an eigenfunction with eigenvalue $\lambda_1(p;\Omega^+)$, which tends to $\lambda_1(2;\Omega^+)=\lambda_2$ as $p\to2$, so it is in the cluster. The first eigenvalue of the Laplacian is simple, and we conclude with
 Proposition~\ref{pfB:prop-struct}(a).
+\end{proof}
+
+\subsection{Degenerate critical points}
+In the proof of Theorem~\ref{thm:cond} the nondegeneracy of $v$ is used only at the end of Step~5. Without it, the same proof shows that two eigenfunctions close to $v$ are separated by their projections onto $K_v$. Moreover the eigenvalues are critical values of the Rayleigh quotient, so their difference is at most quadratic in the distance between the eigenfunctions. Then we argue as in Sard's
+theorem.
+
+\begin{lemma}\label{lem:kernel}
+Assume that $\Omega$ has property \ref{L} and that $\lambda^*\in\sigma(-\Delta)$ has property \ref{N}. Let $v\in S(V)$ be a critical point of $G$ and let $P$ be the orthogonal projection of $L^2(\Omega)$ onto $K_v$. There are $\eta,\delta,C>0$ such that, if $0<|p-2|<\delta$ and $(\lambda,u)$, $(\lambda',u')$ are
+eigenpairs of the cluster of $\lambda^*$ with $\|u-v\|_2<\eta$ and $\|u'-v\|_2<\eta$, then
+\[
+\|u-u'\|_2\le C\|P(u-u')\|_2,\qquad|\lambda-\lambda'|\le C\|P(u-u')\|_2^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $d=u-u'$, let $A$ and $c$ be the coefficients associated with $u$ and $u'$, as in \eqref{pfB:eq-A}, and let $E^2=\int_\Omega A\nabla d\cdot\nabla d+\int_\Omega d^2$. We first show that $E\le C\|Pd\|_2$. If this is false for every choice of the constants, we take $\eta=\delta=\frac1n$ and $C=n$, and we find $p_n\to2$, $p_n\neq2$, and eigenpairs of the cluster as in the proof of
+Theorem~\ref{thm:cond}, with $u_n,u_n'\to v$ in $L^2(\Omega)$, $u_n\ne u_n'$ and $\|P(u_n-u_n')\|_2\le\frac1nE_n$. Steps 1--5 of that proof give, for a subsequence, $z_n\to z$ in $L^2(\Omega)$ with $z\in K_v$. As $Pz_n\to0$, we have $z=Pz=0$, and Step~6 gives a contradiction. Since $\|d\|_2\le E$, this proves the first inequality.
+
+For the second one, let $\varphi(\xi)=|\xi|^{p-2}\xi$. The function $s\mapsto\varphi(\xi'+s(\xi-\xi'))\cdot(\xi-\xi')$ is nondecreasing, because $|\xi|^p$ is convex, so
+\[
+0\le|\xi|^p-|\xi'|^p-p\,\varphi(\xi')\cdot(\xi-\xi')\le p\,\big(\varphi(\xi)-\varphi(\xi')\big)\cdot(\xi-\xi') .
+\]
+We integrate this inequality with $\xi=\nabla u$ and $\xi'=\nabla u'$, and the same inequality in $\R$ with $u$ and $u'$. Since $\int|\nabla u|^p=\lambda$, $\int|\nabla u'|^p=\lambda'$ and $\int|u|^p=\int|u'|^p=1$, we get
+\[
+0\le\lambda-\lambda'-p\int_\Omega\varphi(\nabla u')\cdot\nabla d\le p\int_\Omega A\nabla d\cdot\nabla d,\qquad
+0\le-p\int_\Omega|u'|^{p-2}u'd\le p\int_\Omega c\,d^2 .
+\]
+By the equation of $u'$ the two integrals of the left are equal up to the factor $\lambda'$. Therefore
+\[
+|\lambda-\lambda'|\le p\int_\Omega A\nabla d\cdot\nabla d+p\lambda'\int_\Omega c\,d^2 .
+\]
+We take $\delta$ smaller, so that Lemma~\ref{pfB:lem-NNq} can be applied with the exponents of Steps 3 and 6 of the proof of Theorem~\ref{thm:cond}. Then, as in those steps, $\|d\|_r\le CE$ and $\int cd^2\le\|c\|_q\|d\|_r^2\le CE^2$, with $r\in(2,s^*)$ and $q=\frac r{r-2}$. So $|\lambda-\lambda'|\le CE^2\le C\|Pd\|_2^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:sard}
+Let $k\in\{1,2\}$, let $D\subset\R^k$ be bounded and let $f\colon D\to\R$ satisfy $|f(x)-f(y)|\le C_0|x-y|^2$ for $x,y\in D$. Then $f(D)$ has measure zero, and if $k=1$ its Hausdorff dimension is at most $\frac12$.
+\end{lemma}
+
+\begin{proof}
+If $k=1$, we cover $D$ with $C/\epsilon$ sets of diameter at most $\epsilon$. Their images have diameter at most $C_0\epsilon^2$, and the sum of the powers $\tau$ of these diameters is at most $C\epsilon^{2\tau-1}$, which tends to $0$ if $\tau>\frac12$. Let $k=2$. The statement follows from Whitney's extension theorem and the theorem of Bates~\cite{Bat93}, but there is a direct proof. The function $f$ extends to $\overline D$ with the same inequality, so we may assume that $D$ is compact. If $D'\subset D$ is a null set, for each $\epsilon>0$ we cover it
+with balls of radii $r_i$ such that $\sum r_i^2<\epsilon$, and then $|f(D')|\le C\epsilon$. So it is enough to consider the set $D_0$ of the points of density of $D$, by Lebesgue's theorem. Let $x\in D_0$ and $\epsilon\in(0,1)$. For $r$ small, every ball of radius $\epsilon r$ contained in $B_{2r}(x)$ contains points of $D$. So each
+$y\in D\cap B_r(x)$ can be joined to $x$ by a chain of at most $C/\epsilon$ points of $D$, with consecutive distances at most $3\epsilon r$, and
+\[
+|f(x)-f(y)|\le\frac C\epsilon\,C_0(3\epsilon r)^2\le C\epsilon r^2 .
+\]
+Hence $|f(D\cap B_r(x))|\le C\epsilon r^2$. By Vitali's covering lemma, applied to the balls $B_{r/5}(x)$ with $r\le1$, $D_0$ is covered by countably many balls $B_{r_i}(x_i)$ of this kind, with $\sum r_i^2\le C$, and $|f(D_0)|\le C\epsilon$ for every $\epsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:null}]
+Let $\lambda^*\in\sigma(-\Delta)$, $\lambda^*<\Lambda$. By Proposition~\ref{prop:grad} it has property \ref{N}. The set of the critical points of $G$ on $S(V)$ is compact, so it is covered by finitely many balls $\{\|u-v_i\|_2<\eta_i\}$, where $v_i$ is a critical point and $\eta_i$ is the constant of Lemma~\ref{lem:kernel}. As in the proof of
+Theorem~\ref{thm:morse}, for $p$ close to $2$ all the eigenfunctions of the cluster are in the union of these balls. Consider those which are in the $i$-th ball. By Lemma~\ref{lem:kernel} the eigenvalue is a function $f$ of the projection of the eigenfunction onto $K_{v_i}$, and $f$ satisfies the hypothesis of
+Lemma~\ref{lem:sard} with $k=\dim K_{v_i}$. If $k=0$ there is only one eigenvalue. So the eigenvalues of the cluster are a set of measure zero, of dimension at most $\frac12$ if $k\le1$ for all $i$, and we conclude with Proposition~\ref{pfB:prop-struct}(a). If the multiplicity of $\lambda^*$ is $m$, then $\dim K_v\le m-1$.
 \end{proof}
 
 \begin{remark}[A weaker hypothesis]\label{rem:weak}
@@ -1791,7 +1859,7 @@ $S_{K_j}\ge C^{-1}d_j^{-n}D_u(y_j,r_{y_j})\ge C^{-1}d_j^{\,\nu}$. If also $\gamm
 \]
 \end{proof}
 
-This completes the proofs of Theorems~\ref{thm:main} and~\ref{thm:morse}.
+This completes the proofs of Theorems~\ref{thm:main}, \ref{thm:morse} and~\ref{thm:null}.
 
 \begin{remark}\label{rem:ucp}
 There is no contradiction with the fact that unique continuation for the $p$-Laplacian is
@@ -2432,7 +2500,7 @@ A second problem is that of other domains. By
 Theorem~\ref{thm:cond}, in a domain with property \ref{L} it is
 enough to verify \ref{N}. The interior part of our proof does not
 change, and at the boundary we used the convexity, or that the blow-ups are half-spaces. In polygons with a re-entrant corner property \ref{L} fails. As for the condition on $G$ in
-Theorem~\ref{thm:morse}, we do not know whether it holds for a multiple eigenvalue of a generic domain among those which have one, nor what happens at a degenerate critical point which does not come from a symmetry.
+Theorem~\ref{thm:morse}, we do not know whether it holds for a multiple eigenvalue of a generic domain among those which have one, nor what happens at a degenerate critical point which does not come from a symmetry. There the set of the eigenvalues has measure zero if the kernel of $G''$ has dimension at most two (Theorem~\ref{thm:null}), but they could accumulate, and to exclude it one should look at the next order in $p-2$.
 
 As for the non-LS eigenvalues, the restriction to $p$ close to $2$ is not essential. In
 the forthcoming paper \cite{FBP26} it is shown, by a different method, that for every $n\ge2$ and every
@@ -2812,6 +2880,10 @@ differentiability results for the $L^p$ Hardy constant}, Israel J. Math.
 \textbf{215} (2016), 1011--1024.
 \href{https://doi.org/10.1007/s11856-016-1400-z}{doi:10.1007/s11856-016-1400-z}.
 
+\bibitem{Bat93} S.~M.~Bates, \emph{Toward a precise smoothness hypothesis in Sard's theorem},
+Proc. Amer. Math. Soc. \textbf{117} (1993), 279--283.
+\href{https://doi.org/10.1090/S0002-9939-1993-1112486-4}{doi:10.1090/S0002-9939-1993-1112486-4}.
+
 \bibitem{BR08} P.~A.~Binding, B.~P.~Rynne, \emph{Variational and
 non-variational eigenvalues of the $p$-Laplacian}, J. Differential Equations
 \textbf{244} (2008), 24--39.
@@ -2911,6 +2983,16 @@ of the $p$-Laplacian}, Comm. Partial Differential Equations \textbf{14}
 (1989), 1059--1069.
 \href{https://doi.org/10.1080/03605308908820643}{doi:10.1080/03605308908820643}.
 
+\bibitem{FKNSS74} S.~Fu\v{c}\'ik, M.~Ku\v{c}era, J.~Ne\v{c}as, J.~Sou\v{c}ek, V.~Sou\v{c}ek,
+\emph{Morse--Sard theorem in infinite dimensional Banach spaces and investigation of the set of all
+critical levels}, \v{C}asopis P\v{e}st. Mat. \textbf{99} (1974), 217--243.
+\href{https://doi.org/10.21136/CPM.1974.117841}{doi:10.21136/CPM.1974.117841}.
+
+\bibitem{FNSS72} S.~Fu\v{c}\'ik, J.~Ne\v{c}as, J.~Sou\v{c}ek, V.~Sou\v{c}ek, \emph{Upper bound for
+the number of critical levels for nonlinear operators in Banach spaces of the type of second order
+nonlinear partial differential operators}, J. Funct. Anal. \textbf{11} (1972), 314--333.
+\href{https://doi.org/10.1016/0022-1236(72)90072-9}{doi:10.1016/0022-1236(72)90072-9}.
+
 \bibitem{FNSS73} S.~Fučík, J.~Nečas, J.~Souček, V.~Souček, \emph{Spectral
 Analysis of Nonlinear Operators}, Lecture Notes in Math. \textbf{346},
 Springer, 1973.
@@ -3002,6 +3084,10 @@ eigenfunctions}, preprint (2026).
 Aspects of $p$-Laplacian Type Operators}, Math. Surveys Monogr. \textbf{161},
 Amer. Math. Soc., 2010.
 \href{https://doi.org/10.1090/surv/161}{doi:10.1090/surv/161}.
+
+\bibitem{Poh68} S.~I.~Pohozaev, \emph{The set of critical values of a functional}, Math. USSR-Sb.
+\textbf{4} (1968), 93--98.
+\href{https://doi.org/10.1070/SM1968v004n01ABEH002777}{doi:10.1070/SM1968v004n01ABEH002777}.
 
 \bibitem{Sie29} C.~L.~Siegel, \emph{\"Uber einige Anwendungen diophantischer
 Approximationen}, Abh. Preuss. Akad. Wiss. Phys.-Math. Kl. (1929), Nr.~1.
