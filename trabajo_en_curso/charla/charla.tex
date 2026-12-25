@@ -370,7 +370,7 @@ Miremos $G$ en las direcciones del autoespacio: toda pendiente es un \textbf{val
 \parte{Segundo resultado}{Abajo, el espectro es\\[3pt] discreto y todo LS}
 
 \begin{frame}{El resultado principal}
-\res{Teorema}{Sea $\Omega\subset\R^n$ un \textbf{poliedro convexo} o un \textbf{dominio regular}. Sea $\Lambda$, que no es autovalor del \textbf{laplaciano}, tal que sus autovalores menores que $\Lambda$ son simples. Si $p$ está cerca de 2 (según $\Lambda$),
+\res{Teorema}{Sea $\Omega\subset\R^n$ un dominio acotado, \textbf{convexo} o de clase $C^{1,\alpha}$. Sea $\Lambda$, que no es autovalor del \textbf{laplaciano}, tal que sus autovalores menores que $\Lambda$ son simples. Si $p$ está cerca de 2 (según $\Lambda$),
 \[ \sigma_p(\Omega)\cap[0,\Lambda)=\{\lambda_1(p)<\lambda_2(p)<\dots<\lambda_N(p)\}, \]
 y todos son simples.}
 \begin{center}
@@ -381,7 +381,7 @@ y todos son simples.}
 \end{center}
 Hasta donde sabemos, el primer resultado de discreción en $n\ge2$ más allá de que $\lambda_1$ es aislado.
 \end{frame}
-\note{(1.5 min) Volver al dibujo de ``¿todo esto?'': en la parte baja, la respuesta es no. Decir los límites una sola vez: p cerca de 2 y el entorno depende de Lambda. La única hipótesis es la simplicidad. En un dominio regular genérico (Uhlenbeck) todos los autovalores del laplaciano son simples, así que Lambda es arbitrario. Los poliedros convexos incluyen las cajas y los polígonos convexos. Regular quiere decir C\^{}3.}
+\note{(1.5 min) Volver al dibujo de ``¿todo esto?'': en la parte baja, la respuesta es no. Decir los límites una sola vez: p cerca de 2 y el entorno depende de Lambda. La única hipótesis es la simplicidad. En un dominio regular genérico (Uhlenbeck) todos los autovalores del laplaciano son simples, así que Lambda es arbitrario. No se pide nada del borde de un convexo. Si hay autovalores múltiples, lo vemos al final.}
 
 \begin{frame}{Primer paso, fácil: todo queda cerca}
 \begin{columns}[c,onlytextwidth]
@@ -481,53 +481,88 @@ Si en cada racimo hay \textbf{una} autofunción cuyo gradiente no es demasiado c
 
 \begin{frame}{En el borde: semiespacios y conos}
 \begin{columns}[c,onlytextwidth]
-\begin{column}{.5\textwidth}
+\begin{column}{.52\textwidth}
 \centering
-\begin{tikzpicture}[scale=1.15]
-\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (3.5,2.3); \coordinate (D) at (1,2.9);
-\fill[black!6] (A)--(B)--(C)--(D)--cycle;
-\begin{scope}\clip (A)--(B)--(C)--(D)--cycle; \fill[ro!35] (A) circle (.95); \fill[az!35] (1.75,0) circle (.55); \end{scope}
-\fill[black!22] (1.95,1.1) circle (.42);
-\draw[very thick] (A)--(B)--(C)--(D)--cycle;
-\fill[ro] (A) circle (2pt); \fill[az] (1.75,0) circle (2pt); \fill (1.95,1.1) circle (1.6pt);
-\draw[->,thick,ro] (.75,.3) to[bend left=25] (1.35,.22); \draw[->,thick,az] (1.8,.35)--(1.9,.72);
-\node[below,ro] at (0,0) {\scriptsize 1}; \node[below,az] at (1.75,0) {\scriptsize 2}; \node[right] at (2.35,1.15) {\scriptsize 3};
-\end{tikzpicture}
+\begin{tikzpicture}[scale=.92]
+\begin{scope}[shift={(0,0)}]\begin{scope}\clip (0,0) circle (.95); \fill[az!20] (-0.05,0)--(0.05,0)--++(60:4)--(-4,4)--($(-0.05,0)+(120:4)$)--cycle; \draw[very thick] ($(-0.05,0)+(120:4)$)--(-0.05,0)--(0.05,0)--++(60:4);\end{scope}
+\draw[gr] (0,0) circle (.95); \fill[ro] (0,0) circle (2pt); \node[below] at (0,-1) {\scriptsize grado $\approx3$};\end{scope}
+\begin{scope}[shift={(2.35,0)}]\begin{scope}\clip (0,0) circle (.95); \fill[az!20] (-0.4,0)--(0.4,0)--++(60:4)--(-4,4)--($(-0.4,0)+(120:4)$)--cycle; \draw[very thick] ($(-0.4,0)+(120:4)$)--(-0.4,0)--(0.4,0)--++(60:4);\end{scope}
+\draw[gr] (0,0) circle (.95); \fill[ro] (0,0) circle (2pt); \node[below] at (0,-1) {\scriptsize };\end{scope}
+\begin{scope}[shift={(4.7,0)}]\begin{scope}\clip (0,0) circle (.95); \fill[az!20] (-2,0)--(2,0)--++(60:4)--(-4,4)--($(-2,0)+(120:4)$)--cycle; \draw[very thick] ($(-2,0)+(120:4)$)--(-2,0)--(2,0)--++(60:4);\end{scope}
+\draw[gr] (0,0) circle (.95); \fill[ro] (0,0) circle (2pt); \node[below] at (0,-1) {\scriptsize grado $1$};\end{scope}
+\foreach \x in {1.03,3.38} \draw[->,ro,thick] (\x,0)--node[above]{\tiny zoom}(\x+.3,0);
+\end{tikzpicture}\par\smallskip
+\pie{Una esquina de $60^\circ$ con la punta cortada: de lejos es una esquina, de cerca es un semiplano.}
 \end{column}
-\begin{column}{.47\textwidth}
-\textbf{Dominio regular.} El zoom muestra un semiespacio. Se refleja, y los grados vuelven a ser enteros.
+\begin{column}{.45\textwidth}
+\textbf{Dominio $C^{1,\alpha}$.} Se ve un semiespacio: grados enteros.
 \par\medskip
-\textbf{Poliedro convexo.} El zoom muestra un \textbf{cono}. Los grados no son enteros, pero son \textbf{discretos}, y hay finitos conos: la barrera entra en un hueco.
+\textbf{Dominio convexo.} El zoom muestra un \textbf{cono}, que cambia con la escala, y con él los grados prohibidos.
 \par\medskip
-La cota pasa de los {\color{ro}vértices} a las {\color{az}aristas}, y de ahí al interior.
+Pero el cono sólo se \textbf{abre}, y esos grados sólo \textbf{bajan}. Alcanza con subir la barrera un número \textbf{acotado} de veces.
 \end{column}
 \end{columns}
-\res{Corolario}{Si $\lambda_2$ es simple para el laplaciano, $\lambda_2(p)$ es \textbf{aislado} para $p$ cerca de 2, en todo poliedro convexo y en todo dominio regular.}
+\res{Corolario}{En estos dominios, si $\lambda_2$ es simple para el laplaciano, $\lambda_2(p)$ es \textbf{aislado} para $p$ cerca de 2.}
 \end{frame}
-\note{(1.5 min) En el plano, en una esquina de ángulo theta, los grados son los múltiplos de pi/theta. Cerca de un vértice, el cono de la arista sólo se ve en escalas menores que la distancia al vértice, y ahí la cota viene del vértice. Que lambda\_2 sea aislado era una de las preguntas abiertas del comienzo. Regular quiere decir C\^{}3.}
+\note{(2 min) En el plano, en una esquina de ángulo theta, los grados son los múltiplos de pi/theta. En el borde se trabaja con u y no con el gradiente. Que en un convexo el grado de una función armónica baje al hacer zoom es la monotonía de Almgren, y no pide regularidad del borde: Adolfsson, Escauriaza y Kenig. Cada grado prohibido pasa a lo sumo una vez por cada barrera posible, y son finitos los que importan. Que lambda\_2 sea aislado era una de las preguntas abiertas del comienzo.}
 
-\begin{frame}{Se cierra el círculo}
+\begin{frame}{¿Y si el autovalor es múltiple?}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.5\textwidth}
+La diferencia normalizada $z$ de dos autofunciones cercanas a $v$ queda en el autoespacio: ya no hay contradicción.
+\par\medskip
+Miramos el \textbf{orden siguiente} en $p-2$:
+\par\smallskip\centerline{$G''(v)[z,w]=0\quad\text{para todo }w\perp v.$}\par\smallskip
+Si $v$ es un punto crítico \textbf{no degenerado} de $G$, entonces $z=0$.
+\end{column}
+\begin{column}{.46\textwidth}
+\centering
+\begin{tikzpicture}[x=1.75cm,y=.36cm]
+\draw[->] (-.05,0)--(3.35,0) node[below]{\footnotesize$\theta$}; \draw[->] (0,-.3)--(0,6.4) node[left]{\footnotesize$G$};
+\draw[very thick,az] plot[domain=0:3.1416,samples=120,smooth] (\x,{74.12+1.86*cos(2*deg(\x))+1.3*cos(4*deg(\x))-71.6});
+\foreach \x/\y in {0/5.68,3.1416/5.68,.968/.89,2.174/.89,1.5708/1.96} \draw[densely dotted,gr] (0,\y)--(\x,\y);
+\fill[az] (0,5.68) circle (2pt) (3.1416,5.68) circle (2pt) (.968,.89) circle (2pt) (2.174,.89) circle (2pt); \fill[ro] (1.5708,1.96) circle (2.8pt);
+\end{tikzpicture}\par\smallskip
+\pie{Cuatro puntos críticos y tres alturas: tres autovalores.}
+\end{column}
+\end{columns}
+\res{Teorema}{Si los puntos críticos de $G$ no degeneran, cada uno da \textbf{a lo sumo una} rama, y el espectro debajo de $\Lambda$ es \textbf{finito}. Cerca del autovalor doble hay \textbf{exactamente tres} autovalores en nuestros dos rectángulos, y \textbf{dos}, ambos LS, en el cuadrado.}
+\end{frame}
+\note{(2 min) Une los dos resultados: la función G que encuentra las ramas también las cuenta. Si el autovalor es simple no hay nada que pedir, y como en cada racimo siempre hay un LS, es ése. Para contar en los rectángulos y en el cuadrado se certifican con intervalos los puntos críticos de G. En el disco G es constante, pero la misma prueba anda módulo rotaciones.}
+
+\begin{frame}{Dos conjeturas, cerca de $p=2$}
 \begin{center}
-\begin{tikzpicture}[every node/.style={font=\small,align=center,rounded corners=2pt,draw=az,fill=az!6,minimum height=13mm,text width=31mm},>={Stealth}]
-\node (a) at (0,0) {Una autofunción con\\ gradiente controlado}; \node (b) at (4.6,0) {Se la compara con\\ cualquier otra}; \node (c) at (9.2,0) {No hay otra:\\ \textbf{una por racimo}};
-\node (d) at (9.2,-2.3) {Es la LS, porque\\ $\lambda_k(p)$ está ahí}; \node[draw=ro,fill=ro!6,text width=62mm] (e) at (2.3,-2.3) {\textbf{Espectro bajo: discreto y todo LS}};
-\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c); \draw[->,thick] (c)--(d); \draw[->,thick] (d)--(e);
+\begin{tikzpicture}[scale=1.15]
+\fill[az!35] (0,0) rectangle (.8,1.6); \fill[ro!30] (.8,0) rectangle (1.6,1.6); \draw[thick] (0,0) rectangle (1.6,1.6) (.8,0)--(.8,1.6);
+\node[below] at (.8,-.05) {\small $p<2$};
+\begin{scope}[shift={(2.6,0)}] \fill[az!35] (0,0)--(1.6,1.6)--(0,1.6)--cycle; \fill[ro!30] (0,0)--(1.6,0)--(1.6,1.6)--cycle; \draw[thick] (0,0) rectangle (1.6,1.6) (0,0)--(1.6,1.6);
+\node[below] at (.8,-.05) {\small $p>2$};\end{scope}
+\begin{scope}[shift={(7.4,.8)}] \fill[az!35] (0,.8) arc (90:270:.8)--cycle; \fill[ro!30] (0,.8) arc (90:-90:.8)--cycle; \draw[thick] (0,0) circle (.8) (0,-.8)--(0,.8);
+\node[below] at (0,-.85) {\small $p<2$ y $p>2$};\end{scope}
 \end{tikzpicture}
 \end{center}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{.48\textwidth}
+\textbf{Cuadrado} (Kawohl). La segunda autofunción se anula en una línea \textbf{media} si $p<2$ y en una \textbf{diagonal} si $p>2$.
+\end{column}
+\begin{column}{.48\textwidth}
+\textbf{Bola} (Anoop, Drábek y Sasi). Toda segunda autofunción es la reflexión \textbf{impar} de la primera de media bola, y $\lambda_2(p)=\dots=\lambda_{n+1}(p)$.
+\end{column}
+\end{columns}
 \bigskip
-\textbf{De regalo, en cajas:} $\lambda_k(p)$ es el primer autovalor de una casilla, y sus autofunciones se anulan exactamente donde se anulan las del laplaciano.
+Las dos valen para $p$ cerca de 2. \textbf{En cajas} con autovalores simples, $\lambda_k(p)$ es el primer autovalor de una casilla, y sus autofunciones se anulan donde se anulan las del laplaciano.
 \end{frame}
-\note{(1 min) Resumir la lógica. Subrayar que en cada racimo siempre hay al menos un LS, por continuidad en p: si hay uno solo, es ése.}
+\note{(1.5 min) Las conjeturas son para todo p; nosotros las probamos cerca de 2. El cambio de simetría en el cuadrado lo vieron numéricamente Yao y Zhou, y Horák. En el cuadrado, además, lambda\_2(p) es menor que lambda\_3(p), la comparación cerca de 2 ya la había hecho Bobkov, calculando las pendientes numéricamente, y para p grande él probó que lambda\_3 ya no es el autovalor de la línea media.}
 
 \begin{frame}{Lo que falta}
 \begin{itemize}
 \item \textbf{Un $p$ fijo.} ¿El espectro completo es discreto? Nuestro entorno de $p=2$ depende de $\Lambda$.\par\medskip
-\item \textbf{Otros dominios.} Convexos generales, donde puede haber infinitos conos distintos, y esquinas entrantes.\par\medskip
+\item \textbf{Otros dominios.} Con esquinas entrantes el gradiente no está acotado, ya para $p=2$.\par\medskip
 \item \textbf{Lejos de $p=2$.} Para todo $p\ne2$ hay un dominio regular, que depende de $p$, con un autovalor no LS (con J. P. Pinasco, en preparación). ¿Hay un dominio fijo, por ejemplo un rectángulo, para todo $p\ne2$?\par\medskip
-\item \textbf{Autovalores múltiples.} ¿Hay exactamente una rama por cada punto crítico de $G$?
+\item \textbf{Autovalores múltiples.} Si $\lambda^*$ es doble y $G$ no degenera, hay una rama por punto crítico. ¿Y con multiplicidad mayor, o cuando $G$ degenera sin que haya una simetría?
 \end{itemize}
 \end{frame}
-\note{(1 min) La última pregunta uniría los dos resultados: autovalor simple, un punto crítico, una rama.}
+\note{(1 min) La primera es la pregunta grande.}
 
 \begin{frame}{Para llevarse}
 \vfill
@@ -535,12 +570,12 @@ La cota pasa de los {\color{ro}vértices} a las {\color{az}aristas}, y de ahí a
 {\large ¿Todos los autovalores del $p$-laplaciano son LS?}\par\bigskip\bigskip
 \begin{minipage}[t]{.44\textwidth}\centering{\color{ro}\Large\bfseries En general, no}\par\medskip De un autovalor múltiple puede salir una rama de más.\end{minipage}\hfill
 \begin{minipage}[t]{.44\textwidth}\centering{\color{az}\Large\bfseries En la parte baja, sí}\par\medskip Si los autovalores son simples, hay uno por racimo y el espectro es discreto.\end{minipage}
-\par\bigskip\bigskip\pie{Para $p$ cerca de 2; la segunda, en poliedros convexos y en dominios regulares.}
+\par\bigskip\bigskip\pie{Para $p$ cerca de 2; la segunda, en dominios convexos y en dominios $C^{1,\alpha}$.}
 \par\vspace{9mm}{\Large\bfseries\color{az} ¡Gracias!}
 \end{center}
 \vfill
 \end{frame}
-\note{(1 min) Cerrar con las dos frases. Total: unos 40 minutos, sin contar preguntas.}
+\note{(1 min) Cerrar con las dos frases. Total: unos 42 minutos, sin contar preguntas. Si falta tiempo, saltear ``Primer paso, fácil''.}
 
 %---------------------------------------------------------------- respaldo
 \appendix
@@ -551,7 +586,7 @@ Para cada $\lambda_k<\Lambda$ y $p$ cerca de 2, el racimo de $\lambda_k$ contien
 \[ \int_\Omega|\nabla u|^{-\gamma}\,dx\le C, \]
 con $\gamma>0$ y $C$ independientes de $p$.
 \begin{itemize}
-\item La probamos, para algún $\gamma>0$, en poliedros convexos y en dominios de clase $C^3$, si los autovalores del laplaciano debajo de $\Lambda$ son simples.
+\item La probamos, para algún $\gamma>0$, en dominios convexos y en dominios $C^{1,\alpha}$. Vale para \textbf{todas} las autofunciones del racimo, también si $\lambda_k$ es múltiple.
 \item Implica en particular que $\nabla u\ne0$ en casi todo punto.
 \item Para la ecuación $-\Delta_pu=0$ en dimensión $n\ge3$, la continuación única es un problema abierto.
 \end{itemize}

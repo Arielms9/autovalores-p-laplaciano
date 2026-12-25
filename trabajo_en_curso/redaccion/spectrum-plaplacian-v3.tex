@@ -175,9 +175,9 @@ Laplacian (Remark~\ref{rem:cluster}).
 \noindent\textbf{Below $\Lambda$ the spectrum is discrete.} Let $\lambda_1<\lambda_2\le\lambda_3\le\cdots$ be the eigenvalues of the Dirichlet Laplacian in $\Omega$, let $\sigma(-\Delta)$ be the set of these eigenvalues, let $(e_k)_{k\ge1}$ be an orthonormal basis of
 $L^2(\Omega)$ of eigenfunctions, and let
 \[
-G(u)=\frac{d}{dp}R_p(u)\Big|_{p=2}.
+G(u)=\frac{d}{dp}R_p(u)\Big|_{p=2},
 \]
-The following is the main result of the paper.
+for $u\ne0$ in the span of finitely many $e_k$. The following is the main result of the paper.
 
 \begin{theorem}[Simple eigenvalues]\label{thm:main}
 Let $\Omega\subset\R^n$, $n\ge2$, be a bounded domain which is convex or of class $C^{1,\alpha}$ for
@@ -206,7 +206,7 @@ $p$ close to $2$ in every bounded convex domain, and in every bounded domain of 
 (Corollary~\ref{cor:lambda2}). This is the case of a rectangle which is not a square. There we also get that, for $p$ close to $2$, the second eigenfunctions are odd with respect to the line which bisects the longest sides (Corollary~\ref{cor:box}). This is the part near $p=2$ of a conjecture of
 Hor\'ak~\cite{Hor11}, who observed numerically that this symmetry holds up to some $p_0>2$, which depends on the rectangle, and is lost afterwards.
 
-If there are multiple eigenvalues, we may lose the simplicity and the positive answer to \eqref{eq:question}, and to prove the discreteness we need a condition on $G$. For $\lambda^*\in\sigma(-\Delta)$ let $V$ be its eigenspace,
+If there are multiple eigenvalues, we may lose the simplicity and the positive answer to \eqref{eq:question}, as we will see below. But we still have the discreteness under a condition on $G$. For $\lambda^*\in\sigma(-\Delta)$ let $V$ be its eigenspace,
 $S(V)=\{v\in V:\|v\|_2=1\}$, and $d^*$ the distance from $\lambda^*$ to $\sigma(-\Delta)\setminus\{\lambda^*\}$. In the domains of the next theorem $G$ is of class $C^2$ on $V\setminus\{0\}$ (Lemma~\ref{lem:C2}). We say that a critical
 point $v\in S(V)$ of $G$ is \emph{nondegenerate} if the bilinear form $G''(v)$ is nondegenerate on
 $\{w\in V:\int_\Omega vw=0\}$.
@@ -214,8 +214,8 @@ $\{w\in V:\int_\Omega vw=0\}$.
 \begin{theorem}[Multiple eigenvalues]\label{thm:morse}
 Let $\Omega\subset\R^n$, $n\ge2$, be a bounded domain which is convex or of class $C^{1,\alpha}$, and let
 $\lambda^*\in\sigma(-\Delta)$ be such that all the critical points of $G$ on $S(V)$ are nondegenerate.
-Then they are finitely many, $\pm v_1,\dots,\pm v_M$, and there is $\delta>0$ such that, for $0<|p-2|<\delta$, there are at
-most $M$ eigenpairs $(\lambda,u)$ of the $p$-Laplacian with $|\lambda-\lambda^*|\le d^*/2$ and $\|u\|_p=1$, up to the sign of $u$, and at most one of these eigenfunctions is close to $v_i$ for each $i$. If
+Then they are finitely many, $\pm v_1,\dots,\pm v_M$, and there are $\eta,\delta>0$ such that, for $0<|p-2|<\delta$, there are at
+most $M$ eigenpairs $(\lambda,u)$ of the $p$-Laplacian with $|\lambda-\lambda^*|\le d^*/2$ and $\|u\|_p=1$, up to the sign of $u$, and for each $i$ at most one of them satisfies $\|u-v_i\|_2<\eta$. If
 all the eigenvalues of the Laplacian below
 $\Lambda\notin\sigma(-\Delta)$ satisfy this condition, then $\sigma_p(\Omega)\cap[0,\Lambda)$ is finite for $p$ close to
 $2$.
@@ -240,34 +240,23 @@ limit is in the kernel of the second derivative of $G$ at $e$.
 
 \medskip
 
-\noindent\textbf{Non-LS eigenvalues.} The simplicity assumption in the first
-result cannot be dropped. Let $\lambda^*$ be a multiple eigenvalue of the Laplacian. When $p$ moves away from $2$, several branches
-of eigenvalues emanate from $\lambda^*$. We show that the lowest and the
-highest LS branches have slopes given by the minimum and the maximum, on the
-eigenspace of $\lambda^*$, of the functional $G$.
-See Theorem~\ref{thm:expansion}. If $\lambda^*$ is double, there are only two
-LS branches, so any other branch whose slope is strictly between these two
-values consists of non-LS eigenvalues. See Theorem~\ref{thm:criterion}. In
-boxes such a branch can be found by reflecting the first eigenfunction of a
-smaller box, and in this way we go further than Theorem~\ref{thm:bobkov}: there are
-two rectangles, which do not depend on $p$, with an identified non-LS
-eigenvalue for every $p\ne2$ close to $2$ (Theorem~\ref{thm:rect}), and the
-same happens in boxes of every dimension $n\ge2$ (Theorem~\ref{thm:dim}). We also know its
-position: it is strictly between $\lambda_3(p)$ and $\lambda_4(p)$ in one of the rectangles, and strictly
-between $\lambda_{10}(p)$ and $\lambda_{11}(p)$ in the other one. So the phenomenon is not particular to the second
-eigenvalue. In fact, in these rectangles there are as many non-LS eigenvalues as we want, if $p$ is
-close enough to $2$ (Remark~\ref{rem:many}).
+\noindent\textbf{Non-LS eigenvalues.} Theorem~\ref{thm:morse} gives the discreteness near a multiple eigenvalue $\lambda^*$ of the Laplacian, but it does not say whether the eigenvalues of the $p$-Laplacian that emanate from $\lambda^*$ when $p$ moves away from $2$ are LS. This can also be read in the critical points of $G$ on $S(V)$. We show
+that the slopes at $p=2$ of all the branches of eigenvalues that emanate from $\lambda^*$ are critical values of $G$ (Proposition~\ref{prop:slopes}), and that the slopes of the lowest and of the highest LS branches are the minimum and the maximum of $G$ (Theorem~\ref{thm:expansion}). If $\lambda^*$ is double there are no other
+LS branches. So a branch whose slope is a critical value strictly between the minimum and the maximum consists of non-LS eigenvalues (Theorem~\ref{thm:criterion}). Conversely, if $\lambda^*$ is double, each isolated local extremum of $G$ gives a branch of eigenvalues
+(Theorem~\ref{thm:link}).
 
-Neither the boxes nor the symmetry are essential. We show that the slopes of all the
-branches that emanate from $\lambda^*$ are critical values of $G$ on its eigenspace
-(Proposition~\ref{prop:slopes}) and, conversely, that if $\lambda^*$ is double then
-each isolated local extremum of $G$ gives a branch of eigenvalues
-(Theorem~\ref{thm:link}). If its slope is not extreme, these eigenvalues are not LS.
-As a consequence, for each $p\ne2$ close to $2$ there is an open set of domains with a
-non-LS eigenvalue (Theorem~\ref{thm:open}). Also, the LS eigenvalues that emanate from
-a double eigenvalue need not be simple (Proposition~\ref{prop:nonsimple}). So, without the simplicity assumption, the eigenvalues need be neither LS
-nor simple. Together with the upper bound of Theorem~\ref{thm:morse}, this gives the exact number of eigenvalues near a double one
-(Theorem~\ref{thm:count}): in the two rectangles there are exactly three, the two LS eigenvalues and the one that we found, and in the square, near the second eigenvalue, there are only two, and both are LS. In the square we also know the eigenfunctions, and this proves, for $p$ close to $2$, a conjecture of Kawohl~\cite{Kaw11}: the nodal line of the second eigenfunctions is a diagonal if $p>2$, and a middle line if $p<2$ (Corollary~\ref{cor:three}). This change of symmetry at $p=2$ was observed numerically by Yao and Zhou~\cite{YZ07} and by Hor\'ak~\cite{Hor11}.
+So, if $\lambda^*$ is double and the critical points of $G$ are nondegenerate, each critical point gives at most one eigenvalue, by Theorem~\ref{thm:morse}, and each critical value gives at least one. The spectrum is finite near $\lambda^*$, and it contains non-LS eigenvalues if $G$ has a critical value which is neither the minimum nor the
+maximum. In particular, the discreteness of the spectrum below $\Lambda$ and the existence of non-LS eigenvalues are compatible. If the critical points with the same critical value are related by an isometry of $\Omega$, the number of eigenvalues near $\lambda^*$ is exactly the number of critical values, and only two of them are LS
+(Theorem~\ref{thm:count}).
+
+We find both situations. There are two rectangles, which do not depend on $p$, and a double eigenvalue in each of them, where $G$ has exactly three critical values. For every $p\ne2$ close to $2$ there are exactly three eigenvalues near the double one: two are LS, and the one between them is not (Theorem~\ref{thm:rect} and
+Corollary~\ref{cor:three}). We find it by reflecting the first eigenfunction of a smaller rectangle. It is strictly between $\lambda_3(p)$ and $\lambda_4(p)$ in one of the rectangles, and strictly between $\lambda_{10}(p)$ and $\lambda_{11}(p)$ in the other one, so the phenomenon is not particular to the second eigenvalue. In this way we go
+further than Theorem~\ref{thm:bobkov}. In fact, in these rectangles there are as many non-LS eigenvalues as we want, if $p$ is close enough to $2$ (Remark~\ref{rem:many}), and there are non-LS eigenvalues in boxes of every dimension $n\ge2$ (Theorem~\ref{thm:dim}).
+
+In the square, on the contrary, near the second eigenvalue $G$ has only two critical values, so there are exactly two eigenvalues, $\lambda_2(p)<\lambda_3(p)$, and both are LS. We also know their eigenfunctions, and this proves, for $p$ close to $2$, a conjecture of Kawohl~\cite{Kaw11}: $\lambda_2(p)$ is the first eigenvalue of a half of the
+square, cut by a diagonal if $p>2$ and by a middle line if $p<2$ (Corollary~\ref{cor:three}). Bobkov~\cite{Bob26a} had compared these two eigenvalues for $p$ close to $2$, with a numerical computation of the slopes. This change of symmetry at $p=2$ was observed numerically by Yao and Zhou~\cite{YZ07} and by Hor\'ak~\cite{Hor11}.
+
+Neither the boxes nor the symmetry are essential for the existence of non-LS eigenvalues: for each $p\ne2$ close to $2$ there is an open set of domains which have one (Theorem~\ref{thm:open}). Also, the LS eigenvalues that emanate from a double eigenvalue need not be simple (Proposition~\ref{prop:nonsimple}).
 
 This part of the paper is about fixed domains and all the exponents close to $2$. In the forthcoming paper \cite{FBP26} two of us study a different question, with a different method: for each $p\ne2$, not
 necessarily close to $2$, there is a domain, which depends on $p$, with a non-LS eigenvalue. Neither of the two results implies the other.
@@ -276,7 +265,7 @@ necessarily close to $2$, there is a domain, which depends on $p$, with a non-LS
 
 Let us say clearly what these results do not cover. They are perturbative:
 the size of the neighbourhood of $p=2$ comes from compactness arguments and
-is not explicit, and in the first result it depends on $\Lambda$. So we do
+is not explicit, and it depends on $\Lambda$. So we do
 not prove that the whole spectrum is discrete for any fixed $p\ne2$. Also, if a multiple eigenvalue of the Laplacian does not satisfy the condition of Theorem~\ref{thm:morse}, we do not know whether the spectrum is discrete near it, except in the symmetric cases above.
 
 \medskip
@@ -432,6 +421,9 @@ union of $j_1\cdots j_n$ cells $\tau_m$, up to a null set, and on each of
 them $|U|$ and $|\nabla U|$ are copies of $|\varphi|$ and $|\nabla\varphi|$.
 Hence $R_q(U;Q)=R_q(\varphi;T)$.
 \end{proof}
+
+The same argument works for one reflection. Let $\Omega$ be invariant under the reflection $\varsigma$ in a hyperplane, and let $\Omega^+$ be the part of $\Omega$ on one side of it. If $u$ is an eigenfunction of $\Omega^+$, its odd extension is an eigenfunction of $\Omega$ with the same eigenvalue: we
+test the equation of $u$ with the restriction of $v-v\circ\varsigma$ to $\Omega^+$, $v\in C^\infty_c(\Omega)$.
 
 \subsection{A gradient bound uniform in \texorpdfstring{$p$}{p}}
 In order to pass to the limit $p\to2$ we need a Lipschitz bound which does
@@ -929,7 +921,7 @@ $\sigma_p(\Omega)\cap[0,\Lambda)=\{\lambda_1(p),\lambda_2(p)\}$ and
 The eigenfunctions of this eigenvalue are the multiples of the rotations of the extension by odd reflection of the first eigenfunction of $\Omega^+$.
 \end{corollary}
 
-For every $p>1$ it is known that $\lambda_2(p)\le\dots\le\lambda_{n+1}(p)\le\lambda_1(p;\Omega^+)$, see~\cite{ABP18}, and that the second eigenfunctions are not radial. That they are antisymmetric was
+For every $p>1$ it is known that $\lambda_2(p)\le\dots\le\lambda_{n+1}(p)\le\lambda_1(p;\Omega^+)$, see~\cite{ABP18}, and that the second eigenfunctions are not radial, see~\cite{ADS16}. That they are antisymmetric was
 conjectured in~\cite[Remark~4.2]{ADS16}.
 
 In boxes we can also identify the eigenvalues and the eigenfunctions in Theorem~\ref{thm:main}. In a box, \eqref{S}
@@ -1036,7 +1028,7 @@ $\lambda^*\in\sigma(-\Delta)$ has property \ref{N}.
 We first prove Theorem~\ref{thm:cond}, by linearizing the equation between two eigenfunctions of
 the same cluster. Linearizations with the weight $|\nabla u|^{p-2}$ were used before to study
 positive solutions, for instance by Aftalion and Pacella~\cite{AP04}. Then we deduce Theorems~\ref{thm:main} and~\ref{thm:morse} and
-Corollary~\ref{cor:disk} from Proposition~\ref{prop:grad}, which is proved in the last two subsections.
+Corollaries~\ref{cor:disk} and~\ref{cor:ball} from Proposition~\ref{prop:grad}, which is proved in the last two subsections.
 
 \subsection{The \texorpdfstring{$p$}{p}-Laplacian as a perturbation}
 In what follows we assume \ref{L}, we fix $\lambda^*\in\sigma(-\Delta)$, with $V$ and $d^*$ as above, $p\in[\frac32,3]$ and $t=p-2$.
@@ -1345,8 +1337,8 @@ We use Proposition~\ref{prop:grad}, which is proved below. By
 Proposition~\ref{prop:L} the domains of the statements have property \ref{L}.
 
 \begin{proof}[Proof of Theorem~\ref{thm:morse}]
-The critical points of $G$ on $S(V)$ are isolated, because they are nondegenerate, so they are finitely many. Let $\eta$ and $\delta$ be the constants of
-Theorem~\ref{thm:cond} for all of them. For $|t|$ small, every eigenfunction $u$ of the cluster satisfies $\|u-v\|_2<\eta$ for some of
+The critical points of $G$ on $S(V)$ are isolated, because they are nondegenerate, so they are finitely many. Let $\eta$ and $\delta$ be the smallest of the constants of
+Theorem~\ref{thm:cond} for these points. For $|t|$ small, every eigenfunction $u$ of the cluster satisfies $\|u-v\|_2<\eta$ for some of
 these points $v$. Otherwise there would be eigenpairs $(\lambda_i,u_i)$ of the cluster, with $p_i\to2$, at distance
 at least $\eta$ from all of them. By Proposition~\ref{pfB:prop-struct}(b) $\lambda_i\to\lambda^*$, and this contradicts Proposition~\ref{prop:slopes}. So
 the number of eigenpairs is at most $2M$ and, since $(\lambda,-u)$ is also an eigenpair, close to $-v$, it is at most $M$ up to sign. The last statement follows, because
@@ -1383,9 +1375,9 @@ gives the contradiction.
 
 \begin{proof}[Proof of Corollary~\ref{cor:ball}]
 Let $\Omega$ be centred at the origin. The eigenspace $V$ of $\lambda_2$ is the set of the functions $(a\cdot x)f(|x|)$, $a\in\R^n$, for a fixed radial function $f$, so its dimension is $n$ and the rotations are transitive on $S(V)$. Let
-$(\lambda_n,u_n)$ and $(\lambda_n',u_n')$ be eigenpairs of the cluster of $\lambda_2$, for $p_n\to2$, such that $u_n$ is not a rotation of $u_n'$, and change $u_n'$ by a rotation which minimizes the distance to $u_n$ in $L^2(\Omega)$. As
+$(\lambda_i,u_i)$ and $(\lambda_i',u_i')$ be eigenpairs of the cluster of $\lambda_2$, for $p_i\to2$, such that $u_i$ is not a rotation of $u_i'$, and change $u_i'$ by a rotation which minimizes the distance to $u_i$ in $L^2(\Omega)$. As
 in the previous proof, both sequences converge to the same $v=(a\cdot x)f$, and for every skew-symmetric matrix $A$ the limit $z\in V$ of the normalized differences satisfies
-$\int_\Omega z\,(Ax\cdot\nabla v)=0$. Since $Ax\cdot\nabla v=(a\cdot Ax)f$ and the vectors $A^{\mathsf T}a$ are all the vectors orthogonal to $a$, $z$ is a multiple of $v$. But $\int zv=0$, so $z=0$, a contradiction. Hence
+$\int_\Omega z\,(Ax\cdot\nabla v)=0$. Since $Ax\cdot\nabla v=(a\cdot Ax)f$ and the vectors $A^{\mathsf T}a$ are all the vectors orthogonal to $a$, $z$ is a multiple of $v$. But $\int zv=0$, so $z=0$, and Step~6 of the proof of Theorem~\ref{thm:cond} gives a contradiction. Hence
 for $p$ close to $2$ the cluster has only one eigenvalue, which by Corollary~\ref{cor:deriv}(i) is equal to $\lambda_2(p),\dots,\lambda_{n+1}(p)$, and its normalized eigenfunctions are the rotations of one of them. The odd reflection of the first
 eigenfunction of $\Omega^+$ is an eigenfunction with eigenvalue $\lambda_1(p;\Omega^+)$, which tends to $\lambda_1(2;\Omega^+)=\lambda_2$ as $p\to2$, so it is in the cluster. The first eigenvalue of the Laplacian is simple, and we conclude with
 Proposition~\ref{pfB:prop-struct}(a).
@@ -1591,7 +1583,7 @@ $\mu_j(S)+\epsilon$. Its functions are supported in a fixed compact subset of $S
 
 For the other inequality we take a subsequence such that $\mu_j(S_i)\to\ell=\liminf\mu_j(S_i)$. Let $\varphi_{1,i},\dots,\varphi_{j,i}$ be orthonormal eigenfunctions in $S_i$ for the first $j$ eigenvalues, extended by $0$ to $S^{n-1}$. They are
 bounded in $H^1(S^{n-1})$, so for a further subsequence $\varphi_{l,i}\to\varphi_l$ weakly in $H^1(S^{n-1})$ and strongly in $L^2(S^{n-1})$, and $\varphi_1,\dots,\varphi_j$ are orthonormal. By the hypothesis they vanish almost everywhere in
-$S^{n-1}\setminus\overline S$. Now, near each point $x_0\in\partial T$, $x_0\ne0$, the boundary of the convex set $T$ is a Lipschitz graph and, as $T$ is invariant under dilations, $S$ is a Lipschitz domain of the sphere. Hence $\partial S$ is a null set, and a function of
+$S^{n-1}\setminus\overline S$. Now, $S$ is a Lipschitz domain of the sphere, because near each of its boundary points $x_0$ it is the image of the convex set $T\cap(x_0+x_0^\perp)$ by the radial projection, which is a diffeomorphism there. Hence $\partial S$ is a null set, and a function of
 $H^1(S^{n-1})$ which vanishes almost everywhere outside $S$ belongs to $H^1_0(S)$. So $\varphi_l\in H^1_0(S)$. If $\sum_la_l^2=1$, by the weak convergence
 \[
 \int_{S^{n-1}}\Big|\nabla\sum_la_l\varphi_l\Big|^2\le\liminf_{i\to\infty}\int_{S^{n-1}}\Big|\nabla\sum_la_l\varphi_{l,i}\Big|^2\le\lim_{i\to\infty}\mu_j(S_i)=\ell ,
@@ -1647,7 +1639,7 @@ H(\rho)^2\le H(1)H(\rho^2)\le\rho^\nu H(1)H(\rho)\le H(\rho)^2 .
 \]
 So there is equality in Lemma~\ref{lem:conv}, with $\beta=\nu$: there are a convex cone $T$ and $j$ such that $K\cap B_1=T\cap B_1$ and $\nu=\beta_j(T\cap S^{n-1})$. If $\Omega$ is
 of class $C^{1,\alpha}$, $T$ is a half-space and $\nu-n$ is an even integer, a contradiction. If $\Omega$ is convex, let
-$S_i=2\Omega_i\cap S^{n-1}$ and $S=T\cap S^{n-1}$. In the ball $B_1$ the sets $K$ and $T$ coincide, so $2K\cap S^{n-1}=S$ and $2\overline K\cap S^{n-1}=\overline S$. Hence, by the convergence of $\Omega_i$ to $K$, the sets $S_i$ satisfy the hypotheses of Lemma~\ref{lem:beta}, and
+$S_i=2\Omega_i\cap S^{n-1}$ and $S=T\cap S^{n-1}$. In the ball $B_1$ the sets $K$ and $T$ coincide, so $2K\cap S^{n-1}=S$ and $2\overline K\cap S^{n-1}=\overline S$. Hence, by the convergence of $\Omega_i$ to $K$, the sets $S_i$ satisfy the hypotheses of Lemma~\ref{lem:beta} (for $i$ large they are nonempty and different from the whole sphere), and
 $\beta_j(c_i,r_i)=\beta_j(S_i)\to\beta_j(S)=\nu$. This contradicts $|\nu_i-\beta_j(c_i,r_i)|\ge\varepsilon$.
 
 (ii) Let $z=(y-c)/r$, so that $\frac{\rho^2}8\le|z|\le\frac\rho8$ and $B_{|z|}(z)\subset\Omega_{c,r}$. In
@@ -2419,8 +2411,8 @@ $g(\frac\pi4)$ is different because consecutive nondegenerate critical points ar
 Proposition~\ref{pfB:prop-struct}(a).
 \end{proof}
 
-That $\lambda_2(p)$ corresponds to the triangle if $p>2$ and to the rectangle if $p<2$ was conjectured by Kawohl~\cite{Kaw11} for all $p$, and Bobkov expects that $\lambda_2(p)<\lambda_3(p)$ for $p\ne2$; see~\cite[Section~4]{Bob26a}, where it is also shown that
-$\lambda_3(p)$ is not the first eigenvalue of the rectangle if $p$ is large. So the last part of the corollary is really a result for $p$ close to $2$.
+That $\lambda_2(p)$ corresponds to the triangle if $p>2$ and to the rectangle if $p<2$ was conjectured by Kawohl~\cite{Kaw11} for all $p$. For $p$ close to $2$ Bobkov~\cite[Lemma~2.7]{Bob26a} compared the first eigenvalues of the rectangle and of the triangle, with a numerical computation of their slopes. He also expects that $\lambda_2(p)<\lambda_3(p)$ for
+$p\ne2$, and he shows that $\lambda_3(p)$ is not the first eigenvalue of the rectangle if $p$ is large; see~\cite[Section~4]{Bob26a}. So the identification of $\lambda_3(p)$ for $p>2$ is really a result for $p$ close to $2$.
 
 Near its second eigenvalue the square has no non-LS eigenvalues for $p$ close to $2$, and this is why a second
 parameter is needed in Theorem~\ref{thm:bobkov}. There the degeneracy is due to a symmetry. The degeneracies of the two rectangles are accidental.
@@ -2720,7 +2712,8 @@ g''&=\int_{R_a}\Big((q-s)\ln s+\frac{2D^2}s\Big)-2\lambda^*\int_{R_a}(z^2-v^2)\l
 By symmetry $g'$ vanishes at $0$ and at $\frac\pi2$, and at $\frac\pi4$ in the square, and it is enough to study $g$ in $[0,\frac\pi2]$, or in $[0,\frac\pi4]$. The integrand of $g''$ is singular
 where $v=0$ or $\nabla v=0$. To remove the zeros of $v$ on the boundary we write
 $v=\frac2{\sqrt a}\sin\frac{\pi x}a\sin(\pi y)\,P$, where $P$ is a trigonometric polynomial, and we integrate the logarithms of the sines in closed
-form, with $\ln|\sin\pi\tau|=-\ln2-\sum_{i\ge1}\frac{\cos2\pi i\tau}i$. For the other singularities we use the following elementary bound.
+form, with $\ln|\sin\pi\tau|=-\ln2-\sum_{i\ge1}\frac{\cos2\pi i\tau}i$. If the modes $v_1$ and $v_2$ have indices $(j_1,k_1)$ and $(j_2,k_2)$, the contribution of these logarithms, up to constants which cancel, is $-\lambda^*\kappa\sin2\theta$ in $g'$ and $-2\lambda^*\kappa\cos2\theta$ in $g''$, with
+$\kappa=\frac12\big(\frac1{j_2}+\frac1{k_2}-\frac1{j_1}-\frac1{k_1}\big)$, because $j_1\ne j_2$ and $k_1\ne k_2$. The integrands are invariant under $x\mapsto a-x$ in case A and under the rotation by $\pi$ in the other two cases, so we integrate only over $0<x<\frac a2$. For the other singularities we use the following elementary bound.
 
 \begin{lemma}\label{lem:sublevel}
 Let $f\in C^k(I)$, where $I$ is an interval of length $\ell$, with $|f^{(k)}|\ge m>0$. Then
@@ -2730,12 +2723,15 @@ Let $f\in C^k(I)$, where $I$ is an interval of length $\ell$, with $|f^{(k)}|\ge
 \end{lemma}
 \begin{proof}
 For $\epsilon>0$ let $E=\{|f|\le\epsilon\}$ and $e=|E|$. If $e>0$, there are points $t_0<\dots<t_k$ in $E$ whose mutual distances are at least those of the $k+1$ extremal points
-$x_j$ of the Chebyshev polynomial of degree $k$ in $[0,e]$, because $t\mapsto|E\cap(-\infty,t]|$ is Lipschitz with constant $1$. So the divided difference of $f$ at these points satisfies
+$x_j$ of the Chebyshev polynomial of degree $k$ in $[0,e]$, because $t\mapsto|E\cap(-\infty,t]|$ is Lipschitz with constant $1$ and maps the compact set $E$ onto $[0,e]$. So the divided difference of $f$ at these points satisfies
 \[
 \frac m{k!}\le\big|f[t_0,\dots,t_k]\big|\le\epsilon\sum_j\prod_{i\ne j}\frac1{|x_j-x_i|}=\epsilon\,\frac{2^{2k-1}}{e^k},
 \]
 since the sum is the leading coefficient of that polynomial. Hence the increasing rearrangement of $|f|$ in $(0,\ell)$ is at least $\frac m{k!\,2^{2k-1}}t^k$, and we integrate its logarithm.
 \end{proof}
+
+We use the lemma in squares. In a square of side $2h$ with sides parallel to the axes, if $|\partial_i^kf|\ge m$ for $i=1$ or $i=2$, the average of $\ln|f|$ is at least $\ln\frac{mh^k}{k!\,2^{k-1}}-k$. If $|(\partial_1\pm\partial_2)^kf|\ge m$, it is at least $\ln\frac{mh^k}{k!\,2^{k-1}}-\frac{3k}2$. To see it we integrate
+the lemma over the segments parallel to a side or to a diagonal; in the second case their lengths are not constant, and this gives the different constant.
 
 We divide the rectangle, in the coordinates $(x/a,y)$, into square boxes, and the interval of $\theta$ into $80$ equal intervals in case A, $200$ in case B and $40$ in the square. In a box, and for all $\theta$ in one of the intervals, we have
 an upper bound of $\ln s$ and of $\ln|P|$. Applying Lemma~\ref{lem:sublevel} with $k\le3$ on the segments parallel to a side or, for $P$, also to a diagonal, to one of the partial derivatives of $v$, whose square bounds $s$ from below up to a constant, or to $P$, we get a lower bound of the average of
@@ -2744,7 +2740,7 @@ below we use, when it is better, the expansion of second order at the centre of 
 justifies the differentiation under the integral sign. The value of $g'$ is enclosed at the midpoint of each interval of $\theta$, and extended to the interval with the enclosure of $g''$.
 
 The result is the following. In case A, $g''\ne0$ in $[0,\frac\pi{160}]$, in $[\frac{49\pi}{160},\frac{53\pi}{160}]$ and in $[\frac{78\pi}{160},\frac\pi2]$, with signs $-,+,-$ and $|g''|\ge9.6$. In the rest of $[0,\frac\pi2]$ we have $|g'|\ge0.3$, with different signs on the two sides of the second interval. In
-case B the same holds with $[0,\frac\pi{400}]$, $[\frac{115\pi}{400},\frac{121\pi}{400}]$ and $[\frac{198\pi}{400},\frac\pi2]$, the signs $+,-,+$, $|g''|\ge12$ and $|g'|\ge0.25$. In the square $g''\le-4.9$ in $[0,\frac{\pi}{80}]$, $g''\ge4.9$ in $[\frac{38\pi}{160},\frac\pi4]$, and $|g'|\ge0.4$ in between. Since $g'$ vanishes at the end points of $[0,\frac\pi2]$, or of $[0,\frac\pi4]$ in the square, this and the symmetry of $g$ prove the
+case B the same holds with $[0,\frac\pi{400}]$, $[\frac{115\pi}{400},\frac{121\pi}{400}]$ and $[\frac{198\pi}{400},\frac\pi2]$, the signs $+,-,+$, $|g''|\ge12$ and $|g'|\ge0.25$. In the square $g''\le-4.9$ in $[0,\frac{\pi}{80}]$, $g''\ge4.9$ in $[\frac{38\pi}{160},\frac\pi4]$, and $|g'|\ge0.4$ in between. Since $g'$ vanishes at the end points of $[0,\frac\pi2]$, or of $[0,\frac\pi4]$ in the square, and $g'$ is strictly monotone in the intervals where $g''\ne0$, it has exactly one zero in the second interval, in cases A and B, and no other zeros in the interior. This and the symmetry of $g$ prove the
 proposition. The program is \repo{validacion_morse.py}, and its output is \repo{validacion_morse.log}. It uses ball arithmetic in double precision, with explicit bounds of the rounding errors, and Arb for the trigonometric functions and the constants.
 
 \emph{Reproducibility.} The programs and their outputs are ancillary files of this paper. The versions of Python and of the libraries are fixed in \repo{requirements.txt}.

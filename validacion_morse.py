@@ -445,7 +445,7 @@ def integrate(cell, cs, TT, T0, order, dth, L0, Lmax, tau):
 def trig_theta(q, rad):
     """balls for (cos, sin)(theta), theta in (q +- rad) pi/2"""
     t = arb(arb(q.numerator) / q.denominator, arb(rad.numerator) / rad.denominator) * arb.pi() / 2
-    for e in (q - rad, q + rad):                    # the ball covers the closed interval
+    for e in (q - rad, q + rad):                    # consistency check; arb(mid, rad) covers the closed interval by construction
         d = t - arb(e.numerator) / e.denominator * arb.pi() / 2
         assert d.contains(0)
     return ball(t.cos()), ball(t.sin()), t

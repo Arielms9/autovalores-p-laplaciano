@@ -370,7 +370,7 @@ Look at $G$ along the directions of the eigenspace: every slope is a \textbf{cri
 \parte{Second result}{At the bottom, the spectrum\\[3pt] is discrete and all LS}
 
 \begin{frame}{The main result}
-\res{Theorem}{Let $\Omega\subset\R^n$ be a \textbf{convex polytope} or a \textbf{smooth domain}. Let $\Lambda$, not an eigenvalue of the \textbf{Laplacian}, be such that its eigenvalues below $\Lambda$ are simple. If $p$ is close to 2 (depending on $\Lambda$),
+\res{Theorem}{Let $\Omega\subset\R^n$ be a bounded domain, \textbf{convex} or of class $C^{1,\alpha}$. Let $\Lambda$, not an eigenvalue of the \textbf{Laplacian}, be such that its eigenvalues below $\Lambda$ are simple. If $p$ is close to 2 (depending on $\Lambda$),
 \[ \sigma_p(\Omega)\cap[0,\Lambda)=\{\lambda_1(p)<\lambda_2(p)<\dots<\lambda_N(p)\}, \]
 and all of them are simple.}
 \begin{center}
@@ -381,7 +381,7 @@ and all of them are simple.}
 \end{center}
 To our knowledge, the first discreteness result for $n\ge2$ beyond the isolation of $\lambda_1$.
 \end{frame}
-\note{(1.5 min) Go back to the picture ``all of this?'': in the lower part, the answer is no. State the limits once: p close to 2, and the neighbourhood depends on Lambda. The only assumption is the simplicity. In a generic smooth domain (Uhlenbeck) all the eigenvalues of the Laplacian are simple, so Lambda is arbitrary. Convex polytopes include boxes and convex polygons. Smooth means C\^{}3.}
+\note{(1.5 min) Go back to the picture ``all of this?'': in the lower part, the answer is no. State the limits once: p close to 2, and the neighbourhood depends on Lambda. The only assumption is the simplicity. In a generic smooth domain (Uhlenbeck) all the eigenvalues of the Laplacian are simple, so Lambda is arbitrary. Nothing is assumed on the boundary of a convex domain. Multiple eigenvalues come at the end.}
 
 \begin{frame}{First step, easy: everything stays close}
 \begin{columns}[c,onlytextwidth]
@@ -481,53 +481,88 @@ If each cluster contains \textbf{one} eigenfunction whose gradient is not too sm
 
 \begin{frame}{At the boundary: half-spaces and cones}
 \begin{columns}[c,onlytextwidth]
-\begin{column}{.5\textwidth}
+\begin{column}{.52\textwidth}
 \centering
-\begin{tikzpicture}[scale=1.15]
-\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (3.5,2.3); \coordinate (D) at (1,2.9);
-\fill[black!6] (A)--(B)--(C)--(D)--cycle;
-\begin{scope}\clip (A)--(B)--(C)--(D)--cycle; \fill[ro!35] (A) circle (.95); \fill[az!35] (1.75,0) circle (.55); \end{scope}
-\fill[black!22] (1.95,1.1) circle (.42);
-\draw[very thick] (A)--(B)--(C)--(D)--cycle;
-\fill[ro] (A) circle (2pt); \fill[az] (1.75,0) circle (2pt); \fill (1.95,1.1) circle (1.6pt);
-\draw[->,thick,ro] (.75,.3) to[bend left=25] (1.35,.22); \draw[->,thick,az] (1.8,.35)--(1.9,.72);
-\node[below,ro] at (0,0) {\scriptsize 1}; \node[below,az] at (1.75,0) {\scriptsize 2}; \node[right] at (2.35,1.15) {\scriptsize 3};
-\end{tikzpicture}
+\begin{tikzpicture}[scale=.92]
+\begin{scope}[shift={(0,0)}]\begin{scope}\clip (0,0) circle (.95); \fill[az!20] (-0.05,0)--(0.05,0)--++(60:4)--(-4,4)--($(-0.05,0)+(120:4)$)--cycle; \draw[very thick] ($(-0.05,0)+(120:4)$)--(-0.05,0)--(0.05,0)--++(60:4);\end{scope}
+\draw[gr] (0,0) circle (.95); \fill[ro] (0,0) circle (2pt); \node[below] at (0,-1) {\scriptsize degree $\approx3$};\end{scope}
+\begin{scope}[shift={(2.35,0)}]\begin{scope}\clip (0,0) circle (.95); \fill[az!20] (-0.4,0)--(0.4,0)--++(60:4)--(-4,4)--($(-0.4,0)+(120:4)$)--cycle; \draw[very thick] ($(-0.4,0)+(120:4)$)--(-0.4,0)--(0.4,0)--++(60:4);\end{scope}
+\draw[gr] (0,0) circle (.95); \fill[ro] (0,0) circle (2pt); \node[below] at (0,-1) {\scriptsize };\end{scope}
+\begin{scope}[shift={(4.7,0)}]\begin{scope}\clip (0,0) circle (.95); \fill[az!20] (-2,0)--(2,0)--++(60:4)--(-4,4)--($(-2,0)+(120:4)$)--cycle; \draw[very thick] ($(-2,0)+(120:4)$)--(-2,0)--(2,0)--++(60:4);\end{scope}
+\draw[gr] (0,0) circle (.95); \fill[ro] (0,0) circle (2pt); \node[below] at (0,-1) {\scriptsize degree $1$};\end{scope}
+\foreach \x in {1.03,3.38} \draw[->,ro,thick] (\x,0)--node[above]{\tiny zoom}(\x+.3,0);
+\end{tikzpicture}\par\smallskip
+\pie{A $60^\circ$ corner with its tip cut off: a corner from far away, a half-plane from close up.}
 \end{column}
-\begin{column}{.47\textwidth}
-\textbf{Smooth domain.} The zoom shows a half-space. We reflect, and the degrees are integers again.
+\begin{column}{.45\textwidth}
+\textbf{$C^{1,\alpha}$ domain.} We see a half-space: integer degrees.
 \par\medskip
-\textbf{Convex polytope.} The zoom shows a \textbf{cone}. The degrees are not integers, but they are \textbf{discrete}, and there are finitely many cones: the barrier fits in a gap.
+\textbf{Convex domain.} The zoom shows a \textbf{cone}, which changes with the scale, and so do the forbidden degrees.
 \par\medskip
-The bound goes from the {\color{ro}vertices} to the {\color{az}edges}, and from there to the interior.
+But the cone only \textbf{opens up}, and these degrees only \textbf{go down}. It is enough to raise the barrier a \textbf{bounded} number of times.
 \end{column}
 \end{columns}
-\res{Corollary}{If $\lambda_2$ is simple for the Laplacian, then $\lambda_2(p)$ is \textbf{isolated} for $p$ close to 2, in every convex polytope and in every smooth domain.}
+\res{Corollary}{In these domains, if $\lambda_2$ is simple for the Laplacian, then $\lambda_2(p)$ is \textbf{isolated} for $p$ close to 2.}
 \end{frame}
-\note{(1.5 min) In the plane, at a corner of angle theta, the degrees are the multiples of pi/theta. Close to a vertex, the cone of the edge is only seen at scales smaller than the distance to the vertex, and there the bound comes from the vertex. That lambda\_2 is isolated was one of the open questions of the beginning. Smooth means C\^{}3.}
+\note{(2 min) In the plane, at a corner of angle theta, the degrees are the multiples of pi/theta. At the boundary we work with u and not with the gradient. In a convex set, that the degree of a harmonic function goes down as we zoom in is Almgren's monotonicity, and it needs no regularity of the boundary: Adolfsson, Escauriaza and Kenig. Each forbidden degree crosses each possible barrier at most once, and only finitely many of them matter. That lambda\_2 is isolated was one of the open questions of the beginning.}
 
-\begin{frame}{Closing the circle}
+\begin{frame}{What if the eigenvalue is multiple?}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.5\textwidth}
+The normalized difference $z$ of two eigenfunctions close to $v$ is in the eigenspace: no contradiction any more.
+\par\medskip
+We look at the \textbf{next order} in $p-2$:
+\par\smallskip\centerline{$G''(v)[z,w]=0\quad\text{for every }w\perp v.$}\par\smallskip
+If $v$ is a \textbf{nondegenerate} critical point of $G$, then $z=0$.
+\end{column}
+\begin{column}{.46\textwidth}
+\centering
+\begin{tikzpicture}[x=1.75cm,y=.36cm]
+\draw[->] (-.05,0)--(3.35,0) node[below]{\footnotesize$\theta$}; \draw[->] (0,-.3)--(0,6.4) node[left]{\footnotesize$G$};
+\draw[very thick,az] plot[domain=0:3.1416,samples=120,smooth] (\x,{74.12+1.86*cos(2*deg(\x))+1.3*cos(4*deg(\x))-71.6});
+\foreach \x/\y in {0/5.68,3.1416/5.68,.968/.89,2.174/.89,1.5708/1.96} \draw[densely dotted,gr] (0,\y)--(\x,\y);
+\fill[az] (0,5.68) circle (2pt) (3.1416,5.68) circle (2pt) (.968,.89) circle (2pt) (2.174,.89) circle (2pt); \fill[ro] (1.5708,1.96) circle (2.8pt);
+\end{tikzpicture}\par\smallskip
+\pie{Four critical points and three heights: three eigenvalues.}
+\end{column}
+\end{columns}
+\res{Theorem}{If the critical points of $G$ are nondegenerate, each of them gives \textbf{at most one} branch, and the spectrum below $\Lambda$ is \textbf{finite}. Near the double eigenvalue there are \textbf{exactly three} eigenvalues in our two rectangles, and \textbf{two}, both LS, in the square.}
+\end{frame}
+\note{(2 min) This joins both results: the function G which finds the branches also counts them. If the eigenvalue is simple there is nothing to assume, and since each cluster always contains an LS eigenvalue, that is it. To count in the rectangles and in the square, the critical points of G are certified with interval arithmetic. In the disk G is constant, but the same proof works modulo rotations.}
+
+\begin{frame}{Two conjectures, close to $p=2$}
 \begin{center}
-\begin{tikzpicture}[every node/.style={font=\small,align=center,rounded corners=2pt,draw=az,fill=az!6,minimum height=13mm,text width=31mm},>={Stealth}]
-\node (a) at (0,0) {One eigenfunction:\\ controlled gradient}; \node (b) at (4.6,0) {Compare it with\\ any other one}; \node (c) at (9.2,0) {There is no other:\\ \textbf{one per cluster}};
-\node (d) at (9.2,-2.3) {This is the LS one:\\ $\lambda_k(p)$ is there}; \node[draw=ro,fill=ro!6,text width=62mm] (e) at (2.3,-2.3) {\textbf{Low spectrum: discrete and all LS}};
-\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c); \draw[->,thick] (c)--(d); \draw[->,thick] (d)--(e);
+\begin{tikzpicture}[scale=1.15]
+\fill[az!35] (0,0) rectangle (.8,1.6); \fill[ro!30] (.8,0) rectangle (1.6,1.6); \draw[thick] (0,0) rectangle (1.6,1.6) (.8,0)--(.8,1.6);
+\node[below] at (.8,-.05) {\small $p<2$};
+\begin{scope}[shift={(2.6,0)}] \fill[az!35] (0,0)--(1.6,1.6)--(0,1.6)--cycle; \fill[ro!30] (0,0)--(1.6,0)--(1.6,1.6)--cycle; \draw[thick] (0,0) rectangle (1.6,1.6) (0,0)--(1.6,1.6);
+\node[below] at (.8,-.05) {\small $p>2$};\end{scope}
+\begin{scope}[shift={(7.4,.8)}] \fill[az!35] (0,.8) arc (90:270:.8)--cycle; \fill[ro!30] (0,.8) arc (90:-90:.8)--cycle; \draw[thick] (0,0) circle (.8) (0,-.8)--(0,.8);
+\node[below] at (0,-.85) {\small $p<2$ and $p>2$};\end{scope}
 \end{tikzpicture}
 \end{center}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{.48\textwidth}
+\textbf{Square} (Kawohl). The second eigenfunction vanishes on a \textbf{middle line} if $p<2$ and on a \textbf{diagonal} if $p>2$.
+\end{column}
+\begin{column}{.48\textwidth}
+\textbf{Ball} (Anoop, Drábek and Sasi). Every second eigenfunction is the \textbf{odd} reflection of the first one of a half-ball, and $\lambda_2(p)=\dots=\lambda_{n+1}(p)$.
+\end{column}
+\end{columns}
 \bigskip
-\textbf{As a bonus, in boxes:} $\lambda_k(p)$ is the first eigenvalue of one cell, and its eigenfunctions vanish exactly where those of the Laplacian do.
+Both are true for $p$ close to 2. \textbf{In boxes} with simple eigenvalues, $\lambda_k(p)$ is the first eigenvalue of one cell, and its eigenfunctions vanish where those of the Laplacian do.
 \end{frame}
-\note{(1 min) Summarize the logic. Stress that each cluster always contains at least one LS eigenvalue, by continuity in p: if there is only one, that is it.}
+\note{(1.5 min) The conjectures are for every p; we prove them close to 2. The change of symmetry in the square was observed numerically by Yao and Zhou, and by Horák. In the square we also have lambda\_2(p)<lambda\_3(p), Bobkov had already made the comparison close to 2, computing the slopes numerically, and for large p he proved that lambda\_3 is no longer the eigenvalue of the middle line.}
 
 \begin{frame}{What is missing}
 \begin{itemize}
 \item \textbf{A fixed $p$.} Is the whole spectrum discrete? Our neighbourhood of $p=2$ depends on $\Lambda$.\par\medskip
-\item \textbf{Other domains.} General convex domains, where there may be infinitely many different cones, and re-entrant corners.\par\medskip
+\item \textbf{Other domains.} With re-entrant corners the gradient is not bounded, already for $p=2$.\par\medskip
 \item \textbf{Far from $p=2$.} For every $p\ne2$ there is a smooth domain, which depends on $p$, with a non-LS eigenvalue (with J. P. Pinasco, in preparation). Is there a fixed domain, for instance a rectangle, for every $p\ne2$?\par\medskip
-\item \textbf{Multiple eigenvalues.} Is there exactly one branch for each critical point of $G$?
+\item \textbf{Multiple eigenvalues.} If $\lambda^*$ is double and $G$ is nondegenerate, there is one branch for each critical point. What about higher multiplicity, or when $G$ degenerates without a symmetry?
 \end{itemize}
 \end{frame}
-\note{(1 min) The last question would unify both results: simple eigenvalue, one critical point, one branch.}
+\note{(1 min) The first one is the big question.}
 
 \begin{frame}{To take home}
 \vfill
@@ -535,12 +570,12 @@ The bound goes from the {\color{ro}vertices} to the {\color{az}edges}, and from 
 {\large Is every eigenvalue of the $p$-Laplacian LS?}\par\bigskip\bigskip
 \begin{minipage}[t]{.44\textwidth}\centering{\color{ro}\Large\bfseries In general, no}\par\medskip An extra branch can come out of a multiple eigenvalue.\end{minipage}\hfill
 \begin{minipage}[t]{.44\textwidth}\centering{\color{az}\Large\bfseries At the bottom, yes}\par\medskip If the eigenvalues are simple, there is one per cluster and the spectrum is discrete.\end{minipage}
-\par\bigskip\bigskip\pie{For $p$ close to 2; the second one, in convex polytopes and in smooth domains.}
+\par\bigskip\bigskip\pie{For $p$ close to 2; the second one, in convex domains and in $C^{1,\alpha}$ domains.}
 \par\vspace{9mm}{\Large\bfseries\color{az} Thank you!}
 \end{center}
 \vfill
 \end{frame}
-\note{(1 min) Close with the two sentences. Total: about 40 minutes, without questions.}
+\note{(1 min) Close with the two sentences. Total: about 42 minutes, without questions. If time is short, skip ``First step, easy''.}
 
 %---------------------------------------------------------------- backup
 \appendix
@@ -551,7 +586,7 @@ For each $\lambda_k<\Lambda$ and $p$ close to 2, the cluster of $\lambda_k$ cont
 \[ \int_\Omega|\nabla u|^{-\gamma}\,dx\le C, \]
 with $\gamma>0$ and $C$ independent of $p$.
 \begin{itemize}
-\item We prove it, for some $\gamma>0$, in convex polytopes and in domains of class $C^3$, if the eigenvalues of the Laplacian below $\Lambda$ are simple.
+\item We prove it, for some $\gamma>0$, in convex domains and in $C^{1,\alpha}$ domains. It holds for \textbf{all} the eigenfunctions of the cluster, also if $\lambda_k$ is multiple.
 \item In particular, it implies that $\nabla u\ne0$ almost everywhere.
 \item For the equation $-\Delta_pu=0$ in dimension $n\ge3$, unique continuation is an open problem.
 \end{itemize}
