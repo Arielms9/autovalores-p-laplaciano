@@ -232,7 +232,9 @@ Let $\Omega\subset\R^n$, $n\ge2$, be a bounded domain which is convex or of clas
 the multiplicity of these eigenvalues is at most $3$. Then, for $p$ close to $2$, the set $\sigma_p(\Omega)\cap[0,\Lambda)$ has measure zero. In particular, it is totally disconnected. If $\dim K_v\le1$ for all of them, for instance if the multiplicities are at most $2$, its Hausdorff dimension is at most $\frac12$.
 \end{theorem}
 
-Theorems of Sard type for the critical levels of functionals in Banach spaces are classical, see~\cite{Poh68,FNSS72,FKNSS74}. Here we first reduce the problem to a finite dimensional one, with the same estimates as in the previous theorems.
+Theorems of this type are classical for smooth functionals. Pohozaev~\cite{Poh68} proved that the critical values of a functional of class $C^2$ in a reflexive separable Banach space have measure zero if its second derivative is a Fredholm operator with a kernel of dimension at most two at every point. If the kernels have a larger dimension $l$ he needs the class $C^l$.
+Fu\v{c}\'ik, Ne\v{c}as, J.~Sou\v{c}ek and V.~Sou\v{c}ek~\cite{FNSS72} proved that the critical levels are a sequence for analytic functionals with a nondegenerate principal part, as $\int_\Omega(1+|\nabla u|^2)^{p/2}$. See also~\cite{FKNSS74}. The functional $\int_\Omega|\nabla u|^p$ in $W^{1,p}_0(\Omega)$ does not satisfy these hypotheses if $p\ne2$: it is not of class $C^2$ if $p<2$, and
+its second derivative is not Fredholm at the eigenfunctions if $p>2$. Our condition on $\dim K_v$ is the analogue of that of Pohozaev, but it is on the finite dimensional function $G$, and the reduction to the kernel is made with the same estimates as in the previous theorems.
 
 In any case, in all these domains and for $p$ close to $2$ the eigenvalues below $\Lambda$ are at distance at most $C|p-2|$ from those of the Laplacian (Proposition~\ref{pfB:prop-struct}). In particular there are no eigenvalues in the compact subsets of the gaps of $\sigma(-\Delta)$ below $\Lambda$. Since $\lambda_2(p)\to\lambda_2$ (Corollary~\ref{cor:deriv}), if we take $\Lambda$ larger than the first eigenvalue of the Laplacian above $\lambda_2$, we see that the possibility that
 $\sigma_p(\Omega)=\{\lambda_1(p)\}\cup[\lambda_2(p),+\infty)$, which we quoted above, is excluded for $p$ close to $2$, whatever the multiplicities are.
@@ -1401,7 +1403,7 @@ Proposition~\ref{pfB:prop-struct}(a).
 
 \subsection{Degenerate critical points}
 In the proof of Theorem~\ref{thm:cond} the nondegeneracy of $v$ is used only at the end of Step~5. Without it, the same proof shows that two eigenfunctions close to $v$ are separated by their projections onto $K_v$. Moreover the eigenvalues are critical values of the Rayleigh quotient, so their difference is at most quadratic in the distance between the eigenfunctions. Then we argue as in Sard's
-theorem.
+theorem. This is the scheme of Pohozaev~\cite{Poh68}, who does the reduction to the kernel with the inverse function theorem, which we cannot use here.
 
 \begin{lemma}\label{lem:kernel}
 Assume that $\Omega$ has property \ref{L} and that $\lambda^*\in\sigma(-\Delta)$ has property \ref{N}. Let $v\in S(V)$ be a critical point of $G$ and let $P$ be the orthogonal projection of $L^2(\Omega)$ onto $K_v$. There are $\eta,\delta,C>0$ such that, if $0<|p-2|<\delta$ and $(\lambda,u)$, $(\lambda',u')$ are
